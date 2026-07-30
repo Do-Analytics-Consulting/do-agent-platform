@@ -1,30 +1,30 @@
 ---
 name: do-brand
-description: Aplica Do Brand na Do Analytics. Use quando a demanda envolver do brand, sua revisão ou evidências.
+description: Centraliza a identidade visual e os logos oficiais da Do Analytics. Use ao criar ou revisar documentos, apresentações, diagramas, dashboards, interfaces, materiais de marketing, co-branding com clientes ou qualquer artefato que aplique a marca Do Analytics.
 ---
 
 # Do Brand
 
 ## Procedimento
 
-1. Confirmar objetivo, entradas, ambiente e aceite antes de Do Brand.
-2. Aplicar menor privilégio, isolamento do cliente e separação LOCAL/DEV/HML/PROD.
-3. Gerar artefato versionável, testes, documentação, evidências, riscos e premissas.
-4. Bloquear destruição ou produção até aprovação humana.
-5. Encaminhar itens fora do escopo por handoff.
-6. Usar #FA7F03 como destaque.
-7. Preservar proporção, cor e resolução do logo; nunca distorcer ou recolorir.
-8. Cobrir cores, tipografia, espaçamento, documentos, slides, diagramas, dashboards, iconografia e tom.
-9. Permitir override documentado pela identidade do cliente.
+1. Confirmar objetivo, canal, contexto do cliente, fundo, escala e critérios de aceite.
+2. Ler [references/logo-usage.md](references/logo-usage.md) sempre que a saída contiver um logo.
+3. Selecionar exclusivamente um SVG versionado em `assets/logos/`; nunca redesenhar ou extrair o logo de imagens.
+4. Preservar o `viewBox`, as proporções, os paths, as cores e a qualidade vetorial do arquivo escolhido.
+5. Usar `#FA7F03` como destaque da plataforma e preservar `#FAA701` quando ele fizer parte do logo oficial.
+6. Aplicar tipografia, espaçamento, documentos, slides, diagramas, dashboards, iconografia e tom de forma consistente.
+7. Permitir override documentado pela identidade do cliente sem modificar os logos oficiais em cenários de co-branding.
+8. Gerar artefato versionável, validação visual, documentação, evidências, riscos e premissas.
+9. Encaminhar decisões de marca não cobertas pela referência para aprovação humana.
 
 ## Entrada
 
-Objetivo, contexto do cliente, ambiente, artefatos autorizados, restrições e critérios de aceite.
+Objetivo, canal, contexto do cliente, ambiente, fundo, tamanho, formato de saída, regras de co-branding e critérios de aceite.
 
 ## Saída
 
-Artefato, testes, documentação, evidências, riscos, premissas, decisões e handoffs.
+Artefato, variante de logo utilizada, validação de contraste e proporção, documentação, evidências, riscos, premissas, decisões e handoffs.
 
 ## Limites
 
-Atuar apenas em Do Brand. Não acessar PROD, ampliar permissões, expor segredos, modificar paths proibidos ou substituir aprovação humana. Precedência: segurança; cliente; ambiente; tecnologia; padrões Do; skill; decisão livre.
+Atuar apenas em identidade visual e aplicação de marca. Não distorcer, recolorir, rasterizar sem necessidade, reduzir a qualidade, recortar, redesenhar ou alterar os paths dos logos. Não inventar regras métricas ausentes. Aplicar a precedência: segurança; cliente; ambiente; tecnologia; padrões Do; skill; decisão livre.

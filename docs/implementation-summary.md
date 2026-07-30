@@ -6,6 +6,7 @@
 - Agentes: 30.
 - Skills: 207.
 - MCPs conceituais: 7.
+- Logos oficiais: 6 SVGs íntegros e versionados em `do-brand`.
 - Acesso direto de agentes a PROD: zero.
 - Segredos reais adicionados: nenhum.
 
@@ -265,8 +266,8 @@ do-agent-platform
 ## Evidências executadas
 
 - `validate_all.py`: 30 agentes, 207 skills e 7 MCPs válidos.
-- `pytest`: 9 testes aprovados.
-- `run_evaluations.py`: 1.185 casos básicos aprovados.
+- `pytest`: 10 testes aprovados.
+- `run_evaluations.py`: 1.187 casos básicos aprovados.
 - `quick_validate.py`: 207 skills aprovadas pelo validador oficial.
 - `ruff check .`: aprovado.
 - `mypy`: 11 arquivos sem erros.

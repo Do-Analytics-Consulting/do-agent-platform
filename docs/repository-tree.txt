@@ -264,9 +264,11 @@ do-agent-platform
 │   └── task-input.example.yaml
 ├── docs
 │   ├── architecture.md
+│   ├── implementation-summary.md
 │   ├── manifest.yaml
 │   ├── operations.md
-│   └── README.md
+│   ├── README.md
+│   └── repository-tree.txt
 ├── evaluations
 │   ├── manifest.yaml
 │   ├── README.md
@@ -1055,7 +1057,9 @@ do-agent-platform
 │   │   │   └── SKILL.md
 │   │   ├── do-brand
 │   │   │   ├── agents
+│   │   │   ├── assets
 │   │   │   ├── evaluations
+│   │   │   ├── references
 │   │   │   ├── manifest.yaml
 │   │   │   └── SKILL.md
 │   │   ├── do-client-isolation
@@ -1074,6 +1078,7 @@ do-agent-platform
 │   │   │   ├── manifest.yaml
 │   │   │   └── SKILL.md
 │   │   ├── do-doc
+│   │   │   ├── agents
 │   │   │   ├── evaluations
 │   │   │   ├── manifest.yaml
 │   │   │   └── SKILL.md

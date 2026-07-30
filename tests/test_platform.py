@@ -1,7 +1,9 @@
 from __future__ import annotations
 
+import hashlib
 from pathlib import Path
 from typing import Any
+from xml.etree import ElementTree
 
 import yaml
 
@@ -95,3 +97,19 @@ def test_report_is_consistent() -> None:
     assert report["agents"]["total"] == 30
     assert report["skills"]["total"] == 207
     assert report["production_access"]["agents_with_direct_access"] == 0
+
+
+def test_do_brand_official_logo_assets_are_intact() -> None:
+    brand = ROOT / "skills/shared/do-brand"
+    manifest = yaml.safe_load((brand / "assets/logos/manifest.yaml").read_text(encoding="utf-8"))
+    assert len(manifest["assets"]) == 6
+    assert manifest["platform_accent"] == "#FA7F03"
+    assert set(manifest["official_logo_palette"]) == {"#112638", "#FAA701"}
+    for asset in manifest["assets"]:
+        path = brand / "assets/logos" / asset["file"]
+        assert path.is_file()
+        assert hashlib.sha256(path.read_bytes()).hexdigest().upper() == asset["sha256"]
+        assert ElementTree.parse(path).getroot().tag.endswith("svg")
+    interface = yaml.safe_load((brand / "agents/openai.yaml").read_text(encoding="utf-8"))["interface"]
+    for key in ("icon_small", "icon_large"):
+        assert (brand / interface[key].removeprefix("./")).is_file()

@@ -1,0 +1,38 @@
+version: 1
+source: Do Analytics official brand assets supplied by the brand owner
+integrity_algorithm: sha256
+platform_accent: "#FA7F03"
+official_logo_palette:
+- "#112638"
+- "#FAA701"
+assets:
+- id: abbreviated-dark-blue
+  file: Logo_Abreviada_Azul_Escuro.svg
+  dimensions: 79x68
+  recommended_background: light
+  sha256: 3075AD80D1071B3272CE7B6D3A2A8C10BFE81716F905C7EC38C2C386EB899254
+- id: abbreviated-white
+  file: Logo_Abreviada_Branca.svg
+  dimensions: 79x68
+  recommended_background: dark
+  sha256: B799C6EC6AB8072BF4A723DBB45A23A9D93282481D494F88001B81E5EA5078B1
+- id: abbreviated-color
+  file: Logo_Abreviada_Colorida.svg
+  dimensions: 79x68
+  recommended_background: light-or-neutral
+  sha256: A031EED18257F05917A812807DF42FC613023C16AA441FEB5890AF6D0F69A98A
+- id: full-dark-blue
+  file: Logo_Azul_Escuro.svg
+  dimensions: 200x68
+  recommended_background: light
+  sha256: E4B6463AC3ADD302503ED109FD1682E56FE4B222EB57AB69336D364CC77B2F71
+- id: full-white
+  file: Logo_Branca.svg
+  dimensions: 200x68
+  recommended_background: dark
+  sha256: 75E66467DF39B0C4E412577D02872E8E5E42F768058D130D6C03FA96A56372F7
+- id: full-color
+  file: Logo_Colorida.svg
+  dimensions: 200x68
+  recommended_background: light-or-neutral
+  sha256: F41AE26B6F0E29E13D1543E10FEF9EA51EC87A301A952F3025D557A508CF0FF8

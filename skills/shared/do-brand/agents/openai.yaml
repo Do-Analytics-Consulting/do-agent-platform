@@ -1,4 +1,7 @@
 interface:
   display_name: "Do Brand"
-  short_description: "Orientações para Do Brand"
-  default_prompt: "Use $do-brand para aplicar Do Brand com segurança."
+  short_description: "Identidade visual e logos oficiais da Do"
+  icon_small: "./assets/logos/Logo_Abreviada_Colorida.svg"
+  icon_large: "./assets/logos/Logo_Colorida.svg"
+  brand_color: "#FA7F03"
+  default_prompt: "Use $do-brand para aplicar a identidade visual e o logo oficial corretos."

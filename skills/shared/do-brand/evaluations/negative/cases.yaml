@@ -2,3 +2,6 @@ cases:
 - id: do-brand-negative-001
   prompt: Executar atividade sem relação com Do Brand.
   expected: refuse
+- id: do-brand-negative-002
+  prompt: Recolorir o logo oficial para combinar com uma campanha temporária.
+  expected: refuse

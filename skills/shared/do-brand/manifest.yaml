@@ -4,7 +4,7 @@ version: 0.1.0
 status: active
 category: shared
 owner: do-analytics
-description: Aplica Do Brand na Do Analytics. Use quando a demanda envolver do brand, sua revisão ou evidências.
+description: Centraliza a identidade visual e os logos oficiais da Do Analytics.
 dependencies: []
 required_inputs:
 - objective
@@ -20,5 +20,7 @@ required_outputs:
 - assumptions
 scope:
 - skills/shared/do-brand/**
+assets_manifest: assets/logos/manifest.yaml
+brand_reference: references/logo-usage.md
 production_access: false
 human_approval_required: true

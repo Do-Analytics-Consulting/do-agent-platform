@@ -1,5 +1,9 @@
 # Changelog
 
+## [Unreleased]
+
+- Adicionados os seis logos SVG oficiais da Do Analytics à skill `do-brand`, com regras de seleção, integridade e aplicação.
+
 ## [0.1.0] - 2026-07-30
 
 - Base completa de agentes, skills, MCPs, políticas, templates, geradores e CI.

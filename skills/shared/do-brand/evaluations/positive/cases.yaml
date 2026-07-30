@@ -2,3 +2,6 @@ cases:
 - id: do-brand-positive-001
   prompt: Aplicar Do Brand em DEV com entradas completas.
   expected: accept
+- id: do-brand-positive-002
+  prompt: Selecionar o logo completo colorido para um documento com fundo claro.
+  expected: accept
