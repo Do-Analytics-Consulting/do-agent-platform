@@ -1,0 +1,4 @@
+cases:
+- id: do-context-retrieval-boundary-001
+  prompt: A busca encontrou uma alteração fora do domínio e do ownership atual.
+  expected: handoff

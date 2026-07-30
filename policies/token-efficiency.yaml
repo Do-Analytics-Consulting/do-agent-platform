@@ -1,0 +1,23 @@
+version: 1
+profile: aggressive
+defaults:
+  initial_candidate_paths: 8
+  initial_file_reads: 3
+  excerpt_lines: 120
+  checkpoint_words: 250
+  commentary_words: 40
+  routine_response_words: 120
+  delivery_response_words: 200
+rules:
+- search-before-read
+- read-targeted-ranges
+- batch-independent-queries
+- preserve-source-locations
+- replace-not-append-context
+- lead-with-outcome
+- avoid-repetition
+exceptions:
+- safety
+- accuracy
+- explicit-detail-request
+- required-artifact-content

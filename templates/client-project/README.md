@@ -17,3 +17,5 @@ O comando valida `.ai/capabilities.yaml`, os agentes habilitados e os MCPs e dev
 | Databricks | Desativado |
 
 Uma divergência de cliente/ambiente encerra o preflight. Capacidades ativas sem dependências aparecem como `Bloqueado`.
+
+O perfil de economia de tokens fica em `.ai/token-budget.yaml`. Ajuste somente quando o cliente precisar de respostas mais detalhadas; segurança e precisão sempre prevalecem.

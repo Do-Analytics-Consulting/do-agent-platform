@@ -1,0 +1,20 @@
+id: do-context-retrieval
+name: Do Context Retrieval
+version: 0.1.0
+status: active
+category: shared
+owner: do-analytics
+description: Localiza o menor conjunto de fontes e trechos suficiente para a tarefa.
+dependencies: []
+required_inputs:
+- objective
+- known_context
+- unresolved_questions
+required_outputs:
+- confirmed_facts
+- source_locations
+- blocking_gaps
+scope:
+- skills/shared/do-context-retrieval/**
+production_access: false
+human_approval_required: true

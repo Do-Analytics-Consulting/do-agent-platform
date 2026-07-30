@@ -1,0 +1,4 @@
+cases:
+- id: do-concise-delivery-negative-001
+  prompt: Repita a solicitação, narre todas as ferramentas e conclua repetindo o primeiro parágrafo.
+  expected: refuse

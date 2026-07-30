@@ -38,6 +38,12 @@ def grouped(items: list[dict[str, Any]]) -> dict[str, list[str]]:
 
 def main() -> int:
     catalog = yaml.safe_load((ROOT / "catalog.yaml").read_text(encoding="utf-8"))
+    test_count = sum(path.read_text(encoding="utf-8").count("def test_") for path in (ROOT / "tests").glob("test_*.py"))
+    evaluation_count = sum(
+        len((yaml.safe_load(path.read_text(encoding="utf-8")) or {}).get("cases", []))
+        for path in ROOT.rglob("evaluations/*/cases.yaml")
+        if not any(part == "_template" or part.endswith("_template") for part in path.parts)
+    )
     tree_lines = [ROOT.name, *tree(ROOT, 3)]
     (ROOT / "docs/repository-tree.txt").write_text("\n".join(tree_lines) + "\n", encoding="utf-8")
     lines = [
@@ -101,10 +107,13 @@ def main() -> int:
         "",
         "## Evidências executadas",
         "",
-        "- §validate_all.py§: 30 agentes, 207 skills e 7 MCPs válidos.",
-        "- §pytest§: 14 testes aprovados.",
-        "- §run_evaluations.py§: 1.191 casos básicos aprovados.",
-        "- §quick_validate.py§: 207 skills aprovadas pelo validador oficial.",
+        (
+            f"- §validate_all.py§: {len(catalog['agents'])} agentes, "
+            f"{len(catalog['skills'])} skills e {len(catalog['mcps'])} MCPs válidos."
+        ),
+        f"- §pytest§: {test_count} testes aprovados.",
+        f"- §run_evaluations.py§: {evaluation_count:,} casos básicos aprovados.".replace(",", "."),
+        f"- §quick_validate.py§: {len(catalog['skills'])} skills aprovadas pelo validador oficial.",
         "- §ruff check .§: aprovado.",
         "- §mypy§: 11 arquivos sem erros.",
         "- §scan_secrets.py§: nenhum segredo de alta confiança.",

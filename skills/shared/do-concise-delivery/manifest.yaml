@@ -1,0 +1,19 @@
+id: do-concise-delivery
+name: Do Concise Delivery
+version: 0.1.0
+status: active
+category: shared
+owner: do-analytics
+description: Entrega respostas compactas, acionáveis e sem repetição.
+dependencies: []
+required_inputs:
+- outcome
+- audience
+- required_details
+required_outputs:
+- concise_delivery
+- next_action
+scope:
+- skills/shared/do-concise-delivery/**
+production_access: false
+human_approval_required: true

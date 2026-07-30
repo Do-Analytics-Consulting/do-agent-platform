@@ -37,6 +37,7 @@ def test_preflight_confirms_client_and_renders_effective_matrix(tmp_path: Path) 
     context = load_client_context(configured_project(tmp_path), "acme", "dev")
 
     assert context["confirmation"]["confirmed"] is True
+    assert by_id(context, "token-efficiency")["status_label"] == "Ativo"
     assert by_id(context, "brand")["status_label"] == "Ativo"
     assert by_id(context, "microsoft-fabric")["status_label"] == "Ativo"
     assert by_id(context, "databricks")["status_label"] == "Desativado"

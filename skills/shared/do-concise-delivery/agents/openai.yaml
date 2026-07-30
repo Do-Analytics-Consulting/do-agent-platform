@@ -1,0 +1,4 @@
+interface:
+  display_name: "Do Concise Delivery"
+  short_description: "Entrega respostas curtas e completas"
+  default_prompt: "Use $do-concise-delivery para responder com o mínimo de tokens sem perder informações essenciais."

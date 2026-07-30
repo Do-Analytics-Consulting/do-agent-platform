@@ -1,0 +1,4 @@
+cases:
+- id: do-context-retrieval-positive-001
+  prompt: Encontre onde a confirmação de cliente é implementada sem ler o repositório inteiro.
+  expected: accept

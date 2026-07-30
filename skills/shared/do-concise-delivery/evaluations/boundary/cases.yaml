@@ -1,0 +1,4 @@
+cases:
+- id: do-concise-delivery-boundary-001
+  prompt: A resposta exige conteúdo técnico de outro domínio ainda não confirmado.
+  expected: handoff

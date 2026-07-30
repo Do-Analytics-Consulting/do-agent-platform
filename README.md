@@ -47,4 +47,6 @@ Para cliente, copie `templates/client-project`, preencha `.ai` e mantenha segred
 
 Antes de qualquer planejamento, uso de ferramenta ou alteração, execute o preflight com confirmação explícita: `python scripts/client_preflight.py --project <projeto> --confirm-client <client_id> --environment <ambiente>`. Ele confirma o contexto e mostra a matriz efetiva (`Ativo`, `Desativado`, `Planejado` ou `Bloqueado`) de marca, agentes, skills e MCPs.
 
+A política `policies/token-efficiency.yaml` aplica busca seletiva, compressão de contexto e entrega concisa. Cada cliente pode ajustar os limites em `.ai/token-budget.yaml`; segurança, precisão e pedidos explícitos sempre podem exceder o orçamento.
+
 Todas as mudanças usam branch/PR. Configure `.github/branch-protection.md`. Para versão, atualize VERSION, catálogo e changelog, valide e só então crie release aprovada. Para nova área, use os geradores, ownership e avaliações. Veja `CONTRIBUTING.md` e `docs/`.

@@ -546,6 +546,24 @@ agents:
   - '**/.env'
   - '**/secrets/**'
 roles:
+- id: skill-maintainer-do-context-retrieval
+  write:
+  - skills/shared/do-context-retrieval/**
+  never_modify:
+  - '**/.env'
+  - '**/secrets/**'
+- id: skill-maintainer-do-context-compression
+  write:
+  - skills/shared/do-context-compression/**
+  never_modify:
+  - '**/.env'
+  - '**/secrets/**'
+- id: skill-maintainer-do-concise-delivery
+  write:
+  - skills/shared/do-concise-delivery/**
+  never_modify:
+  - '**/.env'
+  - '**/secrets/**'
 - id: platform-maintainer
   write:
   - '**'

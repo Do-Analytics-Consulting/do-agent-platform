@@ -2,6 +2,7 @@
 
 ## [Unreleased]
 
+- Adicionadas três skills de eficiência de tokens para busca seletiva, compressão de contexto e entrega concisa.
 - Adicionado preflight obrigatório por cliente com confirmação explícita, matriz efetiva de capacidades e bloqueio de divergências.
 - Adicionados os seis logos SVG oficiais da Do Analytics à skill `do-brand`, com regras de seleção, integridade e aplicação.
 

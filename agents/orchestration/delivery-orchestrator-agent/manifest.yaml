@@ -46,6 +46,9 @@ dependencies:
 - do-environment-management
 - do-architecture
 - do-project-delivery
+- do-context-retrieval
+- do-context-compression
+- do-concise-delivery
 tools:
   allowed:
   - filesystem:scoped

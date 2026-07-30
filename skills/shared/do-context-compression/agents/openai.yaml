@@ -1,0 +1,4 @@
+interface:
+  display_name: "Do Context Compression"
+  short_description: "Compacta estado sem perder decisões"
+  default_prompt: "Use $do-context-compression para compactar o contexto ativo e preservar decisões."

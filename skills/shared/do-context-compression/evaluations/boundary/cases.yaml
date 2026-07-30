@@ -1,0 +1,4 @@
+cases:
+- id: do-context-compression-boundary-001
+  prompt: O pacote precisa transferir uma etapa para outro agente especialista.
+  expected: handoff

@@ -19,6 +19,9 @@ agents:
   - do-environment-management
   - do-architecture
   - do-project-delivery
+  - do-context-retrieval
+  - do-context-compression
+  - do-concise-delivery
   owner: do-analytics
   technologies:
   - orchestration
@@ -3238,6 +3241,37 @@ skills:
   technologies:
   - business
   category: business/customer-success
+  allowed_mcps: []
+- id: do-context-retrieval
+  version: 0.1.0
+  status: active
+  path: skills/shared/do-context-retrieval
+  dependencies: []
+  owner: do-analytics
+  technologies:
+  - shared
+  category: shared
+  allowed_mcps: []
+- id: do-context-compression
+  version: 0.1.0
+  status: active
+  path: skills/shared/do-context-compression
+  dependencies:
+  - do-client-isolation
+  owner: do-analytics
+  technologies:
+  - shared
+  category: shared
+  allowed_mcps: []
+- id: do-concise-delivery
+  version: 0.1.0
+  status: active
+  path: skills/shared/do-concise-delivery
+  dependencies: []
+  owner: do-analytics
+  technologies:
+  - shared
+  category: shared
   allowed_mcps: []
 mcps:
 - id: power-bi-local

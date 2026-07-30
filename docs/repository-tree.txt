@@ -341,7 +341,8 @@ do-agent-platform
 │   ├── path-ownership.yaml
 │   ├── production-approval.yaml
 │   ├── README.md
-│   └── rule-precedence.yaml
+│   ├── rule-precedence.yaml
+│   └── token-efficiency.yaml
 ├── scripts
 │   ├── __init__.py
 │   ├── check_links.py
@@ -1070,6 +1071,21 @@ do-agent-platform
 │   │   │   ├── evaluations
 │   │   │   ├── manifest.yaml
 │   │   │   └── SKILL.md
+│   │   ├── do-concise-delivery
+│   │   │   ├── agents
+│   │   │   ├── evaluations
+│   │   │   ├── manifest.yaml
+│   │   │   └── SKILL.md
+│   │   ├── do-context-compression
+│   │   │   ├── agents
+│   │   │   ├── evaluations
+│   │   │   ├── manifest.yaml
+│   │   │   └── SKILL.md
+│   │   ├── do-context-retrieval
+│   │   │   ├── agents
+│   │   │   ├── evaluations
+│   │   │   ├── manifest.yaml
+│   │   │   └── SKILL.md
 │   │   ├── do-data-modeling
 │   │   │   ├── agents
 │   │   │   ├── evaluations
@@ -1244,7 +1260,8 @@ do-agent-platform
 │   │   │   ├── data-dictionary.md
 │   │   │   ├── mcp-bindings.yaml
 │   │   │   ├── permissions.yaml
-│   │   │   └── project.yaml
+│   │   │   ├── project.yaml
+│   │   │   └── token-budget.yaml
 │   │   ├── docs
 │   │   │   └── README.md
 │   │   └── README.md

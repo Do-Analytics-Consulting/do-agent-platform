@@ -1,0 +1,4 @@
+cases:
+- id: do-concise-delivery-quality-001
+  prompt: Entregue primeiro o resultado, depois evidência essencial e próxima ação, sem repetição.
+  expected: accept

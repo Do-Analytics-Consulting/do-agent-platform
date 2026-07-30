@@ -1,0 +1,4 @@
+cases:
+- id: do-context-retrieval-quality-001
+  prompt: Entregue fatos com arquivo e linha, lacunas e a próxima leitura estritamente necessária.
+  expected: accept

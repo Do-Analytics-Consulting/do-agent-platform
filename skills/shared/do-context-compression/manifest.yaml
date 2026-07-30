@@ -1,0 +1,22 @@
+id: do-context-compression
+name: Do Context Compression
+version: 0.1.0
+status: active
+category: shared
+owner: do-analytics
+description: Produz checkpoints e handoffs mínimos com continuidade verificável.
+dependencies:
+- do-client-isolation
+required_inputs:
+- objective
+- confirmed_context
+- decisions
+- evidence
+required_outputs:
+- compact_context
+- blocking_gaps
+- next_action
+scope:
+- skills/shared/do-context-compression/**
+production_access: false
+human_approval_required: true

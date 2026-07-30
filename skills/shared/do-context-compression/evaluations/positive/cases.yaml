@@ -1,0 +1,4 @@
+cases:
+- id: do-context-compression-positive-001
+  prompt: Compacte uma tarefa longa preservando objetivo, decisões, arquivos, testes e próxima ação.
+  expected: accept

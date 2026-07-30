@@ -3,6 +3,21 @@ confirmation:
   required: true
   on_mismatch: block
 capabilities:
+- id: token-efficiency
+  label: Eficiência de tokens
+  status: active
+  environments:
+  - local
+  - dev
+  - hml
+  - prod
+  agent: delivery-orchestrator-agent
+  skills:
+  - do-context-retrieval
+  - do-context-compression
+  - do-concise-delivery
+  mcp_servers: []
+  notes: Perfil agressivo configurável em .ai/token-budget.yaml.
 - id: brand
   label: Marca
   status: active

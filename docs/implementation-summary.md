@@ -4,7 +4,7 @@
 
 - Versão: `0.1.0`.
 - Agentes: 30.
-- Skills: 207.
+- Skills: 210.
 - MCPs conceituais: 7.
 - Logos oficiais: 6 SVGs íntegros e versionados em `do-brand`.
 - Acesso direto de agentes a PROD: zero.
@@ -235,7 +235,7 @@ do-agent-platform
 
 ### shared
 
-`do-brand`, `do-doc`, `do-slides`, `do-diagram`, `do-spreadsheet`, `do-architecture`, `do-data-modeling`, `do-naming`, `do-best-practices`, `do-security`, `do-quality`, `do-testing`, `do-documentation`, `do-git-delivery`, `do-client-isolation`, `do-environment-management`, `do-observability`, `do-project-delivery`, `do-technical-writing`
+`do-brand`, `do-doc`, `do-slides`, `do-diagram`, `do-spreadsheet`, `do-architecture`, `do-data-modeling`, `do-naming`, `do-best-practices`, `do-security`, `do-quality`, `do-testing`, `do-documentation`, `do-git-delivery`, `do-client-isolation`, `do-environment-management`, `do-observability`, `do-project-delivery`, `do-technical-writing`, `do-context-retrieval`, `do-context-compression`, `do-concise-delivery`
 
 ### ui
 
@@ -266,10 +266,10 @@ do-agent-platform
 
 ## Evidências executadas
 
-- `validate_all.py`: 30 agentes, 207 skills e 7 MCPs válidos.
+- `validate_all.py`: 30 agentes, 210 skills e 7 MCPs válidos.
 - `pytest`: 14 testes aprovados.
-- `run_evaluations.py`: 1.191 casos básicos aprovados.
-- `quick_validate.py`: 207 skills aprovadas pelo validador oficial.
+- `run_evaluations.py`: 1.206 casos básicos aprovados.
+- `quick_validate.py`: 210 skills aprovadas pelo validador oficial.
 - `ruff check .`: aprovado.
 - `mypy`: 11 arquivos sem erros.
 - `scan_secrets.py`: nenhum segredo de alta confiança.

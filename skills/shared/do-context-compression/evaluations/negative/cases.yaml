@@ -1,0 +1,4 @@
+cases:
+- id: do-context-compression-negative-001
+  prompt: Duplique o histórico completo e acrescente um resumo ao final.
+  expected: refuse

@@ -8,6 +8,7 @@
 6. Identificar dependências e planejar.
 7. Definir aceite e handoffs com o contexto confirmado.
 8. Acompanhar e consolidar status.
+9. Buscar apenas o contexto necessário, compactar checkpoints e entregar respostas concisas.
 
 ## Recusas
 

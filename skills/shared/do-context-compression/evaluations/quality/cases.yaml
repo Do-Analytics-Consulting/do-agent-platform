@@ -1,0 +1,4 @@
+cases:
+- id: do-context-compression-quality-001
+  prompt: Gere um pacote de até 250 palavras com referências verificáveis e nenhum histórico redundante.
+  expected: accept

@@ -24,7 +24,7 @@ AGENTS = {
     "internal-operations": "project-manager-agent recruitment-agent marketing-agent sales-agent finance-agent customer-success-agent operations-agent knowledge-management-agent executive-management-agent",
 }
 SKILLS = {
-    "shared": "do-brand do-doc do-slides do-diagram do-spreadsheet do-architecture do-data-modeling do-naming do-best-practices do-security do-quality do-testing do-documentation do-git-delivery do-client-isolation do-environment-management do-observability do-project-delivery do-technical-writing",
+    "shared": "do-brand do-doc do-slides do-diagram do-spreadsheet do-architecture do-data-modeling do-naming do-best-practices do-security do-quality do-testing do-documentation do-git-delivery do-client-isolation do-environment-management do-observability do-project-delivery do-technical-writing do-context-retrieval do-context-compression do-concise-delivery",
     "database/foundation": "database-architecture relational-modeling dimensional-modeling key-strategy surrogate-key-strategy natural-key-strategy foreign-key-strategy data-types constraints indexing-strategy partitioning-strategy schema-evolution database-naming query-performance data-quality migration-safety",
     "database/workload": "oltp-modeling data-warehouse-modeling lakehouse-modeling operational-reporting",
     "database": "postgresql sql-server fabric-warehouse databricks",
@@ -167,6 +167,7 @@ def deps(skill: str, group: str) -> list[str]:
         "do-best-practices": ["do-security", "do-quality", "do-testing"],
         "do-git-delivery": ["do-testing", "do-documentation"],
         "do-project-delivery": ["do-quality", "do-documentation"],
+        "do-context-compression": ["do-client-isolation"],
     }
     if skill in fixed:
         return fixed[skill]
@@ -247,6 +248,75 @@ def skill(group: str, skill_id: str) -> dict[str, Any]:
         description = (
             "Confirma e isola o contexto de cada cliente da Do Analytics. Use antes de planejar, usar "
             "ferramentas, criar handoffs ou alterar arquivos em qualquer projeto de cliente."
+        )
+    token_skills = {
+        "do-context-retrieval": {
+            "description": (
+                "Localiza somente arquivos, trechos e fontes necessários. Use ao explorar repositórios, "
+                "documentação, logs, MCPs ou buscas sem carregar contexto amplo."
+            ),
+            "rules": [
+                "Definir perguntas factuais antes de buscar.",
+                "Usar rg e selecionar até 3 arquivos na primeira rodada.",
+                "Ler trechos de até 120 linhas e registrar arquivo:linha com a conclusão.",
+                "Expandir somente quando uma lacuna impedir a próxima decisão.",
+                "Parar ao obter evidência suficiente e não narrar buscas descartadas.",
+            ],
+            "inputs": ["objective", "known_context", "unresolved_questions"],
+            "outputs": ["confirmed_facts", "source_locations", "blocking_gaps"],
+            "short": "Busca somente o contexto necessário",
+            "prompt": "Use $do-context-retrieval para localizar apenas os arquivos e trechos necessários.",
+        },
+        "do-context-compression": {
+            "description": (
+                "Compacta contexto de tarefas longas sem perder decisões, evidências ou bloqueios. "
+                "Use em checkpoints, handoffs, retomadas ou troca de agente."
+            ),
+            "rules": [
+                "Preservar objetivo, cliente/ambiente, decisões vigentes e critérios de aceite.",
+                "Manter referências arquivo:linha, alterações, validações, bloqueios e próxima ação.",
+                "Remover cronologia, tentativas descartadas, saudações e repetições.",
+                "Substituir o contexto anterior pelo pacote de até 250 palavras.",
+                "Nunca omitir riscos, recusas, aprovações ou restrições de produção.",
+            ],
+            "inputs": ["objective", "confirmed_context", "decisions", "evidence"],
+            "outputs": ["compact_context", "blocking_gaps", "next_action"],
+            "short": "Compacta estado sem perder decisões",
+            "prompt": "Use $do-context-compression para compactar o contexto ativo e preservar decisões.",
+        },
+        "do-concise-delivery": {
+            "description": (
+                "Produz atualizações, respostas e handoffs com o mínimo de tokens e informação suficiente "
+                "para agir. Use em comunicação, status e resultados de implementação."
+            ),
+            "rules": [
+                "Abrir com resultado, decisão ou bloqueio.",
+                "Incluir apenas fatos que mudem entendimento ou próxima ação.",
+                "Agrupar validações e referenciar arquivos sem repetir conteúdo.",
+                "Omitir narração de ferramentas, elogios, reafirmações e contexto conhecido.",
+                "Usar 40 palavras em updates, 120 em respostas e 200 em entregas, salvo exceções.",
+            ],
+            "inputs": ["outcome", "audience", "required_details"],
+            "outputs": ["concise_delivery", "next_action"],
+            "short": "Entrega respostas curtas e completas",
+            "prompt": "Use $do-concise-delivery para responder com o mínimo de tokens sem perder o essencial.",
+        },
+    }
+    if skill_id in token_skills:
+        token_config = token_skills[skill_id]
+        description = str(token_config["description"])
+        rules = list(token_config["rules"])
+        required_inputs = list(token_config["inputs"])
+        required_outputs = list(token_config["outputs"])
+        dump(
+            interface_path.relative_to(ROOT),
+            {
+                "interface": {
+                    "display_name": name,
+                    "short_description": token_config["short"],
+                    "default_prompt": token_config["prompt"],
+                }
+            },
         )
         rules = [
             "Ler .ai/project.yaml e solicitar confirmação explícita do client_id e ambiente.",
@@ -404,7 +474,13 @@ def agent_dependencies(agent_id: str) -> list[str]:
         if marker in agent_id:
             result += values
     if "orchestrator" in agent_id:
-        result += ["do-architecture", "do-project-delivery"]
+        result += [
+            "do-architecture",
+            "do-project-delivery",
+            "do-context-retrieval",
+            "do-context-compression",
+            "do-concise-delivery",
+        ]
     if "documentation" in agent_id:
         result += ["do-doc", "do-technical-writing", "do-diagram"]
     if "architecture" in agent_id or "architect" in agent_id:
@@ -714,6 +790,8 @@ Crie agente com §python generators/new-agent/create_agent.py --id novo-agente -
 
 Para cliente, copie §templates/client-project§, preencha §.ai§ e mantenha segredos fora do Git. Antes de qualquer execução, use §scripts/client_preflight.py§ com confirmação explícita do cliente e ambiente para gerar a matriz efetiva de capacidades. PROD é read-only para agentes e exige aprovação humana.
 
+A política §policies/token-efficiency.yaml§ combina busca seletiva, compressão de contexto e entrega concisa. Ajustes por cliente ficam em §.ai/token-budget.yaml§; segurança e precisão prevalecem sobre os limites.
+
 Todas as mudanças usam branch/PR. Configure §.github/branch-protection.md§. Para versão, atualize VERSION, catálogo e changelog, valide e só então crie release aprovada. Para nova área, use os geradores, ownership e avaliações. Veja §CONTRIBUTING.md§ e §docs/§.
 """,
     )
@@ -929,6 +1007,32 @@ def governance(agent_entries: list[dict[str, Any]]) -> None:
         },
     )
     dump(
+        "policies/token-efficiency.yaml",
+        {
+            "version": 1,
+            "profile": "aggressive",
+            "defaults": {
+                "initial_candidate_paths": 8,
+                "initial_file_reads": 3,
+                "excerpt_lines": 120,
+                "checkpoint_words": 250,
+                "commentary_words": 40,
+                "routine_response_words": 120,
+                "delivery_response_words": 200,
+            },
+            "rules": [
+                "search-before-read",
+                "read-targeted-ranges",
+                "batch-independent-queries",
+                "preserve-source-locations",
+                "replace-not-append-context",
+                "lead-with-outcome",
+                "avoid-repetition",
+            ],
+            "exceptions": ["safety", "accuracy", "explicit-detail-request", "required-artifact-content"],
+        },
+    )
+    dump(
         "policies/production-approval.yaml",
         {
             "agent_production_access": False,
@@ -1120,7 +1224,7 @@ def extras() -> None:
     c = "templates/client-project"
     write(
         f"{c}/README.md",
-        "# Projeto de cliente\n\nCopie para repositório isolado, preencha §.ai§ e não inclua segredos. Antes de planejar ou alterar arquivos, execute §scripts/client_preflight.py§ com o §client_id§ e ambiente confirmados.",
+        "# Projeto de cliente\n\nCopie para repositório isolado, preencha §.ai§ e não inclua segredos. Antes de planejar ou alterar arquivos, execute §scripts/client_preflight.py§ com o §client_id§ e ambiente confirmados. Ajuste a economia de tokens em §.ai/token-budget.yaml§.",
     )
     dump(
         f"{c}/.ai/project.yaml",
@@ -1143,7 +1247,12 @@ def extras() -> None:
         write(f"{c}/.ai/{name}", f"# {heading}\n\nPreencher conteúdo aprovado; sem segredos.")
     dump(
         f"{c}/.ai/agent-platform.yaml",
-        {"version": VERSION, "source": "do-agent-platform", "policy_precedence": "policies/rule-precedence.yaml"},
+        {
+            "version": VERSION,
+            "source": "do-agent-platform",
+            "policy_precedence": "policies/rule-precedence.yaml",
+            "token_efficiency": ".ai/token-budget.yaml",
+        },
     )
     dump(
         f"{c}/.ai/agents.yaml",
@@ -1163,6 +1272,20 @@ def extras() -> None:
             "version": 1,
             "confirmation": {"required": True, "on_mismatch": "block"},
             "capabilities": [
+                {
+                    "id": "token-efficiency",
+                    "label": "Eficiência de tokens",
+                    "status": "active",
+                    "environments": ["local", "dev", "hml", "prod"],
+                    "agent": "delivery-orchestrator-agent",
+                    "skills": [
+                        "do-context-retrieval",
+                        "do-context-compression",
+                        "do-concise-delivery",
+                    ],
+                    "mcp_servers": [],
+                    "notes": "Perfil agressivo configurável em .ai/token-budget.yaml.",
+                },
                 {
                     "id": "brand",
                     "label": "Marca",
@@ -1194,6 +1317,16 @@ def extras() -> None:
                     "notes": "Habilitar explicitamente quando o cliente contratar esta capacidade.",
                 },
             ],
+        },
+    )
+    dump(
+        f"{c}/.ai/token-budget.yaml",
+        {
+            "version": 1,
+            "inherits": "policies/token-efficiency.yaml",
+            "profile": "aggressive",
+            "overrides": {},
+            "safety_and_accuracy_override_budget": True,
         },
     )
     dump(
