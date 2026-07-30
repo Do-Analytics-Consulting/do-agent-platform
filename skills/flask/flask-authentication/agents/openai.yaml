@@ -1,0 +1,4 @@
+interface:
+  display_name: "Flask Authentication"
+  short_description: "Governança segura de Flask Authentication na D"
+  default_prompt: "Use $flask-authentication para aplicar Flask Authentication com segurança."

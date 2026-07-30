@@ -1,0 +1,27 @@
+id: restore
+name: Restore
+version: 0.1.0
+status: planned
+category: infrastructure
+owner: do-analytics
+description: Aplica Restore na Do Analytics. Use quando a demanda envolver restore, sua revisão ou evidências.
+dependencies:
+- do-security
+- do-environment-management
+- do-observability
+required_inputs:
+- objective
+- context
+- environment
+- acceptance_criteria
+required_outputs:
+- artifact
+- tests
+- documentation
+- evidence
+- risks
+- assumptions
+scope:
+- skills/infrastructure/restore/**
+production_access: false
+human_approval_required: true

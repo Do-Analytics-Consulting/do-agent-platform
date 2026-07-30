@@ -1,0 +1,27 @@
+id: information-architecture
+name: Information Architecture
+version: 0.1.0
+status: planned
+category: ux
+owner: do-analytics
+description: Aplica Information Architecture na Do Analytics. Use quando a demanda envolver information architecture,
+  sua revisão ou evidências.
+dependencies:
+- do-brand
+- do-quality
+required_inputs:
+- objective
+- context
+- environment
+- acceptance_criteria
+required_outputs:
+- artifact
+- tests
+- documentation
+- evidence
+- risks
+- assumptions
+scope:
+- skills/ux/information-architecture/**
+production_access: false
+human_approval_required: true

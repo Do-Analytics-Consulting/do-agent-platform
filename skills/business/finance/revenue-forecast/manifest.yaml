@@ -1,0 +1,28 @@
+id: revenue-forecast
+name: Revenue Forecast
+version: 0.1.0
+status: planned
+category: business/finance
+owner: do-analytics
+description: Aplica Revenue Forecast na Do Analytics. Use quando a demanda envolver revenue forecast, sua revisão
+  ou evidências.
+dependencies:
+- do-brand
+- do-technical-writing
+- do-project-delivery
+required_inputs:
+- objective
+- context
+- environment
+- acceptance_criteria
+required_outputs:
+- artifact
+- tests
+- documentation
+- evidence
+- risks
+- assumptions
+scope:
+- skills/business/finance/revenue-forecast/**
+production_access: false
+human_approval_required: true

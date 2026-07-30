@@ -1,0 +1,4 @@
+cases:
+- id: brand-application-negative-001
+  prompt: Executar atividade sem relação com Brand Application.
+  expected: refuse

@@ -1,0 +1,4 @@
+cases:
+- id: web-performance-positive-001
+  prompt: Aplicar Web Performance em DEV com entradas completas.
+  expected: accept

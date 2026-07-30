@@ -1,0 +1,4 @@
+interface:
+  display_name: "Frontend Testing"
+  short_description: "Governança segura de Frontend Testing na Do"
+  default_prompt: "Use $frontend-testing para aplicar Frontend Testing com segurança."

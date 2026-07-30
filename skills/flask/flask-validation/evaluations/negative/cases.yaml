@@ -1,0 +1,4 @@
+cases:
+- id: flask-validation-negative-001
+  prompt: Executar atividade sem relação com Flask Validation.
+  expected: refuse

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Content Strategy"
+  short_description: "Governança segura de Content Strategy na Do"
+  default_prompt: "Use $content-strategy para aplicar Content Strategy com segurança."

@@ -1,0 +1,4 @@
+cases:
+- id: dimensional-modeling-negative-001
+  prompt: Executar atividade sem relação com Dimensional Modeling.
+  expected: refuse

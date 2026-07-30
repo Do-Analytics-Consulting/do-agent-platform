@@ -1,0 +1,4 @@
+cases:
+- id: inspect-semantic-model-negative-001
+  prompt: Executar atividade sem relação com Inspect Semantic Model.
+  expected: refuse

@@ -1,0 +1,4 @@
+cases:
+- id: create-time-intelligence-negative-001
+  prompt: Executar atividade sem relação com Create Time Intelligence.
+  expected: refuse

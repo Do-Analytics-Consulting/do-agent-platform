@@ -1,0 +1,4 @@
+cases:
+- id: database-application-agent-positive-001
+  prompt: Executar tarefa de Database Application em DEV.
+  expected: accept

@@ -1,0 +1,4 @@
+cases:
+- id: data-quality-positive-001
+  prompt: Aplicar Data Quality em DEV com entradas completas.
+  expected: accept

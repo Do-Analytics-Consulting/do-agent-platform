@@ -1,0 +1,7 @@
+id: production
+default: deny
+environments:
+- prod
+write: false
+human_approval: true
+credentials: environment-only

@@ -1,0 +1,6 @@
+default: deny
+requirements:
+- registered
+- agent-allows
+- profile-allows
+- client-allows

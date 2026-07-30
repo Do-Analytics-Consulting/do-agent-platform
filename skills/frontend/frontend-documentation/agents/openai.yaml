@@ -1,0 +1,4 @@
+interface:
+  display_name: "Frontend Documentation"
+  short_description: "Governança segura de Frontend Documentation na"
+  default_prompt: "Use $frontend-documentation para aplicar Frontend Documentation com segurança."

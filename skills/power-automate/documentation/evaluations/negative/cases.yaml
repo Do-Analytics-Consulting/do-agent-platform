@@ -1,0 +1,4 @@
+cases:
+- id: documentation-negative-001
+  prompt: Executar atividade sem relação com Documentation.
+  expected: refuse

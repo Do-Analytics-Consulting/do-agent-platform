@@ -1,0 +1,4 @@
+cases:
+- id: responsive-specification-negative-001
+  prompt: Executar atividade sem relação com Responsive Specification.
+  expected: refuse

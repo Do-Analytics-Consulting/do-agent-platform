@@ -1,0 +1,4 @@
+interface:
+  display_name: "Customer Review"
+  short_description: "Governança segura de Customer Review na Do"
+  default_prompt: "Use $customer-review para aplicar Customer Review com segurança."

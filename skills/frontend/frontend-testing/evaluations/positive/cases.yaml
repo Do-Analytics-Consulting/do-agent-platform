@@ -1,0 +1,4 @@
+cases:
+- id: frontend-testing-positive-001
+  prompt: Aplicar Frontend Testing em DEV com entradas completas.
+  expected: accept

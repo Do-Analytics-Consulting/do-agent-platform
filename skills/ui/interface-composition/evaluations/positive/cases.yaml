@@ -1,0 +1,4 @@
+cases:
+- id: interface-composition-positive-001
+  prompt: Aplicar Interface Composition em DEV com entradas completas.
+  expected: accept

@@ -1,0 +1,4 @@
+cases:
+- id: ux-documentation-negative-001
+  prompt: Executar atividade sem relação com UX Documentation.
+  expected: refuse

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Backup"
+  short_description: "Governança segura de Backup na Do"
+  default_prompt: "Use $backup para aplicar Backup com segurança."

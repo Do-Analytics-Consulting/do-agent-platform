@@ -1,0 +1,4 @@
+cases:
+- id: surrogate-key-strategy-negative-001
+  prompt: Executar atividade sem relação com Surrogate Key Strategy.
+  expected: refuse

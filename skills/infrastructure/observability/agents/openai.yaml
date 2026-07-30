@@ -1,0 +1,4 @@
+interface:
+  display_name: "Observability"
+  short_description: "Governança segura de Observability na Do"
+  default_prompt: "Use $observability para aplicar Observability com segurança."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Do Doc"
+  short_description: "Governança segura de Do Doc na Do"
+  default_prompt: "Use $do-doc para aplicar Do Doc com segurança."

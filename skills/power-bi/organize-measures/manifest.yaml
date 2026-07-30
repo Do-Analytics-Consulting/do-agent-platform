@@ -1,0 +1,28 @@
+id: organize-measures
+name: Organize Measures
+version: 0.1.0
+status: experimental
+category: power-bi
+owner: do-analytics
+description: Aplica Organize Measures na Do Analytics. Use quando a demanda envolver organize measures, sua revisão
+  ou evidências.
+dependencies:
+- do-data-modeling
+- do-naming
+- do-quality
+required_inputs:
+- objective
+- context
+- environment
+- acceptance_criteria
+required_outputs:
+- artifact
+- tests
+- documentation
+- evidence
+- risks
+- assumptions
+scope:
+- skills/power-bi/organize-measures/**
+production_access: false
+human_approval_required: true

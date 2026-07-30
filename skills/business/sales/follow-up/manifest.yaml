@@ -1,0 +1,27 @@
+id: follow-up
+name: Follow Up
+version: 0.1.0
+status: planned
+category: business/sales
+owner: do-analytics
+description: Aplica Follow Up na Do Analytics. Use quando a demanda envolver follow up, sua revisão ou evidências.
+dependencies:
+- do-brand
+- do-technical-writing
+- do-project-delivery
+required_inputs:
+- objective
+- context
+- environment
+- acceptance_criteria
+required_outputs:
+- artifact
+- tests
+- documentation
+- evidence
+- risks
+- assumptions
+scope:
+- skills/business/sales/follow-up/**
+production_access: false
+human_approval_required: true

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Fabric Cicd"
+  short_description: "Governança segura de Fabric Cicd na Do"
+  default_prompt: "Use $fabric-cicd para aplicar Fabric Cicd com segurança."

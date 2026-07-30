@@ -1,0 +1,27 @@
+id: component-specification
+name: Component Specification
+version: 0.1.0
+status: planned
+category: ui
+owner: do-analytics
+description: Aplica Component Specification na Do Analytics. Use quando a demanda envolver component specification,
+  sua revisão ou evidências.
+dependencies:
+- do-brand
+- do-quality
+required_inputs:
+- objective
+- context
+- environment
+- acceptance_criteria
+required_outputs:
+- artifact
+- tests
+- documentation
+- evidence
+- risks
+- assumptions
+scope:
+- skills/ui/component-specification/**
+production_access: false
+human_approval_required: true

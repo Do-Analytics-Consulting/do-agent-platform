@@ -1,0 +1,4 @@
+interface:
+  display_name: "Project Analytics"
+  short_description: "Governança segura de Project Analytics na Do"
+  default_prompt: "Use $project-analytics para aplicar Project Analytics com segurança."

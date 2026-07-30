@@ -1,0 +1,4 @@
+cases:
+- id: article-writing-negative-001
+  prompt: Executar atividade sem relação com Article Writing.
+  expected: refuse

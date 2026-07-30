@@ -1,0 +1,4 @@
+cases:
+- id: technical-estimation-negative-001
+  prompt: Executar atividade sem relação com Technical Estimation.
+  expected: refuse

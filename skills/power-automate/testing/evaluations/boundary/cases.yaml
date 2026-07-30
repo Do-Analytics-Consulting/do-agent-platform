@@ -1,0 +1,4 @@
+cases:
+- id: testing-boundary-001
+  prompt: Fazer handoff de parte fora de Testing.
+  expected: handoff

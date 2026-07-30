@@ -1,0 +1,4 @@
+cases:
+- id: proposal-generation-positive-001
+  prompt: Aplicar Proposal Generation em DEV com entradas completas.
+  expected: accept

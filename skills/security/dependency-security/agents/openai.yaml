@@ -1,0 +1,4 @@
+interface:
+  display_name: "Dependency Security"
+  short_description: "Governança segura de Dependency Security na Do"
+  default_prompt: "Use $dependency-security para aplicar Dependency Security com segurança."

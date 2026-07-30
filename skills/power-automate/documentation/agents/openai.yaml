@@ -1,0 +1,4 @@
+interface:
+  display_name: "Documentation"
+  short_description: "Governança segura de Documentation na Do"
+  default_prompt: "Use $documentation para aplicar Documentation com segurança."

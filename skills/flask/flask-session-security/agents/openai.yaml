@@ -1,0 +1,4 @@
+interface:
+  display_name: "Flask Session Security"
+  short_description: "Governança segura de Flask Session Security na"
+  default_prompt: "Use $flask-session-security para aplicar Flask Session Security com segurança."

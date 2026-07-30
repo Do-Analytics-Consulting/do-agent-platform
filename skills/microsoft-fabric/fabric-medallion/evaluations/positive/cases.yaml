@@ -1,0 +1,4 @@
+cases:
+- id: fabric-medallion-positive-001
+  prompt: Aplicar Fabric Medallion em DEV com entradas completas.
+  expected: accept

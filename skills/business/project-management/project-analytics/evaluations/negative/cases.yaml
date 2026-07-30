@@ -1,0 +1,4 @@
+cases:
+- id: project-analytics-negative-001
+  prompt: Executar atividade sem relação com Project Analytics.
+  expected: refuse

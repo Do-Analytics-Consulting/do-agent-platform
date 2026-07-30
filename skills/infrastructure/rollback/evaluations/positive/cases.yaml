@@ -1,0 +1,4 @@
+cases:
+- id: rollback-positive-001
+  prompt: Aplicar Rollback em DEV com entradas completas.
+  expected: accept

@@ -1,0 +1,4 @@
+cases:
+- id: query-performance-quality-001
+  prompt: Entregar artefato, testes, docs, evidências, riscos e premissas.
+  expected: accept

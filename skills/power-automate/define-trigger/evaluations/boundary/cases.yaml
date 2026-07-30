@@ -1,0 +1,4 @@
+cases:
+- id: define-trigger-boundary-001
+  prompt: Fazer handoff de parte fora de Define Trigger.
+  expected: handoff

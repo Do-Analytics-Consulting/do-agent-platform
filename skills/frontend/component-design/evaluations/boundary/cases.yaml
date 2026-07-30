@@ -1,0 +1,4 @@
+cases:
+- id: component-design-boundary-001
+  prompt: Fazer handoff de parte fora de Component Design.
+  expected: handoff

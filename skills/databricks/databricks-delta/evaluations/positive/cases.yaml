@@ -1,0 +1,4 @@
+cases:
+- id: databricks-delta-positive-001
+  prompt: Aplicar Databricks Delta em DEV com entradas completas.
+  expected: accept

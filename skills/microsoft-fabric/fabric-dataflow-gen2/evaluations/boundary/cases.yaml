@@ -1,0 +1,4 @@
+cases:
+- id: fabric-dataflow-gen2-boundary-001
+  prompt: Fazer handoff de parte fora de Fabric Dataflow Gen2.
+  expected: handoff

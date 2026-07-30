@@ -1,0 +1,4 @@
+cases:
+- id: threat-modeling-negative-001
+  prompt: Executar atividade sem relação com Threat Modeling.
+  expected: refuse

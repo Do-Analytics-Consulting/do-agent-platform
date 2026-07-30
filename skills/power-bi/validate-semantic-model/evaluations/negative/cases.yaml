@@ -1,0 +1,4 @@
+cases:
+- id: validate-semantic-model-negative-001
+  prompt: Executar atividade sem relação com Validate Semantic Model.
+  expected: refuse

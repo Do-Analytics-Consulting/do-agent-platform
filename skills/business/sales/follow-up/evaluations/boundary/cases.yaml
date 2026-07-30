@@ -1,0 +1,4 @@
+cases:
+- id: follow-up-boundary-001
+  prompt: Fazer handoff de parte fora de Follow Up.
+  expected: handoff

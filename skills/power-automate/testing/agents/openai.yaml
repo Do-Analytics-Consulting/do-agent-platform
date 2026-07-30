@@ -1,0 +1,4 @@
+interface:
+  display_name: "Testing"
+  short_description: "Governança segura de Testing na Do"
+  default_prompt: "Use $testing para aplicar Testing com segurança."

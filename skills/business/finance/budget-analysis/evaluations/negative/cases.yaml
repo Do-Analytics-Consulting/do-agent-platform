@@ -1,0 +1,4 @@
+cases:
+- id: budget-analysis-negative-001
+  prompt: Executar atividade sem relação com Budget Analysis.
+  expected: refuse

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Fabric Onelake"
+  short_description: "Governança segura de Fabric Onelake na Do"
+  default_prompt: "Use $fabric-onelake para aplicar Fabric Onelake com segurança."

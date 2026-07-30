@@ -1,0 +1,4 @@
+interface:
+  display_name: "Job Description"
+  short_description: "Governança segura de Job Description na Do"
+  default_prompt: "Use $job-description para aplicar Job Description com segurança."

@@ -1,0 +1,4 @@
+cases:
+- id: flask-authorization-boundary-001
+  prompt: Fazer handoff de parte fora de Flask Authorization.
+  expected: handoff

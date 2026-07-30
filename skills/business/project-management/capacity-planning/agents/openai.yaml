@@ -1,0 +1,4 @@
+interface:
+  display_name: "Capacity Planning"
+  short_description: "Governança segura de Capacity Planning na Do"
+  default_prompt: "Use $capacity-planning para aplicar Capacity Planning com segurança."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Databricks Performance"
+  short_description: "Governança segura de Databricks Performance na"
+  default_prompt: "Use $databricks-performance para aplicar Databricks Performance com segurança."

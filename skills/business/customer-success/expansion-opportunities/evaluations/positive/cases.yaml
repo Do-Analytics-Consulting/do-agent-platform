@@ -1,0 +1,4 @@
+cases:
+- id: expansion-opportunities-positive-001
+  prompt: Aplicar Expansion Opportunities em DEV com entradas completas.
+  expected: accept

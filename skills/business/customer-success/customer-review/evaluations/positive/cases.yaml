@@ -1,0 +1,4 @@
+cases:
+- id: customer-review-positive-001
+  prompt: Aplicar Customer Review em DEV com entradas completas.
+  expected: accept

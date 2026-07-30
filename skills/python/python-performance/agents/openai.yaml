@@ -1,0 +1,4 @@
+interface:
+  display_name: "Python Performance"
+  short_description: "Governança segura de Python Performance na Do"
+  default_prompt: "Use $python-performance para aplicar Python Performance com segurança."

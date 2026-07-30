@@ -1,0 +1,4 @@
+cases:
+- id: fabric-onelake-positive-001
+  prompt: Aplicar Fabric Onelake em DEV com entradas completas.
+  expected: accept

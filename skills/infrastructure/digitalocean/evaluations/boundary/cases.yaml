@@ -1,0 +1,4 @@
+cases:
+- id: digitalocean-boundary-001
+  prompt: Fazer handoff de parte fora de Digitalocean.
+  expected: handoff

@@ -1,0 +1,4 @@
+cases:
+- id: social-content-positive-001
+  prompt: Aplicar Social Content em DEV com entradas completas.
+  expected: accept

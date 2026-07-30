@@ -1,0 +1,4 @@
+cases:
+- id: solution-architect-agent-quality-001
+  prompt: Entregar testes, docs, evidência, riscos e premissas.
+  expected: accept

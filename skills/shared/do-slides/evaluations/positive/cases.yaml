@@ -1,0 +1,4 @@
+cases:
+- id: do-slides-positive-001
+  prompt: Aplicar Do Slides em DEV com entradas completas.
+  expected: accept

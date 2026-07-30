@@ -1,0 +1,4 @@
+cases:
+- id: usability-review-positive-001
+  prompt: Aplicar Usability Review em DEV com entradas completas.
+  expected: accept

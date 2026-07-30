@@ -1,0 +1,4 @@
+interface:
+  display_name: "Frontend Architecture"
+  short_description: "Governança segura de Frontend Architecture na"
+  default_prompt: "Use $frontend-architecture para aplicar Frontend Architecture com segurança."

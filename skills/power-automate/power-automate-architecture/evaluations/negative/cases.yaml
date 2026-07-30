@@ -1,0 +1,4 @@
+cases:
+- id: power-automate-architecture-negative-001
+  prompt: Executar atividade sem relação com Power Automate Architecture.
+  expected: refuse

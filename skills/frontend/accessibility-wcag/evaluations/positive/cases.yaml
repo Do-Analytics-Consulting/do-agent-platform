@@ -1,0 +1,4 @@
+cases:
+- id: accessibility-wcag-positive-001
+  prompt: Aplicar Accessibility Wcag em DEV com entradas completas.
+  expected: accept

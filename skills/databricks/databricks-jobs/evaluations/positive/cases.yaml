@@ -1,0 +1,4 @@
+cases:
+- id: databricks-jobs-positive-001
+  prompt: Aplicar Databricks Jobs em DEV com entradas completas.
+  expected: accept

@@ -1,0 +1,4 @@
+cases:
+- id: technical-interview-positive-001
+  prompt: Aplicar Technical Interview em DEV com entradas completas.
+  expected: accept

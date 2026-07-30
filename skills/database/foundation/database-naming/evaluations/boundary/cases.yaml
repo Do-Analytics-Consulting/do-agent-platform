@@ -1,0 +1,4 @@
+cases:
+- id: database-naming-boundary-001
+  prompt: Fazer handoff de parte fora de Database Naming.
+  expected: handoff

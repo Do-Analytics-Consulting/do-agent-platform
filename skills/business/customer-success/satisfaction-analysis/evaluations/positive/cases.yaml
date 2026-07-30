@@ -1,0 +1,4 @@
+cases:
+- id: satisfaction-analysis-positive-001
+  prompt: Aplicar Satisfaction Analysis em DEV com entradas completas.
+  expected: accept

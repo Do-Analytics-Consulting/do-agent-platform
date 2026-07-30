@@ -1,0 +1,4 @@
+interface:
+  display_name: "Power BI Naming"
+  short_description: "Governança segura de Power BI Naming na Do"
+  default_prompt: "Use $power-bi-naming para aplicar Power BI Naming com segurança."

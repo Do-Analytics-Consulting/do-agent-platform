@@ -1,0 +1,4 @@
+cases:
+- id: do-git-delivery-positive-001
+  prompt: Aplicar Do Git Delivery em DEV com entradas completas.
+  expected: accept

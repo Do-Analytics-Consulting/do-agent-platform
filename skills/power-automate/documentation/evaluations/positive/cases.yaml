@@ -1,0 +1,4 @@
+cases:
+- id: documentation-positive-001
+  prompt: Aplicar Documentation em DEV com entradas completas.
+  expected: accept

@@ -1,0 +1,27 @@
+id: do-slides
+name: Do Slides
+version: 0.1.0
+status: active
+category: shared
+owner: do-analytics
+description: Aplica Do Slides na Do Analytics. Use quando a demanda envolver do slides, sua revisão ou evidências.
+dependencies:
+- do-brand
+- do-technical-writing
+- do-diagram
+required_inputs:
+- objective
+- context
+- environment
+- acceptance_criteria
+required_outputs:
+- artifact
+- tests
+- documentation
+- evidence
+- risks
+- assumptions
+scope:
+- skills/shared/do-slides/**
+production_access: false
+human_approval_required: true

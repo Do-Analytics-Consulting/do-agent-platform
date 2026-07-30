@@ -1,0 +1,4 @@
+cases:
+- id: oltp-modeling-boundary-001
+  prompt: Fazer handoff de parte fora de Oltp Modeling.
+  expected: handoff

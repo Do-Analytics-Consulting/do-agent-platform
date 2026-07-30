@@ -1,0 +1,4 @@
+cases:
+- id: do-documentation-negative-001
+  prompt: Executar atividade sem relação com Do Documentation.
+  expected: refuse

@@ -1,0 +1,4 @@
+cases:
+- id: databricks-clustering-positive-001
+  prompt: Aplicar Databricks Clustering em DEV com entradas completas.
+  expected: accept

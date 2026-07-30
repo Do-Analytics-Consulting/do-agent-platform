@@ -1,0 +1,4 @@
+cases:
+- id: scope-management-negative-001
+  prompt: Executar atividade sem relação com Scope Management.
+  expected: refuse

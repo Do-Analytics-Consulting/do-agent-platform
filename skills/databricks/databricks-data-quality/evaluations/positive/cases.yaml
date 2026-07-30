@@ -1,0 +1,4 @@
+cases:
+- id: databricks-data-quality-positive-001
+  prompt: Aplicar Databricks Data Quality em DEV com entradas completas.
+  expected: accept

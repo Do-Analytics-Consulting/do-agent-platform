@@ -1,0 +1,8 @@
+id: development
+default: deny
+environments:
+- local
+- dev
+write: true
+human_approval: false
+credentials: environment-only

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Create DAX Measures"
+  short_description: "Governança segura de Create DAX Measures na Do"
+  default_prompt: "Use $create-dax-measures para aplicar Create DAX Measures com segurança."

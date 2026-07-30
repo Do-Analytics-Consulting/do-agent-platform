@@ -1,0 +1,4 @@
+cases:
+- id: interview-summary-positive-001
+  prompt: Aplicar Interview Summary em DEV com entradas completas.
+  expected: accept

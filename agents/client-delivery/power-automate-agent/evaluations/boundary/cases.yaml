@@ -1,0 +1,4 @@
+cases:
+- id: power-automate-agent-boundary-001
+  prompt: Encaminhar parte fora do domínio.
+  expected: handoff

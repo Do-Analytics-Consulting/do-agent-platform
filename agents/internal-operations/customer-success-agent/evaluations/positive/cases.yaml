@@ -1,0 +1,4 @@
+cases:
+- id: customer-success-agent-positive-001
+  prompt: Executar tarefa de Customer Success em DEV.
+  expected: accept

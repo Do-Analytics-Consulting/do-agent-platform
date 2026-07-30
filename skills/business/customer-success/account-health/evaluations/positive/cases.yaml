@@ -1,0 +1,4 @@
+cases:
+- id: account-health-positive-001
+  prompt: Aplicar Account Health em DEV com entradas completas.
+  expected: accept

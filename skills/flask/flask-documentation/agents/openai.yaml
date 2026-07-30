@@ -1,0 +1,4 @@
+interface:
+  display_name: "Flask Documentation"
+  short_description: "Governança segura de Flask Documentation na Do"
+  default_prompt: "Use $flask-documentation para aplicar Flask Documentation com segurança."

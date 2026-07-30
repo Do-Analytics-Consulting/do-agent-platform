@@ -1,0 +1,4 @@
+cases:
+- id: ui-review-boundary-001
+  prompt: Fazer handoff de parte fora de UI Review.
+  expected: handoff

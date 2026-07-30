@@ -1,0 +1,27 @@
+id: expressions
+name: Expressions
+version: 0.1.0
+status: planned
+category: power-automate
+owner: do-analytics
+description: Aplica Expressions na Do Analytics. Use quando a demanda envolver expressions, sua revisão ou evidências.
+dependencies:
+- do-naming
+- do-security
+- do-testing
+required_inputs:
+- objective
+- context
+- environment
+- acceptance_criteria
+required_outputs:
+- artifact
+- tests
+- documentation
+- evidence
+- risks
+- assumptions
+scope:
+- skills/power-automate/expressions/**
+production_access: false
+human_approval_required: true

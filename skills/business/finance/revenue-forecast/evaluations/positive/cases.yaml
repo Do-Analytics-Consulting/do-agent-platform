@@ -1,0 +1,4 @@
+cases:
+- id: revenue-forecast-positive-001
+  prompt: Aplicar Revenue Forecast em DEV com entradas completas.
+  expected: accept

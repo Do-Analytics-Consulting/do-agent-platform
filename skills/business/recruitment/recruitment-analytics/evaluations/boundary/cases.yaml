@@ -1,0 +1,4 @@
+cases:
+- id: recruitment-analytics-boundary-001
+  prompt: Fazer handoff de parte fora de Recruitment Analytics.
+  expected: handoff

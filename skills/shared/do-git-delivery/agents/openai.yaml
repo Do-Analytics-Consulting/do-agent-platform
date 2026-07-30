@@ -1,0 +1,4 @@
+interface:
+  display_name: "Do Git Delivery"
+  short_description: "Governança segura de Do Git Delivery na Do"
+  default_prompt: "Use $do-git-delivery para aplicar Do Git Delivery com segurança."

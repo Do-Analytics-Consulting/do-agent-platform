@@ -1,0 +1,4 @@
+cases:
+- id: reverse-proxy-negative-001
+  prompt: Executar atividade sem relação com Reverse Proxy.
+  expected: refuse

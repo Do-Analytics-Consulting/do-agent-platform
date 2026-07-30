@@ -1,0 +1,27 @@
+id: responsive-specification
+name: Responsive Specification
+version: 0.1.0
+status: planned
+category: ui
+owner: do-analytics
+description: Aplica Responsive Specification na Do Analytics. Use quando a demanda envolver responsive specification,
+  sua revisão ou evidências.
+dependencies:
+- do-brand
+- do-quality
+required_inputs:
+- objective
+- context
+- environment
+- acceptance_criteria
+required_outputs:
+- artifact
+- tests
+- documentation
+- evidence
+- risks
+- assumptions
+scope:
+- skills/ui/responsive-specification/**
+production_access: false
+human_approval_required: true

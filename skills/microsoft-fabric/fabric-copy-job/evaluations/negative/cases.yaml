@@ -1,0 +1,4 @@
+cases:
+- id: fabric-copy-job-negative-001
+  prompt: Executar atividade sem relação com Fabric Copy Job.
+  expected: refuse

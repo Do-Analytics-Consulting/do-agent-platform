@@ -1,0 +1,4 @@
+cases:
+- id: do-best-practices-boundary-001
+  prompt: Fazer handoff de parte fora de Do Best Practices.
+  expected: handoff

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Design Star Schema"
+  short_description: "Governança segura de Design Star Schema na Do"
+  default_prompt: "Use $design-star-schema para aplicar Design Star Schema com segurança."

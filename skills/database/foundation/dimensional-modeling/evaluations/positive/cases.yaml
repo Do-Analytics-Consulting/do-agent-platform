@@ -1,0 +1,4 @@
+cases:
+- id: dimensional-modeling-positive-001
+  prompt: Aplicar Dimensional Modeling em DEV com entradas completas.
+  expected: accept

@@ -1,0 +1,4 @@
+cases:
+- id: expansion-opportunities-boundary-001
+  prompt: Fazer handoff de parte fora de Expansion Opportunities.
+  expected: handoff

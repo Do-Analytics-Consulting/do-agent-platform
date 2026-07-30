@@ -1,0 +1,4 @@
+cases:
+- id: user-research-positive-001
+  prompt: Aplicar User Research em DEV com entradas completas.
+  expected: accept

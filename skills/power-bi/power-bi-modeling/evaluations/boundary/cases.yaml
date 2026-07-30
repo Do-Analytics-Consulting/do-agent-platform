@@ -1,0 +1,4 @@
+cases:
+- id: power-bi-modeling-boundary-001
+  prompt: Fazer handoff de parte fora de Power BI Modeling.
+  expected: handoff

@@ -1,0 +1,26 @@
+id: wireframing
+name: Wireframing
+version: 0.1.0
+status: planned
+category: ux
+owner: do-analytics
+description: Aplica Wireframing na Do Analytics. Use quando a demanda envolver wireframing, sua revisão ou evidências.
+dependencies:
+- do-brand
+- do-quality
+required_inputs:
+- objective
+- context
+- environment
+- acceptance_criteria
+required_outputs:
+- artifact
+- tests
+- documentation
+- evidence
+- risks
+- assumptions
+scope:
+- skills/ux/wireframing/**
+production_access: false
+human_approval_required: true

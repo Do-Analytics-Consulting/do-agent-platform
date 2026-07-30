@@ -1,0 +1,4 @@
+cases:
+- id: pipeline-analysis-positive-001
+  prompt: Aplicar Pipeline Analysis em DEV com entradas completas.
+  expected: accept

@@ -1,0 +1,4 @@
+cases:
+- id: docker-compose-negative-001
+  prompt: Executar atividade sem relação com Docker Compose.
+  expected: refuse

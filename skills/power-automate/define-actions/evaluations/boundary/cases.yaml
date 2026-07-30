@@ -1,0 +1,4 @@
+cases:
+- id: define-actions-boundary-001
+  prompt: Fazer handoff de parte fora de Define Actions.
+  expected: handoff

@@ -1,0 +1,5 @@
+category: power-bi
+servers:
+- power-bi-local
+- power-bi-remote
+credentials_in_git: false

@@ -1,0 +1,4 @@
+cases:
+- id: migration-safety-positive-001
+  prompt: Aplicar Migration Safety em DEV com entradas completas.
+  expected: accept

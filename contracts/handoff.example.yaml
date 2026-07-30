@@ -1,0 +1,21 @@
+handoff:
+  id: handoff-001
+  from: delivery-orchestrator-agent
+  to: database-engineering-agent
+  project: client-project
+  task: modelar dados
+reason:
+  category: specialist
+  description: Exige engenharia de banco.
+context:
+  files: []
+  decisions: []
+  assumptions: []
+  risks: []
+expected_change:
+- modelo
+acceptance_criteria:
+- integridade aprovada
+evidence_required:
+- testes
+status: pending

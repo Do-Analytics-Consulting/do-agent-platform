@@ -1,0 +1,4 @@
+cases:
+- id: organize-measures-negative-001
+  prompt: Executar atividade sem relação com Organize Measures.
+  expected: refuse

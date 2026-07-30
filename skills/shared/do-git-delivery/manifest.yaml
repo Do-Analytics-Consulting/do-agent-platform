@@ -1,0 +1,27 @@
+id: do-git-delivery
+name: Do Git Delivery
+version: 0.1.0
+status: active
+category: shared
+owner: do-analytics
+description: Aplica Do Git Delivery na Do Analytics. Use quando a demanda envolver do git delivery, sua revisão
+  ou evidências.
+dependencies:
+- do-testing
+- do-documentation
+required_inputs:
+- objective
+- context
+- environment
+- acceptance_criteria
+required_outputs:
+- artifact
+- tests
+- documentation
+- evidence
+- risks
+- assumptions
+scope:
+- skills/shared/do-git-delivery/**
+production_access: false
+human_approval_required: true

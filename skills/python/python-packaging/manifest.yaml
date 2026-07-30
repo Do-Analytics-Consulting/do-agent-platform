@@ -1,0 +1,28 @@
+id: python-packaging
+name: Python Packaging
+version: 0.1.0
+status: planned
+category: python
+owner: do-analytics
+description: Aplica Python Packaging na Do Analytics. Use quando a demanda envolver python packaging, sua revisão
+  ou evidências.
+dependencies:
+- do-best-practices
+- do-security
+- do-testing
+required_inputs:
+- objective
+- context
+- environment
+- acceptance_criteria
+required_outputs:
+- artifact
+- tests
+- documentation
+- evidence
+- risks
+- assumptions
+scope:
+- skills/python/python-packaging/**
+production_access: false
+human_approval_required: true

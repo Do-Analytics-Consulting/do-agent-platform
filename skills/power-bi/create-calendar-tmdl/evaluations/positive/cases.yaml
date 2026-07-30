@@ -1,0 +1,4 @@
+cases:
+- id: create-calendar-tmdl-positive-001
+  prompt: Aplicar Create Calendar TMDL em DEV com entradas completas.
+  expected: accept

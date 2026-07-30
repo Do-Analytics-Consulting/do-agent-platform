@@ -1,0 +1,4 @@
+cases:
+- id: fabric-dataflow-gen2-positive-001
+  prompt: Aplicar Fabric Dataflow Gen2 em DEV com entradas completas.
+  expected: accept

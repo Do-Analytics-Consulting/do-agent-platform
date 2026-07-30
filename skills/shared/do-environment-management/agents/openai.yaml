@@ -1,0 +1,4 @@
+interface:
+  display_name: "Do Environment Management"
+  short_description: "Governança segura de Do Environment Management"
+  default_prompt: "Use $do-environment-management para aplicar Do Environment Management com segurança."

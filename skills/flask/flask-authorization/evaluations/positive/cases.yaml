@@ -1,0 +1,4 @@
+cases:
+- id: flask-authorization-positive-001
+  prompt: Aplicar Flask Authorization em DEV com entradas completas.
+  expected: accept

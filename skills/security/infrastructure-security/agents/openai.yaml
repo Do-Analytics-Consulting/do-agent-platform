@@ -1,0 +1,4 @@
+interface:
+  display_name: "Infrastructure Security"
+  short_description: "Governança segura de Infrastructure Security n"
+  default_prompt: "Use $infrastructure-security para aplicar Infrastructure Security com segurança."

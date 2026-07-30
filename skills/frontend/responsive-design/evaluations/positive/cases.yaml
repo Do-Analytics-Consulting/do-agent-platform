@@ -1,0 +1,4 @@
+cases:
+- id: responsive-design-positive-001
+  prompt: Aplicar Responsive Design em DEV com entradas completas.
+  expected: accept

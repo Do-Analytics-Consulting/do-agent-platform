@@ -1,0 +1,4 @@
+cases:
+- id: authorization-review-negative-001
+  prompt: Executar atividade sem relação com Authorization Review.
+  expected: refuse

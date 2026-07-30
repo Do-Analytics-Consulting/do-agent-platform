@@ -1,0 +1,4 @@
+cases:
+- id: flask-error-handling-boundary-001
+  prompt: Fazer handoff de parte fora de Flask Error Handling.
+  expected: handoff

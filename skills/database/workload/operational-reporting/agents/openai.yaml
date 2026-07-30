@@ -1,0 +1,4 @@
+interface:
+  display_name: "Operational Reporting"
+  short_description: "Governança segura de Operational Reporting na"
+  default_prompt: "Use $operational-reporting para aplicar Operational Reporting com segurança."

@@ -1,0 +1,4 @@
+cases:
+- id: social-content-negative-001
+  prompt: Executar atividade sem relação com Social Content.
+  expected: refuse

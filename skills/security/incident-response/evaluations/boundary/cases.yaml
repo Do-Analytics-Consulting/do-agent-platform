@@ -1,0 +1,4 @@
+cases:
+- id: incident-response-boundary-001
+  prompt: Fazer handoff de parte fora de Incident Response.
+  expected: handoff

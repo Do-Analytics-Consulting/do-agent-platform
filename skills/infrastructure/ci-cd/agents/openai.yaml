@@ -1,0 +1,4 @@
+interface:
+  display_name: "CI CD"
+  short_description: "Governança segura de CI CD na Do"
+  default_prompt: "Use $ci-cd para aplicar CI CD com segurança."

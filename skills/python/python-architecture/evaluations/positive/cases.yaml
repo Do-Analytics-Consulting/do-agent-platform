@@ -1,0 +1,4 @@
+cases:
+- id: python-architecture-positive-001
+  prompt: Aplicar Python Architecture em DEV com entradas completas.
+  expected: accept

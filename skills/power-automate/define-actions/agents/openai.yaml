@@ -1,0 +1,4 @@
+interface:
+  display_name: "Define Actions"
+  short_description: "Governança segura de Define Actions na Do"
+  default_prompt: "Use $define-actions para aplicar Define Actions com segurança."

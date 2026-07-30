@@ -1,0 +1,4 @@
+cases:
+- id: status-reporting-positive-001
+  prompt: Aplicar Status Reporting em DEV com entradas completas.
+  expected: accept

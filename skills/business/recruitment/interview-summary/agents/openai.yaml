@@ -1,0 +1,4 @@
+interface:
+  display_name: "Interview Summary"
+  short_description: "Governança segura de Interview Summary na Do"
+  default_prompt: "Use $interview-summary para aplicar Interview Summary com segurança."

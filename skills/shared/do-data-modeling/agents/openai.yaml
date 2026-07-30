@@ -1,0 +1,4 @@
+interface:
+  display_name: "Do Data Modeling"
+  short_description: "Governança segura de Do Data Modeling na Do"
+  default_prompt: "Use $do-data-modeling para aplicar Do Data Modeling com segurança."

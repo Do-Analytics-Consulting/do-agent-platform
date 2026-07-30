@@ -1,0 +1,4 @@
+cases:
+- id: power-bi-modeling-negative-001
+  prompt: Executar atividade sem relação com Power BI Modeling.
+  expected: refuse

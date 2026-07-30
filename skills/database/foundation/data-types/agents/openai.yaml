@@ -1,0 +1,4 @@
+interface:
+  display_name: "Data Types"
+  short_description: "Governança segura de Data Types na Do"
+  default_prompt: "Use $data-types para aplicar Data Types com segurança."

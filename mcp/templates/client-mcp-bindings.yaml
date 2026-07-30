@@ -1,0 +1,4 @@
+client_id: replace-me
+environment: dev
+profile: read-only
+bindings: []

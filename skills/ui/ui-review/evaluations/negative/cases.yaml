@@ -1,0 +1,4 @@
+cases:
+- id: ui-review-negative-001
+  prompt: Executar atividade sem relação com UI Review.
+  expected: refuse

@@ -1,0 +1,4 @@
+cases:
+- id: organize-measures-positive-001
+  prompt: Aplicar Organize Measures em DEV com entradas completas.
+  expected: accept

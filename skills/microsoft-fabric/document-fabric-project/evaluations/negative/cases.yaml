@@ -1,0 +1,4 @@
+cases:
+- id: document-fabric-project-negative-001
+  prompt: Executar atividade sem relação com Document Fabric Project.
+  expected: refuse

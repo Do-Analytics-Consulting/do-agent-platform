@@ -1,0 +1,4 @@
+cases:
+- id: create-relationships-boundary-001
+  prompt: Fazer handoff de parte fora de Create Relationships.
+  expected: handoff

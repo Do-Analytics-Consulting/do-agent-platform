@@ -1,0 +1,28 @@
+id: design-star-schema
+name: Design Star Schema
+version: 0.1.0
+status: experimental
+category: power-bi
+owner: do-analytics
+description: Aplica Design Star Schema na Do Analytics. Use quando a demanda envolver design star schema, sua revisão
+  ou evidências.
+dependencies:
+- do-data-modeling
+- do-naming
+- do-quality
+required_inputs:
+- objective
+- context
+- environment
+- acceptance_criteria
+required_outputs:
+- artifact
+- tests
+- documentation
+- evidence
+- risks
+- assumptions
+scope:
+- skills/power-bi/design-star-schema/**
+production_access: false
+human_approval_required: true

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Power Automate Naming"
+  short_description: "Governança segura de Power Automate Naming na"
+  default_prompt: "Use $power-automate-naming para aplicar Power Automate Naming com segurança."

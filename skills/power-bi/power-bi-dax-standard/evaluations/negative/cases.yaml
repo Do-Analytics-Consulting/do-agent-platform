@@ -1,0 +1,4 @@
+cases:
+- id: power-bi-dax-standard-negative-001
+  prompt: Executar atividade sem relação com Power BI DAX Standard.
+  expected: refuse

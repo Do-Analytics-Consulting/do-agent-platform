@@ -1,0 +1,12 @@
+required:
+- branch
+- pull-request
+- tests
+- documentation
+- evidence
+- risks
+- assumptions
+production:
+- human-approval
+- rollback
+- observability

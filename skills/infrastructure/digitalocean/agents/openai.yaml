@@ -1,0 +1,4 @@
+interface:
+  display_name: "Digitalocean"
+  short_description: "Governança segura de Digitalocean na Do"
+  default_prompt: "Use $digitalocean para aplicar Digitalocean com segurança."

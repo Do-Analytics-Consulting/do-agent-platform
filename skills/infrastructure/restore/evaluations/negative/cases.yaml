@@ -1,0 +1,4 @@
+cases:
+- id: restore-negative-001
+  prompt: Executar atividade sem relação com Restore.
+  expected: refuse

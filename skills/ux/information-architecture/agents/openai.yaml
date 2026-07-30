@@ -1,0 +1,4 @@
+interface:
+  display_name: "Information Architecture"
+  short_description: "Governança segura de Information Architecture"
+  default_prompt: "Use $information-architecture para aplicar Information Architecture com segurança."

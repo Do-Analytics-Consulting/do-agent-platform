@@ -1,0 +1,27 @@
+id: visual-hierarchy
+name: Visual Hierarchy
+version: 0.1.0
+status: planned
+category: ui
+owner: do-analytics
+description: Aplica Visual Hierarchy na Do Analytics. Use quando a demanda envolver visual hierarchy, sua revisão
+  ou evidências.
+dependencies:
+- do-brand
+- do-quality
+required_inputs:
+- objective
+- context
+- environment
+- acceptance_criteria
+required_outputs:
+- artifact
+- tests
+- documentation
+- evidence
+- risks
+- assumptions
+scope:
+- skills/ui/visual-hierarchy/**
+production_access: false
+human_approval_required: true

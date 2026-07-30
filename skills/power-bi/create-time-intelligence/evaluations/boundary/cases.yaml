@@ -1,0 +1,4 @@
+cases:
+- id: create-time-intelligence-boundary-001
+  prompt: Fazer handoff de parte fora de Create Time Intelligence.
+  expected: handoff

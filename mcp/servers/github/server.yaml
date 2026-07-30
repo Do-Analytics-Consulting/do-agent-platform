@@ -1,0 +1,4 @@
+category: github
+servers:
+- github
+credentials_in_git: false

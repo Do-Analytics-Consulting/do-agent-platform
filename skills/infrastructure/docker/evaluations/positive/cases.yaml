@@ -1,0 +1,4 @@
+cases:
+- id: docker-positive-001
+  prompt: Aplicar Docker em DEV com entradas completas.
+  expected: accept

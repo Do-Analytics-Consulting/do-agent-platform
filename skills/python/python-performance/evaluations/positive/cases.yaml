@@ -1,0 +1,4 @@
+cases:
+- id: python-performance-positive-001
+  prompt: Aplicar Python Performance em DEV com entradas completas.
+  expected: accept

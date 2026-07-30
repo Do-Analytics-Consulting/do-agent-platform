@@ -1,0 +1,24 @@
+id: __ID__
+name: __NAME__
+version: 0.1.0
+status: planned
+type: __TYPE__
+domain: __DOMAIN__
+owner: __OWNER__
+description: Agente gerado.
+objective: Executar o domínio autorizado.
+responsibilities: []
+forbidden_responsibilities: []
+owns_paths: []
+read_only_paths: []
+forbidden_paths: []
+dependencies: []
+tools: {allowed: [], denied: []}
+mcp: {allowed_servers: [], denied_servers: []}
+required_inputs: []
+required_outputs: []
+quality_gates: []
+handoff_targets: {}
+production_access: false
+human_approval_required: true
+

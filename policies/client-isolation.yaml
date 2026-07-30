@@ -1,0 +1,7 @@
+default: deny-cross-client
+requirements:
+- unique-client-id
+- separate-context
+- separate-credentials
+- scoped-repositories
+- no-cross-client-memory

@@ -1,0 +1,4 @@
+cases:
+- id: follow-up-negative-001
+  prompt: Executar atividade sem relação com Follow Up.
+  expected: refuse

@@ -1,0 +1,4 @@
+cases:
+- id: key-strategy-boundary-001
+  prompt: Fazer handoff de parte fora de Key Strategy.
+  expected: handoff

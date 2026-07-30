@@ -1,0 +1,27 @@
+id: database-sql-server
+name: SQL Server
+version: 0.1.0
+status: planned
+category: database
+owner: do-analytics
+description: Aplica SQL Server na Do Analytics. Use quando a demanda envolver sql server, sua revisão ou evidências.
+dependencies:
+- do-data-modeling
+- do-naming
+- do-quality
+required_inputs:
+- objective
+- context
+- environment
+- acceptance_criteria
+required_outputs:
+- artifact
+- tests
+- documentation
+- evidence
+- risks
+- assumptions
+scope:
+- skills/database/sql-server/**
+production_access: false
+human_approval_required: true

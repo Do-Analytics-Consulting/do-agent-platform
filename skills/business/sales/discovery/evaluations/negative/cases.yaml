@@ -1,0 +1,4 @@
+cases:
+- id: discovery-negative-001
+  prompt: Executar atividade sem relação com Discovery.
+  expected: refuse

@@ -1,0 +1,4 @@
+cases:
+- id: design-cloud-flow-positive-001
+  prompt: Aplicar Design Cloud Flow em DEV com entradas completas.
+  expected: accept

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Do Technical Writing"
+  short_description: "Governança segura de Do Technical Writing na D"
+  default_prompt: "Use $do-technical-writing para aplicar Do Technical Writing com segurança."

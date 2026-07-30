@@ -1,0 +1,5 @@
+interface:
+  display_name: "__NAME__"
+  short_description: "Governança segura de __NAME__ na Do"
+  default_prompt: "Use $__ID__ para aplicar __NAME__ com segurança."
+

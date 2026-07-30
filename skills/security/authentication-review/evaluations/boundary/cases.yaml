@@ -1,0 +1,4 @@
+cases:
+- id: authentication-review-boundary-001
+  prompt: Fazer handoff de parte fora de Authentication Review.
+  expected: handoff

@@ -1,0 +1,4 @@
+cases:
+- id: web-security-review-boundary-001
+  prompt: Fazer handoff de parte fora de Web Security Review.
+  expected: handoff

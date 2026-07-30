@@ -1,0 +1,4 @@
+interface:
+  display_name: "User Research"
+  short_description: "Governança segura de User Research na Do"
+  default_prompt: "Use $user-research para aplicar User Research com segurança."

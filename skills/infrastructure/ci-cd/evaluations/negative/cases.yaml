@@ -1,0 +1,4 @@
+cases:
+- id: ci-cd-negative-001
+  prompt: Executar atividade sem relação com CI CD.
+  expected: refuse

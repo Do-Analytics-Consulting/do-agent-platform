@@ -1,0 +1,4 @@
+interface:
+  display_name: "Social Content"
+  short_description: "Governança segura de Social Content na Do"
+  default_prompt: "Use $social-content para aplicar Social Content com segurança."

@@ -1,0 +1,4 @@
+cases:
+- id: query-performance-negative-001
+  prompt: Executar atividade sem relação com Query Performance.
+  expected: refuse

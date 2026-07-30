@@ -1,0 +1,4 @@
+cases:
+- id: power-bi-naming-negative-001
+  prompt: Executar atividade sem relação com Power BI Naming.
+  expected: refuse

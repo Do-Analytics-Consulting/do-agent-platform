@@ -1,0 +1,4 @@
+cases:
+- id: content-strategy-negative-001
+  prompt: Executar atividade sem relação com Content Strategy.
+  expected: refuse

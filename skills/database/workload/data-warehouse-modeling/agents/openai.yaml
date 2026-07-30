@@ -1,0 +1,4 @@
+interface:
+  display_name: "Data Warehouse Modeling"
+  short_description: "Governança segura de Data Warehouse Modeling n"
+  default_prompt: "Use $data-warehouse-modeling para aplicar Data Warehouse Modeling com segurança."

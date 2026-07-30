@@ -1,0 +1,4 @@
+interface:
+  display_name: "Accessibility Wcag"
+  short_description: "Governança segura de Accessibility Wcag na Do"
+  default_prompt: "Use $accessibility-wcag para aplicar Accessibility Wcag com segurança."

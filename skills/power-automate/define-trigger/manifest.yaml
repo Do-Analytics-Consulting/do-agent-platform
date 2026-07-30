@@ -1,0 +1,28 @@
+id: define-trigger
+name: Define Trigger
+version: 0.1.0
+status: planned
+category: power-automate
+owner: do-analytics
+description: Aplica Define Trigger na Do Analytics. Use quando a demanda envolver define trigger, sua revisão ou
+  evidências.
+dependencies:
+- do-naming
+- do-security
+- do-testing
+required_inputs:
+- objective
+- context
+- environment
+- acceptance_criteria
+required_outputs:
+- artifact
+- tests
+- documentation
+- evidence
+- risks
+- assumptions
+scope:
+- skills/power-automate/define-trigger/**
+production_access: false
+human_approval_required: true

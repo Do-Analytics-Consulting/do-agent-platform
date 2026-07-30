@@ -1,0 +1,4 @@
+cases:
+- id: flask-architecture-positive-001
+  prompt: Aplicar Flask Architecture em DEV com entradas completas.
+  expected: accept

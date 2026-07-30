@@ -1,0 +1,4 @@
+cases:
+- id: python-performance-boundary-001
+  prompt: Fazer handoff de parte fora de Python Performance.
+  expected: handoff

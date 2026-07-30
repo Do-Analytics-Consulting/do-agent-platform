@@ -1,0 +1,4 @@
+cases:
+- id: incident-response-positive-001
+  prompt: Aplicar Incident Response em DEV com entradas completas.
+  expected: accept

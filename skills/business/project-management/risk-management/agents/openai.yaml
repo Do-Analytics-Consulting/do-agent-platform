@@ -1,0 +1,4 @@
+interface:
+  display_name: "Risk Management"
+  short_description: "Governança segura de Risk Management na Do"
+  default_prompt: "Use $risk-management para aplicar Risk Management com segurança."

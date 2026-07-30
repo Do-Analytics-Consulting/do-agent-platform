@@ -1,0 +1,4 @@
+cases:
+- id: fabric-naming-negative-001
+  prompt: Executar atividade sem relação com Fabric Naming.
+  expected: refuse

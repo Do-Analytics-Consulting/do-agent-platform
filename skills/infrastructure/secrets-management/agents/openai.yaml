@@ -1,0 +1,4 @@
+interface:
+  display_name: "Secrets Management"
+  short_description: "Governança segura de Secrets Management na Do"
+  default_prompt: "Use $secrets-management para aplicar Secrets Management com segurança."

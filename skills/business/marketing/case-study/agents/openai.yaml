@@ -1,0 +1,4 @@
+interface:
+  display_name: "Case Study"
+  short_description: "Governança segura de Case Study na Do"
+  default_prompt: "Use $case-study para aplicar Case Study com segurança."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Cash Flow"
+  short_description: "Governança segura de Cash Flow na Do"
+  default_prompt: "Use $cash-flow para aplicar Cash Flow com segurança."

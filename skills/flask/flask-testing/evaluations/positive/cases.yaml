@@ -1,0 +1,4 @@
+cases:
+- id: flask-testing-positive-001
+  prompt: Aplicar Flask Testing em DEV com entradas completas.
+  expected: accept

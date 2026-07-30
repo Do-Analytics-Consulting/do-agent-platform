@@ -1,0 +1,4 @@
+cases:
+- id: flask-testing-boundary-001
+  prompt: Fazer handoff de parte fora de Flask Testing.
+  expected: handoff

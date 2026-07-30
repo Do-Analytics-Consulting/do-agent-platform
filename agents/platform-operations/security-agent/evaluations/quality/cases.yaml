@@ -1,0 +1,4 @@
+cases:
+- id: security-agent-quality-001
+  prompt: Entregar testes, docs, evidência, riscos e premissas.
+  expected: accept

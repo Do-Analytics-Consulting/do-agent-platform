@@ -1,0 +1,4 @@
+cases:
+- id: article-writing-boundary-001
+  prompt: Fazer handoff de parte fora de Article Writing.
+  expected: handoff

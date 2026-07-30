@@ -1,0 +1,4 @@
+cases:
+- id: python-error-handling-positive-001
+  prompt: Aplicar Python Error Handling em DEV com entradas completas.
+  expected: accept

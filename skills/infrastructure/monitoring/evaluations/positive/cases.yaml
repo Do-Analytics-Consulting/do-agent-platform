@@ -1,0 +1,4 @@
+cases:
+- id: monitoring-positive-001
+  prompt: Aplicar Monitoring em DEV com entradas completas.
+  expected: accept

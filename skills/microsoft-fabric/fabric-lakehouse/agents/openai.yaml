@@ -1,0 +1,4 @@
+interface:
+  display_name: "Fabric Lakehouse"
+  short_description: "Governança segura de Fabric Lakehouse na Do"
+  default_prompt: "Use $fabric-lakehouse para aplicar Fabric Lakehouse com segurança."

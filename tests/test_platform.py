@@ -1,0 +1,97 @@
+from __future__ import annotations
+
+from pathlib import Path
+from typing import Any
+
+import yaml
+
+from scripts.generate_report import build_report
+from scripts.validate_all import find_cycles, validate
+from scripts.validate_paths import actor_from_branch, is_allowed
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def catalog() -> dict[str, Any]:
+    return yaml.safe_load((ROOT / "catalog.yaml").read_text(encoding="utf-8"))
+
+
+def test_baseline_is_valid() -> None:
+    assert validate() == []
+
+
+def test_inventory_counts_and_statuses() -> None:
+    data = catalog()
+    assert len(data["agents"]) == 30
+    assert len(data["skills"]) == 207
+    assert {item["status"] for item in data["agents"]} <= {
+        "active",
+        "experimental",
+        "planned",
+    }
+    power_bi = next(item for item in data["agents"] if item["id"] == "power-bi-semantic-model-agent")
+    assert power_bi["status"] == "experimental"
+
+
+def test_every_component_has_five_evaluation_categories() -> None:
+    targets = [
+        path.parent
+        for path in (ROOT / "agents").rglob("manifest.yaml")
+        if "_template" not in path.parts and len(path.relative_to(ROOT).parts) == 4
+    ]
+    targets += [path.parent for path in (ROOT / "skills").rglob("SKILL.md") if "_template" not in path.parts]
+    expected = {"positive", "negative", "boundary", "security", "quality"}
+    for target in targets:
+        actual = {path.name for path in (target / "evaluations").iterdir() if path.is_dir()}
+        assert actual == expected
+
+
+def test_dependency_cycle_detection() -> None:
+    assert find_cycles({"a": ["b"], "b": ["c"], "c": []}) == []
+    cycles = find_cycles({"a": ["b"], "b": ["a"]})
+    assert cycles and cycles[0][0] == cycles[0][-1]
+
+
+def test_path_policy_is_deny_by_default() -> None:
+    rule = {
+        "write": ["agents/domain/example/**"],
+        "never_modify": ["**/.env", "policies/**"],
+    }
+    assert is_allowed("agents/domain/example/README.md", rule)
+    assert not is_allowed("policies/path-ownership.yaml", rule)
+    assert not is_allowed("agents/other/file.py", rule)
+    assert actor_from_branch("agent/example/topic") == "example"
+    assert actor_from_branch("human/alice/topic") == "platform-maintainer"
+    assert actor_from_branch("codex/platform-maintainer/topic") == "platform-maintainer"
+
+
+def test_power_bi_semantic_boundary() -> None:
+    path = ROOT / "agents/client-delivery/power-bi-semantic-model-agent/manifest.yaml"
+    manifest = yaml.safe_load(path.read_text(encoding="utf-8"))
+    forbidden = " ".join(manifest["forbidden_responsibilities"]).lower()
+    for term in ["páginas", "visuais", "temas", "bookmarks", "backgrounds"]:
+        assert term in forbidden
+
+
+def test_database_engine_rules_are_specialized() -> None:
+    postgresql = (ROOT / "skills/database/postgresql/SKILL.md").read_text(encoding="utf-8")
+    fabric = (ROOT / "skills/database/fabric-warehouse/SKILL.md").read_text(encoding="utf-8")
+    databricks = (ROOT / "skills/database/databricks/SKILL.md").read_text(encoding="utf-8")
+    assert "GIN" in postgresql and "EXPLAIN" in postgresql
+    assert "Não presumir índices" in fabric
+    assert "Não usar índices relacionais" in databricks
+
+
+def test_production_is_human_gated() -> None:
+    data = catalog()
+    for entry in data["agents"]:
+        manifest = yaml.safe_load((ROOT / entry["path"] / "manifest.yaml").read_text(encoding="utf-8"))
+        assert manifest["production_access"] is False
+        assert manifest["human_approval_required"] is True
+
+
+def test_report_is_consistent() -> None:
+    report = build_report()
+    assert report["agents"]["total"] == 30
+    assert report["skills"]["total"] == 207
+    assert report["production_access"]["agents_with_direct_access"] == 0

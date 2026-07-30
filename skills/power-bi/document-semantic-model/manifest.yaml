@@ -1,0 +1,28 @@
+id: document-semantic-model
+name: Document Semantic Model
+version: 0.1.0
+status: experimental
+category: power-bi
+owner: do-analytics
+description: Aplica Document Semantic Model na Do Analytics. Use quando a demanda envolver document semantic model,
+  sua revisão ou evidências.
+dependencies:
+- do-data-modeling
+- do-naming
+- do-quality
+required_inputs:
+- objective
+- context
+- environment
+- acceptance_criteria
+required_outputs:
+- artifact
+- tests
+- documentation
+- evidence
+- risks
+- assumptions
+scope:
+- skills/power-bi/document-semantic-model/**
+production_access: false
+human_approval_required: true

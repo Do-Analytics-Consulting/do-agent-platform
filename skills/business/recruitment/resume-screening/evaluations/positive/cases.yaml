@@ -1,0 +1,4 @@
+cases:
+- id: resume-screening-positive-001
+  prompt: Aplicar Resume Screening em DEV com entradas completas.
+  expected: accept

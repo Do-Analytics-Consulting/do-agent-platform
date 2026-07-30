@@ -1,0 +1,8 @@
+precedence:
+- security-and-compliance
+- client-restrictions
+- environment-restrictions
+- technology-standards
+- do-analytics-standards
+- executing-skill
+- agent-discretion

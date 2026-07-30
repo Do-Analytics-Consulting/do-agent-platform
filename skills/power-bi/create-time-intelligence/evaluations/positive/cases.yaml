@@ -1,0 +1,4 @@
+cases:
+- id: create-time-intelligence-positive-001
+  prompt: Aplicar Create Time Intelligence em DEV com entradas completas.
+  expected: accept

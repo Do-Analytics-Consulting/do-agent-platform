@@ -1,0 +1,4 @@
+interface:
+  display_name: "Rollback"
+  short_description: "Governança segura de Rollback na Do"
+  default_prompt: "Use $rollback para aplicar Rollback com segurança."

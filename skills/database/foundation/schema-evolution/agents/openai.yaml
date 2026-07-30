@@ -1,0 +1,4 @@
+interface:
+  display_name: "Schema Evolution"
+  short_description: "Governança segura de Schema Evolution na Do"
+  default_prompt: "Use $schema-evolution para aplicar Schema Evolution com segurança."

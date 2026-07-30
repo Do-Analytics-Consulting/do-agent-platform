@@ -1,0 +1,4 @@
+cases:
+- id: solutions-positive-001
+  prompt: Aplicar Solutions em DEV com entradas completas.
+  expected: accept

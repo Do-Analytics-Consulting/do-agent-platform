@@ -1,0 +1,4 @@
+interface:
+  display_name: "Flask Error Handling"
+  short_description: "Governança segura de Flask Error Handling na D"
+  default_prompt: "Use $flask-error-handling para aplicar Flask Error Handling com segurança."

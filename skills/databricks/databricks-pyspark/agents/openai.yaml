@@ -1,0 +1,4 @@
+interface:
+  display_name: "Databricks Pyspark"
+  short_description: "Governança segura de Databricks Pyspark na Do"
+  default_prompt: "Use $databricks-pyspark para aplicar Databricks Pyspark com segurança."

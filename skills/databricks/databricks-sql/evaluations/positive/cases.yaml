@@ -1,0 +1,4 @@
+cases:
+- id: databricks-sql-positive-001
+  prompt: Aplicar Databricks SQL em DEV com entradas completas.
+  expected: accept

@@ -1,0 +1,4 @@
+cases:
+- id: deployment-positive-001
+  prompt: Aplicar Deployment em DEV com entradas completas.
+  expected: accept

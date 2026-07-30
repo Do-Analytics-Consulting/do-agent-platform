@@ -1,0 +1,4 @@
+cases:
+- id: do-best-practices-negative-001
+  prompt: Executar atividade sem relação com Do Best Practices.
+  expected: refuse

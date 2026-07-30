@@ -1,0 +1,4 @@
+category: databricks
+servers:
+- databricks
+credentials_in_git: false

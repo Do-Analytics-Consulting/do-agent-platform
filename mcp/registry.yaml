@@ -1,0 +1,53 @@
+version: 0.1.0
+default_policy: deny
+servers:
+- id: power-bi-local
+  status: planned
+  transport: local
+  configuration:
+    endpoint_or_command_env: POWER_BI_LOCAL_COMMAND
+  credentials: environment-only
+  production_write: false
+- id: power-bi-remote
+  status: planned
+  transport: remote
+  configuration:
+    endpoint_or_command_env: POWER_BI_MCP_URL
+  credentials: environment-only
+  production_write: false
+- id: fabric-local
+  status: planned
+  transport: local
+  configuration:
+    endpoint_or_command_env: FABRIC_LOCAL_COMMAND
+  credentials: environment-only
+  production_write: false
+- id: fabric-core
+  status: planned
+  transport: remote
+  configuration:
+    endpoint_or_command_env: FABRIC_CORE_MCP_URL
+  credentials: environment-only
+  production_write: false
+- id: databricks
+  status: planned
+  transport: remote
+  configuration:
+    endpoint_or_command_env: DATABRICKS_MCP_URL
+  credentials: environment-only
+  production_write: false
+- id: dataverse
+  status: planned
+  transport: remote
+  configuration:
+    endpoint_or_command_env: DATAVERSE_MCP_URL
+  credentials: environment-only
+  production_write: false
+- id: github
+  status: planned
+  transport: remote
+  configuration:
+    endpoint_or_command_env: GITHUB_MCP_URL
+  credentials: environment-only
+  production_write: false
+future_servers: []

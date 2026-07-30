@@ -1,0 +1,28 @@
+id: fabric-medallion
+name: Fabric Medallion
+version: 0.1.0
+status: planned
+category: microsoft-fabric
+owner: do-analytics
+description: Aplica Fabric Medallion na Do Analytics. Use quando a demanda envolver fabric medallion, sua revisão
+  ou evidências.
+dependencies:
+- do-architecture
+- do-data-modeling
+- do-security
+required_inputs:
+- objective
+- context
+- environment
+- acceptance_criteria
+required_outputs:
+- artifact
+- tests
+- documentation
+- evidence
+- risks
+- assumptions
+scope:
+- skills/microsoft-fabric/fabric-medallion/**
+production_access: false
+human_approval_required: true

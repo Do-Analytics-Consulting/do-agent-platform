@@ -1,0 +1,4 @@
+cases:
+- id: information-architecture-negative-001
+  prompt: Executar atividade sem relação com Information Architecture.
+  expected: refuse

@@ -1,0 +1,4 @@
+cases:
+- id: define-actions-negative-001
+  prompt: Executar atividade sem relação com Define Actions.
+  expected: refuse

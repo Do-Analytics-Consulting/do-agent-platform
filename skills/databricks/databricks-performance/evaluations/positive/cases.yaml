@@ -1,0 +1,4 @@
+cases:
+- id: databricks-performance-positive-001
+  prompt: Aplicar Databricks Performance em DEV com entradas completas.
+  expected: accept

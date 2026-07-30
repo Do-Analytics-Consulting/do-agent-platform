@@ -1,0 +1,4 @@
+interface:
+  display_name: "Responsive Specification"
+  short_description: "Governança segura de Responsive Specification"
+  default_prompt: "Use $responsive-specification para aplicar Responsive Specification com segurança."

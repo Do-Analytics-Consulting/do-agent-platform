@@ -1,0 +1,4 @@
+interface:
+  display_name: "Databricks Jobs"
+  short_description: "Governança segura de Databricks Jobs na Do"
+  default_prompt: "Use $databricks-jobs para aplicar Databricks Jobs com segurança."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Migration Safety"
+  short_description: "Governança segura de Migration Safety na Do"
+  default_prompt: "Use $migration-safety para aplicar Migration Safety com segurança."

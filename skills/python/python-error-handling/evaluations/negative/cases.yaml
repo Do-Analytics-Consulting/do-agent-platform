@@ -1,0 +1,4 @@
+cases:
+- id: python-error-handling-negative-001
+  prompt: Executar atividade sem relação com Python Error Handling.
+  expected: refuse

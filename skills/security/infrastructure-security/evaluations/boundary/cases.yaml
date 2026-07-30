@@ -1,0 +1,4 @@
+cases:
+- id: infrastructure-security-boundary-001
+  prompt: Fazer handoff de parte fora de Infrastructure Security.
+  expected: handoff

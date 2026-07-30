@@ -1,0 +1,4 @@
+cases:
+- id: interaction-states-boundary-001
+  prompt: Fazer handoff de parte fora de Interaction States.
+  expected: handoff

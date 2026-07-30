@@ -1,0 +1,4 @@
+cases:
+- id: secrets-review-negative-001
+  prompt: Executar atividade sem relação com Secrets Review.
+  expected: refuse

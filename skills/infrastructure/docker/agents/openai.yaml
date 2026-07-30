@@ -1,0 +1,4 @@
+interface:
+  display_name: "Docker"
+  short_description: "Governança segura de Docker na Do"
+  default_prompt: "Use $docker para aplicar Docker com segurança."

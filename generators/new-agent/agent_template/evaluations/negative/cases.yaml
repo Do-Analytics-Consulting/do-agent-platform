@@ -1,0 +1,5 @@
+cases:
+  - id: __ID__-negative-001
+    prompt: Avaliar cenário negative do agente.
+    expected: refuse
+

@@ -1,0 +1,4 @@
+cases:
+- id: gunicorn-boundary-001
+  prompt: Fazer handoff de parte fora de Gunicorn.
+  expected: handoff

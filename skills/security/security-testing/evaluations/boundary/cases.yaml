@@ -1,0 +1,4 @@
+cases:
+- id: security-testing-boundary-001
+  prompt: Fazer handoff de parte fora de Security Testing.
+  expected: handoff

@@ -1,0 +1,4 @@
+cases:
+- id: databricks-performance-boundary-001
+  prompt: Fazer handoff de parte fora de Databricks Performance.
+  expected: handoff

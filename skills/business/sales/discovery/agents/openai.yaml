@@ -1,0 +1,4 @@
+interface:
+  display_name: "Discovery"
+  short_description: "Governança segura de Discovery na Do"
+  default_prompt: "Use $discovery para aplicar Discovery com segurança."

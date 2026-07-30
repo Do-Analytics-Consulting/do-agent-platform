@@ -1,0 +1,28 @@
+id: technical-estimation
+name: Technical Estimation
+version: 0.1.0
+status: planned
+category: business/sales
+owner: do-analytics
+description: Aplica Technical Estimation na Do Analytics. Use quando a demanda envolver technical estimation, sua
+  revisão ou evidências.
+dependencies:
+- do-brand
+- do-technical-writing
+- do-project-delivery
+required_inputs:
+- objective
+- context
+- environment
+- acceptance_criteria
+required_outputs:
+- artifact
+- tests
+- documentation
+- evidence
+- risks
+- assumptions
+scope:
+- skills/business/sales/technical-estimation/**
+production_access: false
+human_approval_required: true

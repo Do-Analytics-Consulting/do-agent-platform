@@ -1,0 +1,4 @@
+cases:
+- id: frontend-documentation-positive-001
+  prompt: Aplicar Frontend Documentation em DEV com entradas completas.
+  expected: accept

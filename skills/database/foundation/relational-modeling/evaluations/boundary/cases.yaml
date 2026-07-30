@@ -1,0 +1,4 @@
+cases:
+- id: relational-modeling-boundary-001
+  prompt: Fazer handoff de parte fora de Relational Modeling.
+  expected: handoff

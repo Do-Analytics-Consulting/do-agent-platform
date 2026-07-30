@@ -1,0 +1,4 @@
+interface:
+  display_name: "Power BI Architecture"
+  short_description: "Governança segura de Power BI Architecture na"
+  default_prompt: "Use $power-bi-architecture para aplicar Power BI Architecture com segurança."

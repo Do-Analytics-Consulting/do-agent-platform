@@ -1,0 +1,4 @@
+interface:
+  display_name: "Power Automate Architecture"
+  short_description: "Governança segura de Power Automate Architectu"
+  default_prompt: "Use $power-automate-architecture para aplicar Power Automate Architecture com segurança."

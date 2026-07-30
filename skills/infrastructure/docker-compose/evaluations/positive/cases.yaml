@@ -1,0 +1,4 @@
+cases:
+- id: docker-compose-positive-001
+  prompt: Aplicar Docker Compose em DEV com entradas completas.
+  expected: accept

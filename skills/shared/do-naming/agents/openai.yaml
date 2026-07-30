@@ -1,0 +1,4 @@
+interface:
+  display_name: "Do Naming"
+  short_description: "Governança segura de Do Naming na Do"
+  default_prompt: "Use $do-naming para aplicar Do Naming com segurança."

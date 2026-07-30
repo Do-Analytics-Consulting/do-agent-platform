@@ -1,0 +1,7 @@
+id: example
+status: planned
+credential_source: environment
+allowed_environments:
+- local
+- dev
+production_write: false

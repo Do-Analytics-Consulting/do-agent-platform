@@ -1,0 +1,4 @@
+cases:
+- id: expressions-negative-001
+  prompt: Executar atividade sem relação com Expressions.
+  expected: refuse

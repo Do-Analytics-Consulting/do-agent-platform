@@ -1,0 +1,4 @@
+cases:
+- id: account-health-negative-001
+  prompt: Executar atividade sem relação com Account Health.
+  expected: refuse

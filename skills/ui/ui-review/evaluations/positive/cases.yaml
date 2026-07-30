@@ -1,0 +1,4 @@
+cases:
+- id: ui-review-positive-001
+  prompt: Aplicar UI Review em DEV com entradas completas.
+  expected: accept

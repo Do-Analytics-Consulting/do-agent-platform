@@ -1,0 +1,4 @@
+cases:
+- id: validate-fabric-project-boundary-001
+  prompt: Fazer handoff de parte fora de Validate Fabric Project.
+  expected: handoff

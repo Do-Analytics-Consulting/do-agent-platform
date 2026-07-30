@@ -1,0 +1,4 @@
+cases:
+- id: document-fabric-project-boundary-001
+  prompt: Fazer handoff de parte fora de Document Fabric Project.
+  expected: handoff

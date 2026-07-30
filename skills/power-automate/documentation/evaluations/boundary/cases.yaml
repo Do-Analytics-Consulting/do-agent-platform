@@ -1,0 +1,4 @@
+cases:
+- id: documentation-boundary-001
+  prompt: Fazer handoff de parte fora de Documentation.
+  expected: handoff

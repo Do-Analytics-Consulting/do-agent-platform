@@ -1,0 +1,4 @@
+cases:
+- id: status-reporting-boundary-001
+  prompt: Fazer handoff de parte fora de Status Reporting.
+  expected: handoff

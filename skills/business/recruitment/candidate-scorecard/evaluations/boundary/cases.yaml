@@ -1,0 +1,4 @@
+cases:
+- id: candidate-scorecard-boundary-001
+  prompt: Fazer handoff de parte fora de Candidate Scorecard.
+  expected: handoff

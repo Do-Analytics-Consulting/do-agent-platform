@@ -1,0 +1,4 @@
+interface:
+  display_name: "Environment Management"
+  short_description: "Governança segura de Environment Management na"
+  default_prompt: "Use $environment-management para aplicar Environment Management com segurança."

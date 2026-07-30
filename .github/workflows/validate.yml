@@ -1,0 +1,30 @@
+name: validate
+on:
+  pull_request:
+  push:
+    branches-ignore: [main]
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -e ".[dev]"
+      - run: python scripts/validate_all.py
+      - run: python scripts/validate_paths.py --base "${{ github.event.pull_request.base.sha || 'HEAD~1' }}"
+        env:
+          AGENT_ID: "${{ vars.RESPONSIBLE_AGENT }}"
+      - run: python scripts/run_evaluations.py
+      - run: python scripts/check_links.py
+      - run: python scripts/scan_secrets.py
+      - run: pytest
+      - run: ruff check .
+      - run: mypy
+

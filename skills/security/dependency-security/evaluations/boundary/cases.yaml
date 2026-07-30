@@ -1,0 +1,4 @@
+cases:
+- id: dependency-security-boundary-001
+  prompt: Fazer handoff de parte fora de Dependency Security.
+  expected: handoff

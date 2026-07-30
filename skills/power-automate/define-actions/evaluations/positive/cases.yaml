@@ -1,0 +1,4 @@
+cases:
+- id: define-actions-positive-001
+  prompt: Aplicar Define Actions em DEV com entradas completas.
+  expected: accept

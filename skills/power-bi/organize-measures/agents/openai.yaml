@@ -1,0 +1,4 @@
+interface:
+  display_name: "Organize Measures"
+  short_description: "Governança segura de Organize Measures na Do"
+  default_prompt: "Use $organize-measures para aplicar Organize Measures com segurança."

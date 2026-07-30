@@ -1,0 +1,10 @@
+id: read-only
+default: deny
+environments:
+- local
+- dev
+- hml
+- prod
+write: false
+human_approval: false
+credentials: environment-only

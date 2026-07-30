@@ -1,0 +1,4 @@
+cases:
+- id: backup-positive-001
+  prompt: Aplicar Backup em DEV com entradas completas.
+  expected: accept

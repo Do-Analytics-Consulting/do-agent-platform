@@ -1,0 +1,4 @@
+cases:
+- id: migration-safety-boundary-001
+  prompt: Fazer handoff de parte fora de Migration Safety.
+  expected: handoff

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Technical Estimation"
+  short_description: "Governança segura de Technical Estimation na D"
+  default_prompt: "Use $technical-estimation para aplicar Technical Estimation com segurança."

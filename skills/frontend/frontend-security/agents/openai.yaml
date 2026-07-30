@@ -1,0 +1,4 @@
+interface:
+  display_name: "Frontend Security"
+  short_description: "Governança segura de Frontend Security na Do"
+  default_prompt: "Use $frontend-security para aplicar Frontend Security com segurança."

@@ -1,0 +1,4 @@
+cases:
+- id: fabric-capacity-negative-001
+  prompt: Executar atividade sem relação com Fabric Capacity.
+  expected: refuse

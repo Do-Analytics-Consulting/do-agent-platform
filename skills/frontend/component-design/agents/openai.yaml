@@ -1,0 +1,4 @@
+interface:
+  display_name: "Component Design"
+  short_description: "Governança segura de Component Design na Do"
+  default_prompt: "Use $component-design para aplicar Component Design com segurança."

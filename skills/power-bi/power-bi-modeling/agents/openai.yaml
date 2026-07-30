@@ -1,0 +1,4 @@
+interface:
+  display_name: "Power BI Modeling"
+  short_description: "Governança segura de Power BI Modeling na Do"
+  default_prompt: "Use $power-bi-modeling para aplicar Power BI Modeling com segurança."

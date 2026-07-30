@@ -1,0 +1,4 @@
+interface:
+  display_name: "Authentication Review"
+  short_description: "Governança segura de Authentication Review na"
+  default_prompt: "Use $authentication-review para aplicar Authentication Review com segurança."

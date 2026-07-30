@@ -1,0 +1,4 @@
+cases:
+- id: component-design-negative-001
+  prompt: Executar atividade sem relação com Component Design.
+  expected: refuse

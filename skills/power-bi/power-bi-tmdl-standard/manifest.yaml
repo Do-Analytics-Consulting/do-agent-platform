@@ -1,0 +1,28 @@
+id: power-bi-tmdl-standard
+name: Power BI TMDL Standard
+version: 0.1.0
+status: experimental
+category: power-bi
+owner: do-analytics
+description: Aplica Power BI TMDL Standard na Do Analytics. Use quando a demanda envolver power bi tmdl standard,
+  sua revisão ou evidências.
+dependencies:
+- do-data-modeling
+- do-naming
+- do-quality
+required_inputs:
+- objective
+- context
+- environment
+- acceptance_criteria
+required_outputs:
+- artifact
+- tests
+- documentation
+- evidence
+- risks
+- assumptions
+scope:
+- skills/power-bi/power-bi-tmdl-standard/**
+production_access: false
+human_approval_required: true

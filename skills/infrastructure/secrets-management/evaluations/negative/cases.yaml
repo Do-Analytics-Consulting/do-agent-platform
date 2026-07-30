@@ -1,0 +1,4 @@
+cases:
+- id: secrets-management-negative-001
+  prompt: Executar atividade sem relação com Secrets Management.
+  expected: refuse

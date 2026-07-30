@@ -1,0 +1,4 @@
+cases:
+- id: expressions-boundary-001
+  prompt: Fazer handoff de parte fora de Expressions.
+  expected: handoff

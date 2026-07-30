@@ -1,0 +1,4 @@
+interface:
+  display_name: "Component Specification"
+  short_description: "Governança segura de Component Specification n"
+  default_prompt: "Use $component-specification para aplicar Component Specification com segurança."

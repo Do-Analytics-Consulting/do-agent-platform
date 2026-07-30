@@ -1,0 +1,4 @@
+interface:
+  display_name: "Secure Coding"
+  short_description: "Governança segura de Secure Coding na Do"
+  default_prompt: "Use $secure-coding para aplicar Secure Coding com segurança."

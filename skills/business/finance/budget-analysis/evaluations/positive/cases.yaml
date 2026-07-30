@@ -1,0 +1,4 @@
+cases:
+- id: budget-analysis-positive-001
+  prompt: Aplicar Budget Analysis em DEV com entradas completas.
+  expected: accept

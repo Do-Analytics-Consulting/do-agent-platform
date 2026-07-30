@@ -1,0 +1,4 @@
+interface:
+  display_name: "User Flow"
+  short_description: "Governança segura de User Flow na Do"
+  default_prompt: "Use $user-flow para aplicar User Flow com segurança."

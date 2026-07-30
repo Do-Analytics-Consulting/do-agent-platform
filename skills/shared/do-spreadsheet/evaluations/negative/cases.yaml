@@ -1,0 +1,4 @@
+cases:
+- id: do-spreadsheet-negative-001
+  prompt: Executar atividade sem relação com Do Spreadsheet.
+  expected: refuse

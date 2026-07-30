@@ -1,0 +1,4 @@
+interface:
+  display_name: "Adoption Analysis"
+  short_description: "Governança segura de Adoption Analysis na Do"
+  default_prompt: "Use $adoption-analysis para aplicar Adoption Analysis com segurança."

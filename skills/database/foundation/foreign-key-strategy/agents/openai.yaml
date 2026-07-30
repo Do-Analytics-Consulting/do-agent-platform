@@ -1,0 +1,4 @@
+interface:
+  display_name: "Foreign Key Strategy"
+  short_description: "Governança segura de Foreign Key Strategy na D"
+  default_prompt: "Use $foreign-key-strategy para aplicar Foreign Key Strategy com segurança."

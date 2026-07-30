@@ -1,0 +1,28 @@
+id: flask-blueprints
+name: Flask Blueprints
+version: 0.1.0
+status: planned
+category: flask
+owner: do-analytics
+description: Aplica Flask Blueprints na Do Analytics. Use quando a demanda envolver flask blueprints, sua revisão
+  ou evidências.
+dependencies:
+- do-best-practices
+- do-security
+- do-testing
+required_inputs:
+- objective
+- context
+- environment
+- acceptance_criteria
+required_outputs:
+- artifact
+- tests
+- documentation
+- evidence
+- risks
+- assumptions
+scope:
+- skills/flask/flask-blueprints/**
+production_access: false
+human_approval_required: true

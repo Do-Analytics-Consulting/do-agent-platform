@@ -1,0 +1,4 @@
+cases:
+- id: create-relationships-positive-001
+  prompt: Aplicar Create Relationships em DEV com entradas completas.
+  expected: accept

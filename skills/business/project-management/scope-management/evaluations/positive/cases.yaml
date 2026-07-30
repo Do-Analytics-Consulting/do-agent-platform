@@ -1,0 +1,4 @@
+cases:
+- id: scope-management-positive-001
+  prompt: Aplicar Scope Management em DEV com entradas completas.
+  expected: accept

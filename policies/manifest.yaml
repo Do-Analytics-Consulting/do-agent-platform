@@ -1,0 +1,5 @@
+id: policies
+version: 0.1.0
+owner: do-analytics
+status: active
+scope: policies/**

@@ -1,0 +1,4 @@
+cases:
+- id: content-strategy-boundary-001
+  prompt: Fazer handoff de parte fora de Content Strategy.
+  expected: handoff

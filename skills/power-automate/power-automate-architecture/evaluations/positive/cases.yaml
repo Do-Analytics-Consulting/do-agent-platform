@@ -1,0 +1,4 @@
+cases:
+- id: power-automate-architecture-positive-001
+  prompt: Aplicar Power Automate Architecture em DEV com entradas completas.
+  expected: accept

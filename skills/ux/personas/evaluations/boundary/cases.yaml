@@ -1,0 +1,4 @@
+cases:
+- id: personas-boundary-001
+  prompt: Fazer handoff de parte fora de Personas.
+  expected: handoff

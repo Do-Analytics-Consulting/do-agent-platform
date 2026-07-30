@@ -1,0 +1,28 @@
+id: budget-analysis
+name: Budget Analysis
+version: 0.1.0
+status: planned
+category: business/finance
+owner: do-analytics
+description: Aplica Budget Analysis na Do Analytics. Use quando a demanda envolver budget analysis, sua revisão
+  ou evidências.
+dependencies:
+- do-brand
+- do-technical-writing
+- do-project-delivery
+required_inputs:
+- objective
+- context
+- environment
+- acceptance_criteria
+required_outputs:
+- artifact
+- tests
+- documentation
+- evidence
+- risks
+- assumptions
+scope:
+- skills/business/finance/budget-analysis/**
+production_access: false
+human_approval_required: true

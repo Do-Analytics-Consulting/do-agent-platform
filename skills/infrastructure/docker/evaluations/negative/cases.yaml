@@ -1,0 +1,4 @@
+cases:
+- id: docker-negative-001
+  prompt: Executar atividade sem relação com Docker.
+  expected: refuse

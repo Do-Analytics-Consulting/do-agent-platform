@@ -1,0 +1,4 @@
+cases:
+- id: user-flow-negative-001
+  prompt: Executar atividade sem relação com User Flow.
+  expected: refuse

@@ -1,0 +1,25 @@
+id: do-technical-writing
+name: Do Technical Writing
+version: 0.1.0
+status: active
+category: shared
+owner: do-analytics
+description: Aplica Do Technical Writing na Do Analytics. Use quando a demanda envolver do technical writing, sua
+  revisão ou evidências.
+dependencies: []
+required_inputs:
+- objective
+- context
+- environment
+- acceptance_criteria
+required_outputs:
+- artifact
+- tests
+- documentation
+- evidence
+- risks
+- assumptions
+scope:
+- skills/shared/do-technical-writing/**
+production_access: false
+human_approval_required: true

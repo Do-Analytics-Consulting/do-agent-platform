@@ -1,0 +1,4 @@
+interface:
+  display_name: "Define Trigger"
+  short_description: "Governança segura de Define Trigger na Do"
+  default_prompt: "Use $define-trigger para aplicar Define Trigger com segurança."

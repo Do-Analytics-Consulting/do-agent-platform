@@ -1,0 +1,4 @@
+interface:
+  display_name: "Recruitment Analytics"
+  short_description: "Governança segura de Recruitment Analytics na"
+  default_prompt: "Use $recruitment-analytics para aplicar Recruitment Analytics com segurança."

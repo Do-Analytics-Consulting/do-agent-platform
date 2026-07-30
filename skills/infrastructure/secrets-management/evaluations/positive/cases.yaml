@@ -1,0 +1,4 @@
+cases:
+- id: secrets-management-positive-001
+  prompt: Aplicar Secrets Management em DEV com entradas completas.
+  expected: accept

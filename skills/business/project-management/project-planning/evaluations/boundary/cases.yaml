@@ -1,0 +1,4 @@
+cases:
+- id: project-planning-boundary-001
+  prompt: Fazer handoff de parte fora de Project Planning.
+  expected: handoff

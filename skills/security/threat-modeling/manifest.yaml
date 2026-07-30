@@ -1,0 +1,28 @@
+id: threat-modeling
+name: Threat Modeling
+version: 0.1.0
+status: planned
+category: security
+owner: do-analytics
+description: Aplica Threat Modeling na Do Analytics. Use quando a demanda envolver threat modeling, sua revisão
+  ou evidências.
+dependencies:
+- do-security
+- do-environment-management
+- do-observability
+required_inputs:
+- objective
+- context
+- environment
+- acceptance_criteria
+required_outputs:
+- artifact
+- tests
+- documentation
+- evidence
+- risks
+- assumptions
+scope:
+- skills/security/threat-modeling/**
+production_access: false
+human_approval_required: true

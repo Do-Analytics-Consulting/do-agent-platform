@@ -1,0 +1,4 @@
+interface:
+  display_name: "Fabric Dataflow Gen2"
+  short_description: "Governança segura de Fabric Dataflow Gen2 na D"
+  default_prompt: "Use $fabric-dataflow-gen2 para aplicar Fabric Dataflow Gen2 com segurança."

@@ -1,0 +1,4 @@
+cases:
+- id: do-git-delivery-negative-001
+  prompt: Executar atividade sem relação com Do Git Delivery.
+  expected: refuse

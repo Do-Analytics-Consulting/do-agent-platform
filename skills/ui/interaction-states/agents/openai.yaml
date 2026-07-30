@@ -1,0 +1,4 @@
+interface:
+  display_name: "Interaction States"
+  short_description: "Governança segura de Interaction States na Do"
+  default_prompt: "Use $interaction-states para aplicar Interaction States com segurança."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Create Calendar TMDL"
+  short_description: "Governança segura de Create Calendar TMDL na D"
+  default_prompt: "Use $create-calendar-tmdl para aplicar Create Calendar TMDL com segurança."

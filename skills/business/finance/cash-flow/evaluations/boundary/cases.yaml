@@ -1,0 +1,4 @@
+cases:
+- id: cash-flow-boundary-001
+  prompt: Fazer handoff de parte fora de Cash Flow.
+  expected: handoff

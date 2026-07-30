@@ -1,0 +1,4 @@
+interface:
+  display_name: "Incident Response"
+  short_description: "Governança segura de Incident Response na Do"
+  default_prompt: "Use $incident-response para aplicar Incident Response com segurança."

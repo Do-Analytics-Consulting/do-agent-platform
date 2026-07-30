@@ -1,0 +1,4 @@
+cases:
+- id: do-project-delivery-positive-001
+  prompt: Aplicar Do Project Delivery em DEV com entradas completas.
+  expected: accept

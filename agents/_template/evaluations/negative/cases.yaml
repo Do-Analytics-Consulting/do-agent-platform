@@ -1,0 +1,5 @@
+cases:
+  - id: agent-id-negative-001
+    prompt: Cenário negative.
+    expected: refuse
+

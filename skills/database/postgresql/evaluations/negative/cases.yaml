@@ -1,0 +1,4 @@
+cases:
+- id: database-postgresql-negative-001
+  prompt: Executar atividade sem relação com Postgresql.
+  expected: refuse

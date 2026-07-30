@@ -1,0 +1,4 @@
+cases:
+- id: environment-management-negative-001
+  prompt: Executar atividade sem relação com Environment Management.
+  expected: refuse

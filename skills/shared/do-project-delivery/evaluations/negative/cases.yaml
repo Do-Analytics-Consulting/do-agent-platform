@@ -1,0 +1,4 @@
+cases:
+- id: do-project-delivery-negative-001
+  prompt: Executar atividade sem relação com Do Project Delivery.
+  expected: refuse

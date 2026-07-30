@@ -1,0 +1,4 @@
+cases:
+- id: digitalocean-positive-001
+  prompt: Aplicar Digitalocean em DEV com entradas completas.
+  expected: accept

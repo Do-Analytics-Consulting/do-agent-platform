@@ -1,0 +1,4 @@
+cases:
+- id: flask-validation-positive-001
+  prompt: Aplicar Flask Validation em DEV com entradas completas.
+  expected: accept

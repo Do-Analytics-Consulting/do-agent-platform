@@ -1,0 +1,28 @@
+id: data-warehouse-modeling
+name: Data Warehouse Modeling
+version: 0.1.0
+status: planned
+category: database/workload
+owner: do-analytics
+description: Aplica Data Warehouse Modeling na Do Analytics. Use quando a demanda envolver data warehouse modeling,
+  sua revisão ou evidências.
+dependencies:
+- do-data-modeling
+- do-naming
+- do-quality
+required_inputs:
+- objective
+- context
+- environment
+- acceptance_criteria
+required_outputs:
+- artifact
+- tests
+- documentation
+- evidence
+- risks
+- assumptions
+scope:
+- skills/database/workload/data-warehouse-modeling/**
+production_access: false
+human_approval_required: true

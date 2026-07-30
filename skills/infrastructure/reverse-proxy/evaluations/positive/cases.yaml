@@ -1,0 +1,4 @@
+cases:
+- id: reverse-proxy-positive-001
+  prompt: Aplicar Reverse Proxy em DEV com entradas completas.
+  expected: accept

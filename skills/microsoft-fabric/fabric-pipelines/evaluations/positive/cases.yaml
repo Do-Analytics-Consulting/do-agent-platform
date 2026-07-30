@@ -1,0 +1,4 @@
+cases:
+- id: fabric-pipelines-positive-001
+  prompt: Aplicar Fabric Pipelines em DEV com entradas completas.
+  expected: accept

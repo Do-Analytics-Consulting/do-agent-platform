@@ -1,0 +1,4 @@
+cases:
+- id: flask-authorization-negative-001
+  prompt: Executar atividade sem relação com Flask Authorization.
+  expected: refuse

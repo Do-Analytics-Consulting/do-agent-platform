@@ -1,0 +1,8 @@
+* @do-analytics/platform
+/agents/ @do-analytics/ai-governance
+/skills/ @do-analytics/ai-governance
+/policies/ @do-analytics/security @do-analytics/ai-governance
+/mcp/ @do-analytics/security @do-analytics/platform
+/.github/ @do-analytics/platform
+/contracts/ @do-analytics/architecture
+

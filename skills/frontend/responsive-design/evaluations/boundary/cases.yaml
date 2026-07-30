@@ -1,0 +1,4 @@
+cases:
+- id: responsive-design-boundary-001
+  prompt: Fazer handoff de parte fora de Responsive Design.
+  expected: handoff

@@ -1,0 +1,4 @@
+cases:
+- id: do-client-isolation-positive-001
+  prompt: Aplicar Do Client Isolation em DEV com entradas completas.
+  expected: accept

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Data Quality"
+  short_description: "Governança segura de Data Quality na Do"
+  default_prompt: "Use $data-quality para aplicar Data Quality com segurança."

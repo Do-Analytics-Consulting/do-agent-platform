@@ -1,0 +1,4 @@
+cases:
+- id: do-brand-boundary-001
+  prompt: Fazer handoff de parte fora de Do Brand.
+  expected: handoff

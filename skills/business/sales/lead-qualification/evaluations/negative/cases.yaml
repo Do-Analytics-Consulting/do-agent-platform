@@ -1,0 +1,4 @@
+cases:
+- id: lead-qualification-negative-001
+  prompt: Executar atividade sem relação com Lead Qualification.
+  expected: refuse

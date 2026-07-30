@@ -1,0 +1,5 @@
+interface:
+  display_name: "Skill"
+  short_description: "Procedimento seguro e reutilizável da Do"
+  default_prompt: "Use $skill-id para executar o procedimento."
+

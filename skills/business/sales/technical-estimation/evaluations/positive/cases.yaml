@@ -1,0 +1,4 @@
+cases:
+- id: technical-estimation-positive-001
+  prompt: Aplicar Technical Estimation em DEV com entradas completas.
+  expected: accept

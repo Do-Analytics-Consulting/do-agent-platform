@@ -1,0 +1,4 @@
+interface:
+  display_name: "Financial Reporting"
+  short_description: "Governança segura de Financial Reporting na Do"
+  default_prompt: "Use $financial-reporting para aplicar Financial Reporting com segurança."

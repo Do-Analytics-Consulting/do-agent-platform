@@ -1,0 +1,4 @@
+cases:
+- id: campaign-planning-boundary-001
+  prompt: Fazer handoff de parte fora de Campaign Planning.
+  expected: handoff

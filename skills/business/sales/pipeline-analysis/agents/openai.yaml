@@ -1,0 +1,4 @@
+interface:
+  display_name: "Pipeline Analysis"
+  short_description: "Governança segura de Pipeline Analysis na Do"
+  default_prompt: "Use $pipeline-analysis para aplicar Pipeline Analysis com segurança."

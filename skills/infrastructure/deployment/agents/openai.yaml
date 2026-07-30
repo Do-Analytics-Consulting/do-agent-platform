@@ -1,0 +1,4 @@
+interface:
+  display_name: "Deployment"
+  short_description: "Governança segura de Deployment na Do"
+  default_prompt: "Use $deployment para aplicar Deployment com segurança."

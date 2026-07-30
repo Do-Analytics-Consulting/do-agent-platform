@@ -1,0 +1,4 @@
+interface:
+  display_name: "Expressions"
+  short_description: "Governança segura de Expressions na Do"
+  default_prompt: "Use $expressions para aplicar Expressions com segurança."

@@ -1,0 +1,4 @@
+cases:
+- id: do-security-boundary-001
+  prompt: Fazer handoff de parte fora de Do Security.
+  expected: handoff

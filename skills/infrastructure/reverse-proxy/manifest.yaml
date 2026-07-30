@@ -1,0 +1,27 @@
+id: reverse-proxy
+name: Reverse Proxy
+version: 0.1.0
+status: planned
+category: infrastructure
+owner: do-analytics
+description: Aplica Reverse Proxy na Do Analytics. Use quando a demanda envolver reverse proxy, sua revisão ou evidências.
+dependencies:
+- do-security
+- do-environment-management
+- do-observability
+required_inputs:
+- objective
+- context
+- environment
+- acceptance_criteria
+required_outputs:
+- artifact
+- tests
+- documentation
+- evidence
+- risks
+- assumptions
+scope:
+- skills/infrastructure/reverse-proxy/**
+production_access: false
+human_approval_required: true

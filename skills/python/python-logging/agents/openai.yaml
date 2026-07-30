@@ -1,0 +1,4 @@
+interface:
+  display_name: "Python Logging"
+  short_description: "Governança segura de Python Logging na Do"
+  default_prompt: "Use $python-logging para aplicar Python Logging com segurança."

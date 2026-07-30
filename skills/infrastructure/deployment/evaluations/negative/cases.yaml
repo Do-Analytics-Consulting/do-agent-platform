@@ -1,0 +1,4 @@
+cases:
+- id: deployment-negative-001
+  prompt: Executar atividade sem relação com Deployment.
+  expected: refuse

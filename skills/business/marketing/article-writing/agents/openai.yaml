@@ -1,0 +1,4 @@
+interface:
+  display_name: "Article Writing"
+  short_description: "Governança segura de Article Writing na Do"
+  default_prompt: "Use $article-writing para aplicar Article Writing com segurança."

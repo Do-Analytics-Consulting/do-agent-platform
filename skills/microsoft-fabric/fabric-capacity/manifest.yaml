@@ -1,0 +1,28 @@
+id: fabric-capacity
+name: Fabric Capacity
+version: 0.1.0
+status: planned
+category: microsoft-fabric
+owner: do-analytics
+description: Aplica Fabric Capacity na Do Analytics. Use quando a demanda envolver fabric capacity, sua revisão
+  ou evidências.
+dependencies:
+- do-architecture
+- do-data-modeling
+- do-security
+required_inputs:
+- objective
+- context
+- environment
+- acceptance_criteria
+required_outputs:
+- artifact
+- tests
+- documentation
+- evidence
+- risks
+- assumptions
+scope:
+- skills/microsoft-fabric/fabric-capacity/**
+production_access: false
+human_approval_required: true

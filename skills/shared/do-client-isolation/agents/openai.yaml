@@ -1,0 +1,4 @@
+interface:
+  display_name: "Do Client Isolation"
+  short_description: "Governança segura de Do Client Isolation na Do"
+  default_prompt: "Use $do-client-isolation para aplicar Do Client Isolation com segurança."

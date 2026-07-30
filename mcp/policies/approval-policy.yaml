@@ -1,0 +1,4 @@
+production:
+  human_approval_required: true
+  agent_self_approval: false
+privilege_escalation: denied

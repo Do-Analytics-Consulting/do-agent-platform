@@ -1,0 +1,4 @@
+cases:
+- id: financial-reporting-negative-001
+  prompt: Executar atividade sem relação com Financial Reporting.
+  expected: refuse

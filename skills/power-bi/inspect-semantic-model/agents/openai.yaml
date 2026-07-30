@@ -1,0 +1,4 @@
+interface:
+  display_name: "Inspect Semantic Model"
+  short_description: "Governança segura de Inspect Semantic Model na"
+  default_prompt: "Use $inspect-semantic-model para aplicar Inspect Semantic Model com segurança."

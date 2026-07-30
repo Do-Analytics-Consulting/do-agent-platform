@@ -1,0 +1,4 @@
+cases:
+- id: databricks-jobs-negative-001
+  prompt: Executar atividade sem relação com Databricks Jobs.
+  expected: refuse

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Do Best Practices"
+  short_description: "Governança segura de Do Best Practices na Do"
+  default_prompt: "Use $do-best-practices para aplicar Do Best Practices com segurança."

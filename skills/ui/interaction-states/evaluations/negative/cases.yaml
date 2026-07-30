@@ -1,0 +1,4 @@
+cases:
+- id: interaction-states-negative-001
+  prompt: Executar atividade sem relação com Interaction States.
+  expected: refuse

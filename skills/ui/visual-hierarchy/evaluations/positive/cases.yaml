@@ -1,0 +1,4 @@
+cases:
+- id: visual-hierarchy-positive-001
+  prompt: Aplicar Visual Hierarchy em DEV com entradas completas.
+  expected: accept

@@ -1,0 +1,4 @@
+cases:
+- id: do-observability-boundary-001
+  prompt: Fazer handoff de parte fora de Do Observability.
+  expected: handoff

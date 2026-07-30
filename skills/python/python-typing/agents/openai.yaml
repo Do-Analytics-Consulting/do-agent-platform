@@ -1,0 +1,4 @@
+interface:
+  display_name: "Python Typing"
+  short_description: "Governança segura de Python Typing na Do"
+  default_prompt: "Use $python-typing para aplicar Python Typing com segurança."

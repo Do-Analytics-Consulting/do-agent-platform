@@ -1,0 +1,4 @@
+cases:
+- id: project-analytics-boundary-001
+  prompt: Fazer handoff de parte fora de Project Analytics.
+  expected: handoff

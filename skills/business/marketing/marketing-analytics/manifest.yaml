@@ -1,0 +1,28 @@
+id: marketing-analytics
+name: Marketing Analytics
+version: 0.1.0
+status: planned
+category: business/marketing
+owner: do-analytics
+description: Aplica Marketing Analytics na Do Analytics. Use quando a demanda envolver marketing analytics, sua
+  revisão ou evidências.
+dependencies:
+- do-brand
+- do-technical-writing
+- do-project-delivery
+required_inputs:
+- objective
+- context
+- environment
+- acceptance_criteria
+required_outputs:
+- artifact
+- tests
+- documentation
+- evidence
+- risks
+- assumptions
+scope:
+- skills/business/marketing/marketing-analytics/**
+production_access: false
+human_approval_required: true

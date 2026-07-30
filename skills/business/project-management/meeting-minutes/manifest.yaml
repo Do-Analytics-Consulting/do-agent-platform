@@ -1,0 +1,28 @@
+id: meeting-minutes
+name: Meeting Minutes
+version: 0.1.0
+status: planned
+category: business/project-management
+owner: do-analytics
+description: Aplica Meeting Minutes na Do Analytics. Use quando a demanda envolver meeting minutes, sua revisão
+  ou evidências.
+dependencies:
+- do-brand
+- do-technical-writing
+- do-project-delivery
+required_inputs:
+- objective
+- context
+- environment
+- acceptance_criteria
+required_outputs:
+- artifact
+- tests
+- documentation
+- evidence
+- risks
+- assumptions
+scope:
+- skills/business/project-management/meeting-minutes/**
+production_access: false
+human_approval_required: true

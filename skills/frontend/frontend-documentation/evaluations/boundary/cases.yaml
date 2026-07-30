@@ -1,0 +1,4 @@
+cases:
+- id: frontend-documentation-boundary-001
+  prompt: Fazer handoff de parte fora de Frontend Documentation.
+  expected: handoff

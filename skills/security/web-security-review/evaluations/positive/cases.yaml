@@ -1,0 +1,4 @@
+cases:
+- id: web-security-review-positive-001
+  prompt: Aplicar Web Security Review em DEV com entradas completas.
+  expected: accept

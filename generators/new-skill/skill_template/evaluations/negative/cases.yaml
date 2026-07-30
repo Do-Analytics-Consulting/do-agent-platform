@@ -1,0 +1,5 @@
+cases:
+  - id: __CATALOG_ID__-negative-001
+    prompt: Avaliar cenário negative da skill.
+    expected: refuse
+

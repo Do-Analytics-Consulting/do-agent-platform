@@ -1,0 +1,4 @@
+cases:
+- id: python-security-positive-001
+  prompt: Aplicar Python Security em DEV com entradas completas.
+  expected: accept

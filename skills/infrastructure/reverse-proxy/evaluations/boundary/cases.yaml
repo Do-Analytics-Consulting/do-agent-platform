@@ -1,0 +1,4 @@
+cases:
+- id: reverse-proxy-boundary-001
+  prompt: Fazer handoff de parte fora de Reverse Proxy.
+  expected: handoff

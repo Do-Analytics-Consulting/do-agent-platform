@@ -1,0 +1,4 @@
+cases:
+- id: marketing-analytics-positive-001
+  prompt: Aplicar Marketing Analytics em DEV com entradas completas.
+  expected: accept

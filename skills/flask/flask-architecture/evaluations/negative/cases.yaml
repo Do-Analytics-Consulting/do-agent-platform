@@ -1,0 +1,4 @@
+cases:
+- id: flask-architecture-negative-001
+  prompt: Executar atividade sem relação com Flask Architecture.
+  expected: refuse

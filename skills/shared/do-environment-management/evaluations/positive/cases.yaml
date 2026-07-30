@@ -1,0 +1,4 @@
+cases:
+- id: do-environment-management-positive-001
+  prompt: Aplicar Do Environment Management em DEV com entradas completas.
+  expected: accept

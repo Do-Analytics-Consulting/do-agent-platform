@@ -1,0 +1,4 @@
+cases:
+- id: data-security-positive-001
+  prompt: Aplicar Data Security em DEV com entradas completas.
+  expected: accept

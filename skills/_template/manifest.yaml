@@ -1,0 +1,14 @@
+id: skill-id
+name: Skill
+version: 0.1.0
+status: planned
+category: shared
+owner: do-analytics
+description: Descrição com gatilhos.
+dependencies: []
+required_inputs: []
+required_outputs: []
+scope: []
+production_access: false
+human_approval_required: true
+

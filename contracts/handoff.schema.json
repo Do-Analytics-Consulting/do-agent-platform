@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "handoff",
+    "reason",
+    "context",
+    "expected_change",
+    "acceptance_criteria",
+    "evidence_required",
+    "status"
+  ],
+  "properties": {
+    "handoff": {
+      "type": "object",
+      "required": [
+        "id",
+        "from",
+        "to",
+        "project",
+        "task"
+      ]
+    },
+    "reason": {
+      "type": "object",
+      "required": [
+        "category",
+        "description"
+      ]
+    },
+    "context": {
+      "type": "object",
+      "required": [
+        "files",
+        "decisions",
+        "assumptions",
+        "risks"
+      ]
+    },
+    "expected_change": {
+      "type": "array"
+    },
+    "acceptance_criteria": {
+      "type": "array"
+    },
+    "evidence_required": {
+      "type": "array"
+    },
+    "status": {
+      "enum": [
+        "pending",
+        "accepted",
+        "in_progress",
+        "completed",
+        "rejected"
+      ]
+    }
+  },
+  "additionalProperties": false
+}

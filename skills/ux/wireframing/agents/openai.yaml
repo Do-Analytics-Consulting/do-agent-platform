@@ -1,0 +1,4 @@
+interface:
+  display_name: "Wireframing"
+  short_description: "Governança segura de Wireframing na Do"
+  default_prompt: "Use $wireframing para aplicar Wireframing com segurança."

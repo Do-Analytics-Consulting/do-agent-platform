@@ -1,0 +1,4 @@
+cases:
+- id: project-planning-positive-001
+  prompt: Aplicar Project Planning em DEV com entradas completas.
+  expected: accept

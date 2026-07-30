@@ -1,0 +1,28 @@
+id: do-architecture
+name: Do Architecture
+version: 0.1.0
+status: active
+category: shared
+owner: do-analytics
+description: Aplica Do Architecture na Do Analytics. Use quando a demanda envolver do architecture, sua revisão
+  ou evidências.
+dependencies:
+- do-security
+- do-observability
+- do-documentation
+required_inputs:
+- objective
+- context
+- environment
+- acceptance_criteria
+required_outputs:
+- artifact
+- tests
+- documentation
+- evidence
+- risks
+- assumptions
+scope:
+- skills/shared/do-architecture/**
+production_access: false
+human_approval_required: true

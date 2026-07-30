@@ -1,0 +1,4 @@
+cases:
+- id: adoption-analysis-positive-001
+  prompt: Aplicar Adoption Analysis em DEV com entradas completas.
+  expected: accept

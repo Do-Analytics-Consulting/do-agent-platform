@@ -1,0 +1,4 @@
+cases:
+- id: satisfaction-analysis-boundary-001
+  prompt: Fazer handoff de parte fora de Satisfaction Analysis.
+  expected: handoff

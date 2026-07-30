@@ -1,0 +1,4 @@
+cases:
+- id: marketing-analytics-boundary-001
+  prompt: Fazer handoff de parte fora de Marketing Analytics.
+  expected: handoff

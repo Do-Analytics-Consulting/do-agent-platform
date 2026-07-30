@@ -1,0 +1,4 @@
+cases:
+- id: dependency-security-negative-001
+  prompt: Executar atividade sem relação com Dependency Security.
+  expected: refuse

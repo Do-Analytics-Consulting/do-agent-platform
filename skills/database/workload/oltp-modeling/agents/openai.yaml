@@ -1,0 +1,4 @@
+interface:
+  display_name: "Oltp Modeling"
+  short_description: "Governança segura de Oltp Modeling na Do"
+  default_prompt: "Use $oltp-modeling para aplicar Oltp Modeling com segurança."

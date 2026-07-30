@@ -1,0 +1,4 @@
+cases:
+- id: data-warehouse-modeling-negative-001
+  prompt: Executar atividade sem relação com Data Warehouse Modeling.
+  expected: refuse

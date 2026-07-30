@@ -1,0 +1,10 @@
+categories:
+- positive
+- negative
+- boundary
+- security
+- quality
+targets:
+- agents
+- skills
+minimum_cases_per_category: 1

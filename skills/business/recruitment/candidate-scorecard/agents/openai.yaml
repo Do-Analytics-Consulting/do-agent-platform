@@ -1,0 +1,4 @@
+interface:
+  display_name: "Candidate Scorecard"
+  short_description: "Governança segura de Candidate Scorecard na Do"
+  default_prompt: "Use $candidate-scorecard para aplicar Candidate Scorecard com segurança."

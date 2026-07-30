@@ -1,0 +1,4 @@
+interface:
+  display_name: "Power BI DAX Standard"
+  short_description: "Governança segura de Power BI DAX Standard na"
+  default_prompt: "Use $power-bi-dax-standard para aplicar Power BI DAX Standard com segurança."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Fabric Security"
+  short_description: "Governança segura de Fabric Security na Do"
+  default_prompt: "Use $fabric-security para aplicar Fabric Security com segurança."

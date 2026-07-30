@@ -1,0 +1,4 @@
+interface:
+  display_name: "Do Project Delivery"
+  short_description: "Governança segura de Do Project Delivery na Do"
+  default_prompt: "Use $do-project-delivery para aplicar Do Project Delivery com segurança."

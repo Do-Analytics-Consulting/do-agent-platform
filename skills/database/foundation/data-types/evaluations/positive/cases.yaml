@@ -1,0 +1,4 @@
+cases:
+- id: data-types-positive-001
+  prompt: Aplicar Data Types em DEV com entradas completas.
+  expected: accept

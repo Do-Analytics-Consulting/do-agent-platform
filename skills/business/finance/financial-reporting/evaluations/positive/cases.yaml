@@ -1,0 +1,4 @@
+cases:
+- id: financial-reporting-positive-001
+  prompt: Aplicar Financial Reporting em DEV com entradas completas.
+  expected: accept

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Form Design"
+  short_description: "Governança segura de Form Design na Do"
+  default_prompt: "Use $form-design para aplicar Form Design com segurança."

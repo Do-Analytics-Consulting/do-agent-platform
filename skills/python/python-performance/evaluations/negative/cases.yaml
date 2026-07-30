@@ -1,0 +1,4 @@
+cases:
+- id: python-performance-negative-001
+  prompt: Executar atividade sem relação com Python Performance.
+  expected: refuse

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Relational Modeling"
+  short_description: "Governança segura de Relational Modeling na Do"
+  default_prompt: "Use $relational-modeling para aplicar Relational Modeling com segurança."

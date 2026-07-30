@@ -1,0 +1,4 @@
+cases:
+- id: create-dax-measures-negative-001
+  prompt: Executar atividade sem relação com Create DAX Measures.
+  expected: refuse

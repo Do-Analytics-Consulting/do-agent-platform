@@ -1,0 +1,4 @@
+cases:
+- id: databricks-cdc-boundary-001
+  prompt: Fazer handoff de parte fora de Databricks Cdc.
+  expected: handoff

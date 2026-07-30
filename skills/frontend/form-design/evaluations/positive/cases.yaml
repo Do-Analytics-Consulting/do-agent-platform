@@ -1,0 +1,4 @@
+cases:
+- id: form-design-positive-001
+  prompt: Aplicar Form Design em DEV com entradas completas.
+  expected: accept

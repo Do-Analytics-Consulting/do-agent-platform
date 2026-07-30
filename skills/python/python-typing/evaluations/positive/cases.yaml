@@ -1,0 +1,4 @@
+cases:
+- id: python-typing-positive-001
+  prompt: Aplicar Python Typing em DEV com entradas completas.
+  expected: accept

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Personas"
+  short_description: "Governança segura de Personas na Do"
+  default_prompt: "Use $personas para aplicar Personas com segurança."

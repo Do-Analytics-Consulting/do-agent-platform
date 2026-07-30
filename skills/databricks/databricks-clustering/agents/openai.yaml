@@ -1,0 +1,4 @@
+interface:
+  display_name: "Databricks Clustering"
+  short_description: "Governança segura de Databricks Clustering na"
+  default_prompt: "Use $databricks-clustering para aplicar Databricks Clustering com segurança."

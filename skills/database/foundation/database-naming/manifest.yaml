@@ -1,0 +1,28 @@
+id: database-naming
+name: Database Naming
+version: 0.1.0
+status: planned
+category: database/foundation
+owner: do-analytics
+description: Aplica Database Naming na Do Analytics. Use quando a demanda envolver database naming, sua revisão
+  ou evidências.
+dependencies:
+- do-data-modeling
+- do-naming
+- do-quality
+required_inputs:
+- objective
+- context
+- environment
+- acceptance_criteria
+required_outputs:
+- artifact
+- tests
+- documentation
+- evidence
+- risks
+- assumptions
+scope:
+- skills/database/foundation/database-naming/**
+production_access: false
+human_approval_required: true

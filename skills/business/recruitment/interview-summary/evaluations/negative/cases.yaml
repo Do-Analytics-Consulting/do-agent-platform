@@ -1,0 +1,4 @@
+cases:
+- id: interview-summary-negative-001
+  prompt: Executar atividade sem relação com Interview Summary.
+  expected: refuse

@@ -1,0 +1,4 @@
+cases:
+- id: lead-qualification-boundary-001
+  prompt: Fazer handoff de parte fora de Lead Qualification.
+  expected: handoff

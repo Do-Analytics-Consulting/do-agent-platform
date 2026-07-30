@@ -1,0 +1,4 @@
+cases:
+- id: relational-modeling-negative-001
+  prompt: Executar atividade sem relação com Relational Modeling.
+  expected: refuse

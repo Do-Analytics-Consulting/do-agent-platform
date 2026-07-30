@@ -1,0 +1,4 @@
+interface:
+  display_name: "Flask Architecture"
+  short_description: "Governança segura de Flask Architecture na Do"
+  default_prompt: "Use $flask-architecture para aplicar Flask Architecture com segurança."

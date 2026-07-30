@@ -1,0 +1,4 @@
+cases:
+- id: component-design-positive-001
+  prompt: Aplicar Component Design em DEV com entradas completas.
+  expected: accept

@@ -1,0 +1,28 @@
+id: python-performance
+name: Python Performance
+version: 0.1.0
+status: planned
+category: python
+owner: do-analytics
+description: Aplica Python Performance na Do Analytics. Use quando a demanda envolver python performance, sua revisão
+  ou evidências.
+dependencies:
+- do-best-practices
+- do-security
+- do-testing
+required_inputs:
+- objective
+- context
+- environment
+- acceptance_criteria
+required_outputs:
+- artifact
+- tests
+- documentation
+- evidence
+- risks
+- assumptions
+scope:
+- skills/python/python-performance/**
+production_access: false
+human_approval_required: true

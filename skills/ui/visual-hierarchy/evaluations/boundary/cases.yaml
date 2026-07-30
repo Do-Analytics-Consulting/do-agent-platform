@@ -1,0 +1,4 @@
+cases:
+- id: visual-hierarchy-boundary-001
+  prompt: Fazer handoff de parte fora de Visual Hierarchy.
+  expected: handoff

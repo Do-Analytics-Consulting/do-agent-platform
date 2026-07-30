@@ -1,0 +1,4 @@
+cases:
+- id: social-content-boundary-001
+  prompt: Fazer handoff de parte fora de Social Content.
+  expected: handoff

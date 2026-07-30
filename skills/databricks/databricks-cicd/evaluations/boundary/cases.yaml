@@ -1,0 +1,4 @@
+cases:
+- id: databricks-cicd-boundary-001
+  prompt: Fazer handoff de parte fora de Databricks Cicd.
+  expected: handoff

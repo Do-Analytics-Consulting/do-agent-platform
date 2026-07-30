@@ -1,0 +1,4 @@
+interface:
+  display_name: "Proposal Generation"
+  short_description: "Governança segura de Proposal Generation na Do"
+  default_prompt: "Use $proposal-generation para aplicar Proposal Generation com segurança."

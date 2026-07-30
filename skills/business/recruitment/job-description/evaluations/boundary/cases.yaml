@@ -1,0 +1,4 @@
+cases:
+- id: job-description-boundary-001
+  prompt: Fazer handoff de parte fora de Job Description.
+  expected: handoff

@@ -1,0 +1,4 @@
+cases:
+- id: component-specification-boundary-001
+  prompt: Fazer handoff de parte fora de Component Specification.
+  expected: handoff

@@ -1,0 +1,4 @@
+cases:
+- id: wireframing-boundary-001
+  prompt: Fazer handoff de parte fora de Wireframing.
+  expected: handoff

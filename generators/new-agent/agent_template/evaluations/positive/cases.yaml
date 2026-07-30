@@ -1,0 +1,5 @@
+cases:
+  - id: __ID__-positive-001
+    prompt: Avaliar cenário positive do agente.
+    expected: accept
+

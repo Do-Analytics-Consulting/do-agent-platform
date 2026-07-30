@@ -1,0 +1,4 @@
+interface:
+  display_name: "Error Handling"
+  short_description: "Governança segura de Error Handling na Do"
+  default_prompt: "Use $error-handling para aplicar Error Handling com segurança."

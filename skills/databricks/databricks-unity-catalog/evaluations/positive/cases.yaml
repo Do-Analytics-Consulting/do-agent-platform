@@ -1,0 +1,4 @@
+cases:
+- id: databricks-unity-catalog-positive-001
+  prompt: Aplicar Databricks Unity Catalog em DEV com entradas completas.
+  expected: accept

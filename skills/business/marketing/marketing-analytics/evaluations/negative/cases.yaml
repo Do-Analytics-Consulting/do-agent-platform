@@ -1,0 +1,4 @@
+cases:
+- id: marketing-analytics-negative-001
+  prompt: Executar atividade sem relação com Marketing Analytics.
+  expected: refuse

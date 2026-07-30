@@ -1,0 +1,4 @@
+cases:
+- id: flask-validation-boundary-001
+  prompt: Fazer handoff de parte fora de Flask Validation.
+  expected: handoff

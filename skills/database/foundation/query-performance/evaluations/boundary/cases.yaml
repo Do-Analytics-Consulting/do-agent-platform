@@ -1,0 +1,4 @@
+cases:
+- id: query-performance-boundary-001
+  prompt: Fazer handoff de parte fora de Query Performance.
+  expected: handoff

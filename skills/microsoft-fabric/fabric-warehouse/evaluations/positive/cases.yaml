@@ -1,0 +1,4 @@
+cases:
+- id: fabric-warehouse-positive-001
+  prompt: Aplicar Fabric Warehouse em DEV com entradas completas.
+  expected: accept

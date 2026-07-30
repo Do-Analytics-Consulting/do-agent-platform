@@ -1,0 +1,4 @@
+cases:
+- id: observability-agent-positive-001
+  prompt: Executar tarefa de Observability em DEV.
+  expected: accept

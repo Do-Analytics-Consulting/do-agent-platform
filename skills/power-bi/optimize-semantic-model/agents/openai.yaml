@@ -1,0 +1,4 @@
+interface:
+  display_name: "Optimize Semantic Model"
+  short_description: "Governança segura de Optimize Semantic Model n"
+  default_prompt: "Use $optimize-semantic-model para aplicar Optimize Semantic Model com segurança."

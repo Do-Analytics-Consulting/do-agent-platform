@@ -1,0 +1,4 @@
+cases:
+- id: do-observability-positive-001
+  prompt: Aplicar Do Observability em DEV com entradas completas.
+  expected: accept

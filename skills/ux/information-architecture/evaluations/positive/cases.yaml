@@ -1,0 +1,4 @@
+cases:
+- id: information-architecture-positive-001
+  prompt: Aplicar Information Architecture em DEV com entradas completas.
+  expected: accept

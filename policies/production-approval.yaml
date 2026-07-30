@@ -1,0 +1,7 @@
+agent_production_access: false
+required:
+- approved-pr
+- human-approver
+- immutable-artifact
+- rollback
+- evidence

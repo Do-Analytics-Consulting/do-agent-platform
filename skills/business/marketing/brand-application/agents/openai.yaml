@@ -1,0 +1,4 @@
+interface:
+  display_name: "Brand Application"
+  short_description: "Governança segura de Brand Application na Do"
+  default_prompt: "Use $brand-application para aplicar Brand Application com segurança."

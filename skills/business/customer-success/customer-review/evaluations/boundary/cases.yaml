@@ -1,0 +1,4 @@
+cases:
+- id: customer-review-boundary-001
+  prompt: Fazer handoff de parte fora de Customer Review.
+  expected: handoff

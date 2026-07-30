@@ -1,0 +1,4 @@
+cases:
+- id: databricks-pyspark-positive-001
+  prompt: Aplicar Databricks Pyspark em DEV com entradas completas.
+  expected: accept

@@ -1,0 +1,4 @@
+cases:
+- id: define-trigger-positive-001
+  prompt: Aplicar Define Trigger em DEV com entradas completas.
+  expected: accept

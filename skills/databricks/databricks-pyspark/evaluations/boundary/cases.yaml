@@ -1,0 +1,4 @@
+cases:
+- id: databricks-pyspark-boundary-001
+  prompt: Fazer handoff de parte fora de Databricks Pyspark.
+  expected: handoff

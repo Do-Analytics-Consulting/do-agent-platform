@@ -1,0 +1,5 @@
+cases:
+  - id: __CATALOG_ID__-positive-001
+    prompt: Avaliar cenário positive da skill.
+    expected: accept
+

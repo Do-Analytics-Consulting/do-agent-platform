@@ -1,0 +1,4 @@
+cases:
+- id: databricks-delta-boundary-001
+  prompt: Fazer handoff de parte fora de Databricks Delta.
+  expected: handoff

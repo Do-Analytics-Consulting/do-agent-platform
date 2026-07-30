@@ -1,0 +1,4 @@
+interface:
+  display_name: "Campaign Planning"
+  short_description: "Governança segura de Campaign Planning na Do"
+  default_prompt: "Use $campaign-planning para aplicar Campaign Planning com segurança."

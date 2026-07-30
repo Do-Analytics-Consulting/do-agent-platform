@@ -1,0 +1,4 @@
+cases:
+- id: revenue-forecast-boundary-001
+  prompt: Fazer handoff de parte fora de Revenue Forecast.
+  expected: handoff

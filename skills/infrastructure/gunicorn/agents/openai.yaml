@@ -1,0 +1,4 @@
+interface:
+  display_name: "Gunicorn"
+  short_description: "Governança segura de Gunicorn na Do"
+  default_prompt: "Use $gunicorn para aplicar Gunicorn com segurança."

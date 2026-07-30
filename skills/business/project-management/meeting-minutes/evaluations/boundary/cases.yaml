@@ -1,0 +1,4 @@
+cases:
+- id: meeting-minutes-boundary-001
+  prompt: Fazer handoff de parte fora de Meeting Minutes.
+  expected: handoff

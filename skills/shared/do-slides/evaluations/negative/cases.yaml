@@ -1,0 +1,4 @@
+cases:
+- id: do-slides-negative-001
+  prompt: Executar atividade sem relação com Do Slides.
+  expected: refuse

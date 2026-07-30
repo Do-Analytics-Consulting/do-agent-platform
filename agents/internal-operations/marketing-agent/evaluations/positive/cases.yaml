@@ -1,0 +1,4 @@
+cases:
+- id: marketing-agent-positive-001
+  prompt: Executar tarefa de Marketing em DEV.
+  expected: accept

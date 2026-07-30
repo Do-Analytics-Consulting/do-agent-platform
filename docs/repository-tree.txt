@@ -1,0 +1,1259 @@
+do-agent-platform
+├── .github
+│   ├── ISSUE_TEMPLATE
+│   │   └── change.yml
+│   ├── workflows
+│   │   ├── report.yml
+│   │   ├── security.yml
+│   │   └── validate.yml
+│   ├── branch-protection.md
+│   ├── CODEOWNERS
+│   └── pull_request_template.md
+├── adapters
+│   ├── example.adapter.yaml
+│   ├── manifest.yaml
+│   └── README.md
+├── agents
+│   ├── _template
+│   │   ├── evaluations
+│   │   │   ├── boundary
+│   │   │   ├── negative
+│   │   │   ├── positive
+│   │   │   ├── quality
+│   │   │   └── security
+│   │   ├── handoffs.yaml
+│   │   ├── instructions.md
+│   │   ├── manifest.yaml
+│   │   ├── README.md
+│   │   └── workflow.md
+│   ├── application-development
+│   │   ├── database-application-agent
+│   │   │   ├── evaluations
+│   │   │   ├── handoffs.yaml
+│   │   │   ├── instructions.md
+│   │   │   ├── manifest.yaml
+│   │   │   ├── README.md
+│   │   │   └── workflow.md
+│   │   ├── design-system-agent
+│   │   │   ├── evaluations
+│   │   │   ├── handoffs.yaml
+│   │   │   ├── instructions.md
+│   │   │   ├── manifest.yaml
+│   │   │   ├── README.md
+│   │   │   └── workflow.md
+│   │   ├── flask-backend-agent
+│   │   │   ├── evaluations
+│   │   │   ├── handoffs.yaml
+│   │   │   ├── instructions.md
+│   │   │   ├── manifest.yaml
+│   │   │   ├── README.md
+│   │   │   └── workflow.md
+│   │   ├── frontend-agent
+│   │   │   ├── evaluations
+│   │   │   ├── handoffs.yaml
+│   │   │   ├── instructions.md
+│   │   │   ├── manifest.yaml
+│   │   │   ├── README.md
+│   │   │   └── workflow.md
+│   │   ├── solution-architect-agent
+│   │   │   ├── evaluations
+│   │   │   ├── handoffs.yaml
+│   │   │   ├── instructions.md
+│   │   │   ├── manifest.yaml
+│   │   │   ├── README.md
+│   │   │   └── workflow.md
+│   │   ├── ui-agent
+│   │   │   ├── evaluations
+│   │   │   ├── handoffs.yaml
+│   │   │   ├── instructions.md
+│   │   │   ├── manifest.yaml
+│   │   │   ├── README.md
+│   │   │   └── workflow.md
+│   │   ├── ux-agent
+│   │   │   ├── evaluations
+│   │   │   ├── handoffs.yaml
+│   │   │   ├── instructions.md
+│   │   │   ├── manifest.yaml
+│   │   │   ├── README.md
+│   │   │   └── workflow.md
+│   │   └── README.md
+│   ├── client-delivery
+│   │   ├── analytics-documentation-agent
+│   │   │   ├── evaluations
+│   │   │   ├── handoffs.yaml
+│   │   │   ├── instructions.md
+│   │   │   ├── manifest.yaml
+│   │   │   ├── README.md
+│   │   │   └── workflow.md
+│   │   ├── data-architecture-agent
+│   │   │   ├── evaluations
+│   │   │   ├── handoffs.yaml
+│   │   │   ├── instructions.md
+│   │   │   ├── manifest.yaml
+│   │   │   ├── README.md
+│   │   │   └── workflow.md
+│   │   ├── data-quality-agent
+│   │   │   ├── evaluations
+│   │   │   ├── handoffs.yaml
+│   │   │   ├── instructions.md
+│   │   │   ├── manifest.yaml
+│   │   │   ├── README.md
+│   │   │   └── workflow.md
+│   │   ├── database-engineering-agent
+│   │   │   ├── evaluations
+│   │   │   ├── handoffs.yaml
+│   │   │   ├── instructions.md
+│   │   │   ├── manifest.yaml
+│   │   │   ├── README.md
+│   │   │   └── workflow.md
+│   │   ├── databricks-data-engineering-agent
+│   │   │   ├── evaluations
+│   │   │   ├── handoffs.yaml
+│   │   │   ├── instructions.md
+│   │   │   ├── manifest.yaml
+│   │   │   ├── README.md
+│   │   │   └── workflow.md
+│   │   ├── fabric-data-engineering-agent
+│   │   │   ├── evaluations
+│   │   │   ├── handoffs.yaml
+│   │   │   ├── instructions.md
+│   │   │   ├── manifest.yaml
+│   │   │   ├── README.md
+│   │   │   └── workflow.md
+│   │   ├── power-automate-agent
+│   │   │   ├── evaluations
+│   │   │   ├── handoffs.yaml
+│   │   │   ├── instructions.md
+│   │   │   ├── manifest.yaml
+│   │   │   ├── README.md
+│   │   │   └── workflow.md
+│   │   ├── power-bi-semantic-model-agent
+│   │   │   ├── evaluations
+│   │   │   ├── handoffs.yaml
+│   │   │   ├── instructions.md
+│   │   │   ├── manifest.yaml
+│   │   │   ├── README.md
+│   │   │   └── workflow.md
+│   │   └── README.md
+│   ├── internal-operations
+│   │   ├── customer-success-agent
+│   │   │   ├── evaluations
+│   │   │   ├── handoffs.yaml
+│   │   │   ├── instructions.md
+│   │   │   ├── manifest.yaml
+│   │   │   ├── README.md
+│   │   │   └── workflow.md
+│   │   ├── executive-management-agent
+│   │   │   ├── evaluations
+│   │   │   ├── handoffs.yaml
+│   │   │   ├── instructions.md
+│   │   │   ├── manifest.yaml
+│   │   │   ├── README.md
+│   │   │   └── workflow.md
+│   │   ├── finance-agent
+│   │   │   ├── evaluations
+│   │   │   ├── handoffs.yaml
+│   │   │   ├── instructions.md
+│   │   │   ├── manifest.yaml
+│   │   │   ├── README.md
+│   │   │   └── workflow.md
+│   │   ├── knowledge-management-agent
+│   │   │   ├── evaluations
+│   │   │   ├── handoffs.yaml
+│   │   │   ├── instructions.md
+│   │   │   ├── manifest.yaml
+│   │   │   ├── README.md
+│   │   │   └── workflow.md
+│   │   ├── marketing-agent
+│   │   │   ├── evaluations
+│   │   │   ├── handoffs.yaml
+│   │   │   ├── instructions.md
+│   │   │   ├── manifest.yaml
+│   │   │   ├── README.md
+│   │   │   └── workflow.md
+│   │   ├── operations-agent
+│   │   │   ├── evaluations
+│   │   │   ├── handoffs.yaml
+│   │   │   ├── instructions.md
+│   │   │   ├── manifest.yaml
+│   │   │   ├── README.md
+│   │   │   └── workflow.md
+│   │   ├── project-manager-agent
+│   │   │   ├── evaluations
+│   │   │   ├── handoffs.yaml
+│   │   │   ├── instructions.md
+│   │   │   ├── manifest.yaml
+│   │   │   ├── README.md
+│   │   │   └── workflow.md
+│   │   ├── recruitment-agent
+│   │   │   ├── evaluations
+│   │   │   ├── handoffs.yaml
+│   │   │   ├── instructions.md
+│   │   │   ├── manifest.yaml
+│   │   │   ├── README.md
+│   │   │   └── workflow.md
+│   │   ├── sales-agent
+│   │   │   ├── evaluations
+│   │   │   ├── handoffs.yaml
+│   │   │   ├── instructions.md
+│   │   │   ├── manifest.yaml
+│   │   │   ├── README.md
+│   │   │   └── workflow.md
+│   │   └── README.md
+│   ├── orchestration
+│   │   ├── delivery-orchestrator-agent
+│   │   │   ├── evaluations
+│   │   │   ├── handoffs.yaml
+│   │   │   ├── instructions.md
+│   │   │   ├── manifest.yaml
+│   │   │   ├── README.md
+│   │   │   └── workflow.md
+│   │   └── README.md
+│   ├── platform-operations
+│   │   ├── documentation-agent
+│   │   │   ├── evaluations
+│   │   │   ├── handoffs.yaml
+│   │   │   ├── instructions.md
+│   │   │   ├── manifest.yaml
+│   │   │   ├── README.md
+│   │   │   └── workflow.md
+│   │   ├── infra-devops-agent
+│   │   │   ├── evaluations
+│   │   │   ├── handoffs.yaml
+│   │   │   ├── instructions.md
+│   │   │   ├── manifest.yaml
+│   │   │   ├── README.md
+│   │   │   └── workflow.md
+│   │   ├── observability-agent
+│   │   │   ├── evaluations
+│   │   │   ├── handoffs.yaml
+│   │   │   ├── instructions.md
+│   │   │   ├── manifest.yaml
+│   │   │   ├── README.md
+│   │   │   └── workflow.md
+│   │   ├── qa-automation-agent
+│   │   │   ├── evaluations
+│   │   │   ├── handoffs.yaml
+│   │   │   ├── instructions.md
+│   │   │   ├── manifest.yaml
+│   │   │   ├── README.md
+│   │   │   └── workflow.md
+│   │   ├── security-agent
+│   │   │   ├── evaluations
+│   │   │   ├── handoffs.yaml
+│   │   │   ├── instructions.md
+│   │   │   ├── manifest.yaml
+│   │   │   ├── README.md
+│   │   │   └── workflow.md
+│   │   └── README.md
+│   ├── manifest.yaml
+│   └── README.md
+├── connectors
+│   ├── example.connector.yaml
+│   ├── manifest.yaml
+│   └── README.md
+├── contracts
+│   ├── agent-manifest.schema.json
+│   ├── catalog.schema.json
+│   ├── delivery-output.example.yaml
+│   ├── handoff.example.yaml
+│   ├── handoff.schema.json
+│   ├── manifest.yaml
+│   ├── README.md
+│   ├── skill-manifest.schema.json
+│   └── task-input.example.yaml
+├── docs
+│   ├── architecture.md
+│   ├── manifest.yaml
+│   ├── operations.md
+│   └── README.md
+├── evaluations
+│   ├── manifest.yaml
+│   ├── README.md
+│   └── suites.yaml
+├── generators
+│   ├── new-agent
+│   │   ├── agent_template
+│   │   │   ├── evaluations
+│   │   │   ├── handoffs.yaml
+│   │   │   ├── instructions.md
+│   │   │   ├── manifest.yaml
+│   │   │   ├── README.md
+│   │   │   └── workflow.md
+│   │   ├── create_agent.py
+│   │   └── README.md
+│   ├── new-skill
+│   │   ├── skill_template
+│   │   │   ├── agents
+│   │   │   ├── evaluations
+│   │   │   ├── manifest.yaml
+│   │   │   └── SKILL.md
+│   │   ├── create_skill.py
+│   │   └── README.md
+│   ├── manifest.yaml
+│   └── README.md
+├── mcp
+│   ├── policies
+│   │   ├── approval-policy.yaml
+│   │   ├── destructive-actions.yaml
+│   │   ├── environment-access.yaml
+│   │   └── tool-allowlist.yaml
+│   ├── profiles
+│   │   ├── development.yaml
+│   │   ├── production.yaml
+│   │   └── read-only.yaml
+│   ├── servers
+│   │   ├── databricks
+│   │   │   ├── README.md
+│   │   │   └── server.yaml
+│   │   ├── documentation
+│   │   │   ├── README.md
+│   │   │   └── server.yaml
+│   │   ├── github
+│   │   │   ├── README.md
+│   │   │   └── server.yaml
+│   │   ├── internal-tools
+│   │   │   ├── README.md
+│   │   │   └── server.yaml
+│   │   ├── microsoft-fabric
+│   │   │   ├── README.md
+│   │   │   └── server.yaml
+│   │   ├── power-bi
+│   │   │   ├── README.md
+│   │   │   └── server.yaml
+│   │   └── power-platform
+│   │       ├── README.md
+│   │       └── server.yaml
+│   ├── templates
+│   │   ├── client-mcp-bindings.yaml
+│   │   └── environment-variables.example
+│   ├── manifest.yaml
+│   ├── README.md
+│   └── registry.yaml
+├── policies
+│   ├── client-isolation.yaml
+│   ├── environment-policy.yaml
+│   ├── manifest.yaml
+│   ├── path-ownership.yaml
+│   ├── production-approval.yaml
+│   ├── README.md
+│   └── rule-precedence.yaml
+├── scripts
+│   ├── __init__.py
+│   ├── check_links.py
+│   ├── generate_implementation_summary.py
+│   ├── generate_report.py
+│   ├── manifest.yaml
+│   ├── README.md
+│   ├── render_tree.py
+│   ├── run_evaluations.py
+│   ├── scaffold_platform.py
+│   ├── scan_secrets.py
+│   ├── validate_all.py
+│   └── validate_paths.py
+├── skills
+│   ├── _template
+│   │   ├── agents
+│   │   │   └── openai.yaml
+│   │   ├── evaluations
+│   │   │   ├── boundary
+│   │   │   ├── negative
+│   │   │   ├── positive
+│   │   │   ├── quality
+│   │   │   └── security
+│   │   ├── manifest.yaml
+│   │   └── SKILL.md
+│   ├── business
+│   │   ├── customer-success
+│   │   │   ├── account-health
+│   │   │   ├── adoption-analysis
+│   │   │   ├── customer-review
+│   │   │   ├── expansion-opportunities
+│   │   │   ├── satisfaction-analysis
+│   │   │   └── README.md
+│   │   ├── finance
+│   │   │   ├── budget-analysis
+│   │   │   ├── cash-flow
+│   │   │   ├── financial-reporting
+│   │   │   ├── project-profitability
+│   │   │   ├── revenue-forecast
+│   │   │   └── README.md
+│   │   ├── marketing
+│   │   │   ├── article-writing
+│   │   │   ├── brand-application
+│   │   │   ├── campaign-planning
+│   │   │   ├── case-study
+│   │   │   ├── content-strategy
+│   │   │   ├── marketing-analytics
+│   │   │   ├── social-content
+│   │   │   └── README.md
+│   │   ├── project-management
+│   │   │   ├── capacity-planning
+│   │   │   ├── meeting-minutes
+│   │   │   ├── project-analytics
+│   │   │   ├── project-planning
+│   │   │   ├── risk-management
+│   │   │   ├── scope-management
+│   │   │   ├── status-reporting
+│   │   │   └── README.md
+│   │   ├── recruitment
+│   │   │   ├── candidate-scorecard
+│   │   │   ├── interview-summary
+│   │   │   ├── job-description
+│   │   │   ├── recruitment-analytics
+│   │   │   ├── resume-screening
+│   │   │   ├── technical-interview
+│   │   │   └── README.md
+│   │   ├── sales
+│   │   │   ├── discovery
+│   │   │   ├── follow-up
+│   │   │   ├── lead-qualification
+│   │   │   ├── pipeline-analysis
+│   │   │   ├── proposal-generation
+│   │   │   ├── technical-estimation
+│   │   │   └── README.md
+│   │   └── README.md
+│   ├── database
+│   │   ├── databricks
+│   │   │   ├── agents
+│   │   │   ├── evaluations
+│   │   │   ├── manifest.yaml
+│   │   │   └── SKILL.md
+│   │   ├── fabric-warehouse
+│   │   │   ├── agents
+│   │   │   ├── evaluations
+│   │   │   ├── manifest.yaml
+│   │   │   └── SKILL.md
+│   │   ├── foundation
+│   │   │   ├── constraints
+│   │   │   ├── data-quality
+│   │   │   ├── data-types
+│   │   │   ├── database-architecture
+│   │   │   ├── database-naming
+│   │   │   ├── dimensional-modeling
+│   │   │   ├── foreign-key-strategy
+│   │   │   ├── indexing-strategy
+│   │   │   ├── key-strategy
+│   │   │   ├── migration-safety
+│   │   │   ├── natural-key-strategy
+│   │   │   ├── partitioning-strategy
+│   │   │   ├── query-performance
+│   │   │   ├── relational-modeling
+│   │   │   ├── schema-evolution
+│   │   │   ├── surrogate-key-strategy
+│   │   │   └── README.md
+│   │   ├── postgresql
+│   │   │   ├── agents
+│   │   │   ├── evaluations
+│   │   │   ├── manifest.yaml
+│   │   │   └── SKILL.md
+│   │   ├── sql-server
+│   │   │   ├── agents
+│   │   │   ├── evaluations
+│   │   │   ├── manifest.yaml
+│   │   │   └── SKILL.md
+│   │   ├── workload
+│   │   │   ├── data-warehouse-modeling
+│   │   │   ├── lakehouse-modeling
+│   │   │   ├── oltp-modeling
+│   │   │   ├── operational-reporting
+│   │   │   └── README.md
+│   │   └── README.md
+│   ├── databricks
+│   │   ├── databricks-architecture
+│   │   │   ├── agents
+│   │   │   ├── evaluations
+│   │   │   ├── manifest.yaml
+│   │   │   └── SKILL.md
+│   │   ├── databricks-cdc
+│   │   │   ├── agents
+│   │   │   ├── evaluations
+│   │   │   ├── manifest.yaml
+│   │   │   └── SKILL.md
+│   │   ├── databricks-cicd
+│   │   │   ├── agents
+│   │   │   ├── evaluations
+│   │   │   ├── manifest.yaml
+│   │   │   └── SKILL.md
+│   │   ├── databricks-clustering
+│   │   │   ├── agents
+│   │   │   ├── evaluations
+│   │   │   ├── manifest.yaml
+│   │   │   └── SKILL.md
+│   │   ├── databricks-data-quality
+│   │   │   ├── agents
+│   │   │   ├── evaluations
+│   │   │   ├── manifest.yaml
+│   │   │   └── SKILL.md
+│   │   ├── databricks-delta
+│   │   │   ├── agents
+│   │   │   ├── evaluations
+│   │   │   ├── manifest.yaml
+│   │   │   └── SKILL.md
+│   │   ├── databricks-jobs
+│   │   │   ├── agents
+│   │   │   ├── evaluations
+│   │   │   ├── manifest.yaml
+│   │   │   └── SKILL.md
+│   │   ├── databricks-naming
+│   │   │   ├── agents
+│   │   │   ├── evaluations
+│   │   │   ├── manifest.yaml
+│   │   │   └── SKILL.md
+│   │   ├── databricks-notebooks
+│   │   │   ├── agents
+│   │   │   ├── evaluations
+│   │   │   ├── manifest.yaml
+│   │   │   └── SKILL.md
+│   │   ├── databricks-performance
+│   │   │   ├── agents
+│   │   │   ├── evaluations
+│   │   │   ├── manifest.yaml
+│   │   │   └── SKILL.md
+│   │   ├── databricks-pyspark
+│   │   │   ├── agents
+│   │   │   ├── evaluations
+│   │   │   ├── manifest.yaml
+│   │   │   └── SKILL.md
+│   │   ├── databricks-sql
+│   │   │   ├── agents
+│   │   │   ├── evaluations
+│   │   │   ├── manifest.yaml
+│   │   │   └── SKILL.md
+│   │   ├── databricks-unity-catalog
+│   │   │   ├── agents
+│   │   │   ├── evaluations
+│   │   │   ├── manifest.yaml
+│   │   │   └── SKILL.md
+│   │   ├── document-databricks-project
+│   │   │   ├── agents
+│   │   │   ├── evaluations
+│   │   │   ├── manifest.yaml
+│   │   │   └── SKILL.md
+│   │   └── README.md
+│   ├── flask
+│   │   ├── flask-api-design
+│   │   │   ├── agents
+│   │   │   ├── evaluations
+│   │   │   ├── manifest.yaml
+│   │   │   └── SKILL.md
+│   │   ├── flask-app-factory
+│   │   │   ├── agents
+│   │   │   ├── evaluations
+│   │   │   ├── manifest.yaml
+│   │   │   └── SKILL.md
+│   │   ├── flask-architecture
+│   │   │   ├── agents
+│   │   │   ├── evaluations
+│   │   │   ├── manifest.yaml
+│   │   │   └── SKILL.md
+│   │   ├── flask-authentication
+│   │   │   ├── agents
+│   │   │   ├── evaluations
+│   │   │   ├── manifest.yaml
+│   │   │   └── SKILL.md
+│   │   ├── flask-authorization
+│   │   │   ├── agents
+│   │   │   ├── evaluations
+│   │   │   ├── manifest.yaml
+│   │   │   └── SKILL.md
+│   │   ├── flask-blueprints
+│   │   │   ├── agents
+│   │   │   ├── evaluations
+│   │   │   ├── manifest.yaml
+│   │   │   └── SKILL.md
+│   │   ├── flask-documentation
+│   │   │   ├── agents
+│   │   │   ├── evaluations
+│   │   │   ├── manifest.yaml
+│   │   │   └── SKILL.md
+│   │   ├── flask-error-handling
+│   │   │   ├── agents
+│   │   │   ├── evaluations
+│   │   │   ├── manifest.yaml
+│   │   │   └── SKILL.md
+│   │   ├── flask-session-security
+│   │   │   ├── agents
+│   │   │   ├── evaluations
+│   │   │   ├── manifest.yaml
+│   │   │   └── SKILL.md
+│   │   ├── flask-testing
+│   │   │   ├── agents
+│   │   │   ├── evaluations
+│   │   │   ├── manifest.yaml
+│   │   │   └── SKILL.md
+│   │   ├── flask-validation
+│   │   │   ├── agents
+│   │   │   ├── evaluations
+│   │   │   ├── manifest.yaml
+│   │   │   └── SKILL.md
+│   │   └── README.md
+│   ├── frontend
+│   │   ├── accessibility-wcag
+│   │   │   ├── agents
+│   │   │   ├── evaluations
+│   │   │   ├── manifest.yaml
+│   │   │   └── SKILL.md
+│   │   ├── component-design
+│   │   │   ├── agents
+│   │   │   ├── evaluations
+│   │   │   ├── manifest.yaml
+│   │   │   └── SKILL.md
+│   │   ├── form-design
+│   │   │   ├── agents
+│   │   │   ├── evaluations
+│   │   │   ├── manifest.yaml
+│   │   │   └── SKILL.md
+│   │   ├── frontend-architecture
+│   │   │   ├── agents
+│   │   │   ├── evaluations
+│   │   │   ├── manifest.yaml
+│   │   │   └── SKILL.md
+│   │   ├── frontend-documentation
+│   │   │   ├── agents
+│   │   │   ├── evaluations
+│   │   │   ├── manifest.yaml
+│   │   │   └── SKILL.md
+│   │   ├── frontend-security
+│   │   │   ├── agents
+│   │   │   ├── evaluations
+│   │   │   ├── manifest.yaml
+│   │   │   └── SKILL.md
+│   │   ├── frontend-testing
+│   │   │   ├── agents
+│   │   │   ├── evaluations
+│   │   │   ├── manifest.yaml
+│   │   │   └── SKILL.md
+│   │   ├── responsive-design
+│   │   │   ├── agents
+│   │   │   ├── evaluations
+│   │   │   ├── manifest.yaml
+│   │   │   └── SKILL.md
+│   │   ├── web-performance
+│   │   │   ├── agents
+│   │   │   ├── evaluations
+│   │   │   ├── manifest.yaml
+│   │   │   └── SKILL.md
+│   │   └── README.md
+│   ├── infrastructure
+│   │   ├── backup
+│   │   │   ├── agents
+│   │   │   ├── evaluations
+│   │   │   ├── manifest.yaml
+│   │   │   └── SKILL.md
+│   │   ├── ci-cd
+│   │   │   ├── agents
+│   │   │   ├── evaluations
+│   │   │   ├── manifest.yaml
+│   │   │   └── SKILL.md
+│   │   ├── deployment
+│   │   │   ├── agents
+│   │   │   ├── evaluations
+│   │   │   ├── manifest.yaml
+│   │   │   └── SKILL.md
+│   │   ├── digitalocean
+│   │   │   ├── agents
+│   │   │   ├── evaluations
+│   │   │   ├── manifest.yaml
+│   │   │   └── SKILL.md
+│   │   ├── docker
+│   │   │   ├── agents
+│   │   │   ├── evaluations
+│   │   │   ├── manifest.yaml
+│   │   │   └── SKILL.md
+│   │   ├── docker-compose
+│   │   │   ├── agents
+│   │   │   ├── evaluations
+│   │   │   ├── manifest.yaml
+│   │   │   └── SKILL.md
+│   │   ├── environment-management
+│   │   │   ├── agents
+│   │   │   ├── evaluations
+│   │   │   ├── manifest.yaml
+│   │   │   └── SKILL.md
+│   │   ├── gunicorn
+│   │   │   ├── agents
+│   │   │   ├── evaluations
+│   │   │   ├── manifest.yaml
+│   │   │   └── SKILL.md
+│   │   ├── monitoring
+│   │   │   ├── agents
+│   │   │   ├── evaluations
+│   │   │   ├── manifest.yaml
+│   │   │   └── SKILL.md
+│   │   ├── observability
+│   │   │   ├── agents
+│   │   │   ├── evaluations
+│   │   │   ├── manifest.yaml
+│   │   │   └── SKILL.md
+│   │   ├── restore
+│   │   │   ├── agents
+│   │   │   ├── evaluations
+│   │   │   ├── manifest.yaml
+│   │   │   └── SKILL.md
+│   │   ├── reverse-proxy
+│   │   │   ├── agents
+│   │   │   ├── evaluations
+│   │   │   ├── manifest.yaml
+│   │   │   └── SKILL.md
+│   │   ├── rollback
+│   │   │   ├── agents
+│   │   │   ├── evaluations
+│   │   │   ├── manifest.yaml
+│   │   │   └── SKILL.md
+│   │   ├── secrets-management
+│   │   │   ├── agents
+│   │   │   ├── evaluations
+│   │   │   ├── manifest.yaml
+│   │   │   └── SKILL.md
+│   │   └── README.md
+│   ├── microsoft-fabric
+│   │   ├── document-fabric-project
+│   │   │   ├── agents
+│   │   │   ├── evaluations
+│   │   │   ├── manifest.yaml
+│   │   │   └── SKILL.md
+│   │   ├── fabric-architecture
+│   │   │   ├── agents
+│   │   │   ├── evaluations
+│   │   │   ├── manifest.yaml
+│   │   │   └── SKILL.md
+│   │   ├── fabric-capacity
+│   │   │   ├── agents
+│   │   │   ├── evaluations
+│   │   │   ├── manifest.yaml
+│   │   │   └── SKILL.md
+│   │   ├── fabric-cicd
+│   │   │   ├── agents
+│   │   │   ├── evaluations
+│   │   │   ├── manifest.yaml
+│   │   │   └── SKILL.md
+│   │   ├── fabric-copy-job
+│   │   │   ├── agents
+│   │   │   ├── evaluations
+│   │   │   ├── manifest.yaml
+│   │   │   └── SKILL.md
+│   │   ├── fabric-dataflow-gen2
+│   │   │   ├── agents
+│   │   │   ├── evaluations
+│   │   │   ├── manifest.yaml
+│   │   │   └── SKILL.md
+│   │   ├── fabric-lakehouse
+│   │   │   ├── agents
+│   │   │   ├── evaluations
+│   │   │   ├── manifest.yaml
+│   │   │   └── SKILL.md
+│   │   ├── fabric-medallion
+│   │   │   ├── agents
+│   │   │   ├── evaluations
+│   │   │   ├── manifest.yaml
+│   │   │   └── SKILL.md
+│   │   ├── fabric-naming
+│   │   │   ├── agents
+│   │   │   ├── evaluations
+│   │   │   ├── manifest.yaml
+│   │   │   └── SKILL.md
+│   │   ├── fabric-notebooks
+│   │   │   ├── agents
+│   │   │   ├── evaluations
+│   │   │   ├── manifest.yaml
+│   │   │   └── SKILL.md
+│   │   ├── fabric-onelake
+│   │   │   ├── agents
+│   │   │   ├── evaluations
+│   │   │   ├── manifest.yaml
+│   │   │   └── SKILL.md
+│   │   ├── fabric-pipelines
+│   │   │   ├── agents
+│   │   │   ├── evaluations
+│   │   │   ├── manifest.yaml
+│   │   │   └── SKILL.md
+│   │   ├── fabric-security
+│   │   │   ├── agents
+│   │   │   ├── evaluations
+│   │   │   ├── manifest.yaml
+│   │   │   └── SKILL.md
+│   │   ├── fabric-warehouse
+│   │   │   ├── agents
+│   │   │   ├── evaluations
+│   │   │   ├── manifest.yaml
+│   │   │   └── SKILL.md
+│   │   ├── validate-fabric-project
+│   │   │   ├── agents
+│   │   │   ├── evaluations
+│   │   │   ├── manifest.yaml
+│   │   │   └── SKILL.md
+│   │   └── README.md
+│   ├── power-automate
+│   │   ├── connectors
+│   │   │   ├── agents
+│   │   │   ├── evaluations
+│   │   │   ├── manifest.yaml
+│   │   │   └── SKILL.md
+│   │   ├── define-actions
+│   │   │   ├── agents
+│   │   │   ├── evaluations
+│   │   │   ├── manifest.yaml
+│   │   │   └── SKILL.md
+│   │   ├── define-trigger
+│   │   │   ├── agents
+│   │   │   ├── evaluations
+│   │   │   ├── manifest.yaml
+│   │   │   └── SKILL.md
+│   │   ├── design-cloud-flow
+│   │   │   ├── agents
+│   │   │   ├── evaluations
+│   │   │   ├── manifest.yaml
+│   │   │   └── SKILL.md
+│   │   ├── documentation
+│   │   │   ├── agents
+│   │   │   ├── evaluations
+│   │   │   ├── manifest.yaml
+│   │   │   └── SKILL.md
+│   │   ├── environment-variables
+│   │   │   ├── agents
+│   │   │   ├── evaluations
+│   │   │   ├── manifest.yaml
+│   │   │   └── SKILL.md
+│   │   ├── error-handling
+│   │   │   ├── agents
+│   │   │   ├── evaluations
+│   │   │   ├── manifest.yaml
+│   │   │   └── SKILL.md
+│   │   ├── expressions
+│   │   │   ├── agents
+│   │   │   ├── evaluations
+│   │   │   ├── manifest.yaml
+│   │   │   └── SKILL.md
+│   │   ├── power-automate-architecture
+│   │   │   ├── agents
+│   │   │   ├── evaluations
+│   │   │   ├── manifest.yaml
+│   │   │   └── SKILL.md
+│   │   ├── power-automate-naming
+│   │   │   ├── agents
+│   │   │   ├── evaluations
+│   │   │   ├── manifest.yaml
+│   │   │   └── SKILL.md
+│   │   ├── retry-policy
+│   │   │   ├── agents
+│   │   │   ├── evaluations
+│   │   │   ├── manifest.yaml
+│   │   │   └── SKILL.md
+│   │   ├── security
+│   │   │   ├── agents
+│   │   │   ├── evaluations
+│   │   │   ├── manifest.yaml
+│   │   │   └── SKILL.md
+│   │   ├── solutions
+│   │   │   ├── agents
+│   │   │   ├── evaluations
+│   │   │   ├── manifest.yaml
+│   │   │   └── SKILL.md
+│   │   ├── testing
+│   │   │   ├── agents
+│   │   │   ├── evaluations
+│   │   │   ├── manifest.yaml
+│   │   │   └── SKILL.md
+│   │   └── README.md
+│   ├── power-bi
+│   │   ├── create-calendar-tmdl
+│   │   │   ├── agents
+│   │   │   ├── evaluations
+│   │   │   ├── manifest.yaml
+│   │   │   └── SKILL.md
+│   │   ├── create-dax-measures
+│   │   │   ├── agents
+│   │   │   ├── evaluations
+│   │   │   ├── manifest.yaml
+│   │   │   └── SKILL.md
+│   │   ├── create-relationships
+│   │   │   ├── agents
+│   │   │   ├── evaluations
+│   │   │   ├── manifest.yaml
+│   │   │   └── SKILL.md
+│   │   ├── create-time-intelligence
+│   │   │   ├── agents
+│   │   │   ├── evaluations
+│   │   │   ├── manifest.yaml
+│   │   │   └── SKILL.md
+│   │   ├── design-star-schema
+│   │   │   ├── agents
+│   │   │   ├── evaluations
+│   │   │   ├── manifest.yaml
+│   │   │   └── SKILL.md
+│   │   ├── document-semantic-model
+│   │   │   ├── agents
+│   │   │   ├── evaluations
+│   │   │   ├── manifest.yaml
+│   │   │   └── SKILL.md
+│   │   ├── inspect-semantic-model
+│   │   │   ├── agents
+│   │   │   ├── evaluations
+│   │   │   ├── manifest.yaml
+│   │   │   └── SKILL.md
+│   │   ├── optimize-semantic-model
+│   │   │   ├── agents
+│   │   │   ├── evaluations
+│   │   │   ├── manifest.yaml
+│   │   │   └── SKILL.md
+│   │   ├── organize-measures
+│   │   │   ├── agents
+│   │   │   ├── evaluations
+│   │   │   ├── manifest.yaml
+│   │   │   └── SKILL.md
+│   │   ├── power-bi-architecture
+│   │   │   ├── agents
+│   │   │   ├── evaluations
+│   │   │   ├── manifest.yaml
+│   │   │   └── SKILL.md
+│   │   ├── power-bi-dax-standard
+│   │   │   ├── agents
+│   │   │   ├── evaluations
+│   │   │   ├── manifest.yaml
+│   │   │   └── SKILL.md
+│   │   ├── power-bi-modeling
+│   │   │   ├── agents
+│   │   │   ├── evaluations
+│   │   │   ├── manifest.yaml
+│   │   │   └── SKILL.md
+│   │   ├── power-bi-naming
+│   │   │   ├── agents
+│   │   │   ├── evaluations
+│   │   │   ├── manifest.yaml
+│   │   │   └── SKILL.md
+│   │   ├── power-bi-tmdl-standard
+│   │   │   ├── agents
+│   │   │   ├── evaluations
+│   │   │   ├── manifest.yaml
+│   │   │   └── SKILL.md
+│   │   ├── validate-semantic-model
+│   │   │   ├── agents
+│   │   │   ├── evaluations
+│   │   │   ├── manifest.yaml
+│   │   │   └── SKILL.md
+│   │   └── README.md
+│   ├── python
+│   │   ├── python-architecture
+│   │   │   ├── agents
+│   │   │   ├── evaluations
+│   │   │   ├── manifest.yaml
+│   │   │   └── SKILL.md
+│   │   ├── python-code-quality
+│   │   │   ├── agents
+│   │   │   ├── evaluations
+│   │   │   ├── manifest.yaml
+│   │   │   └── SKILL.md
+│   │   ├── python-error-handling
+│   │   │   ├── agents
+│   │   │   ├── evaluations
+│   │   │   ├── manifest.yaml
+│   │   │   └── SKILL.md
+│   │   ├── python-logging
+│   │   │   ├── agents
+│   │   │   ├── evaluations
+│   │   │   ├── manifest.yaml
+│   │   │   └── SKILL.md
+│   │   ├── python-naming
+│   │   │   ├── agents
+│   │   │   ├── evaluations
+│   │   │   ├── manifest.yaml
+│   │   │   └── SKILL.md
+│   │   ├── python-packaging
+│   │   │   ├── agents
+│   │   │   ├── evaluations
+│   │   │   ├── manifest.yaml
+│   │   │   └── SKILL.md
+│   │   ├── python-performance
+│   │   │   ├── agents
+│   │   │   ├── evaluations
+│   │   │   ├── manifest.yaml
+│   │   │   └── SKILL.md
+│   │   ├── python-security
+│   │   │   ├── agents
+│   │   │   ├── evaluations
+│   │   │   ├── manifest.yaml
+│   │   │   └── SKILL.md
+│   │   ├── python-testing
+│   │   │   ├── agents
+│   │   │   ├── evaluations
+│   │   │   ├── manifest.yaml
+│   │   │   └── SKILL.md
+│   │   ├── python-typing
+│   │   │   ├── agents
+│   │   │   ├── evaluations
+│   │   │   ├── manifest.yaml
+│   │   │   └── SKILL.md
+│   │   └── README.md
+│   ├── security
+│   │   ├── authentication-review
+│   │   │   ├── agents
+│   │   │   ├── evaluations
+│   │   │   ├── manifest.yaml
+│   │   │   └── SKILL.md
+│   │   ├── authorization-review
+│   │   │   ├── agents
+│   │   │   ├── evaluations
+│   │   │   ├── manifest.yaml
+│   │   │   └── SKILL.md
+│   │   ├── data-security
+│   │   │   ├── agents
+│   │   │   ├── evaluations
+│   │   │   ├── manifest.yaml
+│   │   │   └── SKILL.md
+│   │   ├── dependency-security
+│   │   │   ├── agents
+│   │   │   ├── evaluations
+│   │   │   ├── manifest.yaml
+│   │   │   └── SKILL.md
+│   │   ├── incident-response
+│   │   │   ├── agents
+│   │   │   ├── evaluations
+│   │   │   ├── manifest.yaml
+│   │   │   └── SKILL.md
+│   │   ├── infrastructure-security
+│   │   │   ├── agents
+│   │   │   ├── evaluations
+│   │   │   ├── manifest.yaml
+│   │   │   └── SKILL.md
+│   │   ├── secrets-review
+│   │   │   ├── agents
+│   │   │   ├── evaluations
+│   │   │   ├── manifest.yaml
+│   │   │   └── SKILL.md
+│   │   ├── secure-coding
+│   │   │   ├── agents
+│   │   │   ├── evaluations
+│   │   │   ├── manifest.yaml
+│   │   │   └── SKILL.md
+│   │   ├── security-testing
+│   │   │   ├── agents
+│   │   │   ├── evaluations
+│   │   │   ├── manifest.yaml
+│   │   │   └── SKILL.md
+│   │   ├── threat-modeling
+│   │   │   ├── agents
+│   │   │   ├── evaluations
+│   │   │   ├── manifest.yaml
+│   │   │   └── SKILL.md
+│   │   ├── web-security-review
+│   │   │   ├── agents
+│   │   │   ├── evaluations
+│   │   │   ├── manifest.yaml
+│   │   │   └── SKILL.md
+│   │   └── README.md
+│   ├── shared
+│   │   ├── do-architecture
+│   │   │   ├── agents
+│   │   │   ├── evaluations
+│   │   │   ├── manifest.yaml
+│   │   │   └── SKILL.md
+│   │   ├── do-best-practices
+│   │   │   ├── agents
+│   │   │   ├── evaluations
+│   │   │   ├── manifest.yaml
+│   │   │   └── SKILL.md
+│   │   ├── do-brand
+│   │   │   ├── agents
+│   │   │   ├── evaluations
+│   │   │   ├── manifest.yaml
+│   │   │   └── SKILL.md
+│   │   ├── do-client-isolation
+│   │   │   ├── agents
+│   │   │   ├── evaluations
+│   │   │   ├── manifest.yaml
+│   │   │   └── SKILL.md
+│   │   ├── do-data-modeling
+│   │   │   ├── agents
+│   │   │   ├── evaluations
+│   │   │   ├── manifest.yaml
+│   │   │   └── SKILL.md
+│   │   ├── do-diagram
+│   │   │   ├── agents
+│   │   │   ├── evaluations
+│   │   │   ├── manifest.yaml
+│   │   │   └── SKILL.md
+│   │   ├── do-doc
+│   │   │   ├── evaluations
+│   │   │   ├── manifest.yaml
+│   │   │   └── SKILL.md
+│   │   ├── do-documentation
+│   │   │   ├── agents
+│   │   │   ├── evaluations
+│   │   │   ├── manifest.yaml
+│   │   │   └── SKILL.md
+│   │   ├── do-environment-management
+│   │   │   ├── agents
+│   │   │   ├── evaluations
+│   │   │   ├── manifest.yaml
+│   │   │   └── SKILL.md
+│   │   ├── do-git-delivery
+│   │   │   ├── agents
+│   │   │   ├── evaluations
+│   │   │   ├── manifest.yaml
+│   │   │   └── SKILL.md
+│   │   ├── do-naming
+│   │   │   ├── agents
+│   │   │   ├── evaluations
+│   │   │   ├── manifest.yaml
+│   │   │   └── SKILL.md
+│   │   ├── do-observability
+│   │   │   ├── agents
+│   │   │   ├── evaluations
+│   │   │   ├── manifest.yaml
+│   │   │   └── SKILL.md
+│   │   ├── do-project-delivery
+│   │   │   ├── agents
+│   │   │   ├── evaluations
+│   │   │   ├── manifest.yaml
+│   │   │   └── SKILL.md
+│   │   ├── do-quality
+│   │   │   ├── agents
+│   │   │   ├── evaluations
+│   │   │   ├── manifest.yaml
+│   │   │   └── SKILL.md
+│   │   ├── do-security
+│   │   │   ├── agents
+│   │   │   ├── evaluations
+│   │   │   ├── manifest.yaml
+│   │   │   └── SKILL.md
+│   │   ├── do-slides
+│   │   │   ├── agents
+│   │   │   ├── evaluations
+│   │   │   ├── manifest.yaml
+│   │   │   └── SKILL.md
+│   │   ├── do-spreadsheet
+│   │   │   ├── agents
+│   │   │   ├── evaluations
+│   │   │   ├── manifest.yaml
+│   │   │   └── SKILL.md
+│   │   ├── do-technical-writing
+│   │   │   ├── agents
+│   │   │   ├── evaluations
+│   │   │   ├── manifest.yaml
+│   │   │   └── SKILL.md
+│   │   ├── do-testing
+│   │   │   ├── agents
+│   │   │   ├── evaluations
+│   │   │   ├── manifest.yaml
+│   │   │   └── SKILL.md
+│   │   └── README.md
+│   ├── ui
+│   │   ├── component-specification
+│   │   │   ├── agents
+│   │   │   ├── evaluations
+│   │   │   ├── manifest.yaml
+│   │   │   └── SKILL.md
+│   │   ├── design-tokens
+│   │   │   ├── agents
+│   │   │   ├── evaluations
+│   │   │   ├── manifest.yaml
+│   │   │   └── SKILL.md
+│   │   ├── interaction-states
+│   │   │   ├── agents
+│   │   │   ├── evaluations
+│   │   │   ├── manifest.yaml
+│   │   │   └── SKILL.md
+│   │   ├── interface-composition
+│   │   │   ├── agents
+│   │   │   ├── evaluations
+│   │   │   ├── manifest.yaml
+│   │   │   └── SKILL.md
+│   │   ├── responsive-specification
+│   │   │   ├── agents
+│   │   │   ├── evaluations
+│   │   │   ├── manifest.yaml
+│   │   │   └── SKILL.md
+│   │   ├── ui-review
+│   │   │   ├── agents
+│   │   │   ├── evaluations
+│   │   │   ├── manifest.yaml
+│   │   │   └── SKILL.md
+│   │   ├── visual-hierarchy
+│   │   │   ├── agents
+│   │   │   ├── evaluations
+│   │   │   ├── manifest.yaml
+│   │   │   └── SKILL.md
+│   │   └── README.md
+│   ├── ux
+│   │   ├── information-architecture
+│   │   │   ├── agents
+│   │   │   ├── evaluations
+│   │   │   ├── manifest.yaml
+│   │   │   └── SKILL.md
+│   │   ├── personas
+│   │   │   ├── agents
+│   │   │   ├── evaluations
+│   │   │   ├── manifest.yaml
+│   │   │   └── SKILL.md
+│   │   ├── usability-review
+│   │   │   ├── agents
+│   │   │   ├── evaluations
+│   │   │   ├── manifest.yaml
+│   │   │   └── SKILL.md
+│   │   ├── user-flow
+│   │   │   ├── agents
+│   │   │   ├── evaluations
+│   │   │   ├── manifest.yaml
+│   │   │   └── SKILL.md
+│   │   ├── user-journey
+│   │   │   ├── agents
+│   │   │   ├── evaluations
+│   │   │   ├── manifest.yaml
+│   │   │   └── SKILL.md
+│   │   ├── user-research
+│   │   │   ├── agents
+│   │   │   ├── evaluations
+│   │   │   ├── manifest.yaml
+│   │   │   └── SKILL.md
+│   │   ├── ux-documentation
+│   │   │   ├── agents
+│   │   │   ├── evaluations
+│   │   │   ├── manifest.yaml
+│   │   │   └── SKILL.md
+│   │   ├── wireframing
+│   │   │   ├── agents
+│   │   │   ├── evaluations
+│   │   │   ├── manifest.yaml
+│   │   │   └── SKILL.md
+│   │   └── README.md
+│   ├── manifest.yaml
+│   └── README.md
+├── standards
+│   ├── delivery-standard.yaml
+│   ├── manifest.yaml
+│   └── README.md
+├── templates
+│   ├── client-project
+│   │   ├── .ai
+│   │   │   ├── brand
+│   │   │   ├── agent-platform.yaml
+│   │   │   ├── agents.yaml
+│   │   │   ├── business-context.md
+│   │   │   ├── business-rules.md
+│   │   │   ├── client.md
+│   │   │   ├── data-dictionary.md
+│   │   │   ├── mcp-bindings.yaml
+│   │   │   ├── permissions.yaml
+│   │   │   └── project.yaml
+│   │   ├── docs
+│   │   │   └── README.md
+│   │   └── README.md
+│   ├── adr.md
+│   ├── change-request.yaml
+│   ├── evidence.yaml
+│   ├── manifest.yaml
+│   └── README.md
+├── tests
+│   ├── manifest.yaml
+│   ├── README.md
+│   └── test_platform.py
+├── .gitignore
+├── AGENTS.md
+├── catalog.yaml
+├── CHANGELOG.md
+├── CONTRIBUTING.md
+├── pyproject.toml
+├── README.md
+├── SECURITY.md
+└── VERSION

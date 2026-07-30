@@ -1,0 +1,4 @@
+cases:
+- id: observability-negative-001
+  prompt: Executar atividade sem relação com Observability.
+  expected: refuse

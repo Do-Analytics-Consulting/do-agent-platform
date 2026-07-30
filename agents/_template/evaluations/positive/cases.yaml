@@ -1,0 +1,5 @@
+cases:
+  - id: agent-id-positive-001
+    prompt: Cenário positive.
+    expected: accept
+

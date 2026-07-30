@@ -1,0 +1,4 @@
+local: scoped-write
+dev: scoped-write
+hml: read-mostly
+prod: read-only-with-human-approval

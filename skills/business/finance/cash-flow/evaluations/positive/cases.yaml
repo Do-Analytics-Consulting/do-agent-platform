@@ -1,0 +1,4 @@
+cases:
+- id: cash-flow-positive-001
+  prompt: Aplicar Cash Flow em DEV com entradas completas.
+  expected: accept

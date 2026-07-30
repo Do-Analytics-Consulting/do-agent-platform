@@ -1,0 +1,4 @@
+interface:
+  display_name: "UX Documentation"
+  short_description: "Governança segura de UX Documentation na Do"
+  default_prompt: "Use $ux-documentation para aplicar UX Documentation com segurança."

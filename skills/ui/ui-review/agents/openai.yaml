@@ -1,0 +1,4 @@
+interface:
+  display_name: "UI Review"
+  short_description: "Governança segura de UI Review na Do"
+  default_prompt: "Use $ui-review para aplicar UI Review com segurança."

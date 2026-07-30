@@ -1,0 +1,4 @@
+cases:
+- id: article-writing-positive-001
+  prompt: Aplicar Article Writing em DEV com entradas completas.
+  expected: accept

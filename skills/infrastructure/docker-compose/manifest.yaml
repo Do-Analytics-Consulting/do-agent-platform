@@ -1,0 +1,28 @@
+id: docker-compose
+name: Docker Compose
+version: 0.1.0
+status: planned
+category: infrastructure
+owner: do-analytics
+description: Aplica Docker Compose na Do Analytics. Use quando a demanda envolver docker compose, sua revisão ou
+  evidências.
+dependencies:
+- do-security
+- do-environment-management
+- do-observability
+required_inputs:
+- objective
+- context
+- environment
+- acceptance_criteria
+required_outputs:
+- artifact
+- tests
+- documentation
+- evidence
+- risks
+- assumptions
+scope:
+- skills/infrastructure/docker-compose/**
+production_access: false
+human_approval_required: true

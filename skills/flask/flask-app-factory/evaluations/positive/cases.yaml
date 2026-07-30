@@ -1,0 +1,4 @@
+cases:
+- id: flask-app-factory-positive-001
+  prompt: Aplicar Flask App Factory em DEV com entradas completas.
+  expected: accept

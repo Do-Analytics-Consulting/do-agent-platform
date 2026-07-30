@@ -1,0 +1,4 @@
+interface:
+  display_name: "Constraints"
+  short_description: "Governança segura de Constraints na Do"
+  default_prompt: "Use $constraints para aplicar Constraints com segurança."

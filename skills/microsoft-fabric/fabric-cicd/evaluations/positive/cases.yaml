@@ -1,0 +1,4 @@
+cases:
+- id: fabric-cicd-positive-001
+  prompt: Aplicar Fabric Cicd em DEV com entradas completas.
+  expected: accept

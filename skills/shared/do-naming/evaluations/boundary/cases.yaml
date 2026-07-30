@@ -1,0 +1,4 @@
+cases:
+- id: do-naming-boundary-001
+  prompt: Fazer handoff de parte fora de Do Naming.
+  expected: handoff

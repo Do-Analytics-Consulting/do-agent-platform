@@ -1,0 +1,4 @@
+cases:
+- id: database-sql-server-positive-001
+  prompt: Aplicar SQL Server em DEV com entradas completas.
+  expected: accept

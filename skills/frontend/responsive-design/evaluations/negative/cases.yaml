@@ -1,0 +1,4 @@
+cases:
+- id: responsive-design-negative-001
+  prompt: Executar atividade sem relação com Responsive Design.
+  expected: refuse

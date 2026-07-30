@@ -1,0 +1,28 @@
+id: python-error-handling
+name: Python Error Handling
+version: 0.1.0
+status: planned
+category: python
+owner: do-analytics
+description: Aplica Python Error Handling na Do Analytics. Use quando a demanda envolver python error handling,
+  sua revisão ou evidências.
+dependencies:
+- do-best-practices
+- do-security
+- do-testing
+required_inputs:
+- objective
+- context
+- environment
+- acceptance_criteria
+required_outputs:
+- artifact
+- tests
+- documentation
+- evidence
+- risks
+- assumptions
+scope:
+- skills/python/python-error-handling/**
+production_access: false
+human_approval_required: true

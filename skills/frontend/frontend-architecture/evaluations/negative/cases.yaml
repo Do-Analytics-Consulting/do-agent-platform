@@ -1,0 +1,4 @@
+cases:
+- id: frontend-architecture-negative-001
+  prompt: Executar atividade sem relação com Frontend Architecture.
+  expected: refuse

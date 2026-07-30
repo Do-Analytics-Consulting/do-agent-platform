@@ -1,0 +1,4 @@
+interface:
+  display_name: "Natural Key Strategy"
+  short_description: "Governança segura de Natural Key Strategy na D"
+  default_prompt: "Use $natural-key-strategy para aplicar Natural Key Strategy com segurança."

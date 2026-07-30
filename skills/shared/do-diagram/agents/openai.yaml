@@ -1,0 +1,4 @@
+interface:
+  display_name: "Do Diagram"
+  short_description: "Governança segura de Do Diagram na Do"
+  default_prompt: "Use $do-diagram para aplicar Do Diagram com segurança."

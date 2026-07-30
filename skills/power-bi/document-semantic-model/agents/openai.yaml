@@ -1,0 +1,4 @@
+interface:
+  display_name: "Document Semantic Model"
+  short_description: "Governança segura de Document Semantic Model n"
+  default_prompt: "Use $document-semantic-model para aplicar Document Semantic Model com segurança."

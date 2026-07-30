@@ -1,0 +1,4 @@
+interface:
+  display_name: "Do Brand"
+  short_description: "Orientações para Do Brand"
+  default_prompt: "Use $do-brand para aplicar Do Brand com segurança."

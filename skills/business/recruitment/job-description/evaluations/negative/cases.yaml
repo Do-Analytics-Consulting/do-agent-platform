@@ -1,0 +1,4 @@
+cases:
+- id: job-description-negative-001
+  prompt: Executar atividade sem relação com Job Description.
+  expected: refuse

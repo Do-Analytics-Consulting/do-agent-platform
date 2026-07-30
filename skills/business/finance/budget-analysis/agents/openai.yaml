@@ -1,0 +1,4 @@
+interface:
+  display_name: "Budget Analysis"
+  short_description: "Governança segura de Budget Analysis na Do"
+  default_prompt: "Use $budget-analysis para aplicar Budget Analysis com segurança."

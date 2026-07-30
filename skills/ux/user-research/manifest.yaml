@@ -1,0 +1,26 @@
+id: user-research
+name: User Research
+version: 0.1.0
+status: planned
+category: ux
+owner: do-analytics
+description: Aplica User Research na Do Analytics. Use quando a demanda envolver user research, sua revisão ou evidências.
+dependencies:
+- do-brand
+- do-quality
+required_inputs:
+- objective
+- context
+- environment
+- acceptance_criteria
+required_outputs:
+- artifact
+- tests
+- documentation
+- evidence
+- risks
+- assumptions
+scope:
+- skills/ux/user-research/**
+production_access: false
+human_approval_required: true

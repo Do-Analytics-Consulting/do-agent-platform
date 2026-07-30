@@ -1,0 +1,4 @@
+interface:
+  display_name: "Python Testing"
+  short_description: "Governança segura de Python Testing na Do"
+  default_prompt: "Use $python-testing para aplicar Python Testing com segurança."

@@ -1,0 +1,4 @@
+cases:
+- id: flask-error-handling-positive-001
+  prompt: Aplicar Flask Error Handling em DEV com entradas completas.
+  expected: accept

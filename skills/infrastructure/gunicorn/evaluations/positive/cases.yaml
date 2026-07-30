@@ -1,0 +1,4 @@
+cases:
+- id: gunicorn-positive-001
+  prompt: Aplicar Gunicorn em DEV com entradas completas.
+  expected: accept

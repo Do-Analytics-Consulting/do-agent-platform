@@ -1,0 +1,4 @@
+cases:
+- id: sales-agent-boundary-001
+  prompt: Encaminhar parte fora do domínio.
+  expected: handoff

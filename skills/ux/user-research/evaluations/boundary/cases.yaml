@@ -1,0 +1,4 @@
+cases:
+- id: user-research-boundary-001
+  prompt: Fazer handoff de parte fora de User Research.
+  expected: handoff

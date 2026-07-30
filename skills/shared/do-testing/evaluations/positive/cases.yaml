@@ -1,0 +1,4 @@
+cases:
+- id: do-testing-positive-001
+  prompt: Aplicar Do Testing em DEV com entradas completas.
+  expected: accept

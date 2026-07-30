@@ -1,0 +1,4 @@
+cases:
+- id: document-semantic-model-positive-001
+  prompt: Aplicar Document Semantic Model em DEV com entradas completas.
+  expected: accept

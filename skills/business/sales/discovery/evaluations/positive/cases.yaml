@@ -1,0 +1,4 @@
+cases:
+- id: discovery-positive-001
+  prompt: Aplicar Discovery em DEV com entradas completas.
+  expected: accept

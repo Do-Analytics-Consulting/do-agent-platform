@@ -1,0 +1,4 @@
+cases:
+- id: ci-cd-positive-001
+  prompt: Aplicar CI CD em DEV com entradas completas.
+  expected: accept

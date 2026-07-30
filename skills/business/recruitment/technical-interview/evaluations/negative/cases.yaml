@@ -1,0 +1,4 @@
+cases:
+- id: technical-interview-negative-001
+  prompt: Executar atividade sem relação com Technical Interview.
+  expected: refuse

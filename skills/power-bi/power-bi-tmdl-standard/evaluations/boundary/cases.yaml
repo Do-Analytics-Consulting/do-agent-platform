@@ -1,0 +1,4 @@
+cases:
+- id: power-bi-tmdl-standard-boundary-001
+  prompt: Fazer handoff de parte fora de Power BI TMDL Standard.
+  expected: handoff

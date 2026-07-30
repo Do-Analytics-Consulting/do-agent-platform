@@ -1,0 +1,4 @@
+interface:
+  display_name: "Follow Up"
+  short_description: "Governança segura de Follow Up na Do"
+  default_prompt: "Use $follow-up para aplicar Follow Up com segurança."

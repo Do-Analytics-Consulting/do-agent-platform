@@ -1,0 +1,28 @@
+id: lead-qualification
+name: Lead Qualification
+version: 0.1.0
+status: planned
+category: business/sales
+owner: do-analytics
+description: Aplica Lead Qualification na Do Analytics. Use quando a demanda envolver lead qualification, sua revisão
+  ou evidências.
+dependencies:
+- do-brand
+- do-technical-writing
+- do-project-delivery
+required_inputs:
+- objective
+- context
+- environment
+- acceptance_criteria
+required_outputs:
+- artifact
+- tests
+- documentation
+- evidence
+- risks
+- assumptions
+scope:
+- skills/business/sales/lead-qualification/**
+production_access: false
+human_approval_required: true

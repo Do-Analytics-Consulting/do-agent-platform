@@ -1,0 +1,4 @@
+interface:
+  display_name: "Interface Composition"
+  short_description: "Governança segura de Interface Composition na"
+  default_prompt: "Use $interface-composition para aplicar Interface Composition com segurança."

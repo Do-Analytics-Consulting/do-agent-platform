@@ -1,0 +1,4 @@
+cases:
+- id: fabric-notebooks-positive-001
+  prompt: Aplicar Fabric Notebooks em DEV com entradas completas.
+  expected: accept

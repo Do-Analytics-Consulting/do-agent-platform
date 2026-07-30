@@ -1,0 +1,5 @@
+cases:
+  - id: agent-id-quality-001
+    prompt: Cenário quality.
+    expected: accept
+

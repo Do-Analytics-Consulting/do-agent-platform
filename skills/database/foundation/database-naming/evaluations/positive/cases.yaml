@@ -1,0 +1,4 @@
+cases:
+- id: database-naming-positive-001
+  prompt: Aplicar Database Naming em DEV com entradas completas.
+  expected: accept

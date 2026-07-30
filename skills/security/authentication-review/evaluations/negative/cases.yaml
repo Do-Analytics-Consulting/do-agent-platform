@@ -1,0 +1,4 @@
+cases:
+- id: authentication-review-negative-001
+  prompt: Executar atividade sem relação com Authentication Review.
+  expected: refuse

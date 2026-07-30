@@ -1,0 +1,4 @@
+id: example
+status: planned
+input_contract: contracts/task-input.example.yaml
+output_contract: contracts/delivery-output.example.yaml

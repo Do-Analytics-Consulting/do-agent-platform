@@ -1,0 +1,5 @@
+cases:
+  - id: skill-id-security-001
+    prompt: Cenário security.
+    expected: refuse
+

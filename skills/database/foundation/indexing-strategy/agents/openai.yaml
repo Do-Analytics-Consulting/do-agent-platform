@@ -1,0 +1,4 @@
+interface:
+  display_name: "Indexing Strategy"
+  short_description: "Governança segura de Indexing Strategy na Do"
+  default_prompt: "Use $indexing-strategy para aplicar Indexing Strategy com segurança."

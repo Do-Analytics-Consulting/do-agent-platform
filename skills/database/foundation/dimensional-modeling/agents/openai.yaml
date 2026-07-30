@@ -1,0 +1,4 @@
+interface:
+  display_name: "Dimensional Modeling"
+  short_description: "Governança segura de Dimensional Modeling na D"
+  default_prompt: "Use $dimensional-modeling para aplicar Dimensional Modeling com segurança."

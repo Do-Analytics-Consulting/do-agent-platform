@@ -1,0 +1,4 @@
+interface:
+  display_name: "Power BI TMDL Standard"
+  short_description: "Governança segura de Power BI TMDL Standard na"
+  default_prompt: "Use $power-bi-tmdl-standard para aplicar Power BI TMDL Standard com segurança."

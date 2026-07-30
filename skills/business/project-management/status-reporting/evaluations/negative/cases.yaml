@@ -1,0 +1,4 @@
+cases:
+- id: status-reporting-negative-001
+  prompt: Executar atividade sem relação com Status Reporting.
+  expected: refuse

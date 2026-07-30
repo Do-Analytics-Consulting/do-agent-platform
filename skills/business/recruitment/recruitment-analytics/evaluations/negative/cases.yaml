@@ -1,0 +1,4 @@
+cases:
+- id: recruitment-analytics-negative-001
+  prompt: Executar atividade sem relação com Recruitment Analytics.
+  expected: refuse

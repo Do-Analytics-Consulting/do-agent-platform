@@ -1,0 +1,4 @@
+cases:
+- id: interaction-states-positive-001
+  prompt: Aplicar Interaction States em DEV com entradas completas.
+  expected: accept

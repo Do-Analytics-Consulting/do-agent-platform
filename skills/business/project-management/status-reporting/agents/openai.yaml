@@ -1,0 +1,4 @@
+interface:
+  display_name: "Status Reporting"
+  short_description: "Governança segura de Status Reporting na Do"
+  default_prompt: "Use $status-reporting para aplicar Status Reporting com segurança."

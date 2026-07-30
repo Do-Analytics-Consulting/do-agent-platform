@@ -1,0 +1,4 @@
+cases:
+- id: natural-key-strategy-negative-001
+  prompt: Executar atividade sem relação com Natural Key Strategy.
+  expected: refuse

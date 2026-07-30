@@ -1,0 +1,4 @@
+category: power-platform
+servers:
+- dataverse
+credentials_in_git: false

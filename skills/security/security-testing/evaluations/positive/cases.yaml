@@ -1,0 +1,4 @@
+cases:
+- id: security-testing-positive-001
+  prompt: Aplicar Security Testing em DEV com entradas completas.
+  expected: accept

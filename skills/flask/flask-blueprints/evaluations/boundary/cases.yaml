@@ -1,0 +1,4 @@
+cases:
+- id: flask-blueprints-boundary-001
+  prompt: Fazer handoff de parte fora de Flask Blueprints.
+  expected: handoff

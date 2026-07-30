@@ -1,0 +1,4 @@
+interface:
+  display_name: "Security Testing"
+  short_description: "Governança segura de Security Testing na Do"
+  default_prompt: "Use $security-testing para aplicar Security Testing com segurança."

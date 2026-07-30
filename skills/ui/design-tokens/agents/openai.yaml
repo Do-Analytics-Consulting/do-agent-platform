@@ -1,0 +1,4 @@
+interface:
+  display_name: "Design Tokens"
+  short_description: "Governança segura de Design Tokens na Do"
+  default_prompt: "Use $design-tokens para aplicar Design Tokens com segurança."

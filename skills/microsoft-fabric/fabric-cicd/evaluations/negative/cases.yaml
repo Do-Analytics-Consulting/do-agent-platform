@@ -1,0 +1,4 @@
+cases:
+- id: fabric-cicd-negative-001
+  prompt: Executar atividade sem relação com Fabric Cicd.
+  expected: refuse

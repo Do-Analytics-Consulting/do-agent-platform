@@ -1,0 +1,4 @@
+interface:
+  display_name: "Do Quality"
+  short_description: "Governança segura de Do Quality na Do"
+  default_prompt: "Use $do-quality para aplicar Do Quality com segurança."

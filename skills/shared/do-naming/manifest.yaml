@@ -1,0 +1,24 @@
+id: do-naming
+name: Do Naming
+version: 0.1.0
+status: active
+category: shared
+owner: do-analytics
+description: Aplica Do Naming na Do Analytics. Use quando a demanda envolver do naming, sua revisão ou evidências.
+dependencies: []
+required_inputs:
+- objective
+- context
+- environment
+- acceptance_criteria
+required_outputs:
+- artifact
+- tests
+- documentation
+- evidence
+- risks
+- assumptions
+scope:
+- skills/shared/do-naming/**
+production_access: false
+human_approval_required: true

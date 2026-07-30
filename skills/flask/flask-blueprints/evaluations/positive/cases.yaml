@@ -1,0 +1,4 @@
+cases:
+- id: flask-blueprints-positive-001
+  prompt: Aplicar Flask Blueprints em DEV com entradas completas.
+  expected: accept

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Fabric Architecture"
+  short_description: "Governança segura de Fabric Architecture na Do"
+  default_prompt: "Use $fabric-architecture para aplicar Fabric Architecture com segurança."

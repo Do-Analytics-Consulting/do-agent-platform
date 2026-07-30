@@ -1,0 +1,4 @@
+interface:
+  display_name: "Databricks Naming"
+  short_description: "Governança segura de Databricks Naming na Do"
+  default_prompt: "Use $databricks-naming para aplicar Databricks Naming com segurança."

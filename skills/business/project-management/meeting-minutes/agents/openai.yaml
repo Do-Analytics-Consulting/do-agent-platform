@@ -1,0 +1,4 @@
+interface:
+  display_name: "Meeting Minutes"
+  short_description: "Governança segura de Meeting Minutes na Do"
+  default_prompt: "Use $meeting-minutes para aplicar Meeting Minutes com segurança."

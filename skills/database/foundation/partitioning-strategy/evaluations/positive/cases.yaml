@@ -1,0 +1,4 @@
+cases:
+- id: partitioning-strategy-positive-001
+  prompt: Aplicar Partitioning Strategy em DEV com entradas completas.
+  expected: accept

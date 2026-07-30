@@ -1,0 +1,4 @@
+cases:
+- id: databricks-clustering-negative-001
+  prompt: Executar atividade sem relação com Databricks Clustering.
+  expected: refuse

@@ -1,0 +1,4 @@
+cases:
+- id: threat-modeling-positive-001
+  prompt: Aplicar Threat Modeling em DEV com entradas completas.
+  expected: accept

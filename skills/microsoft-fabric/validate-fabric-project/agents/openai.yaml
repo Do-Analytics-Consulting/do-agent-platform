@@ -1,0 +1,4 @@
+interface:
+  display_name: "Validate Fabric Project"
+  short_description: "Governança segura de Validate Fabric Project n"
+  default_prompt: "Use $validate-fabric-project para aplicar Validate Fabric Project com segurança."

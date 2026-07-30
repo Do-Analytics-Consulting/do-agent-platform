@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "version",
+    "agents",
+    "skills"
+  ],
+  "properties": {
+    "version": {
+      "type": "string"
+    },
+    "agents": {
+      "type": "array"
+    },
+    "skills": {
+      "type": "array"
+    }
+  },
+  "additionalProperties": true
+}

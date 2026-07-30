@@ -1,0 +1,4 @@
+interface:
+  display_name: "Do Spreadsheet"
+  short_description: "Governança segura de Do Spreadsheet na Do"
+  default_prompt: "Use $do-spreadsheet para aplicar Do Spreadsheet com segurança."

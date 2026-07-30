@@ -1,0 +1,4 @@
+cases:
+- id: fabric-naming-boundary-001
+  prompt: Fazer handoff de parte fora de Fabric Naming.
+  expected: handoff

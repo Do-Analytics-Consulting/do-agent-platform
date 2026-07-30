@@ -1,0 +1,4 @@
+cases:
+- id: python-code-quality-negative-001
+  prompt: Executar atividade sem relação com Python Code Quality.
+  expected: refuse

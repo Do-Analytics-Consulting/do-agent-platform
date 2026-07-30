@@ -1,0 +1,4 @@
+cases:
+- id: case-study-boundary-001
+  prompt: Fazer handoff de parte fora de Case Study.
+  expected: handoff

@@ -1,0 +1,4 @@
+cases:
+- id: databricks-cicd-negative-001
+  prompt: Executar atividade sem relação com Databricks Cicd.
+  expected: refuse

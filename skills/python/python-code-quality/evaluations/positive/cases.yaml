@@ -1,0 +1,4 @@
+cases:
+- id: python-code-quality-positive-001
+  prompt: Aplicar Python Code Quality em DEV com entradas completas.
+  expected: accept

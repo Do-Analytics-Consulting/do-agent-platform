@@ -1,0 +1,4 @@
+cases:
+- id: lakehouse-modeling-boundary-001
+  prompt: Fazer handoff de parte fora de Lakehouse Modeling.
+  expected: handoff

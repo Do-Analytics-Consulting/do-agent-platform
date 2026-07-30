@@ -1,0 +1,4 @@
+interface:
+  display_name: "Query Performance"
+  short_description: "Governança segura de Query Performance na Do"
+  default_prompt: "Use $query-performance para aplicar Query Performance com segurança."

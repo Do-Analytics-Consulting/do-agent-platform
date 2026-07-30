@@ -1,0 +1,4 @@
+cases:
+- id: restore-positive-001
+  prompt: Aplicar Restore em DEV com entradas completas.
+  expected: accept

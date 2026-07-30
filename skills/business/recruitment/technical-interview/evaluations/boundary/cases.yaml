@@ -1,0 +1,4 @@
+cases:
+- id: technical-interview-boundary-001
+  prompt: Fazer handoff de parte fora de Technical Interview.
+  expected: handoff

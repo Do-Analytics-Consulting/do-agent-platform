@@ -1,0 +1,4 @@
+cases:
+- id: flask-session-security-boundary-001
+  prompt: Fazer handoff de parte fora de Flask Session Security.
+  expected: handoff

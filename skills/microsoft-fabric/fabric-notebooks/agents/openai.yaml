@@ -1,0 +1,4 @@
+interface:
+  display_name: "Fabric Notebooks"
+  short_description: "Governança segura de Fabric Notebooks na Do"
+  default_prompt: "Use $fabric-notebooks para aplicar Fabric Notebooks com segurança."

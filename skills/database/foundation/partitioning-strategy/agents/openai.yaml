@@ -1,0 +1,4 @@
+interface:
+  display_name: "Partitioning Strategy"
+  short_description: "Governança segura de Partitioning Strategy na"
+  default_prompt: "Use $partitioning-strategy para aplicar Partitioning Strategy com segurança."

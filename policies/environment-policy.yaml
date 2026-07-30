@@ -1,0 +1,10 @@
+local:
+  write: true
+dev:
+  write: true
+hml:
+  write: controlled
+prod:
+  write: false
+  human_approval_required: true
+cross_environment_credentials: false

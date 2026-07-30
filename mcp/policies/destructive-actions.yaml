@@ -1,0 +1,6 @@
+default: deny
+requires:
+- explicit-scope
+- rollback
+- human-approval
+- evidence

@@ -1,0 +1,4 @@
+cases:
+- id: power-automate-naming-positive-001
+  prompt: Aplicar Power Automate Naming em DEV com entradas completas.
+  expected: accept

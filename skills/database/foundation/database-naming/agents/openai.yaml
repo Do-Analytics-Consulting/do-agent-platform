@@ -1,0 +1,4 @@
+interface:
+  display_name: "Database Naming"
+  short_description: "Governança segura de Database Naming na Do"
+  default_prompt: "Use $database-naming para aplicar Database Naming com segurança."

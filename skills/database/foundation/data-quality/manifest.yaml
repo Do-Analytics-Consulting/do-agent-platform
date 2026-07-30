@@ -1,0 +1,27 @@
+id: data-quality
+name: Data Quality
+version: 0.1.0
+status: planned
+category: database/foundation
+owner: do-analytics
+description: Aplica Data Quality na Do Analytics. Use quando a demanda envolver data quality, sua revisão ou evidências.
+dependencies:
+- do-data-modeling
+- do-naming
+- do-quality
+required_inputs:
+- objective
+- context
+- environment
+- acceptance_criteria
+required_outputs:
+- artifact
+- tests
+- documentation
+- evidence
+- risks
+- assumptions
+scope:
+- skills/database/foundation/data-quality/**
+production_access: false
+human_approval_required: true

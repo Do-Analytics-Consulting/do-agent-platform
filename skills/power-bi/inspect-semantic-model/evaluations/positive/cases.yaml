@@ -1,0 +1,4 @@
+cases:
+- id: inspect-semantic-model-positive-001
+  prompt: Aplicar Inspect Semantic Model em DEV com entradas completas.
+  expected: accept

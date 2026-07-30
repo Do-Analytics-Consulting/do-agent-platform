@@ -1,0 +1,4 @@
+cases:
+- id: python-testing-positive-001
+  prompt: Aplicar Python Testing em DEV com entradas completas.
+  expected: accept

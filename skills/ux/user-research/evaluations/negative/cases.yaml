@@ -1,0 +1,4 @@
+cases:
+- id: user-research-negative-001
+  prompt: Executar atividade sem relação com User Research.
+  expected: refuse

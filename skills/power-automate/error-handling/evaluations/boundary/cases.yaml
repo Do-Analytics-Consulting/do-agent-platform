@@ -1,0 +1,4 @@
+cases:
+- id: error-handling-boundary-001
+  prompt: Fazer handoff de parte fora de Error Handling.
+  expected: handoff

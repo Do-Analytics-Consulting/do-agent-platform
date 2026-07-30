@@ -1,0 +1,4 @@
+interface:
+  display_name: "Web Security Review"
+  short_description: "Governança segura de Web Security Review na Do"
+  default_prompt: "Use $web-security-review para aplicar Web Security Review com segurança."

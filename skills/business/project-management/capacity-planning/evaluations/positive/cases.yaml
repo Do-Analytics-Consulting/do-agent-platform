@@ -1,0 +1,4 @@
+cases:
+- id: capacity-planning-positive-001
+  prompt: Aplicar Capacity Planning em DEV com entradas completas.
+  expected: accept

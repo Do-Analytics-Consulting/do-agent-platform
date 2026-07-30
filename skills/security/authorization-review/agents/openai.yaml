@@ -1,0 +1,4 @@
+interface:
+  display_name: "Authorization Review"
+  short_description: "Governança segura de Authorization Review na D"
+  default_prompt: "Use $authorization-review para aplicar Authorization Review com segurança."

@@ -1,0 +1,554 @@
+version: 0.1.0
+default: deny
+branch_patterns:
+- agent/<agent-id>/<topic>
+- codex/<actor-id>/<topic>
+- human/<person-id>/<topic>
+agents:
+- id: delivery-orchestrator-agent
+  read:
+  - skills/**
+  - standards/**
+  - contracts/**
+  - templates/**
+  write:
+  - agents/orchestration/delivery-orchestrator-agent/**
+  - evidence/delivery-orchestrator-agent/**
+  suggest:
+  - docs/**
+  - skills/**
+  never_modify:
+  - .github/**
+  - policies/**
+  - mcp/profiles/production.yaml
+  - '**/.env'
+  - '**/secrets/**'
+- id: power-bi-semantic-model-agent
+  read:
+  - skills/**
+  - standards/**
+  - contracts/**
+  - templates/**
+  write:
+  - agents/client-delivery/power-bi-semantic-model-agent/**
+  - evidence/power-bi-semantic-model-agent/**
+  suggest:
+  - docs/**
+  - skills/**
+  never_modify:
+  - .github/**
+  - policies/**
+  - mcp/profiles/production.yaml
+  - '**/.env'
+  - '**/secrets/**'
+- id: fabric-data-engineering-agent
+  read:
+  - skills/**
+  - standards/**
+  - contracts/**
+  - templates/**
+  write:
+  - agents/client-delivery/fabric-data-engineering-agent/**
+  - evidence/fabric-data-engineering-agent/**
+  suggest:
+  - docs/**
+  - skills/**
+  never_modify:
+  - .github/**
+  - policies/**
+  - mcp/profiles/production.yaml
+  - '**/.env'
+  - '**/secrets/**'
+- id: databricks-data-engineering-agent
+  read:
+  - skills/**
+  - standards/**
+  - contracts/**
+  - templates/**
+  write:
+  - agents/client-delivery/databricks-data-engineering-agent/**
+  - evidence/databricks-data-engineering-agent/**
+  suggest:
+  - docs/**
+  - skills/**
+  never_modify:
+  - .github/**
+  - policies/**
+  - mcp/profiles/production.yaml
+  - '**/.env'
+  - '**/secrets/**'
+- id: database-engineering-agent
+  read:
+  - skills/**
+  - standards/**
+  - contracts/**
+  - templates/**
+  write:
+  - agents/client-delivery/database-engineering-agent/**
+  - evidence/database-engineering-agent/**
+  suggest:
+  - docs/**
+  - skills/**
+  never_modify:
+  - .github/**
+  - policies/**
+  - mcp/profiles/production.yaml
+  - '**/.env'
+  - '**/secrets/**'
+- id: power-automate-agent
+  read:
+  - skills/**
+  - standards/**
+  - contracts/**
+  - templates/**
+  write:
+  - agents/client-delivery/power-automate-agent/**
+  - evidence/power-automate-agent/**
+  suggest:
+  - docs/**
+  - skills/**
+  never_modify:
+  - .github/**
+  - policies/**
+  - mcp/profiles/production.yaml
+  - '**/.env'
+  - '**/secrets/**'
+- id: data-quality-agent
+  read:
+  - skills/**
+  - standards/**
+  - contracts/**
+  - templates/**
+  write:
+  - agents/client-delivery/data-quality-agent/**
+  - evidence/data-quality-agent/**
+  suggest:
+  - docs/**
+  - skills/**
+  never_modify:
+  - .github/**
+  - policies/**
+  - mcp/profiles/production.yaml
+  - '**/.env'
+  - '**/secrets/**'
+- id: data-architecture-agent
+  read:
+  - skills/**
+  - standards/**
+  - contracts/**
+  - templates/**
+  write:
+  - agents/client-delivery/data-architecture-agent/**
+  - evidence/data-architecture-agent/**
+  suggest:
+  - docs/**
+  - skills/**
+  never_modify:
+  - .github/**
+  - policies/**
+  - mcp/profiles/production.yaml
+  - '**/.env'
+  - '**/secrets/**'
+- id: analytics-documentation-agent
+  read:
+  - skills/**
+  - standards/**
+  - contracts/**
+  - templates/**
+  write:
+  - agents/client-delivery/analytics-documentation-agent/**
+  - evidence/analytics-documentation-agent/**
+  suggest:
+  - docs/**
+  - skills/**
+  never_modify:
+  - .github/**
+  - policies/**
+  - mcp/profiles/production.yaml
+  - '**/.env'
+  - '**/secrets/**'
+- id: solution-architect-agent
+  read:
+  - skills/**
+  - standards/**
+  - contracts/**
+  - templates/**
+  write:
+  - agents/application-development/solution-architect-agent/**
+  - evidence/solution-architect-agent/**
+  suggest:
+  - docs/**
+  - skills/**
+  never_modify:
+  - .github/**
+  - policies/**
+  - mcp/profiles/production.yaml
+  - '**/.env'
+  - '**/secrets/**'
+- id: flask-backend-agent
+  read:
+  - skills/**
+  - standards/**
+  - contracts/**
+  - templates/**
+  write:
+  - agents/application-development/flask-backend-agent/**
+  - evidence/flask-backend-agent/**
+  suggest:
+  - docs/**
+  - skills/**
+  never_modify:
+  - .github/**
+  - policies/**
+  - mcp/profiles/production.yaml
+  - '**/.env'
+  - '**/secrets/**'
+- id: frontend-agent
+  read:
+  - skills/**
+  - standards/**
+  - contracts/**
+  - templates/**
+  write:
+  - agents/application-development/frontend-agent/**
+  - evidence/frontend-agent/**
+  suggest:
+  - docs/**
+  - skills/**
+  never_modify:
+  - .github/**
+  - policies/**
+  - mcp/profiles/production.yaml
+  - '**/.env'
+  - '**/secrets/**'
+- id: database-application-agent
+  read:
+  - skills/**
+  - standards/**
+  - contracts/**
+  - templates/**
+  write:
+  - agents/application-development/database-application-agent/**
+  - evidence/database-application-agent/**
+  suggest:
+  - docs/**
+  - skills/**
+  never_modify:
+  - .github/**
+  - policies/**
+  - mcp/profiles/production.yaml
+  - '**/.env'
+  - '**/secrets/**'
+- id: ux-agent
+  read:
+  - skills/**
+  - standards/**
+  - contracts/**
+  - templates/**
+  write:
+  - agents/application-development/ux-agent/**
+  - evidence/ux-agent/**
+  suggest:
+  - docs/**
+  - skills/**
+  never_modify:
+  - .github/**
+  - policies/**
+  - mcp/profiles/production.yaml
+  - '**/.env'
+  - '**/secrets/**'
+- id: ui-agent
+  read:
+  - skills/**
+  - standards/**
+  - contracts/**
+  - templates/**
+  write:
+  - agents/application-development/ui-agent/**
+  - evidence/ui-agent/**
+  suggest:
+  - docs/**
+  - skills/**
+  never_modify:
+  - .github/**
+  - policies/**
+  - mcp/profiles/production.yaml
+  - '**/.env'
+  - '**/secrets/**'
+- id: design-system-agent
+  read:
+  - skills/**
+  - standards/**
+  - contracts/**
+  - templates/**
+  write:
+  - agents/application-development/design-system-agent/**
+  - evidence/design-system-agent/**
+  suggest:
+  - docs/**
+  - skills/**
+  never_modify:
+  - .github/**
+  - policies/**
+  - mcp/profiles/production.yaml
+  - '**/.env'
+  - '**/secrets/**'
+- id: security-agent
+  read:
+  - skills/**
+  - standards/**
+  - contracts/**
+  - templates/**
+  write:
+  - agents/platform-operations/security-agent/**
+  - evidence/security-agent/**
+  suggest:
+  - docs/**
+  - skills/**
+  never_modify:
+  - .github/**
+  - policies/**
+  - mcp/profiles/production.yaml
+  - '**/.env'
+  - '**/secrets/**'
+- id: infra-devops-agent
+  read:
+  - skills/**
+  - standards/**
+  - contracts/**
+  - templates/**
+  write:
+  - agents/platform-operations/infra-devops-agent/**
+  - evidence/infra-devops-agent/**
+  suggest:
+  - docs/**
+  - skills/**
+  never_modify:
+  - .github/**
+  - policies/**
+  - mcp/profiles/production.yaml
+  - '**/.env'
+  - '**/secrets/**'
+- id: qa-automation-agent
+  read:
+  - skills/**
+  - standards/**
+  - contracts/**
+  - templates/**
+  write:
+  - agents/platform-operations/qa-automation-agent/**
+  - evidence/qa-automation-agent/**
+  suggest:
+  - docs/**
+  - skills/**
+  never_modify:
+  - .github/**
+  - policies/**
+  - mcp/profiles/production.yaml
+  - '**/.env'
+  - '**/secrets/**'
+- id: observability-agent
+  read:
+  - skills/**
+  - standards/**
+  - contracts/**
+  - templates/**
+  write:
+  - agents/platform-operations/observability-agent/**
+  - evidence/observability-agent/**
+  suggest:
+  - docs/**
+  - skills/**
+  never_modify:
+  - .github/**
+  - policies/**
+  - mcp/profiles/production.yaml
+  - '**/.env'
+  - '**/secrets/**'
+- id: documentation-agent
+  read:
+  - skills/**
+  - standards/**
+  - contracts/**
+  - templates/**
+  write:
+  - agents/platform-operations/documentation-agent/**
+  - evidence/documentation-agent/**
+  suggest:
+  - docs/**
+  - skills/**
+  never_modify:
+  - .github/**
+  - policies/**
+  - mcp/profiles/production.yaml
+  - '**/.env'
+  - '**/secrets/**'
+- id: project-manager-agent
+  read:
+  - skills/**
+  - standards/**
+  - contracts/**
+  - templates/**
+  write:
+  - agents/internal-operations/project-manager-agent/**
+  - evidence/project-manager-agent/**
+  suggest:
+  - docs/**
+  - skills/**
+  never_modify:
+  - .github/**
+  - policies/**
+  - mcp/profiles/production.yaml
+  - '**/.env'
+  - '**/secrets/**'
+- id: recruitment-agent
+  read:
+  - skills/**
+  - standards/**
+  - contracts/**
+  - templates/**
+  write:
+  - agents/internal-operations/recruitment-agent/**
+  - evidence/recruitment-agent/**
+  suggest:
+  - docs/**
+  - skills/**
+  never_modify:
+  - .github/**
+  - policies/**
+  - mcp/profiles/production.yaml
+  - '**/.env'
+  - '**/secrets/**'
+- id: marketing-agent
+  read:
+  - skills/**
+  - standards/**
+  - contracts/**
+  - templates/**
+  write:
+  - agents/internal-operations/marketing-agent/**
+  - evidence/marketing-agent/**
+  suggest:
+  - docs/**
+  - skills/**
+  never_modify:
+  - .github/**
+  - policies/**
+  - mcp/profiles/production.yaml
+  - '**/.env'
+  - '**/secrets/**'
+- id: sales-agent
+  read:
+  - skills/**
+  - standards/**
+  - contracts/**
+  - templates/**
+  write:
+  - agents/internal-operations/sales-agent/**
+  - evidence/sales-agent/**
+  suggest:
+  - docs/**
+  - skills/**
+  never_modify:
+  - .github/**
+  - policies/**
+  - mcp/profiles/production.yaml
+  - '**/.env'
+  - '**/secrets/**'
+- id: finance-agent
+  read:
+  - skills/**
+  - standards/**
+  - contracts/**
+  - templates/**
+  write:
+  - agents/internal-operations/finance-agent/**
+  - evidence/finance-agent/**
+  suggest:
+  - docs/**
+  - skills/**
+  never_modify:
+  - .github/**
+  - policies/**
+  - mcp/profiles/production.yaml
+  - '**/.env'
+  - '**/secrets/**'
+- id: customer-success-agent
+  read:
+  - skills/**
+  - standards/**
+  - contracts/**
+  - templates/**
+  write:
+  - agents/internal-operations/customer-success-agent/**
+  - evidence/customer-success-agent/**
+  suggest:
+  - docs/**
+  - skills/**
+  never_modify:
+  - .github/**
+  - policies/**
+  - mcp/profiles/production.yaml
+  - '**/.env'
+  - '**/secrets/**'
+- id: operations-agent
+  read:
+  - skills/**
+  - standards/**
+  - contracts/**
+  - templates/**
+  write:
+  - agents/internal-operations/operations-agent/**
+  - evidence/operations-agent/**
+  suggest:
+  - docs/**
+  - skills/**
+  never_modify:
+  - .github/**
+  - policies/**
+  - mcp/profiles/production.yaml
+  - '**/.env'
+  - '**/secrets/**'
+- id: knowledge-management-agent
+  read:
+  - skills/**
+  - standards/**
+  - contracts/**
+  - templates/**
+  write:
+  - agents/internal-operations/knowledge-management-agent/**
+  - evidence/knowledge-management-agent/**
+  suggest:
+  - docs/**
+  - skills/**
+  never_modify:
+  - .github/**
+  - policies/**
+  - mcp/profiles/production.yaml
+  - '**/.env'
+  - '**/secrets/**'
+- id: executive-management-agent
+  read:
+  - skills/**
+  - standards/**
+  - contracts/**
+  - templates/**
+  write:
+  - agents/internal-operations/executive-management-agent/**
+  - evidence/executive-management-agent/**
+  suggest:
+  - docs/**
+  - skills/**
+  never_modify:
+  - .github/**
+  - policies/**
+  - mcp/profiles/production.yaml
+  - '**/.env'
+  - '**/secrets/**'
+roles:
+- id: platform-maintainer
+  write:
+  - '**'
+  never_modify:
+  - '**/.env'
+  - '**/secrets/**'

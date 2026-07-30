@@ -1,0 +1,4 @@
+cases:
+- id: python-testing-negative-001
+  prompt: Executar atividade sem relação com Python Testing.
+  expected: refuse

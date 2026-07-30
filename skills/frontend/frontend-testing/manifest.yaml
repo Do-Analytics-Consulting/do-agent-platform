@@ -1,0 +1,28 @@
+id: frontend-testing
+name: Frontend Testing
+version: 0.1.0
+status: planned
+category: frontend
+owner: do-analytics
+description: Aplica Frontend Testing na Do Analytics. Use quando a demanda envolver frontend testing, sua revisão
+  ou evidências.
+dependencies:
+- do-best-practices
+- do-security
+- do-testing
+required_inputs:
+- objective
+- context
+- environment
+- acceptance_criteria
+required_outputs:
+- artifact
+- tests
+- documentation
+- evidence
+- risks
+- assumptions
+scope:
+- skills/frontend/frontend-testing/**
+production_access: false
+human_approval_required: true

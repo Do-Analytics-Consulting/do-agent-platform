@@ -1,0 +1,4 @@
+cases:
+- id: constraints-positive-001
+  prompt: Aplicar Constraints em DEV com entradas completas.
+  expected: accept

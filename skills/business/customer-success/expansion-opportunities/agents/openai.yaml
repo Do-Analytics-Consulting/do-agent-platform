@@ -1,0 +1,4 @@
+interface:
+  display_name: "Expansion Opportunities"
+  short_description: "Governança segura de Expansion Opportunities n"
+  default_prompt: "Use $expansion-opportunities para aplicar Expansion Opportunities com segurança."

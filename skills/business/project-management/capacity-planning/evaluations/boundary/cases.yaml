@@ -1,0 +1,4 @@
+cases:
+- id: capacity-planning-boundary-001
+  prompt: Fazer handoff de parte fora de Capacity Planning.
+  expected: handoff

@@ -1,0 +1,4 @@
+cases:
+- id: follow-up-positive-001
+  prompt: Aplicar Follow Up em DEV com entradas completas.
+  expected: accept

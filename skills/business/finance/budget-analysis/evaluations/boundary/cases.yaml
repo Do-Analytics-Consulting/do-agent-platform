@@ -1,0 +1,4 @@
+cases:
+- id: budget-analysis-boundary-001
+  prompt: Fazer handoff de parte fora de Budget Analysis.
+  expected: handoff

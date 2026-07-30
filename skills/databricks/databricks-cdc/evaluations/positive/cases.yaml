@@ -1,0 +1,4 @@
+cases:
+- id: databricks-cdc-positive-001
+  prompt: Aplicar Databricks Cdc em DEV com entradas completas.
+  expected: accept

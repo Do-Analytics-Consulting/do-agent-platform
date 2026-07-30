@@ -1,0 +1,4 @@
+interface:
+  display_name: "Flask Authorization"
+  short_description: "Governança segura de Flask Authorization na Do"
+  default_prompt: "Use $flask-authorization para aplicar Flask Authorization com segurança."

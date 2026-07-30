@@ -1,0 +1,28 @@
+id: satisfaction-analysis
+name: Satisfaction Analysis
+version: 0.1.0
+status: planned
+category: business/customer-success
+owner: do-analytics
+description: Aplica Satisfaction Analysis na Do Analytics. Use quando a demanda envolver satisfaction analysis,
+  sua revisão ou evidências.
+dependencies:
+- do-brand
+- do-technical-writing
+- do-project-delivery
+required_inputs:
+- objective
+- context
+- environment
+- acceptance_criteria
+required_outputs:
+- artifact
+- tests
+- documentation
+- evidence
+- risks
+- assumptions
+scope:
+- skills/business/customer-success/satisfaction-analysis/**
+production_access: false
+human_approval_required: true

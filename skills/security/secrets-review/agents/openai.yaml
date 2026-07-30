@@ -1,0 +1,4 @@
+interface:
+  display_name: "Secrets Review"
+  short_description: "Governança segura de Secrets Review na Do"
+  default_prompt: "Use $secrets-review para aplicar Secrets Review com segurança."

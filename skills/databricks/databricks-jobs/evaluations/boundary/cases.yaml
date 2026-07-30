@@ -1,0 +1,4 @@
+cases:
+- id: databricks-jobs-boundary-001
+  prompt: Fazer handoff de parte fora de Databricks Jobs.
+  expected: handoff

@@ -1,0 +1,28 @@
+id: foreign-key-strategy
+name: Foreign Key Strategy
+version: 0.1.0
+status: planned
+category: database/foundation
+owner: do-analytics
+description: Aplica Foreign Key Strategy na Do Analytics. Use quando a demanda envolver foreign key strategy, sua
+  revisão ou evidências.
+dependencies:
+- do-data-modeling
+- do-naming
+- do-quality
+required_inputs:
+- objective
+- context
+- environment
+- acceptance_criteria
+required_outputs:
+- artifact
+- tests
+- documentation
+- evidence
+- risks
+- assumptions
+scope:
+- skills/database/foundation/foreign-key-strategy/**
+production_access: false
+human_approval_required: true

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Databricks Notebooks"
+  short_description: "Governança segura de Databricks Notebooks na D"
+  default_prompt: "Use $databricks-notebooks para aplicar Databricks Notebooks com segurança."

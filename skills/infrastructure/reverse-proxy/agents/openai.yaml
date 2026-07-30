@@ -1,0 +1,4 @@
+interface:
+  display_name: "Reverse Proxy"
+  short_description: "Governança segura de Reverse Proxy na Do"
+  default_prompt: "Use $reverse-proxy para aplicar Reverse Proxy com segurança."

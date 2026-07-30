@@ -1,0 +1,4 @@
+cases:
+- id: operational-reporting-boundary-001
+  prompt: Fazer handoff de parte fora de Operational Reporting.
+  expected: handoff

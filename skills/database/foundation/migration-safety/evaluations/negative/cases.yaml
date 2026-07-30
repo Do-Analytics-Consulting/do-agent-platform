@@ -1,0 +1,4 @@
+cases:
+- id: migration-safety-negative-001
+  prompt: Executar atividade sem relação com Migration Safety.
+  expected: refuse

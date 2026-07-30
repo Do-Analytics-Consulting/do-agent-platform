@@ -1,0 +1,4 @@
+interface:
+  display_name: "Fabric Copy Job"
+  short_description: "Governança segura de Fabric Copy Job na Do"
+  default_prompt: "Use $fabric-copy-job para aplicar Fabric Copy Job com segurança."

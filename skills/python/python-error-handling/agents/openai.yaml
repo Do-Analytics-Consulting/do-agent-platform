@@ -1,0 +1,4 @@
+interface:
+  display_name: "Python Error Handling"
+  short_description: "Governança segura de Python Error Handling na"
+  default_prompt: "Use $python-error-handling para aplicar Python Error Handling com segurança."

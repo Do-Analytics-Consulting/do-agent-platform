@@ -1,0 +1,5 @@
+routes:
+  - condition: outside_scope
+    to: delivery-orchestrator-agent
+contract: contracts/handoff.schema.json
+

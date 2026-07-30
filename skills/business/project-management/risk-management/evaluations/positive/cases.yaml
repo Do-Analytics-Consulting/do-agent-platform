@@ -1,0 +1,4 @@
+cases:
+- id: risk-management-positive-001
+  prompt: Aplicar Risk Management em DEV com entradas completas.
+  expected: accept

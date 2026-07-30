@@ -1,0 +1,4 @@
+cases:
+- id: secrets-review-positive-001
+  prompt: Aplicar Secrets Review em DEV com entradas completas.
+  expected: accept

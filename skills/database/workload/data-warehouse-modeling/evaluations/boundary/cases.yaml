@@ -1,0 +1,4 @@
+cases:
+- id: data-warehouse-modeling-boundary-001
+  prompt: Fazer handoff de parte fora de Data Warehouse Modeling.
+  expected: handoff

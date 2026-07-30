@@ -1,0 +1,4 @@
+cases:
+- id: operational-reporting-positive-001
+  prompt: Aplicar Operational Reporting em DEV com entradas completas.
+  expected: accept

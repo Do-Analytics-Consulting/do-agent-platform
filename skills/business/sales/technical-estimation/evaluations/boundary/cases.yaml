@@ -1,0 +1,4 @@
+cases:
+- id: technical-estimation-boundary-001
+  prompt: Fazer handoff de parte fora de Technical Estimation.
+  expected: handoff

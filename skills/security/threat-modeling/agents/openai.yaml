@@ -1,0 +1,4 @@
+interface:
+  display_name: "Threat Modeling"
+  short_description: "Governança segura de Threat Modeling na Do"
+  default_prompt: "Use $threat-modeling para aplicar Threat Modeling com segurança."

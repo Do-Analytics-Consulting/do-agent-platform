@@ -1,0 +1,4 @@
+cases:
+- id: job-description-positive-001
+  prompt: Aplicar Job Description em DEV com entradas completas.
+  expected: accept

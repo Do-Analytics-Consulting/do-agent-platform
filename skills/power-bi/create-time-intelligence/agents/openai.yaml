@@ -1,0 +1,4 @@
+interface:
+  display_name: "Create Time Intelligence"
+  short_description: "Governança segura de Create Time Intelligence"
+  default_prompt: "Use $create-time-intelligence para aplicar Create Time Intelligence com segurança."

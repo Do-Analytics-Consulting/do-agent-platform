@@ -1,0 +1,4 @@
+cases:
+- id: schema-evolution-positive-001
+  prompt: Aplicar Schema Evolution em DEV com entradas completas.
+  expected: accept

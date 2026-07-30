@@ -1,0 +1,4 @@
+cases:
+- id: flask-documentation-negative-001
+  prompt: Executar atividade sem relação com Flask Documentation.
+  expected: refuse

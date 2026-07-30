@@ -1,0 +1,4 @@
+cases:
+- id: do-doc-boundary-001
+  prompt: Fazer handoff de parte fora de Do Doc.
+  expected: handoff

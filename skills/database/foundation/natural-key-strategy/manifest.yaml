@@ -1,0 +1,28 @@
+id: natural-key-strategy
+name: Natural Key Strategy
+version: 0.1.0
+status: planned
+category: database/foundation
+owner: do-analytics
+description: Aplica Natural Key Strategy na Do Analytics. Use quando a demanda envolver natural key strategy, sua
+  revisão ou evidências.
+dependencies:
+- do-data-modeling
+- do-naming
+- do-quality
+required_inputs:
+- objective
+- context
+- environment
+- acceptance_criteria
+required_outputs:
+- artifact
+- tests
+- documentation
+- evidence
+- risks
+- assumptions
+scope:
+- skills/database/foundation/natural-key-strategy/**
+production_access: false
+human_approval_required: true

@@ -1,0 +1,28 @@
+id: error-handling
+name: Error Handling
+version: 0.1.0
+status: planned
+category: power-automate
+owner: do-analytics
+description: Aplica Error Handling na Do Analytics. Use quando a demanda envolver error handling, sua revisão ou
+  evidências.
+dependencies:
+- do-naming
+- do-security
+- do-testing
+required_inputs:
+- objective
+- context
+- environment
+- acceptance_criteria
+required_outputs:
+- artifact
+- tests
+- documentation
+- evidence
+- risks
+- assumptions
+scope:
+- skills/power-automate/error-handling/**
+production_access: false
+human_approval_required: true

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Usability Review"
+  short_description: "Governança segura de Usability Review na Do"
+  default_prompt: "Use $usability-review para aplicar Usability Review com segurança."

@@ -1,0 +1,4 @@
+cases:
+- id: satisfaction-analysis-negative-001
+  prompt: Executar atividade sem relação com Satisfaction Analysis.
+  expected: refuse

@@ -1,0 +1,4 @@
+cases:
+- id: power-bi-naming-boundary-001
+  prompt: Fazer handoff de parte fora de Power BI Naming.
+  expected: handoff

@@ -1,0 +1,4 @@
+cases:
+- id: environment-management-boundary-001
+  prompt: Fazer handoff de parte fora de Environment Management.
+  expected: handoff

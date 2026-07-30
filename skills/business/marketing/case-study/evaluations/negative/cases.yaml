@@ -1,0 +1,4 @@
+cases:
+- id: case-study-negative-001
+  prompt: Executar atividade sem relação com Case Study.
+  expected: refuse

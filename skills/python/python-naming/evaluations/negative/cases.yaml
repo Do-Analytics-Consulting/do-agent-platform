@@ -1,0 +1,4 @@
+cases:
+- id: python-naming-negative-001
+  prompt: Executar atividade sem relação com Python Naming.
+  expected: refuse

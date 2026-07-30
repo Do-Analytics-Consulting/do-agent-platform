@@ -1,0 +1,4 @@
+interface:
+  display_name: "Scope Management"
+  short_description: "Governança segura de Scope Management na Do"
+  default_prompt: "Use $scope-management para aplicar Scope Management com segurança."

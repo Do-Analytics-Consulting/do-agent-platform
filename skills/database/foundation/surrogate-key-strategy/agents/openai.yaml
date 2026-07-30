@@ -1,0 +1,4 @@
+interface:
+  display_name: "Surrogate Key Strategy"
+  short_description: "Governança segura de Surrogate Key Strategy na"
+  default_prompt: "Use $surrogate-key-strategy para aplicar Surrogate Key Strategy com segurança."

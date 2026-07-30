@@ -1,0 +1,4 @@
+cases:
+- id: fabric-notebooks-boundary-001
+  prompt: Fazer handoff de parte fora de Fabric Notebooks.
+  expected: handoff

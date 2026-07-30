@@ -1,0 +1,4 @@
+cases:
+- id: interface-composition-boundary-001
+  prompt: Fazer handoff de parte fora de Interface Composition.
+  expected: handoff

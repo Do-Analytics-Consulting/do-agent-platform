@@ -1,0 +1,4 @@
+cases:
+- id: frontend-documentation-negative-001
+  prompt: Executar atividade sem relação com Frontend Documentation.
+  expected: refuse

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Databricks Cdc"
+  short_description: "Governança segura de Databricks Cdc na Do"
+  default_prompt: "Use $databricks-cdc para aplicar Databricks Cdc com segurança."

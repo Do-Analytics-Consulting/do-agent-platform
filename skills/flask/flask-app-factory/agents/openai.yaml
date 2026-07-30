@@ -1,0 +1,4 @@
+interface:
+  display_name: "Flask App Factory"
+  short_description: "Governança segura de Flask App Factory na Do"
+  default_prompt: "Use $flask-app-factory para aplicar Flask App Factory com segurança."

@@ -1,0 +1,4 @@
+cases:
+- id: optimize-semantic-model-boundary-001
+  prompt: Fazer handoff de parte fora de Optimize Semantic Model.
+  expected: handoff

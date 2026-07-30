@@ -1,0 +1,4 @@
+interface:
+  display_name: "Python Security"
+  short_description: "Governança segura de Python Security na Do"
+  default_prompt: "Use $python-security para aplicar Python Security com segurança."

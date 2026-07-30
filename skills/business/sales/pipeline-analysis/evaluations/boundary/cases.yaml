@@ -1,0 +1,4 @@
+cases:
+- id: pipeline-analysis-boundary-001
+  prompt: Fazer handoff de parte fora de Pipeline Analysis.
+  expected: handoff

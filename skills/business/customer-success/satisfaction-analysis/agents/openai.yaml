@@ -1,0 +1,4 @@
+interface:
+  display_name: "Satisfaction Analysis"
+  short_description: "Governança segura de Satisfaction Analysis na"
+  default_prompt: "Use $satisfaction-analysis para aplicar Satisfaction Analysis com segurança."

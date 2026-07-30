@@ -1,0 +1,23 @@
+name: Mudança da plataforma
+description: Propor alteração versionada
+title: "[change]: "
+body:
+  - type: textarea
+    id: objective
+    attributes:
+      label: Objetivo
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Critérios de aceite
+    validations:
+      required: true
+  - type: textarea
+    id: risks
+    attributes:
+      label: Riscos e premissas
+    validations:
+      required: true
+

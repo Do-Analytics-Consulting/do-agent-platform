@@ -1,0 +1,4 @@
+cases:
+- id: do-testing-negative-001
+  prompt: Executar atividade sem relação com Do Testing.
+  expected: refuse

@@ -1,0 +1,4 @@
+cases:
+- id: do-slides-boundary-001
+  prompt: Fazer handoff de parte fora de Do Slides.
+  expected: handoff

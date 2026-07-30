@@ -1,0 +1,4 @@
+cases:
+- id: user-journey-positive-001
+  prompt: Aplicar User Journey em DEV com entradas completas.
+  expected: accept

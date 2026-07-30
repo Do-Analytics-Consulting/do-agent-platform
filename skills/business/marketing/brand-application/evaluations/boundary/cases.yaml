@@ -1,0 +1,4 @@
+cases:
+- id: brand-application-boundary-001
+  prompt: Fazer handoff de parte fora de Brand Application.
+  expected: handoff

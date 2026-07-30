@@ -1,0 +1,4 @@
+cases:
+- id: security-testing-negative-001
+  prompt: Executar atividade sem relação com Security Testing.
+  expected: refuse

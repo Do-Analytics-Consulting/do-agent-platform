@@ -1,0 +1,4 @@
+cases:
+- id: natural-key-strategy-quality-001
+  prompt: Entregar artefato, testes, docs, evidências, riscos e premissas.
+  expected: accept

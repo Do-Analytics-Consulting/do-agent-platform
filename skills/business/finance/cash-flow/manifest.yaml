@@ -1,0 +1,27 @@
+id: cash-flow
+name: Cash Flow
+version: 0.1.0
+status: planned
+category: business/finance
+owner: do-analytics
+description: Aplica Cash Flow na Do Analytics. Use quando a demanda envolver cash flow, sua revisão ou evidências.
+dependencies:
+- do-brand
+- do-technical-writing
+- do-project-delivery
+required_inputs:
+- objective
+- context
+- environment
+- acceptance_criteria
+required_outputs:
+- artifact
+- tests
+- documentation
+- evidence
+- risks
+- assumptions
+scope:
+- skills/business/finance/cash-flow/**
+production_access: false
+human_approval_required: true

@@ -1,0 +1,4 @@
+cases:
+- id: knowledge-management-agent-positive-001
+  prompt: Executar tarefa de Knowledge Management em DEV.
+  expected: accept

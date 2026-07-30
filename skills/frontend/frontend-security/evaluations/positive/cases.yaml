@@ -1,0 +1,4 @@
+cases:
+- id: frontend-security-positive-001
+  prompt: Aplicar Frontend Security em DEV com entradas completas.
+  expected: accept

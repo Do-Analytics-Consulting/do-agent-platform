@@ -1,0 +1,4 @@
+interface:
+  display_name: "Fabric Pipelines"
+  short_description: "Governança segura de Fabric Pipelines na Do"
+  default_prompt: "Use $fabric-pipelines para aplicar Fabric Pipelines com segurança."

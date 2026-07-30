@@ -1,0 +1,4 @@
+cases:
+- id: python-packaging-negative-001
+  prompt: Executar atividade sem relação com Python Packaging.
+  expected: refuse

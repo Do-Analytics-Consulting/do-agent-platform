@@ -1,0 +1,4 @@
+cases:
+- id: databricks-architecture-negative-001
+  prompt: Executar atividade sem relação com Databricks Architecture.
+  expected: refuse

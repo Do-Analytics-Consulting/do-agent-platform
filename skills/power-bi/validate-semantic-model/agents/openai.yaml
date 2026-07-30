@@ -1,0 +1,4 @@
+interface:
+  display_name: "Validate Semantic Model"
+  short_description: "Governança segura de Validate Semantic Model n"
+  default_prompt: "Use $validate-semantic-model para aplicar Validate Semantic Model com segurança."

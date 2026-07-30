@@ -1,0 +1,4 @@
+cases:
+- id: monitoring-boundary-001
+  prompt: Fazer handoff de parte fora de Monitoring.
+  expected: handoff

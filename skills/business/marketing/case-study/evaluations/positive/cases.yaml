@@ -1,0 +1,4 @@
+cases:
+- id: case-study-positive-001
+  prompt: Aplicar Case Study em DEV com entradas completas.
+  expected: accept

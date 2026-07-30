@@ -1,0 +1,3 @@
+# Template
+
+Use o gerador.

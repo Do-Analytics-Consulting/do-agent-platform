@@ -1,0 +1,28 @@
+id: agent-id
+name: Agent Name
+version: 0.1.0
+status: planned
+type: specialist
+domain: domain
+owner: do-analytics
+description: Descrição do agente.
+objective: Objetivo limitado ao domínio.
+responsibilities: []
+forbidden_responsibilities: []
+owns_paths: []
+read_only_paths: []
+forbidden_paths: []
+dependencies: []
+tools:
+  allowed: []
+  denied: []
+mcp:
+  allowed_servers: []
+  denied_servers: []
+required_inputs: []
+required_outputs: []
+quality_gates: []
+handoff_targets: {}
+production_access: false
+human_approval_required: true
+

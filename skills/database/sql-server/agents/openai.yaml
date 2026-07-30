@@ -1,0 +1,4 @@
+interface:
+  display_name: "SQL Server"
+  short_description: "Governança segura de SQL Server na Do"
+  default_prompt: "Use $sql-server para aplicar SQL Server com segurança."

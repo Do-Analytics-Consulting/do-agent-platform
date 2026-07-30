@@ -1,0 +1,4 @@
+cases:
+- id: create-dax-measures-positive-001
+  prompt: Aplicar Create DAX Measures em DEV com entradas completas.
+  expected: accept

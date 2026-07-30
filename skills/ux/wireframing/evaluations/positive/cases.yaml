@@ -1,0 +1,4 @@
+cases:
+- id: wireframing-positive-001
+  prompt: Aplicar Wireframing em DEV com entradas completas.
+  expected: accept

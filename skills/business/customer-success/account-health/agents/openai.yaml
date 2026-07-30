@@ -1,0 +1,4 @@
+interface:
+  display_name: "Account Health"
+  short_description: "Governança segura de Account Health na Do"
+  default_prompt: "Use $account-health para aplicar Account Health com segurança."

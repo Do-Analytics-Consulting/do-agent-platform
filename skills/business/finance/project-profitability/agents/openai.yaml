@@ -1,0 +1,4 @@
+interface:
+  display_name: "Project Profitability"
+  short_description: "Governança segura de Project Profitability na"
+  default_prompt: "Use $project-profitability para aplicar Project Profitability com segurança."

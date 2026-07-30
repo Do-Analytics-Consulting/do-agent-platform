@@ -1,0 +1,4 @@
+cases:
+- id: query-performance-positive-001
+  prompt: Aplicar Query Performance em DEV com entradas completas.
+  expected: accept

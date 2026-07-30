@@ -1,0 +1,4 @@
+interface:
+  display_name: "Restore"
+  short_description: "Governança segura de Restore na Do"
+  default_prompt: "Use $restore para aplicar Restore com segurança."

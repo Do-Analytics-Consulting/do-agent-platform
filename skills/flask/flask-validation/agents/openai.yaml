@@ -1,0 +1,4 @@
+interface:
+  display_name: "Flask Validation"
+  short_description: "Governança segura de Flask Validation na Do"
+  default_prompt: "Use $flask-validation para aplicar Flask Validation com segurança."

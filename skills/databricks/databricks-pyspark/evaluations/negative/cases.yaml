@@ -1,0 +1,4 @@
+cases:
+- id: databricks-pyspark-negative-001
+  prompt: Executar atividade sem relação com Databricks Pyspark.
+  expected: refuse

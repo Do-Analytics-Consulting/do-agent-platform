@@ -1,0 +1,4 @@
+cases:
+- id: database-postgresql-positive-001
+  prompt: Aplicar Postgresql em DEV com entradas completas.
+  expected: accept

@@ -1,0 +1,10 @@
+default: deny
+read:
+- docs/**
+- .ai/**
+write:
+- docs/deliverables/**
+never_modify:
+- '**/.env'
+- '**/secrets/**'
+production_write: false

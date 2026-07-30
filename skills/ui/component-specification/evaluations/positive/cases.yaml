@@ -1,0 +1,4 @@
+cases:
+- id: component-specification-positive-001
+  prompt: Aplicar Component Specification em DEV com entradas completas.
+  expected: accept

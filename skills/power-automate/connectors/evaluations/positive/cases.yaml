@@ -1,0 +1,4 @@
+cases:
+- id: connectors-positive-001
+  prompt: Aplicar Connectors em DEV com entradas completas.
+  expected: accept

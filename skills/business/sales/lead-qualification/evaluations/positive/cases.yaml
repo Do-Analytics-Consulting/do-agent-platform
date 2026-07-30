@@ -1,0 +1,4 @@
+cases:
+- id: lead-qualification-positive-001
+  prompt: Aplicar Lead Qualification em DEV com entradas completas.
+  expected: accept

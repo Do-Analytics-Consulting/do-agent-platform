@@ -1,0 +1,4 @@
+interface:
+  display_name: "Create Relationships"
+  short_description: "Governança segura de Create Relationships na D"
+  default_prompt: "Use $create-relationships para aplicar Create Relationships com segurança."

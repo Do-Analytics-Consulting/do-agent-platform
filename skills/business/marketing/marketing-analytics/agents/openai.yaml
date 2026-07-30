@@ -1,0 +1,4 @@
+interface:
+  display_name: "Marketing Analytics"
+  short_description: "Governança segura de Marketing Analytics na Do"
+  default_prompt: "Use $marketing-analytics para aplicar Marketing Analytics com segurança."

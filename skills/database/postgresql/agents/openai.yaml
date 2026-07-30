@@ -1,0 +1,4 @@
+interface:
+  display_name: "Postgresql"
+  short_description: "Governança segura de Postgresql na Do"
+  default_prompt: "Use $postgresql para aplicar Postgresql com segurança."

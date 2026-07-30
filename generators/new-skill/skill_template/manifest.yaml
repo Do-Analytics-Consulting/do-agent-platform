@@ -1,0 +1,14 @@
+id: __CATALOG_ID__
+name: __NAME__
+version: 0.1.0
+status: planned
+category: __CATEGORY__
+owner: __OWNER__
+description: Use em tarefas do domínio __NAME__.
+dependencies: []
+required_inputs: [objective, context, environment, acceptance_criteria]
+required_outputs: [artifact, tests, documentation, evidence, risks, assumptions]
+scope: []
+production_access: false
+human_approval_required: true
+

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Flask API Design"
+  short_description: "Governança segura de Flask API Design na Do"
+  default_prompt: "Use $flask-api-design para aplicar Flask API Design com segurança."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Do Architecture"
+  short_description: "Governança segura de Do Architecture na Do"
+  default_prompt: "Use $do-architecture para aplicar Do Architecture com segurança."

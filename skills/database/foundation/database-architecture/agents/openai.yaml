@@ -1,0 +1,4 @@
+interface:
+  display_name: "Database Architecture"
+  short_description: "Governança segura de Database Architecture na"
+  default_prompt: "Use $database-architecture para aplicar Database Architecture com segurança."

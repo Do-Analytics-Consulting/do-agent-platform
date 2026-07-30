@@ -1,0 +1,4 @@
+cases:
+- id: adoption-analysis-boundary-001
+  prompt: Fazer handoff de parte fora de Adoption Analysis.
+  expected: handoff

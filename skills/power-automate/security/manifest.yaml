@@ -1,0 +1,27 @@
+id: security
+name: Security
+version: 0.1.0
+status: planned
+category: power-automate
+owner: do-analytics
+description: Aplica Security na Do Analytics. Use quando a demanda envolver security, sua revisão ou evidências.
+dependencies:
+- do-naming
+- do-security
+- do-testing
+required_inputs:
+- objective
+- context
+- environment
+- acceptance_criteria
+required_outputs:
+- artifact
+- tests
+- documentation
+- evidence
+- risks
+- assumptions
+scope:
+- skills/power-automate/security/**
+production_access: false
+human_approval_required: true

@@ -1,0 +1,4 @@
+cases:
+- id: database-architecture-boundary-001
+  prompt: Fazer handoff de parte fora de Database Architecture.
+  expected: handoff

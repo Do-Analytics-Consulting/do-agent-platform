@@ -1,0 +1,4 @@
+cases:
+- id: secure-coding-positive-001
+  prompt: Aplicar Secure Coding em DEV com entradas completas.
+  expected: accept

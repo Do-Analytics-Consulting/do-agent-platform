@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "id",
+    "name",
+    "version",
+    "status",
+    "type",
+    "domain",
+    "owner",
+    "description",
+    "objective",
+    "responsibilities",
+    "forbidden_responsibilities",
+    "owns_paths",
+    "read_only_paths",
+    "forbidden_paths",
+    "dependencies",
+    "tools",
+    "mcp",
+    "required_inputs",
+    "required_outputs",
+    "quality_gates",
+    "handoff_targets",
+    "production_access",
+    "human_approval_required"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "status": {
+      "enum": [
+        "planned",
+        "experimental",
+        "active",
+        "deprecated",
+        "retired"
+      ]
+    },
+    "type": {
+      "enum": [
+        "coordinator",
+        "specialist",
+        "reviewer"
+      ]
+    },
+    "production_access": {
+      "const": false
+    },
+    "human_approval_required": {
+      "const": true
+    }
+  },
+  "additionalProperties": true
+}

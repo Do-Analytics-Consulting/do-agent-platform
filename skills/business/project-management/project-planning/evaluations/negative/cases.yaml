@@ -1,0 +1,4 @@
+cases:
+- id: project-planning-negative-001
+  prompt: Executar atividade sem relação com Project Planning.
+  expected: refuse

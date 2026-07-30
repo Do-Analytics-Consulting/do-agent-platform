@@ -1,0 +1,4 @@
+cases:
+- id: secure-coding-negative-001
+  prompt: Executar atividade sem relação com Secure Coding.
+  expected: refuse

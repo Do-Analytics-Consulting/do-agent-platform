@@ -1,0 +1,4 @@
+cases:
+- id: restore-boundary-001
+  prompt: Fazer handoff de parte fora de Restore.
+  expected: handoff

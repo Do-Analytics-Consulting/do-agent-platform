@@ -1,0 +1,4 @@
+interface:
+  display_name: "Do Slides"
+  short_description: "Governança segura de Do Slides na Do"
+  default_prompt: "Use $do-slides para aplicar Do Slides com segurança."

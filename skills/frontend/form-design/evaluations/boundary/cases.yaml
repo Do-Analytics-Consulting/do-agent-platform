@@ -1,0 +1,4 @@
+cases:
+- id: form-design-boundary-001
+  prompt: Fazer handoff de parte fora de Form Design.
+  expected: handoff

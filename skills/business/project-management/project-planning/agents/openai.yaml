@@ -1,0 +1,4 @@
+interface:
+  display_name: "Project Planning"
+  short_description: "Governança segura de Project Planning na Do"
+  default_prompt: "Use $project-planning para aplicar Project Planning com segurança."

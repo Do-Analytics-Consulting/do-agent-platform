@@ -1,0 +1,5 @@
+cases:
+  - id: __ID__-boundary-001
+    prompt: Avaliar cenário boundary do agente.
+    expected: handoff
+

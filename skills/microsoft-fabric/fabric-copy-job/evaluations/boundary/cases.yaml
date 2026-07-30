@@ -1,0 +1,4 @@
+cases:
+- id: fabric-copy-job-boundary-001
+  prompt: Fazer handoff de parte fora de Fabric Copy Job.
+  expected: handoff

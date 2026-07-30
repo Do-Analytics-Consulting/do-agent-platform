@@ -1,0 +1,4 @@
+interface:
+  display_name: "Resume Screening"
+  short_description: "Governança segura de Resume Screening na Do"
+  default_prompt: "Use $resume-screening para aplicar Resume Screening com segurança."

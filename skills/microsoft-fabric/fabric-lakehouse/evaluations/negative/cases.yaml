@@ -1,0 +1,4 @@
+cases:
+- id: fabric-lakehouse-negative-001
+  prompt: Executar atividade sem relação com Fabric Lakehouse.
+  expected: refuse

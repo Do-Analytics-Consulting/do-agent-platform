@@ -1,0 +1,4 @@
+cases:
+- id: do-data-modeling-positive-001
+  prompt: Aplicar Do Data Modeling em DEV com entradas completas.
+  expected: accept

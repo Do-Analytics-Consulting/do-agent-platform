@@ -1,0 +1,4 @@
+interface:
+  display_name: "Flask Testing"
+  short_description: "Governança segura de Flask Testing na Do"
+  default_prompt: "Use $flask-testing para aplicar Flask Testing com segurança."

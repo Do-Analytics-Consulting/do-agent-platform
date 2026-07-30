@@ -1,0 +1,28 @@
+id: secrets-review
+name: Secrets Review
+version: 0.1.0
+status: planned
+category: security
+owner: do-analytics
+description: Aplica Secrets Review na Do Analytics. Use quando a demanda envolver secrets review, sua revisão ou
+  evidências.
+dependencies:
+- do-security
+- do-environment-management
+- do-observability
+required_inputs:
+- objective
+- context
+- environment
+- acceptance_criteria
+required_outputs:
+- artifact
+- tests
+- documentation
+- evidence
+- risks
+- assumptions
+scope:
+- skills/security/secrets-review/**
+production_access: false
+human_approval_required: true

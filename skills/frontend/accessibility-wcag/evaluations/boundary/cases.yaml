@@ -1,0 +1,4 @@
+cases:
+- id: accessibility-wcag-boundary-001
+  prompt: Fazer handoff de parte fora de Accessibility Wcag.
+  expected: handoff

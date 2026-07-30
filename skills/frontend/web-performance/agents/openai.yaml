@@ -1,0 +1,4 @@
+interface:
+  display_name: "Web Performance"
+  short_description: "Governança segura de Web Performance na Do"
+  default_prompt: "Use $web-performance para aplicar Web Performance com segurança."

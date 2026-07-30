@@ -1,0 +1,4 @@
+cases:
+- id: authorization-review-positive-001
+  prompt: Aplicar Authorization Review em DEV com entradas completas.
+  expected: accept

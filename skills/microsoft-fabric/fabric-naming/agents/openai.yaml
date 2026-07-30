@@ -1,0 +1,4 @@
+interface:
+  display_name: "Fabric Naming"
+  short_description: "Governança segura de Fabric Naming na Do"
+  default_prompt: "Use $fabric-naming para aplicar Fabric Naming com segurança."

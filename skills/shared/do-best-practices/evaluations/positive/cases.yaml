@@ -1,0 +1,4 @@
+cases:
+- id: do-best-practices-positive-001
+  prompt: Aplicar Do Best Practices em DEV com entradas completas.
+  expected: accept

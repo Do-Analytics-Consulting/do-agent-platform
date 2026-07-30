@@ -1,0 +1,4 @@
+interface:
+  display_name: "Security"
+  short_description: "Governança segura de Security na Do"
+  default_prompt: "Use $security para aplicar Security com segurança."

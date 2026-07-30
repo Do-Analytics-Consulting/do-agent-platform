@@ -1,0 +1,4 @@
+interface:
+  display_name: "Python Code Quality"
+  short_description: "Governança segura de Python Code Quality na Do"
+  default_prompt: "Use $python-code-quality para aplicar Python Code Quality com segurança."

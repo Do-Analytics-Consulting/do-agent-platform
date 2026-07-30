@@ -1,0 +1,4 @@
+interface:
+  display_name: "Monitoring"
+  short_description: "Governança segura de Monitoring na Do"
+  default_prompt: "Use $monitoring para aplicar Monitoring com segurança."

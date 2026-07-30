@@ -1,0 +1,4 @@
+cases:
+- id: fabric-dataflow-gen2-negative-001
+  prompt: Executar atividade sem relação com Fabric Dataflow Gen2.
+  expected: refuse

@@ -1,0 +1,28 @@
+id: project-planning
+name: Project Planning
+version: 0.1.0
+status: planned
+category: business/project-management
+owner: do-analytics
+description: Aplica Project Planning na Do Analytics. Use quando a demanda envolver project planning, sua revisão
+  ou evidências.
+dependencies:
+- do-brand
+- do-technical-writing
+- do-project-delivery
+required_inputs:
+- objective
+- context
+- environment
+- acceptance_criteria
+required_outputs:
+- artifact
+- tests
+- documentation
+- evidence
+- risks
+- assumptions
+scope:
+- skills/business/project-management/project-planning/**
+production_access: false
+human_approval_required: true

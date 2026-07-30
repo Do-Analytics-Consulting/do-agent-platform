@@ -1,0 +1,5 @@
+cases:
+  - id: skill-id-boundary-001
+    prompt: Cenário boundary.
+    expected: handoff
+

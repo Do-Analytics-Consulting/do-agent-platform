@@ -1,0 +1,4 @@
+cases:
+- id: flask-api-design-boundary-001
+  prompt: Fazer handoff de parte fora de Flask API Design.
+  expected: handoff

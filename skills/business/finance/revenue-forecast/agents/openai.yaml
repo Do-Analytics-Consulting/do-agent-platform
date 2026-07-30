@@ -1,0 +1,4 @@
+interface:
+  display_name: "Revenue Forecast"
+  short_description: "Governança segura de Revenue Forecast na Do"
+  default_prompt: "Use $revenue-forecast para aplicar Revenue Forecast com segurança."

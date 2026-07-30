@@ -1,0 +1,4 @@
+cases:
+- id: data-quality-negative-001
+  prompt: Executar atividade sem relação com Data Quality.
+  expected: refuse

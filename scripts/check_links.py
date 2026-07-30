@@ -1,0 +1,31 @@
+#!/usr/bin/env python3
+"""Check relative Markdown links that point to repository files."""
+
+from __future__ import annotations
+
+import re
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+LINK = re.compile(r"\[[^\]]+\]\((?!https?://|mailto:|#)([^)]+)\)")
+
+
+def main() -> int:
+    errors: list[str] = []
+    for document in ROOT.rglob("*.md"):
+        if any(part in {".git", ".venv"} for part in document.parts):
+            continue
+        for raw in LINK.findall(document.read_text(encoding="utf-8")):
+            target = raw.split("#", 1)[0].strip().strip("<>")
+            if target and not (document.parent / target).resolve().exists():
+                errors.append(f"{document.relative_to(ROOT)} -> {raw}")
+    if errors:
+        print("\n".join(f"ERROR: link interno inválido {item}" for item in errors))
+        return 1
+    print("OK: links internos válidos.")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

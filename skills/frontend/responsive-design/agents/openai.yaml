@@ -1,0 +1,4 @@
+interface:
+  display_name: "Responsive Design"
+  short_description: "Governança segura de Responsive Design na Do"
+  default_prompt: "Use $responsive-design para aplicar Responsive Design com segurança."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Technical Interview"
+  short_description: "Governança segura de Technical Interview na Do"
+  default_prompt: "Use $technical-interview para aplicar Technical Interview com segurança."

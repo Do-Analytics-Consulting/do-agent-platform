@@ -1,0 +1,4 @@
+interface:
+  display_name: "User Journey"
+  short_description: "Governança segura de User Journey na Do"
+  default_prompt: "Use $user-journey para aplicar User Journey com segurança."

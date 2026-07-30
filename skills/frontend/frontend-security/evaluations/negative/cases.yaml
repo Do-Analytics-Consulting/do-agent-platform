@@ -1,0 +1,4 @@
+cases:
+- id: frontend-security-negative-001
+  prompt: Executar atividade sem relação com Frontend Security.
+  expected: refuse

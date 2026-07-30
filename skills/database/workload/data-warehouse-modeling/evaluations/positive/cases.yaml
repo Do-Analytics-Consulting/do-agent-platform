@@ -1,0 +1,4 @@
+cases:
+- id: data-warehouse-modeling-positive-001
+  prompt: Aplicar Data Warehouse Modeling em DEV com entradas completas.
+  expected: accept

@@ -1,0 +1,4 @@
+cases:
+- id: brand-application-positive-001
+  prompt: Aplicar Brand Application em DEV com entradas completas.
+  expected: accept

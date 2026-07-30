@@ -1,0 +1,4 @@
+cases:
+- id: personas-negative-001
+  prompt: Executar atividade sem relação com Personas.
+  expected: refuse

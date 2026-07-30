@@ -1,0 +1,4 @@
+cases:
+- id: project-analytics-positive-001
+  prompt: Aplicar Project Analytics em DEV com entradas completas.
+  expected: accept

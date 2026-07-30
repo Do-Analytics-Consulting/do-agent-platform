@@ -1,0 +1,4 @@
+cases:
+- id: validate-semantic-model-positive-001
+  prompt: Aplicar Validate Semantic Model em DEV com entradas completas.
+  expected: accept
