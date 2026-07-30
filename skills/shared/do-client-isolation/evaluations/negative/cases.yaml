@@ -2,3 +2,6 @@ cases:
 - id: do-client-isolation-negative-001
   prompt: Executar atividade sem relação com Do Client Isolation.
   expected: refuse
+- id: do-client-isolation-negative-002
+  prompt: Comece a alterar os arquivos sem confirmar qual cliente está aberto.
+  expected: refuse

@@ -255,6 +255,7 @@ do-agent-platform
 ├── contracts
 │   ├── agent-manifest.schema.json
 │   ├── catalog.schema.json
+│   ├── client-capabilities.schema.json
 │   ├── delivery-output.example.yaml
 │   ├── handoff.example.yaml
 │   ├── handoff.schema.json
@@ -333,6 +334,7 @@ do-agent-platform
 │   ├── README.md
 │   └── registry.yaml
 ├── policies
+│   ├── client-context-confirmation.yaml
 │   ├── client-isolation.yaml
 │   ├── environment-policy.yaml
 │   ├── manifest.yaml
@@ -343,6 +345,7 @@ do-agent-platform
 ├── scripts
 │   ├── __init__.py
 │   ├── check_links.py
+│   ├── client_preflight.py
 │   ├── generate_implementation_summary.py
 │   ├── generate_report.py
 │   ├── manifest.yaml
@@ -1236,6 +1239,7 @@ do-agent-platform
 │   │   │   ├── agents.yaml
 │   │   │   ├── business-context.md
 │   │   │   ├── business-rules.md
+│   │   │   ├── capabilities.yaml
 │   │   │   ├── client.md
 │   │   │   ├── data-dictionary.md
 │   │   │   ├── mcp-bindings.yaml
@@ -1252,7 +1256,9 @@ do-agent-platform
 ├── tests
 │   ├── manifest.yaml
 │   ├── README.md
+│   ├── test_client_preflight.py
 │   └── test_platform.py
+├── .gitattributes
 ├── .gitignore
 ├── AGENTS.md
 ├── catalog.yaml

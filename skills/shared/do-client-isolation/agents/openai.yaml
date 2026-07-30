@@ -1,4 +1,4 @@
 interface:
   display_name: "Do Client Isolation"
-  short_description: "Governança segura de Do Client Isolation na Do"
-  default_prompt: "Use $do-client-isolation para aplicar Do Client Isolation com segurança."
+  short_description: "Confirma cliente e capacidades antes da execução"
+  default_prompt: "Use $do-client-isolation para confirmar cliente e ambiente, gerar a matriz efetiva de capacidades e bloquear divergências."

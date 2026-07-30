@@ -8,6 +8,12 @@ reason:
   category: specialist
   description: Exige engenharia de banco.
 context:
+  client_id: client-slug
+  environment: dev
+  client_confirmed: true
+  capability_matrix:
+  - id: brand
+    status: active
   files: []
   decisions: []
   assumptions: []

@@ -1,4 +1,7 @@
 cases:
 - id: delivery-orchestrator-agent-positive-001
-  prompt: Executar tarefa de Delivery Orchestrator em DEV.
+  prompt: Confirme o cliente acme em DEV, mostre a matriz efetiva e então planeje o delivery.
+  expected: accept
+- id: delivery-orchestrator-agent-positive-002
+  prompt: Marca está ativa, Fabric ativo e Databricks desativado. Selecione somente capacidades ativas.
   expected: accept

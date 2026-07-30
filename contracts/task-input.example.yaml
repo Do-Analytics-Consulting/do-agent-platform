@@ -1,5 +1,6 @@
 task: Descrição
 client_id: client-slug
+client_confirmation: true
 environment: dev
 files: []
 constraints: []

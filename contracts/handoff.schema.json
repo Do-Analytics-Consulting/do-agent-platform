@@ -31,11 +31,26 @@
     "context": {
       "type": "object",
       "required": [
+        "client_id",
+        "environment",
+        "client_confirmed",
+        "capability_matrix",
         "files",
         "decisions",
         "assumptions",
         "risks"
-      ]
+      ],
+      "properties": {
+        "client_id": {"type": "string", "minLength": 1},
+        "environment": {"enum": ["local", "dev", "hml", "prod"]},
+        "client_confirmed": {"const": true},
+        "capability_matrix": {"type": "array", "minItems": 1},
+        "files": {"type": "array"},
+        "decisions": {"type": "array"},
+        "assumptions": {"type": "array"},
+        "risks": {"type": "array"}
+      },
+      "additionalProperties": false
     },
     "expected_change": {
       "type": "array"

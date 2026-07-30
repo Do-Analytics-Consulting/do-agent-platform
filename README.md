@@ -45,4 +45,6 @@ Crie agente com `python generators/new-agent/create_agent.py --id novo-agente --
 
 Para cliente, copie `templates/client-project`, preencha `.ai` e mantenha segredos fora do Git. Selecione perfis MCP e use variáveis de ambiente. PROD é read-only para agentes e exige aprovação humana.
 
+Antes de qualquer planejamento, uso de ferramenta ou alteração, execute o preflight com confirmação explícita: `python scripts/client_preflight.py --project <projeto> --confirm-client <client_id> --environment <ambiente>`. Ele confirma o contexto e mostra a matriz efetiva (`Ativo`, `Desativado`, `Planejado` ou `Bloqueado`) de marca, agentes, skills e MCPs.
+
 Todas as mudanças usam branch/PR. Configure `.github/branch-protection.md`. Para versão, atualize VERSION, catálogo e changelog, valide e só então crie release aprovada. Para nova área, use os geradores, ownership e avaliações. Veja `CONTRIBUTING.md` e `docs/`.

@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": ["version", "confirmation", "capabilities"],
+  "properties": {
+    "version": {"const": 1},
+    "confirmation": {
+      "type": "object",
+      "required": ["required", "on_mismatch"],
+      "properties": {
+        "required": {"const": true},
+        "on_mismatch": {"const": "block"}
+      },
+      "additionalProperties": false
+    },
+    "capabilities": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "label", "status", "environments", "agent", "skills", "mcp_servers", "notes"],
+        "properties": {
+          "id": {"type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"},
+          "label": {"type": "string", "minLength": 1},
+          "status": {"enum": ["active", "disabled", "planned"]},
+          "environments": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {"enum": ["local", "dev", "hml", "prod"]}
+          },
+          "agent": {"type": ["string", "null"]},
+          "skills": {"type": "array", "uniqueItems": true, "items": {"type": "string"}},
+          "mcp_servers": {"type": "array", "uniqueItems": true, "items": {"type": "string"}},
+          "notes": {"type": "string"}
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

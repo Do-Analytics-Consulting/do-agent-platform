@@ -1,0 +1,29 @@
+version: 1
+default: block
+confirmation:
+  required_before:
+  - planning
+  - handoff
+  - tool-use
+  - file-change
+  fields:
+  - client_id
+  - display_name
+  - repository
+  - environment
+  on_missing: block
+  on_mismatch: block
+capability_matrix:
+  source: .ai/capabilities.yaml
+  effective_statuses:
+  - active
+  - disabled
+  - planned
+  - blocked
+  validate_dependencies: true
+handoffs:
+  propagate:
+  - client_id
+  - environment
+  - client_confirmed
+  - capability_matrix

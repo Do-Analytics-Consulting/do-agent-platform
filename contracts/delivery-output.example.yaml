@@ -1,3 +1,8 @@
+client_confirmation:
+  client_id: client-slug
+  environment: dev
+  confirmed: true
+capability_matrix: []
 deliverables: []
 tests: []
 evidence: []

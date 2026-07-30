@@ -8,6 +8,8 @@ owner: do-analytics
 description: Agente coordinator responsável por delivery orchestrator em orchestration.
 objective: Entregar delivery orchestrator com segurança, rastreabilidade e escopo estrito.
 responsibilities:
+- Confirmar cliente, repositório e ambiente antes do planejamento
+- Gerar e apresentar a matriz efetiva de capacidades do cliente
 - Analisar demandas e domínios
 - Selecionar agentes e dividir pacotes
 - Identificar dependências e planejar
@@ -64,9 +66,12 @@ required_inputs:
 - task
 - project_context
 - client_id
+- client_confirmation
 - environment
 - acceptance_criteria
 required_outputs:
+- client_confirmation
+- capability_matrix
 - deliverables
 - tests
 - documentation
@@ -74,6 +79,8 @@ required_outputs:
 - risks
 - assumptions
 quality_gates:
+- client-context-confirmed
+- capability-dependencies-valid
 - scope-validation
 - path-ownership
 - tests-pass

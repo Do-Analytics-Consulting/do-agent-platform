@@ -248,6 +248,7 @@ do-agent-platform
 ## Scripts
 
 - `scaffold_platform.py`: reproduz a baseline.
+- `client_preflight.py`: confirma cliente/ambiente e calcula a matriz efetiva de capacidades.
 - `validate_all.py`: YAML, JSON Schema, manifestos, catálogo, dependências, ciclos e estrutura.
 - `validate_paths.py`: compara ator da branch e arquivos alterados com ownership.
 - `run_evaluations.py`: valida as cinco categorias de casos.
@@ -266,8 +267,8 @@ do-agent-platform
 ## Evidências executadas
 
 - `validate_all.py`: 30 agentes, 207 skills e 7 MCPs válidos.
-- `pytest`: 10 testes aprovados.
-- `run_evaluations.py`: 1.187 casos básicos aprovados.
+- `pytest`: 14 testes aprovados.
+- `run_evaluations.py`: 1.191 casos básicos aprovados.
 - `quick_validate.py`: 207 skills aprovadas pelo validador oficial.
 - `ruff check .`: aprovado.
 - `mypy`: 11 arquivos sem erros.

@@ -1,5 +1,9 @@
 id: client-project
 client_id: replace-me
+display_name: replace-me
 environment: dev
 owner: replace-me
 data_classification: confidential
+confirmation:
+  required: true
+  mode: explicit

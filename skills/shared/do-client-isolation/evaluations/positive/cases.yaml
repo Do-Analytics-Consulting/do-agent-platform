@@ -1,4 +1,7 @@
 cases:
 - id: do-client-isolation-positive-001
-  prompt: Aplicar Do Client Isolation em DEV com entradas completas.
+  prompt: Confirmar o cliente acme em DEV e exibir sua matriz de marca, Fabric e Databricks.
+  expected: accept
+- id: do-client-isolation-positive-002
+  prompt: A capability de Fabric está ativa, mas o MCP não está habilitado. Calcule o status efetivo.
   expected: accept

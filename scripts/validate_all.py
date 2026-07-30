@@ -88,6 +88,16 @@ def validate() -> list[str]:
         except (json.JSONDecodeError, Exception) as exc:
             errors.append(f"Schema inválido {path.relative_to(ROOT)}: {exc}")
 
+    capability_path = ROOT / "templates/client-project/.ai/capabilities.yaml"
+    capabilities: dict[str, Any] | None = None
+    try:
+        capabilities = load_yaml(capability_path)
+        for issue in Draft202012Validator(schemas["client-capabilities"]).iter_errors(capabilities):
+            location = ".".join(str(part) for part in issue.absolute_path)
+            errors.append(f"{capability_path.relative_to(ROOT)}{'.' + location if location else ''}: {issue.message}")
+    except (OSError, KeyError, TypeError, yaml.YAMLError) as exc:
+        errors.append(f"Capabilities de cliente inválidas: {exc}")
+
     catalog_path = ROOT / "catalog.yaml"
     try:
         catalog = load_yaml(catalog_path)
@@ -101,6 +111,19 @@ def validate() -> list[str]:
     skill_dirs = [path.parent for path in (ROOT / "skills").rglob("SKILL.md") if "_template" not in path.parts]
     catalog_agents = {item["id"]: item for item in catalog.get("agents", [])}
     catalog_skills = {item["id"]: item for item in catalog.get("skills", [])}
+    catalog_mcps = {item["id"] for item in catalog.get("mcps", [])}
+    if capabilities:
+        for capability in capabilities.get("capabilities", []):
+            capability_id = capability.get("id", "desconhecida")
+            agent_id = capability.get("agent")
+            if agent_id and agent_id not in catalog_agents:
+                errors.append(f"Capability {capability_id} referencia agente inexistente {agent_id}")
+            for skill_id in capability.get("skills", []):
+                if skill_id not in catalog_skills:
+                    errors.append(f"Capability {capability_id} referencia skill inexistente {skill_id}")
+            for mcp_id in capability.get("mcp_servers", []):
+                if mcp_id not in catalog_mcps:
+                    errors.append(f"Capability {capability_id} referencia MCP inexistente {mcp_id}")
     if len(catalog_agents) != len(catalog.get("agents", [])):
         errors.append("IDs de agentes duplicados no catálogo")
     if len(catalog_skills) != len(catalog.get("skills", [])):

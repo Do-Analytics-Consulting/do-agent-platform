@@ -4,19 +4,18 @@ version: 0.1.0
 status: active
 category: shared
 owner: do-analytics
-description: Aplica Do Client Isolation na Do Analytics. Use quando a demanda envolver do client isolation, sua
-  revisão ou evidências.
+description: Confirma o cliente e calcula sua matriz efetiva de capacidades antes de qualquer execução.
 dependencies: []
 required_inputs:
 - objective
-- context
+- client_confirmation
+- project_context
 - environment
 - acceptance_criteria
 required_outputs:
-- artifact
-- tests
-- documentation
-- evidence
+- client_confirmation
+- capability_matrix
+- blockers
 - risks
 - assumptions
 scope:
