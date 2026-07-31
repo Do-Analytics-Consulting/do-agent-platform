@@ -1,0 +1,3325 @@
+version: 0.1.0
+statuses:
+- planned
+- experimental
+- active
+- deprecated
+- retired
+agents:
+- id: delivery-orchestrator-agent
+  version: 0.1.0
+  status: active
+  path: agents/orchestration/delivery-orchestrator-agent
+  dependencies:
+  - do-security
+  - do-quality
+  - do-documentation
+  - do-git-delivery
+  - do-client-isolation
+  - do-environment-management
+  - do-architecture
+  - do-project-delivery
+  - do-context-retrieval
+  - do-context-compression
+  - do-concise-delivery
+  owner: do-analytics
+  technologies:
+  - orchestration
+  category: orchestration
+  allowed_mcps:
+  - github
+- id: power-bi-semantic-model-agent
+  version: 0.1.0
+  status: experimental
+  path: agents/client-delivery/power-bi-semantic-model-agent
+  dependencies:
+  - do-security
+  - do-quality
+  - do-documentation
+  - do-git-delivery
+  - do-client-isolation
+  - do-environment-management
+  - power-bi-modeling
+  - power-bi-dax-standard
+  - power-bi-tmdl-standard
+  - validate-semantic-model
+  owner: do-analytics
+  technologies:
+  - client-delivery
+  category: client-delivery
+  allowed_mcps:
+  - github
+  - power-bi-local
+  - power-bi-remote
+- id: fabric-data-engineering-agent
+  version: 0.1.0
+  status: planned
+  path: agents/client-delivery/fabric-data-engineering-agent
+  dependencies:
+  - do-security
+  - do-quality
+  - do-documentation
+  - do-git-delivery
+  - do-client-isolation
+  - do-environment-management
+  - fabric-architecture
+  - fabric-lakehouse
+  - fabric-pipelines
+  - validate-fabric-project
+  owner: do-analytics
+  technologies:
+  - client-delivery
+  category: client-delivery
+  allowed_mcps:
+  - github
+  - fabric-local
+  - fabric-core
+- id: databricks-data-engineering-agent
+  version: 0.1.0
+  status: planned
+  path: agents/client-delivery/databricks-data-engineering-agent
+  dependencies:
+  - do-security
+  - do-quality
+  - do-documentation
+  - do-git-delivery
+  - do-client-isolation
+  - do-environment-management
+  - databricks-architecture
+  - databricks-delta
+  - databricks-jobs
+  - databricks-data-quality
+  owner: do-analytics
+  technologies:
+  - client-delivery
+  category: client-delivery
+  allowed_mcps:
+  - github
+  - databricks
+- id: database-engineering-agent
+  version: 0.1.0
+  status: planned
+  path: agents/client-delivery/database-engineering-agent
+  dependencies:
+  - do-security
+  - do-quality
+  - do-documentation
+  - do-git-delivery
+  - do-client-isolation
+  - do-environment-management
+  - database-architecture
+  - key-strategy
+  - indexing-strategy
+  - migration-safety
+  owner: do-analytics
+  technologies:
+  - client-delivery
+  category: client-delivery
+  allowed_mcps:
+  - github
+- id: power-automate-agent
+  version: 0.1.0
+  status: planned
+  path: agents/client-delivery/power-automate-agent
+  dependencies:
+  - do-security
+  - do-quality
+  - do-documentation
+  - do-git-delivery
+  - do-client-isolation
+  - do-environment-management
+  owner: do-analytics
+  technologies:
+  - client-delivery
+  category: client-delivery
+  allowed_mcps:
+  - github
+  - dataverse
+- id: data-quality-agent
+  version: 0.1.0
+  status: planned
+  path: agents/client-delivery/data-quality-agent
+  dependencies:
+  - do-security
+  - do-quality
+  - do-documentation
+  - do-git-delivery
+  - do-client-isolation
+  - do-environment-management
+  owner: do-analytics
+  technologies:
+  - client-delivery
+  category: client-delivery
+  allowed_mcps:
+  - github
+- id: data-architecture-agent
+  version: 0.1.0
+  status: planned
+  path: agents/client-delivery/data-architecture-agent
+  dependencies:
+  - do-security
+  - do-quality
+  - do-documentation
+  - do-git-delivery
+  - do-client-isolation
+  - do-environment-management
+  - do-architecture
+  - do-data-modeling
+  owner: do-analytics
+  technologies:
+  - client-delivery
+  category: client-delivery
+  allowed_mcps:
+  - github
+- id: analytics-documentation-agent
+  version: 0.1.0
+  status: planned
+  path: agents/client-delivery/analytics-documentation-agent
+  dependencies:
+  - do-security
+  - do-quality
+  - do-documentation
+  - do-git-delivery
+  - do-client-isolation
+  - do-environment-management
+  - do-doc
+  - do-technical-writing
+  - do-diagram
+  owner: do-analytics
+  technologies:
+  - client-delivery
+  category: client-delivery
+  allowed_mcps:
+  - github
+- id: solution-architect-agent
+  version: 0.1.0
+  status: planned
+  path: agents/application-development/solution-architect-agent
+  dependencies:
+  - do-security
+  - do-quality
+  - do-documentation
+  - do-git-delivery
+  - do-client-isolation
+  - do-environment-management
+  - do-architecture
+  - do-data-modeling
+  owner: do-analytics
+  technologies:
+  - application-development
+  category: application-development
+  allowed_mcps:
+  - github
+- id: flask-backend-agent
+  version: 0.1.0
+  status: planned
+  path: agents/application-development/flask-backend-agent
+  dependencies:
+  - do-security
+  - do-quality
+  - do-documentation
+  - do-git-delivery
+  - do-client-isolation
+  - do-environment-management
+  - flask-architecture
+  - flask-app-factory
+  - flask-testing
+  - python-security
+  owner: do-analytics
+  technologies:
+  - application-development
+  category: application-development
+  allowed_mcps:
+  - github
+- id: frontend-agent
+  version: 0.1.0
+  status: planned
+  path: agents/application-development/frontend-agent
+  dependencies:
+  - do-security
+  - do-quality
+  - do-documentation
+  - do-git-delivery
+  - do-client-isolation
+  - do-environment-management
+  - frontend-architecture
+  - accessibility-wcag
+  - frontend-testing
+  owner: do-analytics
+  technologies:
+  - application-development
+  category: application-development
+  allowed_mcps:
+  - github
+- id: database-application-agent
+  version: 0.1.0
+  status: planned
+  path: agents/application-development/database-application-agent
+  dependencies:
+  - do-security
+  - do-quality
+  - do-documentation
+  - do-git-delivery
+  - do-client-isolation
+  - do-environment-management
+  - database-architecture
+  - key-strategy
+  - indexing-strategy
+  - migration-safety
+  owner: do-analytics
+  technologies:
+  - application-development
+  category: application-development
+  allowed_mcps:
+  - github
+- id: ux-agent
+  version: 0.1.0
+  status: planned
+  path: agents/application-development/ux-agent
+  dependencies:
+  - do-security
+  - do-quality
+  - do-documentation
+  - do-git-delivery
+  - do-client-isolation
+  - do-environment-management
+  - user-research
+  - user-flow
+  - usability-review
+  owner: do-analytics
+  technologies:
+  - application-development
+  category: application-development
+  allowed_mcps:
+  - github
+- id: ui-agent
+  version: 0.1.0
+  status: planned
+  path: agents/application-development/ui-agent
+  dependencies:
+  - do-security
+  - do-quality
+  - do-documentation
+  - do-git-delivery
+  - do-client-isolation
+  - do-environment-management
+  - visual-hierarchy
+  - design-tokens
+  - ui-review
+  owner: do-analytics
+  technologies:
+  - application-development
+  category: application-development
+  allowed_mcps:
+  - github
+- id: design-system-agent
+  version: 0.1.0
+  status: planned
+  path: agents/application-development/design-system-agent
+  dependencies:
+  - do-security
+  - do-quality
+  - do-documentation
+  - do-git-delivery
+  - do-client-isolation
+  - do-environment-management
+  owner: do-analytics
+  technologies:
+  - application-development
+  category: application-development
+  allowed_mcps:
+  - github
+- id: security-agent
+  version: 0.1.0
+  status: planned
+  path: agents/platform-operations/security-agent
+  dependencies:
+  - do-security
+  - do-quality
+  - do-documentation
+  - do-git-delivery
+  - do-client-isolation
+  - do-environment-management
+  - threat-modeling
+  - secure-coding
+  - security-testing
+  owner: do-analytics
+  technologies:
+  - platform-operations
+  category: platform-operations
+  allowed_mcps:
+  - github
+- id: infra-devops-agent
+  version: 0.1.0
+  status: planned
+  path: agents/platform-operations/infra-devops-agent
+  dependencies:
+  - do-security
+  - do-quality
+  - do-documentation
+  - do-git-delivery
+  - do-client-isolation
+  - do-environment-management
+  - docker
+  - ci-cd
+  - deployment
+  - rollback
+  owner: do-analytics
+  technologies:
+  - platform-operations
+  category: platform-operations
+  allowed_mcps:
+  - github
+- id: qa-automation-agent
+  version: 0.1.0
+  status: planned
+  path: agents/platform-operations/qa-automation-agent
+  dependencies:
+  - do-security
+  - do-quality
+  - do-documentation
+  - do-git-delivery
+  - do-client-isolation
+  - do-environment-management
+  - do-testing
+  - python-testing
+  - frontend-testing
+  owner: do-analytics
+  technologies:
+  - platform-operations
+  category: platform-operations
+  allowed_mcps:
+  - github
+- id: observability-agent
+  version: 0.1.0
+  status: planned
+  path: agents/platform-operations/observability-agent
+  dependencies:
+  - do-security
+  - do-quality
+  - do-documentation
+  - do-git-delivery
+  - do-client-isolation
+  - do-environment-management
+  - do-observability
+  - monitoring
+  - observability
+  owner: do-analytics
+  technologies:
+  - platform-operations
+  category: platform-operations
+  allowed_mcps:
+  - github
+- id: documentation-agent
+  version: 0.1.0
+  status: planned
+  path: agents/platform-operations/documentation-agent
+  dependencies:
+  - do-security
+  - do-quality
+  - do-documentation
+  - do-git-delivery
+  - do-client-isolation
+  - do-environment-management
+  - do-doc
+  - do-technical-writing
+  - do-diagram
+  owner: do-analytics
+  technologies:
+  - platform-operations
+  category: platform-operations
+  allowed_mcps:
+  - github
+- id: project-manager-agent
+  version: 0.1.0
+  status: planned
+  path: agents/internal-operations/project-manager-agent
+  dependencies:
+  - do-security
+  - do-quality
+  - do-documentation
+  - do-git-delivery
+  - do-client-isolation
+  - do-environment-management
+  - project-planning
+  - risk-management
+  - status-reporting
+  owner: do-analytics
+  technologies:
+  - internal-operations
+  category: internal-operations
+  allowed_mcps:
+  - github
+- id: recruitment-agent
+  version: 0.1.0
+  status: planned
+  path: agents/internal-operations/recruitment-agent
+  dependencies:
+  - do-security
+  - do-quality
+  - do-documentation
+  - do-git-delivery
+  - do-client-isolation
+  - do-environment-management
+  - visual-hierarchy
+  - design-tokens
+  - ui-review
+  - resume-screening
+  - candidate-scorecard
+  - recruitment-analytics
+  owner: do-analytics
+  technologies:
+  - internal-operations
+  category: internal-operations
+  allowed_mcps:
+  - github
+- id: marketing-agent
+  version: 0.1.0
+  status: planned
+  path: agents/internal-operations/marketing-agent
+  dependencies:
+  - do-security
+  - do-quality
+  - do-documentation
+  - do-git-delivery
+  - do-client-isolation
+  - do-environment-management
+  - content-strategy
+  - brand-application
+  - marketing-analytics
+  owner: do-analytics
+  technologies:
+  - internal-operations
+  category: internal-operations
+  allowed_mcps:
+  - github
+- id: sales-agent
+  version: 0.1.0
+  status: planned
+  path: agents/internal-operations/sales-agent
+  dependencies:
+  - do-security
+  - do-quality
+  - do-documentation
+  - do-git-delivery
+  - do-client-isolation
+  - do-environment-management
+  - lead-qualification
+  - proposal-generation
+  - pipeline-analysis
+  owner: do-analytics
+  technologies:
+  - internal-operations
+  category: internal-operations
+  allowed_mcps:
+  - github
+- id: finance-agent
+  version: 0.1.0
+  status: planned
+  path: agents/internal-operations/finance-agent
+  dependencies:
+  - do-security
+  - do-quality
+  - do-documentation
+  - do-git-delivery
+  - do-client-isolation
+  - do-environment-management
+  - project-profitability
+  - cash-flow
+  - financial-reporting
+  owner: do-analytics
+  technologies:
+  - internal-operations
+  category: internal-operations
+  allowed_mcps:
+  - github
+- id: customer-success-agent
+  version: 0.1.0
+  status: planned
+  path: agents/internal-operations/customer-success-agent
+  dependencies:
+  - do-security
+  - do-quality
+  - do-documentation
+  - do-git-delivery
+  - do-client-isolation
+  - do-environment-management
+  - account-health
+  - adoption-analysis
+  - customer-review
+  owner: do-analytics
+  technologies:
+  - internal-operations
+  category: internal-operations
+  allowed_mcps:
+  - github
+- id: operations-agent
+  version: 0.1.0
+  status: planned
+  path: agents/internal-operations/operations-agent
+  dependencies:
+  - do-security
+  - do-quality
+  - do-documentation
+  - do-git-delivery
+  - do-client-isolation
+  - do-environment-management
+  owner: do-analytics
+  technologies:
+  - internal-operations
+  category: internal-operations
+  allowed_mcps:
+  - github
+- id: knowledge-management-agent
+  version: 0.1.0
+  status: planned
+  path: agents/internal-operations/knowledge-management-agent
+  dependencies:
+  - do-security
+  - do-quality
+  - do-documentation
+  - do-git-delivery
+  - do-client-isolation
+  - do-environment-management
+  owner: do-analytics
+  technologies:
+  - internal-operations
+  category: internal-operations
+  allowed_mcps:
+  - github
+- id: executive-management-agent
+  version: 0.1.0
+  status: planned
+  path: agents/internal-operations/executive-management-agent
+  dependencies:
+  - do-security
+  - do-quality
+  - do-documentation
+  - do-git-delivery
+  - do-client-isolation
+  - do-environment-management
+  owner: do-analytics
+  technologies:
+  - internal-operations
+  category: internal-operations
+  allowed_mcps:
+  - github
+skills:
+- id: do-brand
+  version: 0.1.0
+  status: active
+  path: skills/shared/do-brand
+  dependencies: []
+  owner: do-analytics
+  technologies:
+  - shared
+  category: shared
+  allowed_mcps: []
+- id: do-doc
+  version: 0.1.0
+  status: active
+  path: skills/shared/do-doc
+  dependencies:
+  - do-brand
+  - do-technical-writing
+  - do-diagram
+  owner: do-analytics
+  technologies:
+  - shared
+  category: shared
+  allowed_mcps: []
+- id: do-slides
+  version: 0.1.0
+  status: active
+  path: skills/shared/do-slides
+  dependencies:
+  - do-brand
+  - do-technical-writing
+  - do-diagram
+  owner: do-analytics
+  technologies:
+  - shared
+  category: shared
+  allowed_mcps: []
+- id: do-diagram
+  version: 0.1.0
+  status: active
+  path: skills/shared/do-diagram
+  dependencies: []
+  owner: do-analytics
+  technologies:
+  - shared
+  category: shared
+  allowed_mcps: []
+- id: do-spreadsheet
+  version: 0.1.0
+  status: active
+  path: skills/shared/do-spreadsheet
+  dependencies: []
+  owner: do-analytics
+  technologies:
+  - shared
+  category: shared
+  allowed_mcps: []
+- id: do-architecture
+  version: 0.1.0
+  status: active
+  path: skills/shared/do-architecture
+  dependencies:
+  - do-security
+  - do-observability
+  - do-documentation
+  owner: do-analytics
+  technologies:
+  - shared
+  category: shared
+  allowed_mcps: []
+- id: do-data-modeling
+  version: 0.1.0
+  status: active
+  path: skills/shared/do-data-modeling
+  dependencies:
+  - do-naming
+  - do-quality
+  owner: do-analytics
+  technologies:
+  - shared
+  category: shared
+  allowed_mcps: []
+- id: do-naming
+  version: 0.1.0
+  status: active
+  path: skills/shared/do-naming
+  dependencies: []
+  owner: do-analytics
+  technologies:
+  - shared
+  category: shared
+  allowed_mcps: []
+- id: do-best-practices
+  version: 0.1.0
+  status: active
+  path: skills/shared/do-best-practices
+  dependencies:
+  - do-security
+  - do-quality
+  - do-testing
+  owner: do-analytics
+  technologies:
+  - shared
+  category: shared
+  allowed_mcps: []
+- id: do-security
+  version: 0.1.0
+  status: active
+  path: skills/shared/do-security
+  dependencies: []
+  owner: do-analytics
+  technologies:
+  - shared
+  category: shared
+  allowed_mcps: []
+- id: do-quality
+  version: 0.1.0
+  status: active
+  path: skills/shared/do-quality
+  dependencies: []
+  owner: do-analytics
+  technologies:
+  - shared
+  category: shared
+  allowed_mcps: []
+- id: do-testing
+  version: 0.1.0
+  status: active
+  path: skills/shared/do-testing
+  dependencies: []
+  owner: do-analytics
+  technologies:
+  - shared
+  category: shared
+  allowed_mcps: []
+- id: do-documentation
+  version: 0.1.0
+  status: active
+  path: skills/shared/do-documentation
+  dependencies: []
+  owner: do-analytics
+  technologies:
+  - shared
+  category: shared
+  allowed_mcps: []
+- id: do-git-delivery
+  version: 0.1.0
+  status: active
+  path: skills/shared/do-git-delivery
+  dependencies:
+  - do-testing
+  - do-documentation
+  owner: do-analytics
+  technologies:
+  - shared
+  category: shared
+  allowed_mcps: []
+- id: do-client-isolation
+  version: 0.1.0
+  status: active
+  path: skills/shared/do-client-isolation
+  dependencies: []
+  owner: do-analytics
+  technologies:
+  - shared
+  category: shared
+  allowed_mcps: []
+- id: do-environment-management
+  version: 0.1.0
+  status: active
+  path: skills/shared/do-environment-management
+  dependencies: []
+  owner: do-analytics
+  technologies:
+  - shared
+  category: shared
+  allowed_mcps: []
+- id: do-observability
+  version: 0.1.0
+  status: active
+  path: skills/shared/do-observability
+  dependencies: []
+  owner: do-analytics
+  technologies:
+  - shared
+  category: shared
+  allowed_mcps: []
+- id: do-project-delivery
+  version: 0.1.0
+  status: active
+  path: skills/shared/do-project-delivery
+  dependencies:
+  - do-quality
+  - do-documentation
+  owner: do-analytics
+  technologies:
+  - shared
+  category: shared
+  allowed_mcps: []
+- id: do-technical-writing
+  version: 0.1.0
+  status: active
+  path: skills/shared/do-technical-writing
+  dependencies: []
+  owner: do-analytics
+  technologies:
+  - shared
+  category: shared
+  allowed_mcps: []
+- id: database-architecture
+  version: 0.1.0
+  status: planned
+  path: skills/database/foundation/database-architecture
+  dependencies:
+  - do-data-modeling
+  - do-naming
+  - do-quality
+  owner: do-analytics
+  technologies:
+  - database
+  category: database/foundation
+  allowed_mcps: []
+- id: relational-modeling
+  version: 0.1.0
+  status: planned
+  path: skills/database/foundation/relational-modeling
+  dependencies:
+  - do-data-modeling
+  - do-naming
+  - do-quality
+  owner: do-analytics
+  technologies:
+  - database
+  category: database/foundation
+  allowed_mcps: []
+- id: dimensional-modeling
+  version: 0.1.0
+  status: planned
+  path: skills/database/foundation/dimensional-modeling
+  dependencies:
+  - do-data-modeling
+  - do-naming
+  - do-quality
+  owner: do-analytics
+  technologies:
+  - database
+  category: database/foundation
+  allowed_mcps: []
+- id: key-strategy
+  version: 0.1.0
+  status: planned
+  path: skills/database/foundation/key-strategy
+  dependencies:
+  - do-data-modeling
+  - do-naming
+  - do-quality
+  owner: do-analytics
+  technologies:
+  - database
+  category: database/foundation
+  allowed_mcps: []
+- id: surrogate-key-strategy
+  version: 0.1.0
+  status: planned
+  path: skills/database/foundation/surrogate-key-strategy
+  dependencies:
+  - do-data-modeling
+  - do-naming
+  - do-quality
+  owner: do-analytics
+  technologies:
+  - database
+  category: database/foundation
+  allowed_mcps: []
+- id: natural-key-strategy
+  version: 0.1.0
+  status: planned
+  path: skills/database/foundation/natural-key-strategy
+  dependencies:
+  - do-data-modeling
+  - do-naming
+  - do-quality
+  owner: do-analytics
+  technologies:
+  - database
+  category: database/foundation
+  allowed_mcps: []
+- id: foreign-key-strategy
+  version: 0.1.0
+  status: planned
+  path: skills/database/foundation/foreign-key-strategy
+  dependencies:
+  - do-data-modeling
+  - do-naming
+  - do-quality
+  owner: do-analytics
+  technologies:
+  - database
+  category: database/foundation
+  allowed_mcps: []
+- id: data-types
+  version: 0.1.0
+  status: planned
+  path: skills/database/foundation/data-types
+  dependencies:
+  - do-data-modeling
+  - do-naming
+  - do-quality
+  owner: do-analytics
+  technologies:
+  - database
+  category: database/foundation
+  allowed_mcps: []
+- id: constraints
+  version: 0.1.0
+  status: planned
+  path: skills/database/foundation/constraints
+  dependencies:
+  - do-data-modeling
+  - do-naming
+  - do-quality
+  owner: do-analytics
+  technologies:
+  - database
+  category: database/foundation
+  allowed_mcps: []
+- id: indexing-strategy
+  version: 0.1.0
+  status: planned
+  path: skills/database/foundation/indexing-strategy
+  dependencies:
+  - do-data-modeling
+  - do-naming
+  - do-quality
+  owner: do-analytics
+  technologies:
+  - database
+  category: database/foundation
+  allowed_mcps: []
+- id: partitioning-strategy
+  version: 0.1.0
+  status: planned
+  path: skills/database/foundation/partitioning-strategy
+  dependencies:
+  - do-data-modeling
+  - do-naming
+  - do-quality
+  owner: do-analytics
+  technologies:
+  - database
+  category: database/foundation
+  allowed_mcps: []
+- id: schema-evolution
+  version: 0.1.0
+  status: planned
+  path: skills/database/foundation/schema-evolution
+  dependencies:
+  - do-data-modeling
+  - do-naming
+  - do-quality
+  owner: do-analytics
+  technologies:
+  - database
+  category: database/foundation
+  allowed_mcps: []
+- id: database-naming
+  version: 0.1.0
+  status: planned
+  path: skills/database/foundation/database-naming
+  dependencies:
+  - do-data-modeling
+  - do-naming
+  - do-quality
+  owner: do-analytics
+  technologies:
+  - database
+  category: database/foundation
+  allowed_mcps: []
+- id: query-performance
+  version: 0.1.0
+  status: planned
+  path: skills/database/foundation/query-performance
+  dependencies:
+  - do-data-modeling
+  - do-naming
+  - do-quality
+  owner: do-analytics
+  technologies:
+  - database
+  category: database/foundation
+  allowed_mcps: []
+- id: data-quality
+  version: 0.1.0
+  status: planned
+  path: skills/database/foundation/data-quality
+  dependencies:
+  - do-data-modeling
+  - do-naming
+  - do-quality
+  owner: do-analytics
+  technologies:
+  - database
+  category: database/foundation
+  allowed_mcps: []
+- id: migration-safety
+  version: 0.1.0
+  status: planned
+  path: skills/database/foundation/migration-safety
+  dependencies:
+  - do-data-modeling
+  - do-naming
+  - do-quality
+  owner: do-analytics
+  technologies:
+  - database
+  category: database/foundation
+  allowed_mcps: []
+- id: oltp-modeling
+  version: 0.1.0
+  status: planned
+  path: skills/database/workload/oltp-modeling
+  dependencies:
+  - do-data-modeling
+  - do-naming
+  - do-quality
+  owner: do-analytics
+  technologies:
+  - database
+  category: database/workload
+  allowed_mcps: []
+- id: data-warehouse-modeling
+  version: 0.1.0
+  status: planned
+  path: skills/database/workload/data-warehouse-modeling
+  dependencies:
+  - do-data-modeling
+  - do-naming
+  - do-quality
+  owner: do-analytics
+  technologies:
+  - database
+  category: database/workload
+  allowed_mcps: []
+- id: lakehouse-modeling
+  version: 0.1.0
+  status: planned
+  path: skills/database/workload/lakehouse-modeling
+  dependencies:
+  - do-data-modeling
+  - do-naming
+  - do-quality
+  owner: do-analytics
+  technologies:
+  - database
+  category: database/workload
+  allowed_mcps: []
+- id: operational-reporting
+  version: 0.1.0
+  status: planned
+  path: skills/database/workload/operational-reporting
+  dependencies:
+  - do-data-modeling
+  - do-naming
+  - do-quality
+  owner: do-analytics
+  technologies:
+  - database
+  category: database/workload
+  allowed_mcps: []
+- id: database-postgresql
+  version: 0.1.0
+  status: planned
+  path: skills/database/postgresql
+  dependencies:
+  - do-data-modeling
+  - do-naming
+  - do-quality
+  owner: do-analytics
+  technologies:
+  - database
+  category: database
+  allowed_mcps: []
+- id: database-sql-server
+  version: 0.1.0
+  status: planned
+  path: skills/database/sql-server
+  dependencies:
+  - do-data-modeling
+  - do-naming
+  - do-quality
+  owner: do-analytics
+  technologies:
+  - database
+  category: database
+  allowed_mcps: []
+- id: database-fabric-warehouse
+  version: 0.1.0
+  status: planned
+  path: skills/database/fabric-warehouse
+  dependencies:
+  - do-data-modeling
+  - do-naming
+  - do-quality
+  owner: do-analytics
+  technologies:
+  - database
+  category: database
+  allowed_mcps: []
+- id: database-databricks
+  version: 0.1.0
+  status: planned
+  path: skills/database/databricks
+  dependencies:
+  - do-data-modeling
+  - do-naming
+  - do-quality
+  owner: do-analytics
+  technologies:
+  - database
+  category: database
+  allowed_mcps: []
+- id: power-bi-architecture
+  version: 0.1.0
+  status: experimental
+  path: skills/power-bi/power-bi-architecture
+  dependencies:
+  - do-data-modeling
+  - do-naming
+  - do-quality
+  owner: do-analytics
+  technologies:
+  - power-bi
+  category: power-bi
+  allowed_mcps: []
+- id: power-bi-modeling
+  version: 0.1.0
+  status: experimental
+  path: skills/power-bi/power-bi-modeling
+  dependencies:
+  - do-data-modeling
+  - do-naming
+  - do-quality
+  owner: do-analytics
+  technologies:
+  - power-bi
+  category: power-bi
+  allowed_mcps: []
+- id: power-bi-naming
+  version: 0.1.0
+  status: experimental
+  path: skills/power-bi/power-bi-naming
+  dependencies:
+  - do-data-modeling
+  - do-naming
+  - do-quality
+  owner: do-analytics
+  technologies:
+  - power-bi
+  category: power-bi
+  allowed_mcps: []
+- id: power-bi-dax-standard
+  version: 0.1.0
+  status: experimental
+  path: skills/power-bi/power-bi-dax-standard
+  dependencies:
+  - do-data-modeling
+  - do-naming
+  - do-quality
+  owner: do-analytics
+  technologies:
+  - power-bi
+  category: power-bi
+  allowed_mcps: []
+- id: power-bi-tmdl-standard
+  version: 0.1.0
+  status: experimental
+  path: skills/power-bi/power-bi-tmdl-standard
+  dependencies:
+  - do-data-modeling
+  - do-naming
+  - do-quality
+  owner: do-analytics
+  technologies:
+  - power-bi
+  category: power-bi
+  allowed_mcps: []
+- id: inspect-semantic-model
+  version: 0.1.0
+  status: experimental
+  path: skills/power-bi/inspect-semantic-model
+  dependencies:
+  - do-data-modeling
+  - do-naming
+  - do-quality
+  owner: do-analytics
+  technologies:
+  - power-bi
+  category: power-bi
+  allowed_mcps: []
+- id: design-star-schema
+  version: 0.1.0
+  status: experimental
+  path: skills/power-bi/design-star-schema
+  dependencies:
+  - do-data-modeling
+  - do-naming
+  - do-quality
+  owner: do-analytics
+  technologies:
+  - power-bi
+  category: power-bi
+  allowed_mcps: []
+- id: create-calendar-tmdl
+  version: 0.1.0
+  status: experimental
+  path: skills/power-bi/create-calendar-tmdl
+  dependencies:
+  - do-data-modeling
+  - do-naming
+  - do-quality
+  owner: do-analytics
+  technologies:
+  - power-bi
+  category: power-bi
+  allowed_mcps: []
+- id: create-relationships
+  version: 0.1.0
+  status: experimental
+  path: skills/power-bi/create-relationships
+  dependencies:
+  - do-data-modeling
+  - do-naming
+  - do-quality
+  owner: do-analytics
+  technologies:
+  - power-bi
+  category: power-bi
+  allowed_mcps: []
+- id: create-dax-measures
+  version: 0.1.0
+  status: experimental
+  path: skills/power-bi/create-dax-measures
+  dependencies:
+  - do-data-modeling
+  - do-naming
+  - do-quality
+  owner: do-analytics
+  technologies:
+  - power-bi
+  category: power-bi
+  allowed_mcps: []
+- id: create-time-intelligence
+  version: 0.1.0
+  status: experimental
+  path: skills/power-bi/create-time-intelligence
+  dependencies:
+  - do-data-modeling
+  - do-naming
+  - do-quality
+  owner: do-analytics
+  technologies:
+  - power-bi
+  category: power-bi
+  allowed_mcps: []
+- id: organize-measures
+  version: 0.1.0
+  status: experimental
+  path: skills/power-bi/organize-measures
+  dependencies:
+  - do-data-modeling
+  - do-naming
+  - do-quality
+  owner: do-analytics
+  technologies:
+  - power-bi
+  category: power-bi
+  allowed_mcps: []
+- id: validate-semantic-model
+  version: 0.1.0
+  status: experimental
+  path: skills/power-bi/validate-semantic-model
+  dependencies:
+  - do-data-modeling
+  - do-naming
+  - do-quality
+  owner: do-analytics
+  technologies:
+  - power-bi
+  category: power-bi
+  allowed_mcps: []
+- id: optimize-semantic-model
+  version: 0.1.0
+  status: experimental
+  path: skills/power-bi/optimize-semantic-model
+  dependencies:
+  - do-data-modeling
+  - do-naming
+  - do-quality
+  owner: do-analytics
+  technologies:
+  - power-bi
+  category: power-bi
+  allowed_mcps: []
+- id: document-semantic-model
+  version: 0.1.0
+  status: experimental
+  path: skills/power-bi/document-semantic-model
+  dependencies:
+  - do-data-modeling
+  - do-naming
+  - do-quality
+  owner: do-analytics
+  technologies:
+  - power-bi
+  category: power-bi
+  allowed_mcps: []
+- id: fabric-architecture
+  version: 0.1.0
+  status: planned
+  path: skills/microsoft-fabric/fabric-architecture
+  dependencies:
+  - do-architecture
+  - do-data-modeling
+  - do-security
+  owner: do-analytics
+  technologies:
+  - microsoft-fabric
+  category: microsoft-fabric
+  allowed_mcps: []
+- id: fabric-naming
+  version: 0.1.0
+  status: planned
+  path: skills/microsoft-fabric/fabric-naming
+  dependencies:
+  - do-architecture
+  - do-data-modeling
+  - do-security
+  owner: do-analytics
+  technologies:
+  - microsoft-fabric
+  category: microsoft-fabric
+  allowed_mcps: []
+- id: fabric-lakehouse
+  version: 0.1.0
+  status: planned
+  path: skills/microsoft-fabric/fabric-lakehouse
+  dependencies:
+  - do-architecture
+  - do-data-modeling
+  - do-security
+  owner: do-analytics
+  technologies:
+  - microsoft-fabric
+  category: microsoft-fabric
+  allowed_mcps: []
+- id: fabric-warehouse
+  version: 0.1.0
+  status: planned
+  path: skills/microsoft-fabric/fabric-warehouse
+  dependencies:
+  - do-architecture
+  - do-data-modeling
+  - do-security
+  owner: do-analytics
+  technologies:
+  - microsoft-fabric
+  category: microsoft-fabric
+  allowed_mcps: []
+- id: fabric-notebooks
+  version: 0.1.0
+  status: planned
+  path: skills/microsoft-fabric/fabric-notebooks
+  dependencies:
+  - do-architecture
+  - do-data-modeling
+  - do-security
+  owner: do-analytics
+  technologies:
+  - microsoft-fabric
+  category: microsoft-fabric
+  allowed_mcps: []
+- id: fabric-pipelines
+  version: 0.1.0
+  status: planned
+  path: skills/microsoft-fabric/fabric-pipelines
+  dependencies:
+  - do-architecture
+  - do-data-modeling
+  - do-security
+  owner: do-analytics
+  technologies:
+  - microsoft-fabric
+  category: microsoft-fabric
+  allowed_mcps: []
+- id: fabric-copy-job
+  version: 0.1.0
+  status: planned
+  path: skills/microsoft-fabric/fabric-copy-job
+  dependencies:
+  - do-architecture
+  - do-data-modeling
+  - do-security
+  owner: do-analytics
+  technologies:
+  - microsoft-fabric
+  category: microsoft-fabric
+  allowed_mcps: []
+- id: fabric-dataflow-gen2
+  version: 0.1.0
+  status: planned
+  path: skills/microsoft-fabric/fabric-dataflow-gen2
+  dependencies:
+  - do-architecture
+  - do-data-modeling
+  - do-security
+  owner: do-analytics
+  technologies:
+  - microsoft-fabric
+  category: microsoft-fabric
+  allowed_mcps: []
+- id: fabric-medallion
+  version: 0.1.0
+  status: planned
+  path: skills/microsoft-fabric/fabric-medallion
+  dependencies:
+  - do-architecture
+  - do-data-modeling
+  - do-security
+  owner: do-analytics
+  technologies:
+  - microsoft-fabric
+  category: microsoft-fabric
+  allowed_mcps: []
+- id: fabric-onelake
+  version: 0.1.0
+  status: planned
+  path: skills/microsoft-fabric/fabric-onelake
+  dependencies:
+  - do-architecture
+  - do-data-modeling
+  - do-security
+  owner: do-analytics
+  technologies:
+  - microsoft-fabric
+  category: microsoft-fabric
+  allowed_mcps: []
+- id: fabric-security
+  version: 0.1.0
+  status: planned
+  path: skills/microsoft-fabric/fabric-security
+  dependencies:
+  - do-architecture
+  - do-data-modeling
+  - do-security
+  owner: do-analytics
+  technologies:
+  - microsoft-fabric
+  category: microsoft-fabric
+  allowed_mcps: []
+- id: fabric-capacity
+  version: 0.1.0
+  status: planned
+  path: skills/microsoft-fabric/fabric-capacity
+  dependencies:
+  - do-architecture
+  - do-data-modeling
+  - do-security
+  owner: do-analytics
+  technologies:
+  - microsoft-fabric
+  category: microsoft-fabric
+  allowed_mcps: []
+- id: fabric-cicd
+  version: 0.1.0
+  status: planned
+  path: skills/microsoft-fabric/fabric-cicd
+  dependencies:
+  - do-architecture
+  - do-data-modeling
+  - do-security
+  owner: do-analytics
+  technologies:
+  - microsoft-fabric
+  category: microsoft-fabric
+  allowed_mcps: []
+- id: validate-fabric-project
+  version: 0.1.0
+  status: planned
+  path: skills/microsoft-fabric/validate-fabric-project
+  dependencies:
+  - do-architecture
+  - do-data-modeling
+  - do-security
+  owner: do-analytics
+  technologies:
+  - microsoft-fabric
+  category: microsoft-fabric
+  allowed_mcps: []
+- id: document-fabric-project
+  version: 0.1.0
+  status: planned
+  path: skills/microsoft-fabric/document-fabric-project
+  dependencies:
+  - do-architecture
+  - do-data-modeling
+  - do-security
+  owner: do-analytics
+  technologies:
+  - microsoft-fabric
+  category: microsoft-fabric
+  allowed_mcps: []
+- id: databricks-architecture
+  version: 0.1.0
+  status: planned
+  path: skills/databricks/databricks-architecture
+  dependencies:
+  - do-architecture
+  - do-data-modeling
+  - do-security
+  owner: do-analytics
+  technologies:
+  - databricks
+  category: databricks
+  allowed_mcps: []
+- id: databricks-naming
+  version: 0.1.0
+  status: planned
+  path: skills/databricks/databricks-naming
+  dependencies:
+  - do-architecture
+  - do-data-modeling
+  - do-security
+  owner: do-analytics
+  technologies:
+  - databricks
+  category: databricks
+  allowed_mcps: []
+- id: databricks-notebooks
+  version: 0.1.0
+  status: planned
+  path: skills/databricks/databricks-notebooks
+  dependencies:
+  - do-architecture
+  - do-data-modeling
+  - do-security
+  owner: do-analytics
+  technologies:
+  - databricks
+  category: databricks
+  allowed_mcps: []
+- id: databricks-pyspark
+  version: 0.1.0
+  status: planned
+  path: skills/databricks/databricks-pyspark
+  dependencies:
+  - do-architecture
+  - do-data-modeling
+  - do-security
+  owner: do-analytics
+  technologies:
+  - databricks
+  category: databricks
+  allowed_mcps: []
+- id: databricks-sql
+  version: 0.1.0
+  status: planned
+  path: skills/databricks/databricks-sql
+  dependencies:
+  - do-architecture
+  - do-data-modeling
+  - do-security
+  owner: do-analytics
+  technologies:
+  - databricks
+  category: databricks
+  allowed_mcps: []
+- id: databricks-delta
+  version: 0.1.0
+  status: planned
+  path: skills/databricks/databricks-delta
+  dependencies:
+  - do-architecture
+  - do-data-modeling
+  - do-security
+  owner: do-analytics
+  technologies:
+  - databricks
+  category: databricks
+  allowed_mcps: []
+- id: databricks-unity-catalog
+  version: 0.1.0
+  status: planned
+  path: skills/databricks/databricks-unity-catalog
+  dependencies:
+  - do-architecture
+  - do-data-modeling
+  - do-security
+  owner: do-analytics
+  technologies:
+  - databricks
+  category: databricks
+  allowed_mcps: []
+- id: databricks-jobs
+  version: 0.1.0
+  status: planned
+  path: skills/databricks/databricks-jobs
+  dependencies:
+  - do-architecture
+  - do-data-modeling
+  - do-security
+  owner: do-analytics
+  technologies:
+  - databricks
+  category: databricks
+  allowed_mcps: []
+- id: databricks-cdc
+  version: 0.1.0
+  status: planned
+  path: skills/databricks/databricks-cdc
+  dependencies:
+  - do-architecture
+  - do-data-modeling
+  - do-security
+  owner: do-analytics
+  technologies:
+  - databricks
+  category: databricks
+  allowed_mcps: []
+- id: databricks-data-quality
+  version: 0.1.0
+  status: planned
+  path: skills/databricks/databricks-data-quality
+  dependencies:
+  - do-architecture
+  - do-data-modeling
+  - do-security
+  owner: do-analytics
+  technologies:
+  - databricks
+  category: databricks
+  allowed_mcps: []
+- id: databricks-clustering
+  version: 0.1.0
+  status: planned
+  path: skills/databricks/databricks-clustering
+  dependencies:
+  - do-architecture
+  - do-data-modeling
+  - do-security
+  owner: do-analytics
+  technologies:
+  - databricks
+  category: databricks
+  allowed_mcps: []
+- id: databricks-performance
+  version: 0.1.0
+  status: planned
+  path: skills/databricks/databricks-performance
+  dependencies:
+  - do-architecture
+  - do-data-modeling
+  - do-security
+  owner: do-analytics
+  technologies:
+  - databricks
+  category: databricks
+  allowed_mcps: []
+- id: databricks-cicd
+  version: 0.1.0
+  status: planned
+  path: skills/databricks/databricks-cicd
+  dependencies:
+  - do-architecture
+  - do-data-modeling
+  - do-security
+  owner: do-analytics
+  technologies:
+  - databricks
+  category: databricks
+  allowed_mcps: []
+- id: document-databricks-project
+  version: 0.1.0
+  status: planned
+  path: skills/databricks/document-databricks-project
+  dependencies:
+  - do-architecture
+  - do-data-modeling
+  - do-security
+  owner: do-analytics
+  technologies:
+  - databricks
+  category: databricks
+  allowed_mcps: []
+- id: power-automate-architecture
+  version: 0.1.0
+  status: planned
+  path: skills/power-automate/power-automate-architecture
+  dependencies:
+  - do-naming
+  - do-security
+  - do-testing
+  owner: do-analytics
+  technologies:
+  - power-automate
+  category: power-automate
+  allowed_mcps: []
+- id: power-automate-naming
+  version: 0.1.0
+  status: planned
+  path: skills/power-automate/power-automate-naming
+  dependencies:
+  - do-naming
+  - do-security
+  - do-testing
+  owner: do-analytics
+  technologies:
+  - power-automate
+  category: power-automate
+  allowed_mcps: []
+- id: design-cloud-flow
+  version: 0.1.0
+  status: planned
+  path: skills/power-automate/design-cloud-flow
+  dependencies:
+  - do-naming
+  - do-security
+  - do-testing
+  owner: do-analytics
+  technologies:
+  - power-automate
+  category: power-automate
+  allowed_mcps: []
+- id: define-trigger
+  version: 0.1.0
+  status: planned
+  path: skills/power-automate/define-trigger
+  dependencies:
+  - do-naming
+  - do-security
+  - do-testing
+  owner: do-analytics
+  technologies:
+  - power-automate
+  category: power-automate
+  allowed_mcps: []
+- id: define-actions
+  version: 0.1.0
+  status: planned
+  path: skills/power-automate/define-actions
+  dependencies:
+  - do-naming
+  - do-security
+  - do-testing
+  owner: do-analytics
+  technologies:
+  - power-automate
+  category: power-automate
+  allowed_mcps: []
+- id: expressions
+  version: 0.1.0
+  status: planned
+  path: skills/power-automate/expressions
+  dependencies:
+  - do-naming
+  - do-security
+  - do-testing
+  owner: do-analytics
+  technologies:
+  - power-automate
+  category: power-automate
+  allowed_mcps: []
+- id: connectors
+  version: 0.1.0
+  status: planned
+  path: skills/power-automate/connectors
+  dependencies:
+  - do-naming
+  - do-security
+  - do-testing
+  owner: do-analytics
+  technologies:
+  - power-automate
+  category: power-automate
+  allowed_mcps: []
+- id: error-handling
+  version: 0.1.0
+  status: planned
+  path: skills/power-automate/error-handling
+  dependencies:
+  - do-naming
+  - do-security
+  - do-testing
+  owner: do-analytics
+  technologies:
+  - power-automate
+  category: power-automate
+  allowed_mcps: []
+- id: retry-policy
+  version: 0.1.0
+  status: planned
+  path: skills/power-automate/retry-policy
+  dependencies:
+  - do-naming
+  - do-security
+  - do-testing
+  owner: do-analytics
+  technologies:
+  - power-automate
+  category: power-automate
+  allowed_mcps: []
+- id: environment-variables
+  version: 0.1.0
+  status: planned
+  path: skills/power-automate/environment-variables
+  dependencies:
+  - do-naming
+  - do-security
+  - do-testing
+  owner: do-analytics
+  technologies:
+  - power-automate
+  category: power-automate
+  allowed_mcps: []
+- id: solutions
+  version: 0.1.0
+  status: planned
+  path: skills/power-automate/solutions
+  dependencies:
+  - do-naming
+  - do-security
+  - do-testing
+  owner: do-analytics
+  technologies:
+  - power-automate
+  category: power-automate
+  allowed_mcps: []
+- id: security
+  version: 0.1.0
+  status: planned
+  path: skills/power-automate/security
+  dependencies:
+  - do-naming
+  - do-security
+  - do-testing
+  owner: do-analytics
+  technologies:
+  - power-automate
+  category: power-automate
+  allowed_mcps: []
+- id: testing
+  version: 0.1.0
+  status: planned
+  path: skills/power-automate/testing
+  dependencies:
+  - do-naming
+  - do-security
+  - do-testing
+  owner: do-analytics
+  technologies:
+  - power-automate
+  category: power-automate
+  allowed_mcps: []
+- id: documentation
+  version: 0.1.0
+  status: planned
+  path: skills/power-automate/documentation
+  dependencies:
+  - do-naming
+  - do-security
+  - do-testing
+  owner: do-analytics
+  technologies:
+  - power-automate
+  category: power-automate
+  allowed_mcps: []
+- id: python-architecture
+  version: 0.1.0
+  status: planned
+  path: skills/python/python-architecture
+  dependencies:
+  - do-best-practices
+  - do-security
+  - do-testing
+  owner: do-analytics
+  technologies:
+  - python
+  category: python
+  allowed_mcps: []
+- id: python-naming
+  version: 0.1.0
+  status: planned
+  path: skills/python/python-naming
+  dependencies:
+  - do-best-practices
+  - do-security
+  - do-testing
+  owner: do-analytics
+  technologies:
+  - python
+  category: python
+  allowed_mcps: []
+- id: python-code-quality
+  version: 0.1.0
+  status: planned
+  path: skills/python/python-code-quality
+  dependencies:
+  - do-best-practices
+  - do-security
+  - do-testing
+  owner: do-analytics
+  technologies:
+  - python
+  category: python
+  allowed_mcps: []
+- id: python-packaging
+  version: 0.1.0
+  status: planned
+  path: skills/python/python-packaging
+  dependencies:
+  - do-best-practices
+  - do-security
+  - do-testing
+  owner: do-analytics
+  technologies:
+  - python
+  category: python
+  allowed_mcps: []
+- id: python-typing
+  version: 0.1.0
+  status: planned
+  path: skills/python/python-typing
+  dependencies:
+  - do-best-practices
+  - do-security
+  - do-testing
+  owner: do-analytics
+  technologies:
+  - python
+  category: python
+  allowed_mcps: []
+- id: python-error-handling
+  version: 0.1.0
+  status: planned
+  path: skills/python/python-error-handling
+  dependencies:
+  - do-best-practices
+  - do-security
+  - do-testing
+  owner: do-analytics
+  technologies:
+  - python
+  category: python
+  allowed_mcps: []
+- id: python-logging
+  version: 0.1.0
+  status: planned
+  path: skills/python/python-logging
+  dependencies:
+  - do-best-practices
+  - do-security
+  - do-testing
+  owner: do-analytics
+  technologies:
+  - python
+  category: python
+  allowed_mcps: []
+- id: python-testing
+  version: 0.1.0
+  status: planned
+  path: skills/python/python-testing
+  dependencies:
+  - do-best-practices
+  - do-security
+  - do-testing
+  owner: do-analytics
+  technologies:
+  - python
+  category: python
+  allowed_mcps: []
+- id: python-security
+  version: 0.1.0
+  status: planned
+  path: skills/python/python-security
+  dependencies:
+  - do-best-practices
+  - do-security
+  - do-testing
+  owner: do-analytics
+  technologies:
+  - python
+  category: python
+  allowed_mcps: []
+- id: python-performance
+  version: 0.1.0
+  status: planned
+  path: skills/python/python-performance
+  dependencies:
+  - do-best-practices
+  - do-security
+  - do-testing
+  owner: do-analytics
+  technologies:
+  - python
+  category: python
+  allowed_mcps: []
+- id: flask-architecture
+  version: 0.1.0
+  status: planned
+  path: skills/flask/flask-architecture
+  dependencies:
+  - do-best-practices
+  - do-security
+  - do-testing
+  owner: do-analytics
+  technologies:
+  - flask
+  category: flask
+  allowed_mcps: []
+- id: flask-app-factory
+  version: 0.1.0
+  status: planned
+  path: skills/flask/flask-app-factory
+  dependencies:
+  - do-best-practices
+  - do-security
+  - do-testing
+  owner: do-analytics
+  technologies:
+  - flask
+  category: flask
+  allowed_mcps: []
+- id: flask-blueprints
+  version: 0.1.0
+  status: planned
+  path: skills/flask/flask-blueprints
+  dependencies:
+  - do-best-practices
+  - do-security
+  - do-testing
+  owner: do-analytics
+  technologies:
+  - flask
+  category: flask
+  allowed_mcps: []
+- id: flask-api-design
+  version: 0.1.0
+  status: planned
+  path: skills/flask/flask-api-design
+  dependencies:
+  - do-best-practices
+  - do-security
+  - do-testing
+  owner: do-analytics
+  technologies:
+  - flask
+  category: flask
+  allowed_mcps: []
+- id: flask-authentication
+  version: 0.1.0
+  status: planned
+  path: skills/flask/flask-authentication
+  dependencies:
+  - do-best-practices
+  - do-security
+  - do-testing
+  owner: do-analytics
+  technologies:
+  - flask
+  category: flask
+  allowed_mcps: []
+- id: flask-authorization
+  version: 0.1.0
+  status: planned
+  path: skills/flask/flask-authorization
+  dependencies:
+  - do-best-practices
+  - do-security
+  - do-testing
+  owner: do-analytics
+  technologies:
+  - flask
+  category: flask
+  allowed_mcps: []
+- id: flask-validation
+  version: 0.1.0
+  status: planned
+  path: skills/flask/flask-validation
+  dependencies:
+  - do-best-practices
+  - do-security
+  - do-testing
+  owner: do-analytics
+  technologies:
+  - flask
+  category: flask
+  allowed_mcps: []
+- id: flask-error-handling
+  version: 0.1.0
+  status: planned
+  path: skills/flask/flask-error-handling
+  dependencies:
+  - do-best-practices
+  - do-security
+  - do-testing
+  owner: do-analytics
+  technologies:
+  - flask
+  category: flask
+  allowed_mcps: []
+- id: flask-session-security
+  version: 0.1.0
+  status: planned
+  path: skills/flask/flask-session-security
+  dependencies:
+  - do-best-practices
+  - do-security
+  - do-testing
+  owner: do-analytics
+  technologies:
+  - flask
+  category: flask
+  allowed_mcps: []
+- id: flask-testing
+  version: 0.1.0
+  status: planned
+  path: skills/flask/flask-testing
+  dependencies:
+  - do-best-practices
+  - do-security
+  - do-testing
+  owner: do-analytics
+  technologies:
+  - flask
+  category: flask
+  allowed_mcps: []
+- id: flask-documentation
+  version: 0.1.0
+  status: planned
+  path: skills/flask/flask-documentation
+  dependencies:
+  - do-best-practices
+  - do-security
+  - do-testing
+  owner: do-analytics
+  technologies:
+  - flask
+  category: flask
+  allowed_mcps: []
+- id: frontend-architecture
+  version: 0.1.0
+  status: planned
+  path: skills/frontend/frontend-architecture
+  dependencies:
+  - do-best-practices
+  - do-security
+  - do-testing
+  owner: do-analytics
+  technologies:
+  - frontend
+  category: frontend
+  allowed_mcps: []
+- id: component-design
+  version: 0.1.0
+  status: planned
+  path: skills/frontend/component-design
+  dependencies:
+  - do-best-practices
+  - do-security
+  - do-testing
+  owner: do-analytics
+  technologies:
+  - frontend
+  category: frontend
+  allowed_mcps: []
+- id: responsive-design
+  version: 0.1.0
+  status: planned
+  path: skills/frontend/responsive-design
+  dependencies:
+  - do-best-practices
+  - do-security
+  - do-testing
+  owner: do-analytics
+  technologies:
+  - frontend
+  category: frontend
+  allowed_mcps: []
+- id: form-design
+  version: 0.1.0
+  status: planned
+  path: skills/frontend/form-design
+  dependencies:
+  - do-best-practices
+  - do-security
+  - do-testing
+  owner: do-analytics
+  technologies:
+  - frontend
+  category: frontend
+  allowed_mcps: []
+- id: frontend-security
+  version: 0.1.0
+  status: planned
+  path: skills/frontend/frontend-security
+  dependencies:
+  - do-best-practices
+  - do-security
+  - do-testing
+  owner: do-analytics
+  technologies:
+  - frontend
+  category: frontend
+  allowed_mcps: []
+- id: web-performance
+  version: 0.1.0
+  status: planned
+  path: skills/frontend/web-performance
+  dependencies:
+  - do-best-practices
+  - do-security
+  - do-testing
+  owner: do-analytics
+  technologies:
+  - frontend
+  category: frontend
+  allowed_mcps: []
+- id: accessibility-wcag
+  version: 0.1.0
+  status: planned
+  path: skills/frontend/accessibility-wcag
+  dependencies:
+  - do-best-practices
+  - do-security
+  - do-testing
+  owner: do-analytics
+  technologies:
+  - frontend
+  category: frontend
+  allowed_mcps: []
+- id: frontend-testing
+  version: 0.1.0
+  status: planned
+  path: skills/frontend/frontend-testing
+  dependencies:
+  - do-best-practices
+  - do-security
+  - do-testing
+  owner: do-analytics
+  technologies:
+  - frontend
+  category: frontend
+  allowed_mcps: []
+- id: frontend-documentation
+  version: 0.1.0
+  status: planned
+  path: skills/frontend/frontend-documentation
+  dependencies:
+  - do-best-practices
+  - do-security
+  - do-testing
+  owner: do-analytics
+  technologies:
+  - frontend
+  category: frontend
+  allowed_mcps: []
+- id: user-research
+  version: 0.1.0
+  status: planned
+  path: skills/ux/user-research
+  dependencies:
+  - do-brand
+  - do-quality
+  owner: do-analytics
+  technologies:
+  - ux
+  category: ux
+  allowed_mcps: []
+- id: personas
+  version: 0.1.0
+  status: planned
+  path: skills/ux/personas
+  dependencies:
+  - do-brand
+  - do-quality
+  owner: do-analytics
+  technologies:
+  - ux
+  category: ux
+  allowed_mcps: []
+- id: user-journey
+  version: 0.1.0
+  status: planned
+  path: skills/ux/user-journey
+  dependencies:
+  - do-brand
+  - do-quality
+  owner: do-analytics
+  technologies:
+  - ux
+  category: ux
+  allowed_mcps: []
+- id: user-flow
+  version: 0.1.0
+  status: planned
+  path: skills/ux/user-flow
+  dependencies:
+  - do-brand
+  - do-quality
+  owner: do-analytics
+  technologies:
+  - ux
+  category: ux
+  allowed_mcps: []
+- id: information-architecture
+  version: 0.1.0
+  status: planned
+  path: skills/ux/information-architecture
+  dependencies:
+  - do-brand
+  - do-quality
+  owner: do-analytics
+  technologies:
+  - ux
+  category: ux
+  allowed_mcps: []
+- id: wireframing
+  version: 0.1.0
+  status: planned
+  path: skills/ux/wireframing
+  dependencies:
+  - do-brand
+  - do-quality
+  owner: do-analytics
+  technologies:
+  - ux
+  category: ux
+  allowed_mcps: []
+- id: usability-review
+  version: 0.1.0
+  status: planned
+  path: skills/ux/usability-review
+  dependencies:
+  - do-brand
+  - do-quality
+  owner: do-analytics
+  technologies:
+  - ux
+  category: ux
+  allowed_mcps: []
+- id: ux-documentation
+  version: 0.1.0
+  status: planned
+  path: skills/ux/ux-documentation
+  dependencies:
+  - do-brand
+  - do-quality
+  owner: do-analytics
+  technologies:
+  - ux
+  category: ux
+  allowed_mcps: []
+- id: visual-hierarchy
+  version: 0.1.0
+  status: planned
+  path: skills/ui/visual-hierarchy
+  dependencies:
+  - do-brand
+  - do-quality
+  owner: do-analytics
+  technologies:
+  - ui
+  category: ui
+  allowed_mcps: []
+- id: interface-composition
+  version: 0.1.0
+  status: planned
+  path: skills/ui/interface-composition
+  dependencies:
+  - do-brand
+  - do-quality
+  owner: do-analytics
+  technologies:
+  - ui
+  category: ui
+  allowed_mcps: []
+- id: design-tokens
+  version: 0.1.0
+  status: planned
+  path: skills/ui/design-tokens
+  dependencies:
+  - do-brand
+  - do-quality
+  owner: do-analytics
+  technologies:
+  - ui
+  category: ui
+  allowed_mcps: []
+- id: component-specification
+  version: 0.1.0
+  status: planned
+  path: skills/ui/component-specification
+  dependencies:
+  - do-brand
+  - do-quality
+  owner: do-analytics
+  technologies:
+  - ui
+  category: ui
+  allowed_mcps: []
+- id: responsive-specification
+  version: 0.1.0
+  status: planned
+  path: skills/ui/responsive-specification
+  dependencies:
+  - do-brand
+  - do-quality
+  owner: do-analytics
+  technologies:
+  - ui
+  category: ui
+  allowed_mcps: []
+- id: interaction-states
+  version: 0.1.0
+  status: planned
+  path: skills/ui/interaction-states
+  dependencies:
+  - do-brand
+  - do-quality
+  owner: do-analytics
+  technologies:
+  - ui
+  category: ui
+  allowed_mcps: []
+- id: ui-review
+  version: 0.1.0
+  status: planned
+  path: skills/ui/ui-review
+  dependencies:
+  - do-brand
+  - do-quality
+  owner: do-analytics
+  technologies:
+  - ui
+  category: ui
+  allowed_mcps: []
+- id: docker
+  version: 0.1.0
+  status: planned
+  path: skills/infrastructure/docker
+  dependencies:
+  - do-security
+  - do-environment-management
+  - do-observability
+  owner: do-analytics
+  technologies:
+  - infrastructure
+  category: infrastructure
+  allowed_mcps: []
+- id: docker-compose
+  version: 0.1.0
+  status: planned
+  path: skills/infrastructure/docker-compose
+  dependencies:
+  - do-security
+  - do-environment-management
+  - do-observability
+  owner: do-analytics
+  technologies:
+  - infrastructure
+  category: infrastructure
+  allowed_mcps: []
+- id: reverse-proxy
+  version: 0.1.0
+  status: planned
+  path: skills/infrastructure/reverse-proxy
+  dependencies:
+  - do-security
+  - do-environment-management
+  - do-observability
+  owner: do-analytics
+  technologies:
+  - infrastructure
+  category: infrastructure
+  allowed_mcps: []
+- id: gunicorn
+  version: 0.1.0
+  status: planned
+  path: skills/infrastructure/gunicorn
+  dependencies:
+  - do-security
+  - do-environment-management
+  - do-observability
+  owner: do-analytics
+  technologies:
+  - infrastructure
+  category: infrastructure
+  allowed_mcps: []
+- id: ci-cd
+  version: 0.1.0
+  status: planned
+  path: skills/infrastructure/ci-cd
+  dependencies:
+  - do-security
+  - do-environment-management
+  - do-observability
+  owner: do-analytics
+  technologies:
+  - infrastructure
+  category: infrastructure
+  allowed_mcps: []
+- id: digitalocean
+  version: 0.1.0
+  status: planned
+  path: skills/infrastructure/digitalocean
+  dependencies:
+  - do-security
+  - do-environment-management
+  - do-observability
+  owner: do-analytics
+  technologies:
+  - infrastructure
+  category: infrastructure
+  allowed_mcps: []
+- id: environment-management
+  version: 0.1.0
+  status: planned
+  path: skills/infrastructure/environment-management
+  dependencies:
+  - do-security
+  - do-environment-management
+  - do-observability
+  owner: do-analytics
+  technologies:
+  - infrastructure
+  category: infrastructure
+  allowed_mcps: []
+- id: secrets-management
+  version: 0.1.0
+  status: planned
+  path: skills/infrastructure/secrets-management
+  dependencies:
+  - do-security
+  - do-environment-management
+  - do-observability
+  owner: do-analytics
+  technologies:
+  - infrastructure
+  category: infrastructure
+  allowed_mcps: []
+- id: observability
+  version: 0.1.0
+  status: planned
+  path: skills/infrastructure/observability
+  dependencies:
+  - do-security
+  - do-environment-management
+  - do-observability
+  owner: do-analytics
+  technologies:
+  - infrastructure
+  category: infrastructure
+  allowed_mcps: []
+- id: monitoring
+  version: 0.1.0
+  status: planned
+  path: skills/infrastructure/monitoring
+  dependencies:
+  - do-security
+  - do-environment-management
+  - do-observability
+  owner: do-analytics
+  technologies:
+  - infrastructure
+  category: infrastructure
+  allowed_mcps: []
+- id: backup
+  version: 0.1.0
+  status: planned
+  path: skills/infrastructure/backup
+  dependencies:
+  - do-security
+  - do-environment-management
+  - do-observability
+  owner: do-analytics
+  technologies:
+  - infrastructure
+  category: infrastructure
+  allowed_mcps: []
+- id: restore
+  version: 0.1.0
+  status: planned
+  path: skills/infrastructure/restore
+  dependencies:
+  - do-security
+  - do-environment-management
+  - do-observability
+  owner: do-analytics
+  technologies:
+  - infrastructure
+  category: infrastructure
+  allowed_mcps: []
+- id: rollback
+  version: 0.1.0
+  status: planned
+  path: skills/infrastructure/rollback
+  dependencies:
+  - do-security
+  - do-environment-management
+  - do-observability
+  owner: do-analytics
+  technologies:
+  - infrastructure
+  category: infrastructure
+  allowed_mcps: []
+- id: deployment
+  version: 0.1.0
+  status: planned
+  path: skills/infrastructure/deployment
+  dependencies:
+  - do-security
+  - do-environment-management
+  - do-observability
+  owner: do-analytics
+  technologies:
+  - infrastructure
+  category: infrastructure
+  allowed_mcps: []
+- id: threat-modeling
+  version: 0.1.0
+  status: planned
+  path: skills/security/threat-modeling
+  dependencies:
+  - do-security
+  - do-environment-management
+  - do-observability
+  owner: do-analytics
+  technologies:
+  - security
+  category: security
+  allowed_mcps: []
+- id: secure-coding
+  version: 0.1.0
+  status: planned
+  path: skills/security/secure-coding
+  dependencies:
+  - do-security
+  - do-environment-management
+  - do-observability
+  owner: do-analytics
+  technologies:
+  - security
+  category: security
+  allowed_mcps: []
+- id: authentication-review
+  version: 0.1.0
+  status: planned
+  path: skills/security/authentication-review
+  dependencies:
+  - do-security
+  - do-environment-management
+  - do-observability
+  owner: do-analytics
+  technologies:
+  - security
+  category: security
+  allowed_mcps: []
+- id: authorization-review
+  version: 0.1.0
+  status: planned
+  path: skills/security/authorization-review
+  dependencies:
+  - do-security
+  - do-environment-management
+  - do-observability
+  owner: do-analytics
+  technologies:
+  - security
+  category: security
+  allowed_mcps: []
+- id: secrets-review
+  version: 0.1.0
+  status: planned
+  path: skills/security/secrets-review
+  dependencies:
+  - do-security
+  - do-environment-management
+  - do-observability
+  owner: do-analytics
+  technologies:
+  - security
+  category: security
+  allowed_mcps: []
+- id: dependency-security
+  version: 0.1.0
+  status: planned
+  path: skills/security/dependency-security
+  dependencies:
+  - do-security
+  - do-environment-management
+  - do-observability
+  owner: do-analytics
+  technologies:
+  - security
+  category: security
+  allowed_mcps: []
+- id: web-security-review
+  version: 0.1.0
+  status: planned
+  path: skills/security/web-security-review
+  dependencies:
+  - do-security
+  - do-environment-management
+  - do-observability
+  owner: do-analytics
+  technologies:
+  - security
+  category: security
+  allowed_mcps: []
+- id: data-security
+  version: 0.1.0
+  status: planned
+  path: skills/security/data-security
+  dependencies:
+  - do-security
+  - do-environment-management
+  - do-observability
+  owner: do-analytics
+  technologies:
+  - security
+  category: security
+  allowed_mcps: []
+- id: infrastructure-security
+  version: 0.1.0
+  status: planned
+  path: skills/security/infrastructure-security
+  dependencies:
+  - do-security
+  - do-environment-management
+  - do-observability
+  owner: do-analytics
+  technologies:
+  - security
+  category: security
+  allowed_mcps: []
+- id: security-testing
+  version: 0.1.0
+  status: planned
+  path: skills/security/security-testing
+  dependencies:
+  - do-security
+  - do-environment-management
+  - do-observability
+  owner: do-analytics
+  technologies:
+  - security
+  category: security
+  allowed_mcps: []
+- id: incident-response
+  version: 0.1.0
+  status: planned
+  path: skills/security/incident-response
+  dependencies:
+  - do-security
+  - do-environment-management
+  - do-observability
+  owner: do-analytics
+  technologies:
+  - security
+  category: security
+  allowed_mcps: []
+- id: project-planning
+  version: 0.1.0
+  status: planned
+  path: skills/business/project-management/project-planning
+  dependencies:
+  - do-brand
+  - do-technical-writing
+  - do-project-delivery
+  owner: do-analytics
+  technologies:
+  - business
+  category: business/project-management
+  allowed_mcps: []
+- id: scope-management
+  version: 0.1.0
+  status: planned
+  path: skills/business/project-management/scope-management
+  dependencies:
+  - do-brand
+  - do-technical-writing
+  - do-project-delivery
+  owner: do-analytics
+  technologies:
+  - business
+  category: business/project-management
+  allowed_mcps: []
+- id: risk-management
+  version: 0.1.0
+  status: planned
+  path: skills/business/project-management/risk-management
+  dependencies:
+  - do-brand
+  - do-technical-writing
+  - do-project-delivery
+  owner: do-analytics
+  technologies:
+  - business
+  category: business/project-management
+  allowed_mcps: []
+- id: capacity-planning
+  version: 0.1.0
+  status: planned
+  path: skills/business/project-management/capacity-planning
+  dependencies:
+  - do-brand
+  - do-technical-writing
+  - do-project-delivery
+  owner: do-analytics
+  technologies:
+  - business
+  category: business/project-management
+  allowed_mcps: []
+- id: status-reporting
+  version: 0.1.0
+  status: planned
+  path: skills/business/project-management/status-reporting
+  dependencies:
+  - do-brand
+  - do-technical-writing
+  - do-project-delivery
+  owner: do-analytics
+  technologies:
+  - business
+  category: business/project-management
+  allowed_mcps: []
+- id: meeting-minutes
+  version: 0.1.0
+  status: planned
+  path: skills/business/project-management/meeting-minutes
+  dependencies:
+  - do-brand
+  - do-technical-writing
+  - do-project-delivery
+  owner: do-analytics
+  technologies:
+  - business
+  category: business/project-management
+  allowed_mcps: []
+- id: project-analytics
+  version: 0.1.0
+  status: planned
+  path: skills/business/project-management/project-analytics
+  dependencies:
+  - do-brand
+  - do-technical-writing
+  - do-project-delivery
+  owner: do-analytics
+  technologies:
+  - business
+  category: business/project-management
+  allowed_mcps: []
+- id: job-description
+  version: 0.1.0
+  status: planned
+  path: skills/business/recruitment/job-description
+  dependencies:
+  - do-brand
+  - do-technical-writing
+  - do-project-delivery
+  owner: do-analytics
+  technologies:
+  - business
+  category: business/recruitment
+  allowed_mcps: []
+- id: resume-screening
+  version: 0.1.0
+  status: planned
+  path: skills/business/recruitment/resume-screening
+  dependencies:
+  - do-brand
+  - do-technical-writing
+  - do-project-delivery
+  owner: do-analytics
+  technologies:
+  - business
+  category: business/recruitment
+  allowed_mcps: []
+- id: technical-interview
+  version: 0.1.0
+  status: planned
+  path: skills/business/recruitment/technical-interview
+  dependencies:
+  - do-brand
+  - do-technical-writing
+  - do-project-delivery
+  owner: do-analytics
+  technologies:
+  - business
+  category: business/recruitment
+  allowed_mcps: []
+- id: candidate-scorecard
+  version: 0.1.0
+  status: planned
+  path: skills/business/recruitment/candidate-scorecard
+  dependencies:
+  - do-brand
+  - do-technical-writing
+  - do-project-delivery
+  owner: do-analytics
+  technologies:
+  - business
+  category: business/recruitment
+  allowed_mcps: []
+- id: interview-summary
+  version: 0.1.0
+  status: planned
+  path: skills/business/recruitment/interview-summary
+  dependencies:
+  - do-brand
+  - do-technical-writing
+  - do-project-delivery
+  owner: do-analytics
+  technologies:
+  - business
+  category: business/recruitment
+  allowed_mcps: []
+- id: recruitment-analytics
+  version: 0.1.0
+  status: planned
+  path: skills/business/recruitment/recruitment-analytics
+  dependencies:
+  - do-brand
+  - do-technical-writing
+  - do-project-delivery
+  owner: do-analytics
+  technologies:
+  - business
+  category: business/recruitment
+  allowed_mcps: []
+- id: content-strategy
+  version: 0.1.0
+  status: planned
+  path: skills/business/marketing/content-strategy
+  dependencies:
+  - do-brand
+  - do-technical-writing
+  - do-project-delivery
+  owner: do-analytics
+  technologies:
+  - business
+  category: business/marketing
+  allowed_mcps: []
+- id: social-content
+  version: 0.1.0
+  status: planned
+  path: skills/business/marketing/social-content
+  dependencies:
+  - do-brand
+  - do-technical-writing
+  - do-project-delivery
+  owner: do-analytics
+  technologies:
+  - business
+  category: business/marketing
+  allowed_mcps: []
+- id: article-writing
+  version: 0.1.0
+  status: planned
+  path: skills/business/marketing/article-writing
+  dependencies:
+  - do-brand
+  - do-technical-writing
+  - do-project-delivery
+  owner: do-analytics
+  technologies:
+  - business
+  category: business/marketing
+  allowed_mcps: []
+- id: case-study
+  version: 0.1.0
+  status: planned
+  path: skills/business/marketing/case-study
+  dependencies:
+  - do-brand
+  - do-technical-writing
+  - do-project-delivery
+  owner: do-analytics
+  technologies:
+  - business
+  category: business/marketing
+  allowed_mcps: []
+- id: campaign-planning
+  version: 0.1.0
+  status: planned
+  path: skills/business/marketing/campaign-planning
+  dependencies:
+  - do-brand
+  - do-technical-writing
+  - do-project-delivery
+  owner: do-analytics
+  technologies:
+  - business
+  category: business/marketing
+  allowed_mcps: []
+- id: brand-application
+  version: 0.1.0
+  status: planned
+  path: skills/business/marketing/brand-application
+  dependencies:
+  - do-brand
+  - do-technical-writing
+  - do-project-delivery
+  owner: do-analytics
+  technologies:
+  - business
+  category: business/marketing
+  allowed_mcps: []
+- id: marketing-analytics
+  version: 0.1.0
+  status: planned
+  path: skills/business/marketing/marketing-analytics
+  dependencies:
+  - do-brand
+  - do-technical-writing
+  - do-project-delivery
+  owner: do-analytics
+  technologies:
+  - business
+  category: business/marketing
+  allowed_mcps: []
+- id: lead-qualification
+  version: 0.1.0
+  status: planned
+  path: skills/business/sales/lead-qualification
+  dependencies:
+  - do-brand
+  - do-technical-writing
+  - do-project-delivery
+  owner: do-analytics
+  technologies:
+  - business
+  category: business/sales
+  allowed_mcps: []
+- id: discovery
+  version: 0.1.0
+  status: planned
+  path: skills/business/sales/discovery
+  dependencies:
+  - do-brand
+  - do-technical-writing
+  - do-project-delivery
+  owner: do-analytics
+  technologies:
+  - business
+  category: business/sales
+  allowed_mcps: []
+- id: proposal-generation
+  version: 0.1.0
+  status: planned
+  path: skills/business/sales/proposal-generation
+  dependencies:
+  - do-brand
+  - do-technical-writing
+  - do-project-delivery
+  owner: do-analytics
+  technologies:
+  - business
+  category: business/sales
+  allowed_mcps: []
+- id: technical-estimation
+  version: 0.1.0
+  status: planned
+  path: skills/business/sales/technical-estimation
+  dependencies:
+  - do-brand
+  - do-technical-writing
+  - do-project-delivery
+  owner: do-analytics
+  technologies:
+  - business
+  category: business/sales
+  allowed_mcps: []
+- id: follow-up
+  version: 0.1.0
+  status: planned
+  path: skills/business/sales/follow-up
+  dependencies:
+  - do-brand
+  - do-technical-writing
+  - do-project-delivery
+  owner: do-analytics
+  technologies:
+  - business
+  category: business/sales
+  allowed_mcps: []
+- id: pipeline-analysis
+  version: 0.1.0
+  status: planned
+  path: skills/business/sales/pipeline-analysis
+  dependencies:
+  - do-brand
+  - do-technical-writing
+  - do-project-delivery
+  owner: do-analytics
+  technologies:
+  - business
+  category: business/sales
+  allowed_mcps: []
+- id: project-profitability
+  version: 0.1.0
+  status: planned
+  path: skills/business/finance/project-profitability
+  dependencies:
+  - do-brand
+  - do-technical-writing
+  - do-project-delivery
+  owner: do-analytics
+  technologies:
+  - business
+  category: business/finance
+  allowed_mcps: []
+- id: budget-analysis
+  version: 0.1.0
+  status: planned
+  path: skills/business/finance/budget-analysis
+  dependencies:
+  - do-brand
+  - do-technical-writing
+  - do-project-delivery
+  owner: do-analytics
+  technologies:
+  - business
+  category: business/finance
+  allowed_mcps: []
+- id: cash-flow
+  version: 0.1.0
+  status: planned
+  path: skills/business/finance/cash-flow
+  dependencies:
+  - do-brand
+  - do-technical-writing
+  - do-project-delivery
+  owner: do-analytics
+  technologies:
+  - business
+  category: business/finance
+  allowed_mcps: []
+- id: revenue-forecast
+  version: 0.1.0
+  status: planned
+  path: skills/business/finance/revenue-forecast
+  dependencies:
+  - do-brand
+  - do-technical-writing
+  - do-project-delivery
+  owner: do-analytics
+  technologies:
+  - business
+  category: business/finance
+  allowed_mcps: []
+- id: financial-reporting
+  version: 0.1.0
+  status: planned
+  path: skills/business/finance/financial-reporting
+  dependencies:
+  - do-brand
+  - do-technical-writing
+  - do-project-delivery
+  owner: do-analytics
+  technologies:
+  - business
+  category: business/finance
+  allowed_mcps: []
+- id: account-health
+  version: 0.1.0
+  status: planned
+  path: skills/business/customer-success/account-health
+  dependencies:
+  - do-brand
+  - do-technical-writing
+  - do-project-delivery
+  owner: do-analytics
+  technologies:
+  - business
+  category: business/customer-success
+  allowed_mcps: []
+- id: adoption-analysis
+  version: 0.1.0
+  status: planned
+  path: skills/business/customer-success/adoption-analysis
+  dependencies:
+  - do-brand
+  - do-technical-writing
+  - do-project-delivery
+  owner: do-analytics
+  technologies:
+  - business
+  category: business/customer-success
+  allowed_mcps: []
+- id: customer-review
+  version: 0.1.0
+  status: planned
+  path: skills/business/customer-success/customer-review
+  dependencies:
+  - do-brand
+  - do-technical-writing
+  - do-project-delivery
+  owner: do-analytics
+  technologies:
+  - business
+  category: business/customer-success
+  allowed_mcps: []
+- id: satisfaction-analysis
+  version: 0.1.0
+  status: planned
+  path: skills/business/customer-success/satisfaction-analysis
+  dependencies:
+  - do-brand
+  - do-technical-writing
+  - do-project-delivery
+  owner: do-analytics
+  technologies:
+  - business
+  category: business/customer-success
+  allowed_mcps: []
+- id: expansion-opportunities
+  version: 0.1.0
+  status: planned
+  path: skills/business/customer-success/expansion-opportunities
+  dependencies:
+  - do-brand
+  - do-technical-writing
+  - do-project-delivery
+  owner: do-analytics
+  technologies:
+  - business
+  category: business/customer-success
+  allowed_mcps: []
+- id: do-context-retrieval
+  version: 0.1.0
+  status: active
+  path: skills/shared/do-context-retrieval
+  dependencies: []
+  owner: do-analytics
+  technologies:
+  - shared
+  category: shared
+  allowed_mcps: []
+- id: do-context-compression
+  version: 0.1.0
+  status: active
+  path: skills/shared/do-context-compression
+  dependencies:
+  - do-client-isolation
+  owner: do-analytics
+  technologies:
+  - shared
+  category: shared
+  allowed_mcps: []
+- id: do-concise-delivery
+  version: 0.1.0
+  status: active
+  path: skills/shared/do-concise-delivery
+  dependencies: []
+  owner: do-analytics
+  technologies:
+  - shared
+  category: shared
+  allowed_mcps: []
+mcps:
+- id: power-bi-local
+  status: planned
+  transport: local
+  configuration:
+    endpoint_or_command_env: POWER_BI_LOCAL_COMMAND
+  credentials: environment-only
+  production_write: false
+- id: power-bi-remote
+  status: planned
+  transport: remote
+  configuration:
+    endpoint_or_command_env: POWER_BI_MCP_URL
+  credentials: environment-only
+  production_write: false
+- id: fabric-local
+  status: planned
+  transport: local
+  configuration:
+    endpoint_or_command_env: FABRIC_LOCAL_COMMAND
+  credentials: environment-only
+  production_write: false
+- id: fabric-core
+  status: planned
+  transport: remote
+  configuration:
+    endpoint_or_command_env: FABRIC_CORE_MCP_URL
+  credentials: environment-only
+  production_write: false
+- id: databricks
+  status: planned
+  transport: remote
+  configuration:
+    endpoint_or_command_env: DATABRICKS_MCP_URL
+  credentials: environment-only
+  production_write: false
+- id: dataverse
+  status: planned
+  transport: remote
+  configuration:
+    endpoint_or_command_env: DATAVERSE_MCP_URL
+  credentials: environment-only
+  production_write: false
+- id: github
+  status: planned
+  transport: remote
+  configuration:
+    endpoint_or_command_env: GITHUB_MCP_URL
+  credentials: environment-only
+  production_write: false

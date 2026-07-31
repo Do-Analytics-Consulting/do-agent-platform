@@ -1,0 +1,2 @@
+# Preserve official brand assets byte-for-byte on every platform.
+skills/shared/do-brand/assets/logos/*.svg -text
