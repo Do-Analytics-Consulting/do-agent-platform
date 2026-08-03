@@ -3292,10 +3292,17 @@ skills:
   allowed_mcps: []
 mcps:
 - id: power-bi-local
-  status: planned
+  status: active
   transport: local
   configuration:
     endpoint_or_command_env: POWER_BI_LOCAL_COMMAND
+  credentials: environment-only
+  production_write: false
+- id: power-bi-report-local
+  status: active
+  transport: local
+  configuration:
+    endpoint_or_command_env: POWER_BI_REPORT_LOCAL_COMMAND
   credentials: environment-only
   production_write: false
 - id: power-bi-remote
@@ -3324,6 +3331,13 @@ mcps:
   transport: remote
   configuration:
     endpoint_or_command_env: DATABRICKS_MCP_URL
+  credentials: environment-only
+  production_write: false
+- id: databricks-local
+  status: active
+  transport: local
+  configuration:
+    endpoint_or_command_env: DATABRICKS_LOCAL_COMMAND
   credentials: environment-only
   production_write: false
 - id: dataverse

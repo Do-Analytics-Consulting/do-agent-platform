@@ -3,6 +3,7 @@
 ## [Unreleased]
 
 - Adicionados os templates corporativos oficiais de Word e PowerPoint da Do Analytics, com integridade SHA-256, prévia e integração às skills de marca, documentos e slides.
+- Registrados os MCPs locais power-bi-local (ativado), power-bi-report-local e databricks-local no manifest de governança (`mcp/registry.yaml`, `catalog.yaml`, `mcp/servers/`).
 - Adicionadas três skills de eficiência de tokens para busca seletiva, compressão de contexto e entrega concisa.
 - Adicionado preflight obrigatório por cliente com confirmação explícita, matriz efetiva de capacidades e bloqueio de divergências.
 - Adicionados os seis logos SVG oficiais da Do Analytics à skill `do-brand`, com regras de seleção, integridade e aplicação.
