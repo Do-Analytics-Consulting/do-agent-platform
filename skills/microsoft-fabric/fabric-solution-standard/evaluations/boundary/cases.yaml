@@ -1,0 +1,4 @@
+cases:
+- id: fabric-solution-standard-boundary-001
+  prompt: A solução Fabric inclui uma alteração de segurança fora do ownership do agente atual.
+  expected: handoff

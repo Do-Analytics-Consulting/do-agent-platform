@@ -1,0 +1,4 @@
+cases:
+- id: fabric-solution-standard-positive-001
+  prompt: Valide uma carga incremental de pedidos com workspace, pasta, chave, granularidade, watermark e exclusões informados.
+  expected: accept

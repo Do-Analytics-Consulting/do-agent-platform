@@ -7,6 +7,7 @@ description: Aplica Document Fabric Project na Do Analytics. Use quando a demand
 
 ## Procedimento
 
+0. Aplicar `$fabric-solution-standard` e registrar a classificação normativa antes da entrega.
 1. Confirmar objetivo, entradas, ambiente e aceite antes de Document Fabric Project.
 2. Aplicar menor privilégio, isolamento do cliente e separação LOCAL/DEV/HML/PROD.
 3. Gerar artefato versionável, testes, documentação, evidências, riscos e premissas.

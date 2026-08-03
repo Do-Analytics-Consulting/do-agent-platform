@@ -49,4 +49,6 @@ Antes de qualquer planejamento, uso de ferramenta ou alteração, execute o pref
 
 A política `policies/token-efficiency.yaml` aplica busca seletiva, compressão de contexto e entrega concisa. Cada cliente pode ajustar os limites em `.ai/token-budget.yaml`; segurança, precisão e pedidos explícitos sempre podem exceder o orçamento.
 
+Toda solução Microsoft Fabric deve aplicar a skill `fabric-solution-standard`, preencher `templates/fabric-solution-review.yaml` e terminar como `APROVADO`, `APROVADO COM RESSALVAS` ou `REPROVADO`.
+
 Todas as mudanças usam branch/PR. Configure `.github/branch-protection.md`. Para versão, atualize VERSION, catálogo e changelog, valide e só então crie release aprovada. Para nova área, use os geradores, ownership e avaliações. Veja `CONTRIBUTING.md` e `docs/`.

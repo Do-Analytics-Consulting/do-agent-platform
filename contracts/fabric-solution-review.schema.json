@@ -1,0 +1,86 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "business_unit", "workspace", "environment", "folder", "object_name",
+    "artifact_type", "source", "destination", "grain", "business_key",
+    "load_strategy", "watermark_or_cdc", "change_strategy", "scd_strategy",
+    "frequency", "dependencies", "implementation", "data_quality", "monitoring",
+    "assumptions", "limitations", "unvalidated_rules", "mandatory_exceptions",
+    "checklist", "status"
+  ],
+  "properties": {
+    "business_unit": {"type": "string", "minLength": 1},
+    "workspace": {"type": "string", "minLength": 1},
+    "environment": {"enum": ["local", "dev", "hml", "prod"]},
+    "folder": {"type": "string", "minLength": 1},
+    "object_name": {"type": "string", "pattern": "^(lh|wh|pl|cj|dfg2|nb|sj|sc|mir|es|eh|kql|sm|rpt|rptp|app|dsh|env|vl|da)_[a-z0-9]+(?:_[a-z0-9]+)*$"},
+    "artifact_type": {"type": "string", "minLength": 1},
+    "source": {"type": "string", "minLength": 1},
+    "destination": {"type": "string", "minLength": 1},
+    "grain": {"type": "string", "minLength": 1},
+    "business_key": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}},
+    "load_strategy": {"enum": ["full", "append", "watermark", "merge", "cdc", "snapshot"]},
+    "watermark_or_cdc": {"type": "string", "minLength": 1},
+    "change_strategy": {"type": "string", "minLength": 1},
+    "scd_strategy": {"type": "string", "minLength": 1},
+    "frequency": {"type": "string", "minLength": 1},
+    "dependencies": {"type": "array", "items": {"type": "string"}},
+    "implementation": {"type": "string", "minLength": 1},
+    "data_quality": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+    "monitoring": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+    "assumptions": {"type": "array", "items": {"type": "string"}},
+    "limitations": {"type": "array", "items": {"type": "string"}},
+    "unvalidated_rules": {"type": "array", "items": {"type": "string"}},
+    "mandatory_exceptions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["rule", "technical_justification"],
+        "properties": {
+          "rule": {"type": "string", "minLength": 1},
+          "technical_justification": {"type": "string", "minLength": 1}
+        },
+        "additionalProperties": false
+      }
+    },
+    "checklist": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["rule", "result", "evidence"],
+        "properties": {
+          "rule": {"type": "string", "minLength": 1},
+          "result": {"enum": ["PASS", "FAIL", "NOT_VALIDATED", "NOT_APPLICABLE"]},
+          "evidence": {"type": "string", "minLength": 1}
+        },
+        "additionalProperties": false
+      }
+    },
+    "status": {"enum": ["APROVADO", "APROVADO COM RESSALVAS", "REPROVADO"]}
+  },
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {"status": {"const": "APROVADO"}},
+        "required": ["status"]
+      },
+      "then": {
+        "properties": {
+          "limitations": {"maxItems": 0},
+          "unvalidated_rules": {"maxItems": 0},
+          "mandatory_exceptions": {"maxItems": 0},
+          "checklist": {
+            "items": {
+              "properties": {
+                "result": {"enum": ["PASS", "NOT_APPLICABLE"]}
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

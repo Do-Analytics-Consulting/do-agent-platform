@@ -98,6 +98,17 @@ def validate() -> list[str]:
     except (OSError, KeyError, TypeError, yaml.YAMLError) as exc:
         errors.append(f"Capabilities de cliente inválidas: {exc}")
 
+    fabric_review_path = ROOT / "templates/fabric-solution-review.yaml"
+    try:
+        fabric_review = load_yaml(fabric_review_path)
+        for issue in Draft202012Validator(schemas["fabric-solution-review"]).iter_errors(fabric_review):
+            location = ".".join(str(part) for part in issue.absolute_path)
+            errors.append(
+                f"{fabric_review_path.relative_to(ROOT)}{'.' + location if location else ''}: {issue.message}"
+            )
+    except (OSError, KeyError, TypeError, yaml.YAMLError) as exc:
+        errors.append(f"Template de revisão Fabric inválido: {exc}")
+
     catalog_path = ROOT / "catalog.yaml"
     try:
         catalog = load_yaml(catalog_path)

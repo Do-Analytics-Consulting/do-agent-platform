@@ -1,0 +1,39 @@
+business_unit: Comercial
+workspace: Comercial - DEV
+environment: dev
+folder: 01 - Ingestão
+object_name: cj_ing_erp_pedidos
+artifact_type: Copy Job
+source: ERP.Pedidos
+destination: lh_bronze.erp.pedidos_raw
+grain: Um registro por pedido
+business_key:
+- id_pedido
+load_strategy: watermark
+watermark_or_cdc: updated_at; validar atualização em todo insert e update
+change_strategy: Merge por id_pedido; exclusões exigem reconciliação ou soft delete na origem
+scd_strategy: Não aplicável na Bronze
+frequency: A definir conforme SLA
+dependencies: []
+implementation: Copy Job parametrizado por ambiente, sem credenciais versionadas
+data_quality:
+- Validar chave não nula e duplicidades
+- Registrar contagens de leitura, inserção, atualização, exclusão e rejeição
+monitoring:
+- Registrar run_id, watermark inicial/final, duração e status
+- Alertar falha, atraso e violação de SLA
+assumptions:
+- updated_at é preenchido e atualizado de forma confiável
+limitations:
+- A origem não informa exclusões
+unvalidated_rules:
+- Frequência e SLA ainda não confirmados
+mandatory_exceptions: []
+checklist:
+- rule: Workspace representa a unidade de negócio
+  result: PASS
+  evidence: Workspace Comercial - DEV
+- rule: Exclusões foram consideradas
+  result: NOT_VALIDATED
+  evidence: Origem não oferece indicador; reconciliação pendente
+status: APROVADO COM RESSALVAS

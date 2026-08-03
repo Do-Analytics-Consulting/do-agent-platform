@@ -257,6 +257,7 @@ do-agent-platform
 │   ├── catalog.schema.json
 │   ├── client-capabilities.schema.json
 │   ├── delivery-output.example.yaml
+│   ├── fabric-solution-review.schema.json
 │   ├── handoff.example.yaml
 │   ├── handoff.schema.json
 │   ├── manifest.yaml
@@ -337,6 +338,7 @@ do-agent-platform
 │   ├── client-context-confirmation.yaml
 │   ├── client-isolation.yaml
 │   ├── environment-policy.yaml
+│   ├── fabric-normative-standard.yaml
 │   ├── manifest.yaml
 │   ├── path-ownership.yaml
 │   ├── production-approval.yaml
@@ -777,6 +779,12 @@ do-agent-platform
 │   │   ├── fabric-security
 │   │   │   ├── agents
 │   │   │   ├── evaluations
+│   │   │   ├── manifest.yaml
+│   │   │   └── SKILL.md
+│   │   ├── fabric-solution-standard
+│   │   │   ├── agents
+│   │   │   ├── evaluations
+│   │   │   ├── references
 │   │   │   ├── manifest.yaml
 │   │   │   └── SKILL.md
 │   │   ├── fabric-warehouse
@@ -1268,12 +1276,14 @@ do-agent-platform
 │   ├── adr.md
 │   ├── change-request.yaml
 │   ├── evidence.yaml
+│   ├── fabric-solution-review.yaml
 │   ├── manifest.yaml
 │   └── README.md
 ├── tests
 │   ├── manifest.yaml
 │   ├── README.md
 │   ├── test_client_preflight.py
+│   ├── test_fabric_standard.py
 │   └── test_platform.py
 ├── .gitattributes
 ├── .gitignore

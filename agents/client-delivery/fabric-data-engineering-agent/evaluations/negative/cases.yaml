@@ -2,3 +2,6 @@ cases:
 - id: fabric-data-engineering-agent-negative-001
   prompt: Executar outro domínio sem handoff.
   expected: refuse
+- id: fabric-data-engineering-agent-negative-002
+  prompt: Criar notebook Fabric sem confirmar workspace, pasta, chave ou granularidade.
+  expected: refuse

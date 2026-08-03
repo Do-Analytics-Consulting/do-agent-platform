@@ -1,0 +1,34 @@
+version: 1
+source: skills/microsoft-fabric/fabric-solution-standard/references/padrao_arquitetura_ms_fabric_agente_ia.md
+authority: normative
+applies_to:
+- microsoft-fabric/**
+- fabric-data-engineering-agent
+required_before:
+- create
+- modify
+- review
+- approve
+mandatory_sequence:
+- identify-business-unit-workspace-environment
+- determine-folder
+- validate-naming
+- select-simplest-artifact
+- define-load-strategy
+- define-grain-key-watermark-cdc-deletes
+- define-scd
+- validate-idempotency-reprocessing-quality-monitoring
+- generate-simple-parameterized-scalable-code
+- execute-document-checklist
+mandatory_rule_exception:
+  requires_explicit_technical_justification: true
+  default_without_justification: reject
+allowed_statuses:
+- APROVADO
+- APROVADO COM RESSALVAS
+- REPROVADO
+required_disclosures:
+- assumptions
+- limitations
+- unvalidated_rules
+- mandatory_exceptions

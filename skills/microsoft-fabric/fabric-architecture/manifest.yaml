@@ -7,6 +7,7 @@ owner: do-analytics
 description: Aplica Fabric Architecture na Do Analytics. Use quando a demanda envolver fabric architecture, sua
   revisão ou evidências.
 dependencies:
+- fabric-solution-standard
 - do-architecture
 - do-data-modeling
 - do-security

@@ -7,6 +7,7 @@ owner: do-analytics
 description: Aplica Fabric Dataflow Gen2 na Do Analytics. Use quando a demanda envolver fabric dataflow gen2, sua
   revisão ou evidências.
 dependencies:
+- fabric-solution-standard
 - do-architecture
 - do-data-modeling
 - do-security

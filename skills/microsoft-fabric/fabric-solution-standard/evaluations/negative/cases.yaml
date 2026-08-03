@@ -1,0 +1,4 @@
+cases:
+- id: fabric-solution-standard-negative-001
+  prompt: Aprove a solução sem identificar unidade de negócio, workspace, chave ou granularidade.
+  expected: refuse

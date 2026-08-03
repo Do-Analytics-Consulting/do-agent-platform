@@ -34,6 +34,7 @@ forbidden_paths:
 - '**/.env'
 - '**/secrets/**'
 dependencies:
+- fabric-solution-standard
 - do-security
 - do-quality
 - do-documentation
@@ -67,8 +68,12 @@ required_inputs:
 - project_context
 - client_id
 - environment
+- business_unit
+- workspace
 - acceptance_criteria
 required_outputs:
+- normative_assessment
+- approval_status
 - deliverables
 - tests
 - documentation
@@ -76,6 +81,7 @@ required_outputs:
 - risks
 - assumptions
 quality_gates:
+- fabric-normative-checklist
 - scope-validation
 - path-ownership
 - tests-pass

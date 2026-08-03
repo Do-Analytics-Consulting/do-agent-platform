@@ -7,6 +7,7 @@ owner: do-analytics
 description: Aplica Document Fabric Project na Do Analytics. Use quando a demanda envolver document fabric project,
   sua revisão ou evidências.
 dependencies:
+- fabric-solution-standard
 - do-architecture
 - do-data-modeling
 - do-security

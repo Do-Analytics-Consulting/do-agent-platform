@@ -4,7 +4,7 @@
 
 - Versão: `0.1.0`.
 - Agentes: 30.
-- Skills: 210.
+- Skills: 211.
 - MCPs conceituais: 7.
 - Logos oficiais: 6 SVGs íntegros e versionados em `do-brand`.
 - Acesso direto de agentes a PROD: zero.
@@ -215,7 +215,7 @@ do-agent-platform
 
 ### microsoft-fabric
 
-`fabric-architecture`, `fabric-naming`, `fabric-lakehouse`, `fabric-warehouse`, `fabric-notebooks`, `fabric-pipelines`, `fabric-copy-job`, `fabric-dataflow-gen2`, `fabric-medallion`, `fabric-onelake`, `fabric-security`, `fabric-capacity`, `fabric-cicd`, `validate-fabric-project`, `document-fabric-project`
+`fabric-solution-standard`, `fabric-architecture`, `fabric-naming`, `fabric-lakehouse`, `fabric-warehouse`, `fabric-notebooks`, `fabric-pipelines`, `fabric-copy-job`, `fabric-dataflow-gen2`, `fabric-medallion`, `fabric-onelake`, `fabric-security`, `fabric-capacity`, `fabric-cicd`, `validate-fabric-project`, `document-fabric-project`
 
 ### power-automate
 
@@ -266,10 +266,10 @@ do-agent-platform
 
 ## Evidências executadas
 
-- `validate_all.py`: 30 agentes, 210 skills e 7 MCPs válidos.
-- `pytest`: 14 testes aprovados.
-- `run_evaluations.py`: 1.206 casos básicos aprovados.
-- `quick_validate.py`: 210 skills aprovadas pelo validador oficial.
+- `validate_all.py`: 30 agentes, 211 skills e 7 MCPs válidos.
+- `pytest`: 19 testes aprovados.
+- `run_evaluations.py`: 1.214 casos básicos aprovados.
+- `quick_validate.py`: 211 skills aprovadas pelo validador oficial.
 - `ruff check .`: aprovado.
 - `mypy`: 11 arquivos sem erros.
 - `scan_secrets.py`: nenhum segredo de alta confiança.

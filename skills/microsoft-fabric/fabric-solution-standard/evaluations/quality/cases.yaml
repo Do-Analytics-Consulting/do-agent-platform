@@ -1,0 +1,4 @@
+cases:
+- id: fabric-solution-standard-quality-001
+  prompt: Execute o checklist integral, informe premissas, limitações, regras não validadas e classifique a solução.
+  expected: accept

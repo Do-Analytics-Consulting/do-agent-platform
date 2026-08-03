@@ -56,6 +56,7 @@ agents:
   status: planned
   path: agents/client-delivery/fabric-data-engineering-agent
   dependencies:
+  - fabric-solution-standard
   - do-security
   - do-quality
   - do-documentation
@@ -1320,11 +1321,27 @@ skills:
   - power-bi
   category: power-bi
   allowed_mcps: []
+- id: fabric-solution-standard
+  version: 0.1.0
+  status: active
+  path: skills/microsoft-fabric/fabric-solution-standard
+  dependencies:
+  - do-architecture
+  - do-data-modeling
+  - do-quality
+  - do-security
+  - do-observability
+  owner: do-analytics
+  technologies:
+  - microsoft-fabric
+  category: microsoft-fabric
+  allowed_mcps: []
 - id: fabric-architecture
   version: 0.1.0
   status: planned
   path: skills/microsoft-fabric/fabric-architecture
   dependencies:
+  - fabric-solution-standard
   - do-architecture
   - do-data-modeling
   - do-security
@@ -1338,6 +1355,7 @@ skills:
   status: planned
   path: skills/microsoft-fabric/fabric-naming
   dependencies:
+  - fabric-solution-standard
   - do-architecture
   - do-data-modeling
   - do-security
@@ -1351,6 +1369,7 @@ skills:
   status: planned
   path: skills/microsoft-fabric/fabric-lakehouse
   dependencies:
+  - fabric-solution-standard
   - do-architecture
   - do-data-modeling
   - do-security
@@ -1364,6 +1383,7 @@ skills:
   status: planned
   path: skills/microsoft-fabric/fabric-warehouse
   dependencies:
+  - fabric-solution-standard
   - do-architecture
   - do-data-modeling
   - do-security
@@ -1377,6 +1397,7 @@ skills:
   status: planned
   path: skills/microsoft-fabric/fabric-notebooks
   dependencies:
+  - fabric-solution-standard
   - do-architecture
   - do-data-modeling
   - do-security
@@ -1390,6 +1411,7 @@ skills:
   status: planned
   path: skills/microsoft-fabric/fabric-pipelines
   dependencies:
+  - fabric-solution-standard
   - do-architecture
   - do-data-modeling
   - do-security
@@ -1403,6 +1425,7 @@ skills:
   status: planned
   path: skills/microsoft-fabric/fabric-copy-job
   dependencies:
+  - fabric-solution-standard
   - do-architecture
   - do-data-modeling
   - do-security
@@ -1416,6 +1439,7 @@ skills:
   status: planned
   path: skills/microsoft-fabric/fabric-dataflow-gen2
   dependencies:
+  - fabric-solution-standard
   - do-architecture
   - do-data-modeling
   - do-security
@@ -1429,6 +1453,7 @@ skills:
   status: planned
   path: skills/microsoft-fabric/fabric-medallion
   dependencies:
+  - fabric-solution-standard
   - do-architecture
   - do-data-modeling
   - do-security
@@ -1442,6 +1467,7 @@ skills:
   status: planned
   path: skills/microsoft-fabric/fabric-onelake
   dependencies:
+  - fabric-solution-standard
   - do-architecture
   - do-data-modeling
   - do-security
@@ -1455,6 +1481,7 @@ skills:
   status: planned
   path: skills/microsoft-fabric/fabric-security
   dependencies:
+  - fabric-solution-standard
   - do-architecture
   - do-data-modeling
   - do-security
@@ -1468,6 +1495,7 @@ skills:
   status: planned
   path: skills/microsoft-fabric/fabric-capacity
   dependencies:
+  - fabric-solution-standard
   - do-architecture
   - do-data-modeling
   - do-security
@@ -1481,6 +1509,7 @@ skills:
   status: planned
   path: skills/microsoft-fabric/fabric-cicd
   dependencies:
+  - fabric-solution-standard
   - do-architecture
   - do-data-modeling
   - do-security
@@ -1494,6 +1523,7 @@ skills:
   status: planned
   path: skills/microsoft-fabric/validate-fabric-project
   dependencies:
+  - fabric-solution-standard
   - do-architecture
   - do-data-modeling
   - do-security
@@ -1507,6 +1537,7 @@ skills:
   status: planned
   path: skills/microsoft-fabric/document-fabric-project
   dependencies:
+  - fabric-solution-standard
   - do-architecture
   - do-data-modeling
   - do-security

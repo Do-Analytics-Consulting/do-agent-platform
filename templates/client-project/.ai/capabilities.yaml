@@ -39,6 +39,7 @@ capabilities:
   - hml
   agent: fabric-data-engineering-agent
   skills:
+  - fabric-solution-standard
   - fabric-architecture
   - fabric-lakehouse
   - fabric-pipelines

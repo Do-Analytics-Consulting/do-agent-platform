@@ -29,7 +29,7 @@ SKILLS = {
     "database/workload": "oltp-modeling data-warehouse-modeling lakehouse-modeling operational-reporting",
     "database": "postgresql sql-server fabric-warehouse databricks",
     "power-bi": "power-bi-architecture power-bi-modeling power-bi-naming power-bi-dax-standard power-bi-tmdl-standard inspect-semantic-model design-star-schema create-calendar-tmdl create-relationships create-dax-measures create-time-intelligence organize-measures validate-semantic-model optimize-semantic-model document-semantic-model",
-    "microsoft-fabric": "fabric-architecture fabric-naming fabric-lakehouse fabric-warehouse fabric-notebooks fabric-pipelines fabric-copy-job fabric-dataflow-gen2 fabric-medallion fabric-onelake fabric-security fabric-capacity fabric-cicd validate-fabric-project document-fabric-project",
+    "microsoft-fabric": "fabric-solution-standard fabric-architecture fabric-naming fabric-lakehouse fabric-warehouse fabric-notebooks fabric-pipelines fabric-copy-job fabric-dataflow-gen2 fabric-medallion fabric-onelake fabric-security fabric-capacity fabric-cicd validate-fabric-project document-fabric-project",
     "databricks": "databricks-architecture databricks-naming databricks-notebooks databricks-pyspark databricks-sql databricks-delta databricks-unity-catalog databricks-jobs databricks-cdc databricks-data-quality databricks-clustering databricks-performance databricks-cicd document-databricks-project",
     "power-automate": "power-automate-architecture power-automate-naming design-cloud-flow define-trigger define-actions expressions connectors error-handling retry-policy environment-variables solutions security testing documentation",
     "python": "python-architecture python-naming python-code-quality python-packaging python-typing python-error-handling python-logging python-testing python-security python-performance",
@@ -168,13 +168,23 @@ def deps(skill: str, group: str) -> list[str]:
         "do-git-delivery": ["do-testing", "do-documentation"],
         "do-project-delivery": ["do-quality", "do-documentation"],
         "do-context-compression": ["do-client-isolation"],
+        "fabric-solution-standard": [
+            "do-architecture",
+            "do-data-modeling",
+            "do-quality",
+            "do-security",
+            "do-observability",
+        ],
     }
     if skill in fixed:
         return fixed[skill]
     if group.startswith("database") or group == "power-bi":
         return ["do-data-modeling", "do-naming", "do-quality"]
     if group in {"microsoft-fabric", "databricks"}:
-        return ["do-architecture", "do-data-modeling", "do-security"]
+        result = ["do-architecture", "do-data-modeling", "do-security"]
+        if group == "microsoft-fabric":
+            result.insert(0, "fabric-solution-standard")
+        return result
     if group in {"python", "flask", "frontend"}:
         return ["do-best-practices", "do-security", "do-testing"]
     if group in {"ux", "ui"}:
@@ -231,6 +241,8 @@ def skill(group: str, skill_id: str) -> dict[str, Any]:
             interface_text = raw.decode("cp1252")
         interface_path.write_text(interface_text, encoding="utf-8", newline="\n")
     status = "active" if group == "shared" else ("experimental" if group == "power-bi" else "planned")
+    if skill_id == "fabric-solution-standard":
+        status = "active"
     description = (
         f"Aplica {name} na Do Analytics. Use quando a demanda envolver {name.lower()}, sua revisão ou evidências."
     )
@@ -244,10 +256,39 @@ def skill(group: str, skill_id: str) -> dict[str, Any]:
     ]
     required_inputs = ["objective", "context", "environment", "acceptance_criteria"]
     required_outputs = ["artifact", "tests", "documentation", "evidence", "risks", "assumptions"]
+    authority_note = ""
     if skill_id == "do-client-isolation":
         description = (
             "Confirma e isola o contexto de cada cliente da Do Analytics. Use antes de planejar, usar "
             "ferramentas, criar handoffs ou alterar arquivos em qualquer projeto de cliente."
+        )
+        rules = [
+            "Ler .ai/project.yaml e solicitar confirmação explícita do client_id e ambiente.",
+            "Executar scripts/client_preflight.py e apresentar a matriz efetiva de capacidades.",
+            "Bloquear cliente ou ambiente divergente e capability ativa sem dependências.",
+            "Propagar cliente confirmado, ambiente e matriz em todos os handoffs.",
+            "Manter artefatos, credenciais, evidências e memória separados por cliente.",
+        ]
+        required_inputs = [
+            "objective",
+            "client_confirmation",
+            "project_context",
+            "environment",
+            "acceptance_criteria",
+        ]
+        required_outputs = ["client_confirmation", "capability_matrix", "blockers", "risks", "assumptions"]
+        dump(
+            interface_path.relative_to(ROOT),
+            {
+                "interface": {
+                    "display_name": "Do Client Isolation",
+                    "short_description": "Confirma cliente e capacidades antes da execução",
+                    "default_prompt": (
+                        "Use $do-client-isolation para confirmar cliente e ambiente, gerar a matriz efetiva "
+                        "de capacidades e bloquear divergências."
+                    ),
+                }
+            },
         )
     token_skills = {
         "do-context-retrieval": {
@@ -318,33 +359,57 @@ def skill(group: str, skill_id: str) -> dict[str, Any]:
                 }
             },
         )
+    if skill_id == "fabric-solution-standard":
+        description = (
+            "Aplica o padrão normativo de arquitetura Microsoft Fabric. Use antes de criar, modificar, "
+            "revisar ou aprovar qualquer solução Fabric."
+        )
         rules = [
-            "Ler .ai/project.yaml e solicitar confirmação explícita do client_id e ambiente.",
-            "Executar scripts/client_preflight.py e apresentar a matriz efetiva de capacidades.",
-            "Bloquear cliente ou ambiente divergente e capability ativa sem dependências.",
-            "Propagar cliente confirmado, ambiente e matriz em todos os handoffs.",
-            "Manter artefatos, credenciais, evidências e memória separados por cliente.",
+            "Identificar unidade de negócio, workspace, ambiente e pasta.",
+            "Validar nomenclatura e escolher o artefato mais simples.",
+            "Definir carga, granularidade, chave, watermark/CDC, exclusões e SCD.",
+            "Garantir idempotência, reprocessamento, qualidade e monitoramento.",
+            "Executar o checklist normativo e aplicar as reprovações automáticas.",
+            "Classificar como APROVADO, APROVADO COM RESSALVAS ou REPROVADO.",
+            "Informar premissas, limitações, regras não validadas e exceções justificadas.",
         ]
         required_inputs = [
             "objective",
-            "client_confirmation",
-            "project_context",
+            "business_unit",
+            "workspace",
             "environment",
+            "source_and_destination",
             "acceptance_criteria",
         ]
-        required_outputs = ["client_confirmation", "capability_matrix", "blockers", "risks", "assumptions"]
+        required_outputs = [
+            "normative_assessment",
+            "checklist",
+            "assumptions",
+            "limitations",
+            "unvalidated_rules",
+            "approval_status",
+        ]
+        authority_note = (
+            "## Autoridade\n\nTratar "
+            "[o padrão integral](references/padrao_arquitetura_ms_fabric_agente_ia.md) como fonte normativa. "
+            "Regras OBRIGATÓRIAS exigem justificativa técnica explícita para qualquer exceção.\n\n"
+        )
         dump(
             interface_path.relative_to(ROOT),
             {
                 "interface": {
-                    "display_name": "Do Client Isolation",
-                    "short_description": "Confirma cliente e capacidades antes da execução",
+                    "display_name": "Fabric Solution Standard",
+                    "short_description": "Norma soluções Microsoft Fabric",
                     "default_prompt": (
-                        "Use $do-client-isolation para confirmar cliente e ambiente, gerar a matriz efetiva "
-                        "de capacidades e bloquear divergências."
+                        "Use $fabric-solution-standard para validar uma solução Microsoft Fabric antes da aprovação."
                     ),
                 }
             },
+        )
+    elif group == "microsoft-fabric":
+        rules.insert(
+            0,
+            "Aplicar $fabric-solution-standard e registrar a classificação normativa antes da entrega.",
         )
     if group == "power-bi" and skill_id != "power-bi-modeling":
         rules.append("Limitar mudanças à camada semântica; preservar páginas, visuais, temas, bookmarks e backgrounds.")
@@ -358,7 +423,7 @@ description: {description}
 
 # {name}
 
-## Procedimento
+{authority_note}## Procedimento
 
 {body}
 
@@ -452,7 +517,13 @@ def agent_dependencies(agent_id: str) -> list[str]:
     ]
     mapping = {
         "power-bi": ["power-bi-modeling", "power-bi-dax-standard", "power-bi-tmdl-standard", "validate-semantic-model"],
-        "fabric": ["fabric-architecture", "fabric-lakehouse", "fabric-pipelines", "validate-fabric-project"],
+        "fabric": [
+            "fabric-solution-standard",
+            "fabric-architecture",
+            "fabric-lakehouse",
+            "fabric-pipelines",
+            "validate-fabric-project",
+        ],
         "databricks": ["databricks-architecture", "databricks-delta", "databricks-jobs", "databricks-data-quality"],
         "database": ["database-architecture", "key-strategy", "indexing-strategy", "migration-safety"],
         "flask": ["flask-architecture", "flask-app-factory", "flask-testing", "python-security"],
@@ -543,6 +614,11 @@ def agent(group: str, agent_id: str) -> dict[str, Any]:
             "Alterar páginas, visuais, temas, bookmarks ou backgrounds",
             "Modificar ingestão, fonte ou infraestrutura",
         ]
+    if agent_id == "fabric-data-engineering-agent":
+        responsibilities.insert(
+            0,
+            "Aplicar o padrão normativo Fabric antes de criar, modificar, revisar ou aprovar",
+        )
     dependencies = agent_dependencies(agent_id)
     mcps = ["github"]
     for marker, extra in {
@@ -598,6 +674,19 @@ def agent(group: str, agent_id: str) -> dict[str, Any]:
             "capability-dependencies-valid",
             *manifest["quality_gates"],
         ]
+    if agent_id == "fabric-data-engineering-agent":
+        manifest["required_inputs"] = [
+            *manifest["required_inputs"][:-1],
+            "business_unit",
+            "workspace",
+            manifest["required_inputs"][-1],
+        ]
+        manifest["required_outputs"] = [
+            "normative_assessment",
+            "approval_status",
+            *manifest["required_outputs"],
+        ]
+        manifest["quality_gates"] = ["fabric-normative-checklist", *manifest["quality_gates"]]
     dump(path.relative_to(ROOT) / "manifest.yaml", manifest)
     write(
         path.relative_to(ROOT) / "README.md",
@@ -792,6 +881,8 @@ Para cliente, copie §templates/client-project§, preencha §.ai§ e mantenha se
 
 A política §policies/token-efficiency.yaml§ combina busca seletiva, compressão de contexto e entrega concisa. Ajustes por cliente ficam em §.ai/token-budget.yaml§; segurança e precisão prevalecem sobre os limites.
 
+Toda solução Microsoft Fabric deve aplicar §fabric-solution-standard§, preencher §templates/fabric-solution-review.yaml§ e emitir uma classificação normativa.
+
 Todas as mudanças usam branch/PR. Configure §.github/branch-protection.md§. Para versão, atualize VERSION, catálogo e changelog, valide e só então crie release aprovada. Para nova área, use os geradores, ownership e avaliações. Veja §CONTRIBUTING.md§ e §docs/§.
 """,
     )
@@ -831,7 +922,13 @@ Todas as mudanças usam branch/PR. Configure §.github/branch-protection.md§. P
             f"agents/{group}/README.md", f"# {label(group)}\n\nAgentes desta categoria respeitam manifesto e handoffs."
         )
     for group in sorted({x.split("/")[0] for x in SKILLS}):
-        write(f"skills/{group}/README.md", f"# Skills — {label(group)}\n\nConsulte §catalog.yaml§.")
+        content = f"# Skills — {label(group)}\n\nConsulte §catalog.yaml§."
+        if group == "microsoft-fabric":
+            content += (
+                "\n\n§fabric-solution-standard§ é obrigatório para criar, modificar, "
+                "revisar ou aprovar qualquer solução Fabric."
+            )
+        write(f"skills/{group}/README.md", content)
     for nested in [x for x in SKILLS if "/" in x]:
         write(
             f"skills/{nested}/README.md",
@@ -1302,7 +1399,12 @@ def extras() -> None:
                     "status": "active",
                     "environments": ["dev", "hml"],
                     "agent": "fabric-data-engineering-agent",
-                    "skills": ["fabric-architecture", "fabric-lakehouse", "fabric-pipelines"],
+                    "skills": [
+                        "fabric-solution-standard",
+                        "fabric-architecture",
+                        "fabric-lakehouse",
+                        "fabric-pipelines",
+                    ],
                     "mcp_servers": ["fabric-core"],
                     "notes": "Exemplo ativo em DEV e HML com agente e MCP dedicados.",
                 },

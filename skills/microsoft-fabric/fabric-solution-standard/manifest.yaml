@@ -1,0 +1,31 @@
+id: fabric-solution-standard
+name: Fabric Solution Standard
+version: 0.1.0
+status: active
+category: microsoft-fabric
+owner: do-analytics
+description: Aplica o padrão normativo de arquitetura e aprovação para qualquer solução Microsoft Fabric.
+dependencies:
+- do-architecture
+- do-data-modeling
+- do-quality
+- do-security
+- do-observability
+required_inputs:
+- objective
+- business_unit
+- workspace
+- environment
+- source_and_destination
+- acceptance_criteria
+required_outputs:
+- normative_assessment
+- checklist
+- assumptions
+- limitations
+- unvalidated_rules
+- approval_status
+scope:
+- skills/microsoft-fabric/fabric-solution-standard/**
+production_access: false
+human_approval_required: true

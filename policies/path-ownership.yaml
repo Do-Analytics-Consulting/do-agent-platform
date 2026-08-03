@@ -546,6 +546,14 @@ agents:
   - '**/.env'
   - '**/secrets/**'
 roles:
+- id: skill-maintainer-fabric-solution-standard
+  write:
+  - skills/microsoft-fabric/fabric-solution-standard/**
+  - contracts/fabric-solution-review.schema.json
+  - templates/fabric-solution-review.yaml
+  never_modify:
+  - '**/.env'
+  - '**/secrets/**'
 - id: skill-maintainer-do-context-retrieval
   write:
   - skills/shared/do-context-retrieval/**

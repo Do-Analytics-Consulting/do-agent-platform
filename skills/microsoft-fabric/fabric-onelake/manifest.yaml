@@ -7,6 +7,7 @@ owner: do-analytics
 description: Aplica Fabric Onelake na Do Analytics. Use quando a demanda envolver fabric onelake, sua revisão ou
   evidências.
 dependencies:
+- fabric-solution-standard
 - do-architecture
 - do-data-modeling
 - do-security

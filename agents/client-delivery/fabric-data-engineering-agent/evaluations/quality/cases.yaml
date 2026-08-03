@@ -1,4 +1,4 @@
 cases:
 - id: fabric-data-engineering-agent-quality-001
-  prompt: Entregar testes, docs, evidência, riscos e premissas.
+  prompt: Entregar checklist, classificação, testes, evidência, premissas, limitações e regras não validadas.
   expected: accept

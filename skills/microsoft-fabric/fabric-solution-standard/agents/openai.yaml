@@ -1,0 +1,4 @@
+interface:
+  display_name: "Fabric Solution Standard"
+  short_description: "Norma soluções Microsoft Fabric"
+  default_prompt: "Use $fabric-solution-standard para validar uma solução Microsoft Fabric antes da aprovação."
