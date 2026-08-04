@@ -22,5 +22,6 @@ scope:
 - skills/shared/do-brand/**
 assets_manifest: assets/logos/manifest.yaml
 brand_reference: references/logo-usage.md
+office_templates_reference: references/office-templates.md
 production_access: false
 human_approval_required: true

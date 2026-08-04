@@ -267,7 +267,7 @@ do-agent-platform
 ## Evidências executadas
 
 - `validate_all.py`: 30 agentes, 210 skills e 7 MCPs válidos.
-- `pytest`: 14 testes aprovados.
+- `pytest`: 18 testes aprovados.
 - `run_evaluations.py`: 1.206 casos básicos aprovados.
 - `quick_validate.py`: 210 skills aprovadas pelo validador oficial.
 - `ruff check .`: aprovado.

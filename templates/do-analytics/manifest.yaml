@@ -1,0 +1,44 @@
+id: do-analytics-office-templates
+version: 0.1.0
+owner: do-analytics
+status: active
+scope: templates/do-analytics/**
+integrity_algorithm: sha256
+brand:
+  primary: "#112638"
+  logo_accent: "#FAA701"
+  platform_accent: "#FA7F03"
+assets:
+- id: corporate-word-document
+  type: document
+  format: docx
+  file: documents/Do_Analytics_Template_Corporativo.docx
+  sha256: BD403F346AE8C34F56D00DBFDC54614DC9F5ACBDC1472B1D3EEED7AC05E72E47
+  validation:
+    package: pass
+    accessibility_findings: 0
+- id: corporate-word-template
+  type: document-template
+  format: dotx
+  file: documents/Do_Analytics_Template_Corporativo.dotx
+  sha256: D246883EB0934966D0D4841A441E54DFB2BD2C5D57730BB45CD91457F3DE2155
+  validation:
+    package: pass
+    content_type: wordprocessingml.template.main+xml
+- id: commercial-presentation-2026
+  type: presentation
+  format: pptx
+  file: presentations/Apresentacao_Comercial_Do_Analytics_2026.pptx
+  sha256: 84381B43599DCB80F9C74CE0DCA450D0A2991317E905304D76B63D1A72F10DF7
+  validation:
+    package: pass
+    slide_count: 34
+    visual_inventory: pass
+- id: commercial-presentation-preview
+  type: preview
+  format: png
+  file: presentations/Apresentacao_Comercial_Do_Analytics_2026.preview.png
+  sha256: E5705580443C7130DBE1DB3F402EB22609F2A769C2AE451159CA85F6A9A2C39D
+  validation:
+    dimensions: 1280x720
+    visual_review: pass
