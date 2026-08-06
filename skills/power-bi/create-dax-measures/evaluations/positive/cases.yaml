@@ -1,4 +1,4 @@
 cases:
 - id: create-dax-measures-positive-001
-  prompt: Aplicar Create DAX Measures em DEV com entradas completas.
+  prompt: Criar medida de margem com DIVIDE, BLANK esperado e testes de total e filtro de produto.
   expected: accept

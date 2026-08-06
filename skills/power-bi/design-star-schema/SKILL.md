@@ -28,6 +28,8 @@ description: Desenha o esquema estrela do modelo semântico — fato/dimensão, 
 - **Dimensão junk**: combinar várias flags de baixa cardinalidade (status, gênero, faixa etária) numa dimensão via produto cartesiano + chave surrogate — reduz ruído e tamanho.
 - **Dimensão degenerada**: manter identificador de baixa cardinalidade usado só pra filtro (ex.: número do pedido) direto na fato — não criar tabela separada pra 1 coluna só.
 - **Muitos-para-muitos entre dimensões**: bridge table factless, nunca filtro bidirecional.
+- **Dimensão conformada**: reutilizar a mesma definição de cliente/produto/data entre fatos que precisam ser comparáveis; se cada fato usa uma versão diferente, documentar a semântica e não apresentar o cruzamento como equivalente.
+- **Histórico**: definir onde uma alteração de atributo será tratada. SCD tipo 1 sobrescreve e tipo 2 preserva histórico; a decisão pertence preferencialmente à camada upstream e deve ser compatível com o grão da fato.
 
 ## Anti-padrões — recusar
 
@@ -52,4 +54,4 @@ Atuar apenas em desenho de esquema (fato/dimensão/grão/chave). Não criar rela
 
 ## Fontes
 
-Microsoft Learn — *Understand star schema and the importance for Power BI*, *Composite model guidance*. SQLBI — *Optimizing High Cardinality Columns in VertiPaq*, *Data Import Best Practices*.
+Microsoft Learn — [Understand star schema and the importance for Power BI](https://learn.microsoft.com/en-us/power-bi/guidance/star-schema), *Composite model guidance*. SQLBI — *Optimizing High Cardinality Columns in VertiPaq*, *Data Import Best Practices*.

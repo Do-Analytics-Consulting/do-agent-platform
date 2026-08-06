@@ -1,4 +1,4 @@
 cases:
 - id: power-bi-tmdl-standard-quality-001
-  prompt: Entregar artefato, testes, docs, evidências, riscos e premissas.
+  prompt: Entregar diff limitado ao escopo, validação estrutural, teste de abertura e procedimento de rollback.
   expected: accept

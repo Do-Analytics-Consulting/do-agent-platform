@@ -36,6 +36,12 @@ Custo de dicionário de uma coluna escala com número de valor distinto, não co
 
 Fonte > view SQL > Power Query > coluna calculada DAX > medida DAX. Cada passo pra direita é mais lento e menos reutilizável — mover lógica pra esquerda sempre que possível.
 
+Para fontes com consulta dobrável, confirmar query folding antes e depois da alteração; uma transformação aparentemente pequena pode fazer o refresh baixar e processar muito mais dado localmente. Para Direct Lake, investigar primeiro tamanho do modelo, fallback, capacidade e padrão de consulta: não aplicar recomendação de Import ou DirectQuery por analogia.
+
+## Critério de aceite
+
+Definir baseline reproduzível (consulta, filtros, cold/warm cache quando aplicável, tamanho e tempo de refresh) antes da mudança. Aceitar somente se a métrica-alvo melhora sem regressão de resultado, RLS ou refresh; caso contrário, reverter a hipótese e registrar o achado.
+
 ## Anti-padrões — o que causou o problema, geralmente
 
 - Coluna calculada fazendo trabalho de medida (`SUMX` numa coluna) ou trabalho de Power Query (limpeza de string, merge).
@@ -59,4 +65,4 @@ Atuar apenas em correção de performance/tamanho a partir de diagnóstico exist
 
 ## Fontes
 
-SQLBI — *Optimizing High Cardinality Columns in VertiPaq*, *Data Import Best Practices*. Microsoft Learn — *Table Storage Mode*, *Composite model guidance*.
+SQLBI — *Optimizing High Cardinality Columns in VertiPaq*, *Data Import Best Practices*. Microsoft Learn — *Table Storage Mode*, *Composite model guidance*, [incremental refresh](https://learn.microsoft.com/en-us/power-bi/connect-data/incremental-refresh-overview).

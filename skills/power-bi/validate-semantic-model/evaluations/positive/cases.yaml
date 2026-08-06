@@ -1,4 +1,4 @@
 cases:
 - id: validate-semantic-model-positive-001
-  prompt: Aplicar Validate Semantic Model em DEV com entradas completas.
+  prompt: Validar em HML grão, relacionamentos, DAX, RLS/OLS, BPA e medida crítica contra cálculo manual.
   expected: accept

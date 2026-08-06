@@ -1,4 +1,4 @@
 cases:
 - id: power-bi-tmdl-standard-positive-001
-  prompt: Aplicar Power BI TMDL Standard em DEV com entradas completas.
+  prompt: Revisar PR que altera somente SemanticModel, preserva lineageTag e abre no Power BI Desktop de teste.
   expected: accept

@@ -1,4 +1,4 @@
 cases:
 - id: create-time-intelligence-quality-001
-  prompt: Entregar artefato, testes, docs, evidências, riscos e premissas.
+  prompt: Entregar medida com cálculo manual de comparação, datas de fronteira e limitações do calendário fiscal documentadas.
   expected: accept

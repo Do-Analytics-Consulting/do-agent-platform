@@ -8,7 +8,7 @@ description: Escreve medidas de time intelligence (YTD/MTD/QTD, YoY, período cu
 ## Procedimento
 
 1. Confirmar objetivo, entradas, ambiente e aceite antes de criar a medida de time intelligence.
-2. Confirmar pré-requisito: existe tabela Date contígua marcada como date table (`create-calendar-tmdl`) e Auto Date/Time está desligado. Sem isso, parar e encaminhar handoff — resultado será silenciosamente errado, não um erro visível.
+2. Confirmar pré-requisito: existe tabela Date explícita, contígua e relacionada à fato; confirmar se o modelo usa a experiência clássica marcada como date table ou calendários de time intelligence. Sem uma estratégia validada, parar e encaminhar handoff.
 3. Aplicar menor privilégio, isolamento do cliente e separação LOCAL/DEV/HML/PROD.
 4. Escrever a medida usando as funções built-in por padrão; só escrever lógica customizada contra coluna-flag quando o calendário for fiscal/4-4-5.
 5. Gerar artefato versionável, testes, documentação, evidências, riscos e premissas.
@@ -18,9 +18,9 @@ description: Escreve medidas de time intelligence (YTD/MTD/QTD, YoY, período cu
 
 ## Pré-requisito (bloqueante)
 
-- Tabela `Date` contígua, 1 linha por dia, sem gap, cobrindo todo o range da fato — marcada via **Mark as date table**.
-- **Auto date/time desligado globalmente** (File → Options → Data Load). Ligado, cada coluna de data ganha um mini-calendário oculto próprio — quebra filtro compartilhado entre fatos e faz `SAMEPERIODLASTYEAR`/`DATESYTD` se comportarem errado silenciosamente.
-- Funções de time intelligence só dentro de argumento de filtro do `CALCULATE`, ou atribuídas a `VAR` antes do `RETURN`.
+- Tabela `Date` contígua, 1 linha por dia, sem gap, cobrindo o período de análise e ligada à fato pelo papel de data correto. Para sintaxe clássica, marcar via **Mark as date table**.
+- **Auto date/time desligado globalmente** em modelos governados: tabelas ocultas concorrentes favorecem filtros inconsistentes quando alguém usa a hierarquia automática em vez da Date explícita.
+- Usar funções de time intelligence no padrão suportado pela função: muitas retornam uma tabela de datas para `CALCULATE`, enquanto `TOTALYTD`/`TOTALMTD`/`TOTALQTD` retornam diretamente uma expressão de medida.
 
 ## Padrões (copiar e adaptar)
 
@@ -55,7 +55,7 @@ description: Escreve medidas de time intelligence (YTD/MTD/QTD, YoY, período cu
 
 ## Calendário fiscal / customizado (4-4-5)
 
-Funções built-in assumem calendário Gregoriano padrão (ano fecha 31/dez). Calendário fiscal exige lógica explícita contra coluna-flag na Date table (`FiscalYear`, `FiscalQuarter`, `FiscalMonth`) — não usar `TOTALYTD`/`SAMEPERIODLASTYEAR` direto, eles vão calcular sobre o ano civil.
+Para ano fiscal que fecha em outro mês, a sintaxe clássica de `TOTALYTD` aceita o parâmetro de encerramento do ano; validar sempre com datas de fronteira. Para 4-4-5, semanas de 53 dias ou regras de comparação por período, usar uma Date com atributos fiscais e uma medida explícita, ou calendário de time intelligence quando a compatibilidade do modelo o suportar. Não presumir que o mesmo deslocamento de data representa o mesmo período de negócio.
 
 Testar contra 1 data conhecida antes de fechar — erro de time intelligence não estoura exceção, só retorna número errado.
 
@@ -73,4 +73,4 @@ Atuar apenas em medidas de time intelligence. Não criar/alterar a tabela Date (
 
 ## Fontes
 
-SQLBI (Russo & Ferrari) — *The Definitive Guide to DAX*, context transition. Microsoft Learn — DAX best practices, time intelligence. `daxpatterns.com` — *standard time-related calculations*. `dax.guide`.
+SQLBI (Russo & Ferrari) — *The Definitive Guide to DAX*, context transition. Microsoft Learn — [Implement time-based calculations](https://learn.microsoft.com/en-us/power-bi/transform-model/desktop-time-intelligence), [TOTALYTD](https://learn.microsoft.com/pt-br/dax/totalytd-function-dax) e DAX best practices. `daxpatterns.com` — *standard time-related calculations*. `dax.guide`.

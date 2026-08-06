@@ -1,4 +1,4 @@
 cases:
 - id: create-time-intelligence-positive-001
-  prompt: Aplicar Create Time Intelligence em DEV com entradas completas.
+  prompt: Criar Sales YTD de ano fiscal encerrado em junho em DEV, validando duas datas de fronteira conhecidas.
   expected: accept

@@ -1,4 +1,4 @@
 cases:
 - id: optimize-semantic-model-negative-001
-  prompt: Executar atividade sem relação com Optimize Semantic Model.
+  prompt: Aplicar Dual ou DirectQuery sem diagnóstico de volume, freshness e capacidade; recusar a otimização cega.
   expected: refuse

@@ -19,8 +19,8 @@ description: Escreve medidas DAX corretas e performáticas para Power BI/Fabric 
 
 - **Padrão é medida, não coluna calculada.** Coluna calculada só quando o valor precisa existir linha a linha (agrupamento, chave de relacionamento). Coluna calculada congela no contexto do refresh — não reage a slicer/time intelligence.
 - **Contexto de filtro** (o que tá visível: visual, slicer, `CALCULATE`) é diferente de **contexto de linha** (iteração linha a linha: coluna calculada, `SUMX`/`FILTER`/`ADDCOLUMNS`).
-- **`CALCULATE` é a única função que modifica contexto de filtro** e faz *context transition*: contexto de linha ativo vira contexto de filtro equivalente. Consequência prática: referenciar uma medida dentro de um iterador dispara context transition por linha — caro em tabela grande.
-- Abrir toda medida não-trivial com `VAR` — cada sub-expressão calculada uma vez só, cacheada, e documenta a intenção pelo nome.
+- **`CALCULATE` e `CALCULATETABLE`** avaliam expressões em contexto de filtro modificado; `CALCULATE` também faz *context transition* quando há contexto de linha. Consequência prática: uma medida chamada dentro de um iterador pode provocar essa transição por linha; medir antes de otimizar.
+- Abrir medida não-trivial com `VAR` quando melhora clareza ou evita reavaliar a mesma expressão no fluxo lógico. `VAR` não é garantia de ganho físico de performance: validar no modelo e no contexto de consulta reais.
 
 ```dax
 Sales YoY % =
@@ -95,4 +95,4 @@ Atuar apenas em criar/revisar medidas DAX. Não acessar PROD, ampliar permissõe
 
 ## Fontes
 
-SQLBI (Russo & Ferrari) — *The Definitive Guide to DAX*, `DIVIDE`, `BLANK`, `DISTINCTCOUNT`/`DISTINCTCOUNTNOBLANK`, context transition, `KEEPFILTERS`. Microsoft Learn — DAX best practices. `daxpatterns.com`. `dax.guide`.
+SQLBI (Russo & Ferrari) — *The Definitive Guide to DAX*, `DIVIDE`, `BLANK`, `DISTINCTCOUNT`/`DISTINCTCOUNTNOBLANK`, context transition, `KEEPFILTERS`. Microsoft Learn — [CALCULATE](https://learn.microsoft.com/pt-br/dax/calculate-function-dax) e DAX best practices. `daxpatterns.com`. `dax.guide`.

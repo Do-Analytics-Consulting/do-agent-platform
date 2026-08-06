@@ -19,6 +19,8 @@ description: Edita o modelo tabular — tabelas, colunas, medidas, relacionament
 
 Substitui família de medida repetitiva (YTD/MTD/QTD/PY de toda métrica) por 1 conjunto de itens de cálculo aplicado sobre a medida selecionada — evita explosão combinatória (métrica × período = N×M medidas físicas). Precedência entre múltiplos grupos é ordenada; grupo de maior precedência aplica por último.
 
+Antes de introduzir calculation group, listar medidas que não devem ser transformadas (por exemplo, percentuais ou medidas de status), definir precedência com grupos existentes e testar format string dinâmica. Não introduzir grupo só para reduzir a contagem de objetos se ele tornar o modelo menos compreensível ao consumidor.
+
 ## Hierarquia de usuário
 
 Agrupa colunas relacionadas numa navegação drill-down no field list (`Ano → Trimestre → Mês → Dia`) sem criar relacionamento novo — metadado de apresentação sobre colunas que já existem na mesma tabela. Diferente de Display Folder: hierarquia é navegação estruturada com ordem fixa; Display Folder é só agrupamento visual.
@@ -32,6 +34,13 @@ Divide a fatia física de dado de uma tabela (por período, por fonte) — permi
 - Coluna/tabela calculada não materializa na criação — precisa de refresh (`Calculate` ou `Full`) antes de qualquer medida contra ela funcionar.
 - Chave de linha em tabela modo Import é gerenciada pelo engine automaticamente — só DirectQuery aceita chave explícita.
 - Renomear tabela preserva o binding de origem — só o nome do objeto no modelo muda.
+
+## Plano seguro de alteração
+
+1. Inventariar objetos dependentes: medidas, relações, roles, hierarquias, perspectivas e relatórios consumidores.
+2. Verificar compatibilidade do destino (Desktop, PBIP/TMDL ou serviço) antes de usar recursos como Direct Lake, calculation groups ou partições.
+3. Fazer mudança pequena e reversível, salvar, executar refresh apropriado e validar DAX de controle.
+4. Comparar resultado com o baseline e registrar impacto, rollback e pendências de ambiente.
 
 ## Entrada
 
@@ -47,4 +56,4 @@ Atuar apenas em Power BI Modeling. Não acessar PROD, ampliar permissões, expor
 
 ## Fontes
 
-[TMDL language reference](https://learn.microsoft.com/en-us/analysis-services/tmdl/tmdl-overview) — sintaxe de calculation group, hierarquia e partição.
+[TMDL language reference](https://learn.microsoft.com/en-us/analysis-services/tmdl/tmdl-overview) — sintaxe de calculation group, hierarquia e partição. Microsoft Skills for Fabric — [semantic-model-authoring](https://github.com/microsoft/skills-for-fabric/tree/main/skills/semantic-model-authoring) (fluxo de inventário, alteração e validação).

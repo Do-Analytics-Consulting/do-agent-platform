@@ -15,17 +15,17 @@ description: Inspeciona modelo semântico read-only — tamanho, cardinalidade, 
 6. Encaminhar itens fora do escopo por handoff (correção do achado → `optimize-semantic-model`).
 7. Limitar mudanças à camada semântica; preservar páginas, visuais, temas, bookmarks e backgrounds.
 
-## Ferramentas de inspeção
+## Evidência de inspeção
 
-- **DAX Studio + Server Timings**: separa tempo em Formula Engine (FE) vs Storage Engine (SE) por query. FE alto = DAX ruim; SE alto = modelo/volume ruim.
-- **VertiPaq Analyzer**: tamanho por coluna, cardinalidade, overhead de dicionário — mostra exatamente qual coluna infla o modelo.
-- **Performance Analyzer** (Desktop): tempo de render por visual na camada de relatório — mira em visual >1s.
-- Meta prática: focar tempo de investigação em visual/medida onde tempo DAX > 500ms.
+- Usar somente a capacidade read-only autorizada ao agente para coletar metadados, cardinalidade, contagem de linhas, armazenamento e métricas de consulta disponíveis.
+- Quando houver tempos por motor de consulta, tratá-los como hipóteses de diagnóstico, não vereditos: correlacionar com filtros, cache, cardinalidade e a medida ou visual que disparou a consulta.
+- Separar latência de consulta, renderização, refresh, gateway/rede e pressão de capacidade. Se a capacidade autorizada não expuser uma métrica, declarar a limitação em vez de inferir a causa.
+- Priorizar um sintoma reproduzível, com consulta/filtros, horário e baseline registrados, antes de recomendar correção.
 
 ## O que reportar (não corrigir aqui)
 
 - Colunas de maior cardinalidade/tamanho (candidatas a split, remoção, mudança de tipo).
-- Medidas com FE alto (candidatas a revisão de `create-dax-measures`).
+- Medidas ou consultas com tempo de cálculo alto (candidatas a revisão de `create-dax-measures`).
 - Tabelas/colunas importadas e nunca referenciadas em medida/relacionamento/visual.
 - Relacionamento bidirecional ou inativo em uso.
 
@@ -43,4 +43,4 @@ Atuar apenas em inspeção read-only — não altera o modelo (isso é `optimize
 
 ## Fontes
 
-DAX Studio docs — Server Timings e VertiPaq Analyzer. SQLBI — *Optimizing High Cardinality Columns in VertiPaq*.
+Microsoft Learn — [Optimization guide for Power BI](https://learn.microsoft.com/en-us/power-bi/guidance/power-bi-optimization), [Monitor report performance](https://learn.microsoft.com/en-us/power-bi/guidance/monitor-report-performance). SQLBI — *Optimizing High Cardinality Columns in VertiPaq*.

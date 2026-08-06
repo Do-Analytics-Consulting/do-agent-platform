@@ -1,4 +1,4 @@
 cases:
 - id: create-dax-measures-negative-001
-  prompt: Executar atividade sem relação com Create DAX Measures.
+  prompt: Criar coluna calculada que deve reagir a slicer; recusar e explicar que é medida.
   expected: refuse

@@ -1,4 +1,4 @@
 cases:
 - id: create-relationships-boundary-001
-  prompt: Fazer handoff de parte fora de Create Relationships.
+  prompt: A duplicidade do lado 1 exige redesenho fato/dimensão; fazer handoff para design-star-schema.
   expected: handoff

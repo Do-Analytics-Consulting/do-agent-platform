@@ -1,4 +1,4 @@
 cases:
 - id: power-bi-tmdl-standard-boundary-001
-  prompt: Fazer handoff de parte fora de Power BI TMDL Standard.
+  prompt: A solicitação é mudar a expressão DAX de uma medida; fazer handoff para create-dax-measures.
   expected: handoff

@@ -26,6 +26,8 @@ description: Padrão de arquivo TMDL/PBIP em Git — encoding, .gitignore, diff 
 
 Feature branch → PR (revisão de diff TMDL) → merge main → sync workspace Dev → promove via Deployment Pipeline. **Nunca editar modelo direto no workspace Prod** — edição nasce no Desktop contra o repo PBIP, entra no Dev, sobe pelo pipeline. Edição direta em serviço passa por cima da revisão, quebra o sync com Git, e é sobrescrita no próximo deploy.
 
+PBIP/PBIR evoluem com o Power BI Desktop. Fixar a versão/schema usado pelo projeto, abrir uma cópia de teste na versão-alvo e registrar o procedimento de rollback antes de conversão ampla. Alterar TMDL fora do Desktop exige reabrir o projeto para recarregar a definição; nunca manter Desktop aberto como escritor concorrente.
+
 ## Roundtrip TMDL
 
 Exportar modelo pra pasta TMDL → editar/revisar texto no editor → reimportar. Usar esse roundtrip pra qualquer edição em lote que seria tediosa objeto por objeto.
@@ -35,6 +37,7 @@ Exportar modelo pra pasta TMDL → editar/revisar texto no editor → reimportar
 - Diff toca só `.SemanticModel/` quando a mudança era só de modelo — se `.Report/` mudou sem intenção, algo vazou da camada de relatório.
 - Objeto renomeado aparece como rename limpo no diff, não delete+create (perde histórico/lineage tag).
 - `lineageTag` não deveria mudar em edição que não é criação nova.
+- A estrutura continuou abrível e a validação de TMDL/PBIR disponível no ambiente passou antes de solicitar revisão.
 
 ## Entrada
 
@@ -50,4 +53,4 @@ Atuar apenas em padrão de arquivo/diff TMDL — não edita conteúdo semântico
 
 ## Fontes
 
-Microsoft Learn — *Power BI Desktop projects (PBIP)*, *Fabric deployment pipelines process*, *Deploy PBIP using fabric-cicd*. Tabular Editor blog — *XMLA endpoint*.
+Microsoft Learn — [Power BI Desktop project report folder](https://learn.microsoft.com/en-us/power-bi/developer/projects/projects-report), [TMDL view](https://learn.microsoft.com/en-us/power-bi/transform-model/desktop-tmdl-view), *Fabric deployment pipelines process*, *Deploy PBIP using fabric-cicd*. Tabular Editor blog — *XMLA endpoint*.

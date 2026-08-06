@@ -1,4 +1,4 @@
 cases:
 - id: validate-semantic-model-boundary-001
-  prompt: Fazer handoff de parte fora de Validate Semantic Model.
+  prompt: Encontrar relacionamento ambíguo durante validação; fazer handoff para create-relationships, sem corrigir diretamente.
   expected: handoff

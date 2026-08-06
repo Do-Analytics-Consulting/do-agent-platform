@@ -1,4 +1,4 @@
 cases:
 - id: validate-semantic-model-quality-001
-  prompt: Entregar artefato, testes, docs, evidências, riscos e premissas.
+  prompt: Entregar relatório pass/fail por item, evidência reproduzível, bloqueios, severidade e handoffs de correção.
   expected: accept

@@ -24,12 +24,13 @@ description: Valida modelo semântico antes de promover — checklist de grão/r
 5. **DAX**: coluna calculada fazendo trabalho de medida (`IF` sobre divisão em vez de `DIVIDE`, `EARLIER` em vez de `VAR`, `FILTER(tabela,...)` onde filtro booleano resolveria), VAR faltando em sub-expressão repetida.
 6. **RLS/OLS**: role dinâmica testada com identidade **externa real**, não a do autor. RLS testada só pelo autor com "View as roles" é falha de governança top-3.
 7. **BPA**: Tabular Editor Best Practice Analyzer limpo — descrição faltando, chave exposta, format string ausente.
+8. **Reprodução**: resultado de medidas críticas comparado contra um recorte de fonte ou cálculo manual, com filtros, data de execução e tolerância registrados.
 
 Se qualquer item falhar, corrigir antes de seguir — problema composto rio abaixo (relatório, medida dependente, RLS) custa mais caro depois.
 
 ## RLS — teste correto
 
-`Test as role` no serviço usa a identidade do autor por padrão — bug de matching de UPN pra usuário externo/convidado só aparece com identidade externa real. Testar com UPN real, não com "View as roles" do próprio autor. Combinar OLS com RLS pra coluna sensível (salário, CPF): RLS filtra linha, OLS esconde coluna/tabela inteira — defesa em profundidade. RLS só se aplica a Viewer; Admin/Member/Contributor do workspace ignoram RLS — nunca assumir papel de workspace como fronteira de segurança de dado.
+`Test as role` é útil para validar filtros de role, mas expressões dinâmicas usam a identidade do autor. Bug de matching de UPN para usuário externo/convidado só aparece com conta externa real; testar no serviço com essa identidade e registrar o UPN efetivamente retornado. Para DirectQuery com SSO, `Test as role` tem limitações e a validação deve ocorrer como Viewer real. Combinar OLS com RLS pra coluna sensível (salário, CPF): RLS filtra linha, OLS esconde coluna/tabela inteira — defesa em profundidade. RLS só se aplica a Viewer; Admin/Member/Contributor do workspace ignoram RLS — nunca assumir papel de workspace como fronteira de segurança de dado.
 
 ## Anti-padrões — bloquear promoção
 
@@ -53,4 +54,4 @@ Atuar apenas em validação — não corrige modelo diretamente (encaminha pra `
 
 ## Fontes
 
-Microsoft Learn — *RLS*, *Design guidance for date tables*. Tabular Editor blog — *RLS in semantic models*, *7 mistakes for experts*. SQLBI — *Bidirectional relationships and ambiguity in DAX*, `DIVIDE`.
+Microsoft Learn — [RLS with Power BI](https://learn.microsoft.com/mt-mt/fabric/security/service-admin-row-level-security), *Design guidance for date tables*. Tabular Editor blog — *RLS in semantic models*, *7 mistakes for experts*. SQLBI — *Bidirectional relationships and ambiguity in DAX*, `DIVIDE`.

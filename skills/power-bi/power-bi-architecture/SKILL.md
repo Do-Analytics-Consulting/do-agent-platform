@@ -42,9 +42,9 @@ Padrão: `{DOMÍNIO}-{Propósito} [{Estágio}]` — ex.: `FIN-Quarterly Financia
 - **O que NÃO é copiado**: dado, URL, ID, permissão, config de workspace, **agendamento de refresh**, **credencial de fonte de dados**, **membro de role**. Cada estágio tem segredo e agenda próprios — reconfigurar no alvo após 1º deploy.
 - Direct Lake **não faz autobind** — precisa adicionar regra de fonte de dados explícita apontando pro lakehouse alvo.
 
-## Capacidade e licenciamento (2026)
+## Capacidade e licenciamento
 
-Pro (~$14/user/mês): workspace padrão. PPU (~$24/user/mês): Premium per-user sem capacidade dedicada. Fabric F-SKU (F2→F2048): capacidade dedicada — **F64 é o limiar abaixo do qual viewer ainda precisa de licença Pro**; F64+ libera viewer sem licença. P-SKU aposentado, tudo novo vai em F-SKU.
+Decidir licença e capacidade com base em requisitos de criação, colaboração, consumo e workloads. Em capacidade F menor que F64, consumidores de conteúdo Power BI precisam de Pro/PPU; em F64 ou maior, usuário Free com papel Viewer pode consumir. P-SKU existente não deve ser tratado como falha técnica automática: avaliar compromisso comercial, recursos necessários e plano de migração. Consultar preço e disponibilidade atuais antes de qualquer decisão.
 
 ## Anti-padrões — recusar
 
@@ -54,7 +54,7 @@ Pro (~$14/user/mês): workspace padrão. PPU (~$24/user/mês): Premium per-user 
 - 1 workspace servindo Dev + Test + Prod ao mesmo tempo.
 - Semantic model e seus relatórios no mesmo workspace com a mesma lista de Contributor.
 - String de conexão prod hardcoded; sem regra de deploy.
-- Operar em P-SKU em 2026 — migrar pra F-SKU.
+- Escolher SKU pela capacidade e licenciamento sem conferir a documentação comercial atual.
 
 ## Entrada
 
@@ -70,4 +70,4 @@ Atuar apenas em arquitetura/topologia/pipeline. Não validar RLS/OLS de verdade 
 
 ## Fontes
 
-Microsoft Learn — *Power BI Desktop projects (PBIP)*, *Fabric deployment pipelines process*, *Best practices for lifecycle management*, *Roles in workspaces in Fabric*, *Fabric licenses*, *Endorsement*, *Deploy PBIP using fabric-cicd*. darkanita/PBIP_Fabric_Reference_Guide (GitHub).
+Microsoft Learn — *Power BI Desktop projects (PBIP)*, *Fabric deployment pipelines process*, *Best practices for lifecycle management*, *Roles in workspaces in Fabric*, [Fabric licenses](https://learn.microsoft.com/fil-ph/fabric/enterprise/licenses), *Endorsement*, *Deploy PBIP using fabric-cicd*. darkanita/PBIP_Fabric_Reference_Guide (GitHub).

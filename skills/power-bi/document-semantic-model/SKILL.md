@@ -23,6 +23,8 @@ description: Documenta grão, descrição de medida/tabela, linhagem e matriz de
 4. **Matriz de teste RLS**: papel × usuário-exemplo × contagem de linha esperada.
 5. **Runbook de triagem de falha de refresh**.
 
+Para cada item, registrar owner de negócio/técnico, origem, data de revisão e critério de atualização. Linhagem não substitui contrato: documentar grão, definição de métrica, origem, transformações relevantes e limitações conhecidas para que um consumidor consiga avaliar adequação do dado.
+
 ## Onde a descrição vive
 
 - Descrição de tabela/coluna/medida vive no próprio objeto do modelo, exporta pra TMDL, fica versionada com o resto do modelo — não é comentário à parte, se perde em refactor.
@@ -42,4 +44,4 @@ Atuar apenas em documentação — não altera lógica do modelo (`create-dax-me
 
 ## Fontes
 
-Microsoft Learn — *Tenant-level auditing*, *Semantic models across workspaces*, *RLS*. Tabular Editor blog — *7 mistakes for experts* (descrição/BPA).
+Microsoft Learn — *Tenant-level auditing*, *Semantic models across workspaces*, [RLS](https://learn.microsoft.com/mt-mt/fabric/security/service-admin-row-level-security). Tabular Editor blog — *7 mistakes for experts* (descrição/BPA).
