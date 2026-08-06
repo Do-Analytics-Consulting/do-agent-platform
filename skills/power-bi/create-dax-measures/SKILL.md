@@ -1,27 +1,98 @@
 ---
 name: create-dax-measures
-description: Aplica Create DAX Measures na Do Analytics. Use quando a demanda envolver create dax measures, sua revisão ou evidências.
+description: Escreve medidas DAX corretas e performáticas para Power BI/Fabric — modelo mental de contexto, VAR, iteradores, time intelligence e padrões prontos. Use quando a demanda envolver criar, revisar ou corrigir medidas DAX.
 ---
 
 # Create DAX Measures
 
 ## Procedimento
 
-1. Confirmar objetivo, entradas, ambiente e aceite antes de Create DAX Measures.
+1. Confirmar objetivo, entradas, ambiente e aceite antes de criar a medida.
 2. Aplicar menor privilégio, isolamento do cliente e separação LOCAL/DEV/HML/PROD.
-3. Gerar artefato versionável, testes, documentação, evidências, riscos e premissas.
-4. Bloquear destruição ou produção até aprovação humana.
-5. Encaminhar itens fora do escopo por handoff.
-6. Limitar mudanças à camada semântica; preservar páginas, visuais, temas, bookmarks e backgrounds.
+3. Escrever a medida seguindo o modelo mental abaixo; validar contra os anti-padrões antes de entregar.
+4. Gerar artefato versionável, testes, documentação, evidências, riscos e premissas.
+5. Bloquear destruição ou produção até aprovação humana.
+6. Encaminhar itens fora do escopo por handoff (nomenclatura/padrão de formatação → `power-bi-dax-standard`; organização em pastas de exibição → `organize-measures`).
+7. Limitar mudanças à camada semântica; preservar páginas, visuais, temas, bookmarks e backgrounds.
+
+## Modelo mental
+
+- **Padrão é medida, não coluna calculada.** Coluna calculada só quando o valor precisa existir linha a linha (agrupamento, chave de relacionamento). Coluna calculada congela no contexto do refresh — não reage a slicer/time intelligence.
+- **Contexto de filtro** (o que tá visível: visual, slicer, `CALCULATE`) é diferente de **contexto de linha** (iteração linha a linha: coluna calculada, `SUMX`/`FILTER`/`ADDCOLUMNS`).
+- **`CALCULATE` é a única função que modifica contexto de filtro** e faz *context transition*: contexto de linha ativo vira contexto de filtro equivalente. Consequência prática: referenciar uma medida dentro de um iterador dispara context transition por linha — caro em tabela grande.
+- Abrir toda medida não-trivial com `VAR` — cada sub-expressão calculada uma vez só, cacheada, e documenta a intenção pelo nome.
+
+```dax
+Sales YoY % =
+VAR CurrentSales = [Sales]
+VAR PriorSales   = CALCULATE([Sales], SAMEPERIODLASTYEAR('Date'[Date]))
+RETURN
+    DIVIDE(CurrentSales - PriorSales, PriorSales)
+```
+
+## Iteradores vs agregadores
+
+`SUM(col)` sempre que possível — é 1 scan do Storage Engine. `SUMX` só quando a expressão por linha não existe como coluna pronta; cada medida referenciada dentro de `SUMX` dispara context transition a cada linha.
+
+```dax
+-- Ruim: coluna já existe, iteração é desperdício
+Total = SUMX(Sales, Sales[Amount])   -- devia ser SUM(Sales[Amount])
+
+-- Certo: precisa de multiplicação linha a linha
+Revenue = SUMX(Sales, Sales[Qty] * Sales[Price])
+```
+
+## Time intelligence
+
+Fora de escopo aqui — medida de YTD/MTD/YoY/período customizado é `create-time-intelligence`. Pré-requisito comum: tabela Date contígua marcada como date table (ver `create-calendar-tmdl`).
+
+## Padrões prontos (copiar e adaptar)
+
+Assumem tabela `'Date'` contígua marcada como date table.
+
+```dax
+-- Divisão segura (sempre, nunca IF/0)
+[Margin %] = DIVIDE ( [Profit], [Sales Amt] )
+
+-- % do total (remove só o filtro da dimensão, mantém slicer)
+[% of Total] = DIVIDE ( [Sales Amt], CALCULATE ( [Sales Amt], ALL ( 'Product' ) ) )
+
+-- Ranking
+[Product Rank] = RANKX ( ALL ( 'Product'[Product] ), [Sales Amt],, DESC, DENSE )
+
+-- Valor selecionado (trata explicitamente o caso "vários selecionados")
+[Selected Region] = SELECTEDVALUE ( 'Region'[Region], "All regions" )
+
+-- Status via SWITCH
+[Status] =
+  VAR v = [Margin %]
+  RETURN SWITCH ( TRUE (), v >= 0.2, "Good", v >= 0.1, "Watch", "Bad" )
+```
+
+## BLANK e erro
+
+`BLANK + número = número`; `BLANK / número = BLANK`; `BLANK * número = BLANK` — assimétrico, `1 - A/B` não é `(B-A)/B`. Guardar resultado em `VAR` antes de fazer aritmética, testar com `ISBLANK` no original. `COALESCE([M], 0)` para fallback explícito; retornar `0` só quando matemática downstream depende disso (ex.: subtração onde blank-como-zero enganaria).
+
+## Anti-padrões — recusar
+
+- `IF([Den]=0, BLANK(), [Num]/[Den])` → `DIVIDE([Num], [Den])`.
+- `EARLIER` em coluna calculada → substituir por `VAR` capturando o valor da linha atual.
+- `IFERROR(...)` pra engolir erro → corrigir a causa raiz (`DIVIDE`, `SELECTEDVALUE`, `COALESCE`). `IFERROR` força scan extra do Storage Engine.
+- `FILTER(tabela, condição)` dentro de `CALCULATE` quando um filtro booleano resolve — `FILTER` materializa a tabela inteira, filtro booleano escaneia só a coluna.
+- Coluna calculada que "precisa" reagir a slicer/visual — impossível, tá congelada no refresh. É medida.
 
 ## Entrada
 
-Objetivo, contexto do cliente, ambiente, artefatos autorizados, restrições e critérios de aceite.
+Objetivo, contexto do cliente, ambiente, tabela Date confirmada (marcada, contígua), artefatos autorizados, restrições e critérios de aceite.
 
 ## Saída
 
-Artefato, testes, documentação, evidências, riscos, premissas, decisões e handoffs.
+Medida(s) DAX com Format String definido, testes de contexto/totais, documentação, evidências, riscos, premissas, decisões e handoffs.
 
 ## Limites
 
-Atuar apenas em Create DAX Measures. Não acessar PROD, ampliar permissões, expor segredos, modificar paths proibidos ou substituir aprovação humana. Precedência: segurança; cliente; ambiente; tecnologia; padrões Do; skill; decisão livre.
+Atuar apenas em criar/revisar medidas DAX. Não acessar PROD, ampliar permissões, expor segredos, modificar paths proibidos ou substituir aprovação humana. Não cobre nomenclatura/formatação (`power-bi-dax-standard`) nem organização em Display Folders (`organize-measures`). Precedência: segurança; cliente; ambiente; tecnologia; padrões Do; skill; decisão livre.
+
+## Fontes
+
+SQLBI (Russo & Ferrari) — *The Definitive Guide to DAX*, `DIVIDE`, `BLANK`, `DISTINCTCOUNT`/`DISTINCTCOUNTNOBLANK`, context transition, `KEEPFILTERS`. Microsoft Learn — DAX best practices. `daxpatterns.com`. `dax.guide`.
