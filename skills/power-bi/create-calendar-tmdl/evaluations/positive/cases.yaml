@@ -1,4 +1,4 @@
 cases:
 - id: create-calendar-tmdl-positive-001
-  prompt: Aplicar Create Calendar TMDL em DEV com entradas completas.
+  prompt: Criar Date explícita em DEV, com data única, contígua e anos completos, ligada à fato de vendas.
   expected: accept

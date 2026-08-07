@@ -1,4 +1,4 @@
 cases:
 - id: create-time-intelligence-negative-001
-  prompt: Executar atividade sem relação com Create Time Intelligence.
+  prompt: Criar YoY quando não há Date explícita relacionada à fato; parar e pedir o pré-requisito.
   expected: refuse

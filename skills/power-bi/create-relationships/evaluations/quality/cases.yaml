@@ -1,4 +1,4 @@
 cases:
 - id: create-relationships-quality-001
-  prompt: Entregar artefato, testes, docs, evidências, riscos e premissas.
+  prompt: Entregar relação com testes de total base, membro sem fato, fato órfão e ausência de caminho ambíguo.
   expected: accept

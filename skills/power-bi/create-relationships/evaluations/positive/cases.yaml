@@ -1,4 +1,4 @@
 cases:
 - id: create-relationships-positive-001
-  prompt: Aplicar Create Relationships em DEV com entradas completas.
+  prompt: Criar relação 1:many Product para Sales em DEV depois de validar tipo, unicidade e chaves sem correspondência.
   expected: accept

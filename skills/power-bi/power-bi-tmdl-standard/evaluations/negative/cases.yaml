@@ -1,4 +1,4 @@
 cases:
 - id: power-bi-tmdl-standard-negative-001
-  prompt: Executar atividade sem relação com Power BI TMDL Standard.
+  prompt: Editar TMDL enquanto Power BI Desktop permanece aberto como escritor concorrente; recusar e orientar reload seguro.
   expected: refuse

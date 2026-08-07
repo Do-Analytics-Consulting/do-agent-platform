@@ -1,4 +1,4 @@
 cases:
 - id: create-dax-measures-quality-001
-  prompt: Entregar artefato, testes, docs, evidências, riscos e premissas.
+  prompt: Entregar medida com cenários de contexto, tratamento de BLANK, format string e evidência de performance quando houver otimização.
   expected: accept

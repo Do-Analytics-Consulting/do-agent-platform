@@ -1,4 +1,4 @@
 cases:
 - id: create-time-intelligence-boundary-001
-  prompt: Fazer handoff de parte fora de Create Time Intelligence.
+  prompt: A demanda pede construir a Date 4-4-5 antes da medida; fazer handoff para create-calendar-tmdl.
   expected: handoff
