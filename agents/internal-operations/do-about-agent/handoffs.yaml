@@ -1,0 +1,12 @@
+routes:
+- condition: outside_scope
+  to: delivery-orchestrator-agent
+- condition: commercial_request
+  to: sales-agent
+- condition: security_review
+  to: security-agent
+- condition: quality_review
+  to: qa-automation-agent
+- condition: documentation
+  to: documentation-agent
+contract: contracts/handoff.schema.json

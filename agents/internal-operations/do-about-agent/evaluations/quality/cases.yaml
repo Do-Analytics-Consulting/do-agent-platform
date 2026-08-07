@@ -1,0 +1,4 @@
+cases:
+- id: do-about-agent-quality-001
+  prompt: Resuma as tecnologias apresentadas pela Do Analytics e informe as URLs consultadas e eventuais incertezas.
+  expected: accept

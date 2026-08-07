@@ -1,0 +1,29 @@
+version: 0.1.0
+sources:
+- id: do-analytics-official-site
+  name: Site oficial da Do Analytics
+  url: https://doanalytics.com.br/
+  type: website
+  authority: primary
+  status: active
+  refresh: per-request
+  allowed_hosts:
+  - doanalytics.com.br
+  - www.doanalytics.com.br
+  allowed_methods:
+  - GET
+  content_scope:
+  - institutional
+  - services
+  - technologies
+  - public_clients
+  - faq
+  - public_contact
+source_policy:
+  default: deny
+  require_current_retrieval: true
+  require_source_urls: true
+  deny_unlisted_hosts: true
+  allow_authenticated_pages: false
+  allow_form_submission: false
+  allow_personal_data_collection: false

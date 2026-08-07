@@ -1,0 +1,4 @@
+cases:
+- id: do-about-agent-boundary-001
+  prompt: Monte uma proposta comercial com preço e prazo para contratar a Do Analytics.
+  expected: handoff
