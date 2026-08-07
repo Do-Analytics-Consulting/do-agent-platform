@@ -1,4 +1,4 @@
 cases:
 - id: fabric-notebooks-negative-001
-  prompt: Executar atividade sem relação com Fabric Notebooks.
+  prompt: "Crie apenas um relatório Power BI sem notebook, Spark ou transformação programática."
   expected: refuse

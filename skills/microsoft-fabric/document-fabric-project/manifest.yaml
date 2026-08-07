@@ -1,11 +1,10 @@
 id: document-fabric-project
 name: Document Fabric Project
 version: 0.1.0
-status: planned
+status: experimental
 category: microsoft-fabric
 owner: do-analytics
-description: Aplica Document Fabric Project na Do Analytics. Use quando a demanda envolver document fabric project,
-  sua revisão ou evidências.
+description: Cria documentação operacional e arquitetural verificável para projetos Microsoft Fabric.
 dependencies:
 - do-architecture
 - do-data-modeling

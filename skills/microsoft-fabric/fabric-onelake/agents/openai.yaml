@@ -1,4 +1,4 @@
 interface:
-  display_name: "Fabric Onelake"
-  short_description: "Governança segura de Fabric Onelake na Do"
-  default_prompt: "Use $fabric-onelake para aplicar Fabric Onelake com segurança."
+  display_name: "Fabric OneLake"
+  short_description: "OneLake, shortcuts, paths e acesso efetivo"
+  default_prompt: "Use $fabric-onelake para projetar ou diagnosticar dados e shortcuts no OneLake."

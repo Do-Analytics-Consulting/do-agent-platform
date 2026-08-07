@@ -1,11 +1,10 @@
 id: fabric-capacity
 name: Fabric Capacity
 version: 0.1.0
-status: planned
+status: experimental
 category: microsoft-fabric
 owner: do-analytics
-description: Aplica Fabric Capacity na Do Analytics. Use quando a demanda envolver fabric capacity, sua revisão
-  ou evidências.
+description: Analisa consumo, concorrência, filas, throttling, custo e confiabilidade de capacidades Fabric.
 dependencies:
 - do-architecture
 - do-data-modeling

@@ -1,4 +1,4 @@
 interface:
   display_name: "Document Fabric Project"
-  short_description: "Governança segura de Document Fabric Project n"
-  default_prompt: "Use $document-fabric-project para aplicar Document Fabric Project com segurança."
+  short_description: "Documentação verificável de projetos Fabric"
+  default_prompt: "Use $document-fabric-project para documentar arquitetura, operação e riscos de um projeto Fabric."

@@ -1,38 +1,52 @@
 ---
 name: fabric-architecture
-description: Aplica Fabric Architecture na Do Analytics. Use quando a demanda envolver fabric architecture, sua revisão ou evidências.
+description: Projetar e revisar arquiteturas Microsoft Fabric para engenharia de dados, escolhendo entre Lakehouse, Warehouse, Dataflow Gen2, Copy job, pipelines, notebooks, OneLake e modelos semânticos. Usar para decisões de topologia, workspaces, fluxo ponta a ponta, responsabilidades, capacidade, segurança, custo, recuperação e trade-offs. Não usar para implementar DAX, relatórios Power BI, workloads de Real-Time Intelligence ou migrações especializadas.
 ---
 
 # Fabric Architecture
 
-## Procedimento
+## Fluxo obrigatório
 
-1. Confirmar objetivo, entradas, ambiente e aceite antes de Fabric Architecture.
-2. Aplicar menor privilégio, isolamento do cliente e separação LOCAL/DEV/HML/PROD.
-3. Gerar artefato versionável, testes, documentação, evidências, riscos e premissas.
-4. Bloquear destruição ou produção até aprovação humana.
-5. Encaminhar itens fora do escopo por handoff.
-6. Definir o fluxo ponta a ponta: origem/ingestão → armazenamento em OneLake → transformação → camada de consumo, com owner e SLA de cada fronteira.
+1. Confirmar o contexto de cliente e ambiente propagado pelo agente, os critérios de aceite e as capacidades autorizadas. Bloquear em caso de ausência ou divergência.
+2. Inventariar fontes, consumidores, volumes, frequência, latência, classificação, região, identidades, SLA/RPO/RTO e restrições de custo.
+3. Desenhar o fluxo origem → ingestão → armazenamento → transformação → serving → consumo, atribuindo owner e contrato a cada fronteira.
+4. Escolher os itens por necessidade, usando a matriz em [references/decision-matrix.md](references/decision-matrix.md); não começar pela preferência de ferramenta.
+5. Definir topologia de workspaces e domínios, isolamento DEV/HML/PROD, ownership, conexões e promoção.
+6. Verificar segurança efetiva, capacidade, observabilidade, retenção, recuperação e impacto de falha antes de recomendar implementação.
+7. Entregar diagrama textual, ADRs, riscos, premissas, plano de validação e handoffs. Não implementar detalhes de outra especialidade.
 
-## Decisões de arquitetura
+## Regras de decisão
 
-- Começar pelo produto de dado e pela necessidade de consumo, não pelo item Fabric. Selecionar Lakehouse para dados Delta e engenharia, Warehouse para consumo SQL governado, e semantic model para consumo analítico.
-- Usar workspace como fronteira de colaboração e segurança; separar DEV/HML/PROD e evitar compartilhar credenciais ou conexões entre ambientes.
-- Preferir dado em OneLake e formatos abertos; justificar toda cópia adicional, atalho ou duplicação de dado.
-- Registrar dependências, identidade de execução, região, capacidade, custo esperado, retenção e recuperação antes da implementação.
+- Preferir OneLake e formatos abertos; justificar cópia, duplicação ou exportação.
+- Usar Lakehouse para Delta/Spark e engenharia; Warehouse para serving SQL governado; modelo semântico para métricas analíticas.
+- Separar autoria, consumo e operação quando exigirem permissões ou evidências diferentes.
+- Tratar workspace como fronteira de colaboração, não como substituto de segurança no dado.
+- Não fixar IDs, endpoints, capacidades ou credenciais. Descobrir o estado pelo recurso autorizado e confirmar antes de escrever.
+- Tornar reexecução, rollback e observabilidade propriedades da arquitetura, não tarefas posteriores.
 
-## Fontes
+## Evidência mínima
 
-Microsoft Learn — [Data lifecycle in Fabric](https://learn.microsoft.com/en-us/fabric/fundamentals/data-lifecycle), [Fabric security](https://learn.microsoft.com/en-us/fabric/security/security-overview).
+- Inventário de entradas e dependências.
+- Decisões e alternativas rejeitadas com motivo.
+- Fluxo de dados, confiança e ownership.
+- Matriz de ambiente, identidade e acesso.
+- Estimativa de volume/capacidade e riscos operacionais.
+- Critérios de teste, promoção, rollback e recuperação.
 
 ## Entrada
 
-Objetivo, contexto do cliente, ambiente, artefatos autorizados, restrições e critérios de aceite.
+Objetivo, contexto do cliente, ambiente, requisitos funcionais e não funcionais, fontes, consumidores, restrições, volumes, SLA/SLO e critérios de aceite.
 
 ## Saída
 
-Artefato, testes, documentação, evidências, riscos, premissas, decisões e handoffs.
+Arquitetura e decisões versionáveis, testes ou validações de viabilidade, documentação e diagramas, evidências, riscos, premissas e handoffs.
 
-## Limites
+## Limites e handoff
 
-Atuar apenas em Fabric Architecture. Não acessar PROD, ampliar permissões, expor segredos, modificar paths proibidos ou substituir aprovação humana. Precedência: segurança; cliente; ambiente; tecnologia; padrões Do; skill; decisão livre.
+Encaminhar DAX/modelo semântico ao especialista Power BI; provisioning/CI externo ao especialista de plataforma; privacidade regulatória ao responsável de segurança; migração de plataforma ao agente correspondente. Nunca acessar PROD, ampliar permissão, revelar segredo ou substituir aprovação humana.
+
+## Fontes
+
+- Microsoft Learn: [Data lifecycle in Fabric](https://learn.microsoft.com/en-us/fabric/fundamentals/data-lifecycle)
+- Microsoft Learn: [Fabric decision guide](https://learn.microsoft.com/en-us/fabric/fundamentals/decision-guide-pipeline-dataflow-spark)
+- Microsoft Learn: [Fabric security overview](https://learn.microsoft.com/en-us/fabric/security/security-overview)

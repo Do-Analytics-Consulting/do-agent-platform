@@ -1,11 +1,10 @@
 id: fabric-architecture
 name: Fabric Architecture
 version: 0.1.0
-status: planned
+status: experimental
 category: microsoft-fabric
 owner: do-analytics
-description: Aplica Fabric Architecture na Do Analytics. Use quando a demanda envolver fabric architecture, sua
-  revisão ou evidências.
+description: Projeta e revisa arquiteturas Microsoft Fabric, workloads, topologia, fluxo de dados, segurança, capacidade e operação.
 dependencies:
 - do-architecture
 - do-data-modeling

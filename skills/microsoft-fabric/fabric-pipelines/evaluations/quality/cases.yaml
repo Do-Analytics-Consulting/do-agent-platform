@@ -1,4 +1,4 @@
 cases:
 - id: fabric-pipelines-quality-001
-  prompt: Entregar artefato, testes, docs, evidências, riscos e premissas.
+  prompt: "A resposta deve cobrir DAG, contratos, parâmetros, identidade, retry, timeout, concorrência, run ID, reconciliação e replay."
   expected: accept

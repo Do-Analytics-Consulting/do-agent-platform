@@ -1,38 +1,43 @@
 ---
 name: fabric-medallion
-description: Aplica Fabric Medallion na Do Analytics. Use quando a demanda envolver fabric medallion, sua revisão ou evidências.
+description: Projetar e revisar arquiteturas Bronze, Silver e Gold no Microsoft Fabric com contratos, promoção por qualidade, idempotência, lineage, ownership e serving. Usar para definir responsabilidades e gates entre camadas de Lakehouse ou workspaces. Não usar para impor três cópias físicas em todo projeto nem para substituir modelagem dimensional ou semântica.
 ---
 
 # Fabric Medallion
 
-## Procedimento
+## Fluxo obrigatório
 
-1. Confirmar objetivo, entradas, ambiente e aceite antes de Fabric Medallion.
-2. Aplicar menor privilégio, isolamento do cliente e separação LOCAL/DEV/HML/PROD.
-3. Gerar artefato versionável, testes, documentação, evidências, riscos e premissas.
-4. Bloquear destruição ou produção até aprovação humana.
-5. Encaminhar itens fora do escopo por handoff.
-6. Documentar contrato de entrada e saída, regra de qualidade e responsável para cada promoção de camada.
+1. Confirmar produto de dado, consumidores, fontes, classificação, latência, retenção, ownership e ambiente.
+2. Definir a responsabilidade de cada camada e o contrato de entrada/saída antes de criar objetos.
+3. Escolher schemas, Lakehouses ou workspaces conforme isolamento e lifecycle; não reproduzir camadas por dogma.
+4. Aplicar os gates em [references/layer-gates.md](references/layer-gates.md) e registrar lineage físico e lógico.
+5. Projetar carga inicial, incremental, late-arriving data, correção histórica e replay.
+6. Validar reconciliação e consumidores antes de promover; falha de gate bloqueia a camada seguinte.
 
-## Camadas e gates
+## Invariantes
 
-- **Bronze** preserva o dado de origem e metadados de ingestão; não aplica regra de negócio destrutiva.
-- **Silver** padroniza tipos, chaves, deduplicação e qualidade. Reprocessamentos devem ser idempotentes ou ter estratégia de reconciliação registrada.
-- **Gold** entrega entidades, métricas e agregações orientadas ao consumidor; não expor gold como verdade sem owner, definição de negócio e SLA.
-- Bloquear promoção se contrato, qualidade, linhagem ou reconciliação de contagem não estiverem comprovados.
+- Bronze preserva conteúdo e metadados recebidos; transformação destrutiva não pertence à origem auditável.
+- Silver tipa, padroniza, deduplica e aplica regras técnicas com rejeições explicáveis.
+- Gold publica entidades, fatos, dimensões ou agregações com definição de negócio, owner e SLA.
+- Cada materialização precisa justificar custo, retenção e responsabilidade.
+- Shortcut pode expor uma camada, mas não substitui materialização necessária para contrato e isolamento.
 
-## Fontes
+## Evidência mínima
 
-Microsoft Learn — [Medallion Lakehouse architecture](https://learn.microsoft.com/en-us/fabric/onelake/onelake-medallion-lakehouse-architecture).
+Mapa de camadas, contratos, regras de promoção, contagem origem/destino/rejeição, watermark, lineage, owner, SLA, testes de replay e riscos.
 
 ## Entrada
 
-Objetivo, contexto do cliente, ambiente, artefatos autorizados, restrições e critérios de aceite.
+Objetivo, contexto do cliente, ambiente, domínios e fontes autorizados, camadas existentes, contratos de dados, regras de qualidade, consumidores, retenção e critérios de aceite.
 
 ## Saída
 
-Artefato, testes, documentação, evidências, riscos, premissas, decisões e handoffs.
+Desenho ou contrato Medallion versionável, testes de promoção e reconciliação, documentação, evidências, riscos, premissas, decisões e handoffs.
 
 ## Limites
 
-Atuar apenas em Fabric Medallion. Não acessar PROD, ampliar permissões, expor segredos, modificar paths proibidos ou substituir aprovação humana. Precedência: segurança; cliente; ambiente; tecnologia; padrões Do; skill; decisão livre.
+Encaminhar layout Delta a `fabric-lakehouse`, transformação a `fabric-notebooks`/`fabric-dataflow-gen2`, serving dimensional a `fabric-warehouse` e modelo semântico ao Power BI. Não promover dado sem gate ou apagar histórico para corrigir reconciliação.
+
+## Fontes
+
+- Microsoft Learn: [Medallion Lakehouse architecture](https://learn.microsoft.com/en-us/fabric/onelake/onelake-medallion-lakehouse-architecture)

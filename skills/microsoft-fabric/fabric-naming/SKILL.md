@@ -1,36 +1,43 @@
 ---
 name: fabric-naming
-description: Aplica Fabric Naming na Do Analytics. Use quando a demanda envolver fabric naming, sua revisão ou evidências.
+description: Definir, revisar e migrar convenções de nomes para workspaces, itens, schemas, tabelas, notebooks, pipelines, parâmetros e camadas Microsoft Fabric. Usar para governança, legibilidade, descoberta e prevenção de colisões. Não usar para renomear item publicado sem análise de dependências e plano de compatibilidade.
 ---
 
 # Fabric Naming
 
-## Procedimento
+## Fluxo obrigatório
 
-1. Confirmar objetivo, entradas, ambiente e aceite antes de Fabric Naming.
-2. Aplicar menor privilégio, isolamento do cliente e separação LOCAL/DEV/HML/PROD.
-3. Gerar artefato versionável, testes, documentação, evidências, riscos e premissas.
-4. Bloquear destruição ou produção até aprovação humana.
-5. Encaminhar itens fora do escopo por handoff.
+1. Confirmar cliente, domínio, ambiente, tipos de item, restrições técnicas, consumidores e owner da convenção.
+2. Inventariar nomes existentes e colisões antes de propor padrão.
+3. Definir vocabulário e composição com [references/naming-rules.md](references/naming-rules.md); usar apenas segmentos que ajudem humanos e automação.
+4. Validar caracteres, tamanho, unicidade, casing e comportamento do tipo de item.
+5. Para rename, mapear dependências, Git, bindings, shortcuts, código, schedules e consumidores.
+6. Produzir mapa antigo → novo, ordem de migração, compatibilidade, testes e rollback.
 
-## Padrão de nomenclatura
+## Regras
 
-- Nomear workspace, item e camada com nome de negócio legível, domínio e propósito; o ambiente é controlado pelo workspace/pipeline, não por sufixos contraditórios em objetos internos.
-- Usar convenção consistente para Bronze/Silver/Gold e para tabelas de staging, sem expor segredo, cliente indevido ou detalhe transitório no nome.
-- Preservar nome e lineage de item publicado ao renomear; documentar mapeamento de rename e dependências consumidoras.
+- Preferir significado de negócio, domínio e propósito; evitar abreviação obscura e detalhe transitório.
+- Representar ambiente na fronteira escolhida pela arquitetura; não repetir DEV/PROD de modo contraditório dentro do objeto.
+- Não incluir nome indevido de cliente, dado sensível, segredo, pessoa ou identificador técnico instável.
+- Nomes de tabelas e colunas expressam semântica, não implementação.
+- Convenção deve aceitar exceção documentada quando limitação do produto exigir.
 
-## Fontes
+## Evidência mínima
 
-Microsoft Learn — [Data lifecycle in Fabric](https://learn.microsoft.com/en-us/fabric/fundamentals/data-lifecycle), *Fabric adoption and governance guidance*.
+Convenção, exemplos positivos/negativos, inventário de colisões, mapa de rename, dependências, testes e decisão de exceções.
 
 ## Entrada
 
-Objetivo, contexto do cliente, ambiente, artefatos autorizados, restrições e critérios de aceite.
+Objetivo, contexto do cliente, ambiente, convenções existentes, itens autorizados, domínio, dependências, restrições de compatibilidade e critérios de aceite.
 
 ## Saída
 
-Artefato, testes, documentação, evidências, riscos, premissas, decisões e handoffs.
+Convenção e plano de nomenclatura versionáveis, testes de colisão e referências, documentação, evidências, riscos, premissas, decisões e handoffs.
 
 ## Limites
 
-Atuar apenas em Fabric Naming. Não acessar PROD, ampliar permissões, expor segredos, modificar paths proibidos ou substituir aprovação humana. Precedência: segurança; cliente; ambiente; tecnologia; padrões Do; skill; decisão livre.
+Rename é mudança potencialmente breaking; não executar fora de DEV nem remover alias/compatibilidade sem aprovação e validação de consumidores.
+
+## Fontes
+
+- Microsoft Learn: [Data lifecycle in Fabric](https://learn.microsoft.com/en-us/fabric/fundamentals/data-lifecycle)

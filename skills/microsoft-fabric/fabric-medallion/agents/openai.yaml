@@ -1,4 +1,4 @@
 interface:
   display_name: "Fabric Medallion"
-  short_description: "Governança segura de Fabric Medallion na Do"
-  default_prompt: "Use $fabric-medallion para aplicar Fabric Medallion com segurança."
+  short_description: "Camadas Medallion com contratos e gates"
+  default_prompt: "Use $fabric-medallion para definir Bronze, Silver e Gold com contratos, testes e ownership."

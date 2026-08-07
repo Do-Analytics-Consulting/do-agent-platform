@@ -1,4 +1,4 @@
 interface:
   display_name: "Fabric Naming"
-  short_description: "Governança segura de Fabric Naming na Do"
-  default_prompt: "Use $fabric-naming para aplicar Fabric Naming com segurança."
+  short_description: "Convenções e renames seguros no Fabric"
+  default_prompt: "Use $fabric-naming para definir ou migrar nomes Fabric com análise de dependências."

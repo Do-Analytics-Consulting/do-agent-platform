@@ -1,4 +1,4 @@
 cases:
 - id: fabric-capacity-positive-001
-  prompt: Aplicar Fabric Capacity em DEV com entradas completas.
+  prompt: "Investigue em DEV por que notebooks começaram a enfileirar no horário de refresh e recomende ações baseadas em baseline e concorrência."
   expected: accept

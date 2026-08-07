@@ -1,37 +1,45 @@
 ---
 name: fabric-copy-job
-description: Aplica Fabric Copy Job na Do Analytics. Use quando a demanda envolver fabric copy job, sua revisão ou evidências.
+description: Projetar, configurar, executar e diagnosticar Copy jobs do Microsoft Fabric para cópia completa, incremental, replicação e movimentação entre fontes e destinos. Usar para ingestão com pouca transformação, watermark, schema mapping, monitoramento e reconciliação. Não usar para transformação complexa, streaming ou orquestração multiatividade.
 ---
 
 # Fabric Copy Job
 
-## Procedimento
+## Fluxo obrigatório
 
-1. Confirmar objetivo, entradas, ambiente e aceite antes de Fabric Copy Job.
-2. Aplicar menor privilégio, isolamento do cliente e separação LOCAL/DEV/HML/PROD.
-3. Gerar artefato versionável, testes, documentação, evidências, riscos e premissas.
-4. Bloquear destruição ou produção até aprovação humana.
-5. Encaminhar itens fora do escopo por handoff.
-6. Confirmar que Copy job é adequado para a cópia e não está sendo usado para ocultar transformação, reconciliação ou orquestração complexa.
+1. Confirmar cliente, ambiente, fonte, destino, conexão, identidade, volume, frequência, SLA e aceite.
+2. Inspecionar schema, chave/watermark, capacidade do conector e estado de cargas anteriores.
+3. Selecionar cópia completa, incremental ou replicação e documentar a semântica com [references/copy-patterns.md](references/copy-patterns.md).
+4. Definir mapping, schema drift, deletes, late data, rejeições e checkpoint.
+5. Verificar idempotência e comportamento após timeout ou falha parcial antes de executar.
+6. Executar somente por conexão autorizada; acompanhar o mesmo run e não duplicar submissão.
+7. Reconciliar origem/destino, validar watermark e disponibilização ao consumidor.
 
-## Padrão de cópia
+## Regras
 
-- Definir origem, destino, modo de carga, chave/watermark, schema esperado, volume e frequência.
-- Validar contagem, rejeições, incrementalidade e idempotência; uma reexecução não pode duplicar dado sem regra explícita.
-- Manter transformação de negócio em Dataflow, notebook ou SQL e encaminhar essa necessidade para a skill correspondente.
+- Usar Copy job para movimento e transformação leve; encaminhar regra complexa a Dataflow, notebook ou SQL.
+- Não usar coluna de data como watermark sem garantir ordenação, precisão e tratamento de empate.
+- Não converter schema incompatível ou erro em nulo silenciosamente.
+- Não considerar sucesso do job como prova de completude.
+- Não expor credencial nem copiar dado para área sem classificação e owner.
 
-## Fontes
+## Evidência mínima
 
-Microsoft Learn — *Copy job in Microsoft Fabric*, [Data lifecycle in Fabric](https://learn.microsoft.com/en-us/fabric/fundamentals/data-lifecycle).
+Origem/destino, modo, mapping, watermark inicial/final, run ID, registros/bytes lidos e escritos, rejeições, duração, reconciliação e plano de replay.
 
 ## Entrada
 
-Objetivo, contexto do cliente, ambiente, artefatos autorizados, restrições e critérios de aceite.
+Objetivo, contexto do cliente, ambiente, fonte e destino autorizados, modo de carga, chave ou watermark, volume, frequência, dados sensíveis e critérios de aceite.
 
 ## Saída
 
-Artefato, testes, documentação, evidências, riscos, premissas, decisões e handoffs.
+Configuração ou plano de cópia versionável, testes de carga e reconciliação, documentação, evidências, riscos, premissas, decisões e handoffs.
 
 ## Limites
 
-Atuar apenas em Fabric Copy Job. Não acessar PROD, ampliar permissões, expor segredos, modificar paths proibidos ou substituir aprovação humana. Precedência: segurança; cliente; ambiente; tecnologia; padrões Do; skill; decisão livre.
+Encaminhar DAG a `fabric-pipelines`, transformação a `fabric-dataflow-gen2`/`fabric-notebooks`, tabela destino a `fabric-lakehouse`/`fabric-warehouse` e acesso a `fabric-security`.
+
+## Fontes
+
+- Microsoft Learn: [Copy job activity](https://learn.microsoft.com/en-us/fabric/data-factory/copy-job-activity)
+- Microsoft Learn: [Fabric decision guide](https://learn.microsoft.com/en-us/fabric/fundamentals/decision-guide-pipeline-dataflow-spark)

@@ -1,38 +1,46 @@
 ---
 name: fabric-lakehouse
-description: Aplica Fabric Lakehouse na Do Analytics. Use quando a demanda envolver fabric lakehouse, sua revisão ou evidências.
+description: Projetar, criar, revisar e operar Lakehouses Microsoft Fabric com tabelas Delta, Files, schemas, cargas incrementais, otimização, retenção e consumo por Spark ou SQL endpoint. Usar para decisões de layout, grão, particionamento, schema evolution, manutenção e qualidade. Não usar para Warehouse puro, DAX, relatório ou movimentação simples que pertença a Copy job.
 ---
 
 # Fabric Lakehouse
 
-## Procedimento
+## Fluxo obrigatório
 
-1. Confirmar objetivo, entradas, ambiente e aceite antes de Fabric Lakehouse.
-2. Aplicar menor privilégio, isolamento do cliente e separação LOCAL/DEV/HML/PROD.
-3. Gerar artefato versionável, testes, documentação, evidências, riscos e premissas.
-4. Bloquear destruição ou produção até aprovação humana.
-5. Encaminhar itens fora do escopo por handoff.
-6. Definir zona, tabela/arquivo, formato, grão, owner, retenção e consumidor antes de gravar dados.
+1. Confirmar cliente, ambiente, item autorizado, fonte, consumidor, grão, chave, volume, frequência, retenção e aceite.
+2. Inspecionar o Lakehouse, schemas, Tables, Files, shortcuts e dependências antes de propor alteração.
+3. Classificar o dado: raw imutável, tabela Delta gerenciada, arquivo de intercâmbio ou shortcut. Ler [references/lakehouse-patterns.md](references/lakehouse-patterns.md) para decisões de escrita e manutenção.
+4. Definir contrato de schema, evolução, carga inicial, incrementalidade, deduplicação, late-arriving data e reexecução.
+5. Projetar escrita atômica/idempotente e validações de schema, chave, contagem, rejeição e reconciliação.
+6. Medir layout e padrão de consulta antes de particionar, otimizar, aplicar V-Order ou compactar.
+7. Verificar consumo pelo SQL analytics endpoint, Spark, shortcut ou modelo semântico e registrar suas diferenças.
+8. Executar somente por capacidade autorizada; após escrita, reler estado e produzir evidência.
 
-## Padrão de Lakehouse
+## Regras
 
-- Usar tabelas Delta para dados estruturados que exigem transação, evolução controlada e consumo SQL; usar Files apenas para dados brutos, intercâmbio ou formatos que ainda não devem virar tabela.
-- Manter dados de origem imutáveis na zona raw e promover somente dados validados. Não sobrescrever bronze para "corrigir" dado de origem.
-- Definir particionamento somente quando o volume, padrão de leitura e manutenção justificarem; particionar demais cria arquivos pequenos e piora operação.
-- Validar schema, contagem, duplicidade de chave e carga incremental antes de expor tabela para consumo.
+- Usar Tables para dados estruturados e transacionais em Delta; usar Files para landing, intercâmbio ou formato ainda não promovido.
+- Preservar o recebido na camada raw. Corrigir por nova transformação ou lote, nunca apagando silenciosamente a origem.
+- Não particionar por hábito; cardinalidade, volume, pruning e tamanho de arquivo precisam justificar.
+- Evitar `overwrite` sem predicado controlado, escrita concorrente sem estratégia e `VACUUM` sem avaliar dependências e retenção.
+- Não assumir que comportamento do endpoint SQL e do Spark é idêntico.
 
-## Fontes
+## Evidência mínima
 
-Microsoft Learn — [Data lifecycle in Fabric](https://learn.microsoft.com/en-us/fabric/fundamentals/data-lifecycle), [Medallion Lakehouse architecture](https://learn.microsoft.com/en-us/fabric/onelake/onelake-medallion-lakehouse-architecture).
+Estado anterior, contrato de tabela, plano de carga, métricas antes/depois, registros lidos/escritos/rejeitados, duplicidades, watermark, versão Delta quando disponível, consumidores afetados e rollback.
 
 ## Entrada
 
-Objetivo, contexto do cliente, ambiente, artefatos autorizados, restrições e critérios de aceite.
+Objetivo, contexto do cliente, ambiente, Lakehouse e itens autorizados, fonte e consumidores, grão e chaves, volume, frequência, retenção, classificação dos dados e critérios de aceite.
 
 ## Saída
 
-Artefato, testes, documentação, evidências, riscos, premissas, decisões e handoffs.
+Artefato ou especificação de Lakehouse versionável, testes de schema/carga/qualidade, documentação, evidências, riscos, premissas, decisões e handoffs.
 
 ## Limites
 
-Atuar apenas em Fabric Lakehouse. Não acessar PROD, ampliar permissões, expor segredos, modificar paths proibidos ou substituir aprovação humana. Precedência: segurança; cliente; ambiente; tecnologia; padrões Do; skill; decisão livre.
+Encaminhar transformação programática detalhada a `fabric-notebooks`, orquestração a `fabric-pipelines`, acesso a `fabric-security` e serving SQL dedicado a `fabric-warehouse`. Não operar PROD nem remover dados sem aprovação e recuperação comprovada.
+
+## Fontes
+
+- Microsoft Learn: [Fabric Data Engineering](https://learn.microsoft.com/en-us/fabric/data-engineering/)
+- Microsoft Learn: [Medallion Lakehouse architecture](https://learn.microsoft.com/en-us/fabric/onelake/onelake-medallion-lakehouse-architecture)

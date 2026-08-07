@@ -1,11 +1,10 @@
 id: fabric-notebooks
 name: Fabric Notebooks
 version: 0.1.0
-status: planned
+status: experimental
 category: microsoft-fabric
 owner: do-analytics
-description: Aplica Fabric Notebooks na Do Analytics. Use quando a demanda envolver fabric notebooks, sua revisão
-  ou evidências.
+description: Cria, revisa, executa e diagnostica notebooks Fabric para Spark, Delta, jobs, parâmetros e observabilidade.
 dependencies:
 - do-architecture
 - do-data-modeling

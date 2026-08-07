@@ -1,4 +1,4 @@
 interface:
   display_name: "Fabric Architecture"
-  short_description: "Governança segura de Fabric Architecture na Do"
-  default_prompt: "Use $fabric-architecture para aplicar Fabric Architecture com segurança."
+  short_description: "Arquitetura ponta a ponta no Microsoft Fabric"
+  default_prompt: "Use $fabric-architecture para projetar uma arquitetura Fabric com decisões, riscos e validação."

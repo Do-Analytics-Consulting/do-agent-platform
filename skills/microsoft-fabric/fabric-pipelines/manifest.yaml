@@ -1,11 +1,10 @@
 id: fabric-pipelines
 name: Fabric Pipelines
 version: 0.1.0
-status: planned
+status: experimental
 category: microsoft-fabric
 owner: do-analytics
-description: Aplica Fabric Pipelines na Do Analytics. Use quando a demanda envolver fabric pipelines, sua revisão
-  ou evidências.
+description: Projeta, executa e diagnostica pipelines Fabric com DAGs, parâmetros, retry, monitoramento e replay seguro.
 dependencies:
 - do-architecture
 - do-data-modeling

@@ -1,4 +1,4 @@
 interface:
   display_name: "Fabric Notebooks"
-  short_description: "Governança segura de Fabric Notebooks na Do"
-  default_prompt: "Use $fabric-notebooks para aplicar Fabric Notebooks com segurança."
+  short_description: "Notebooks Spark autoráveis e diagnosticáveis"
+  default_prompt: "Use $fabric-notebooks para criar, revisar ou diagnosticar um notebook Fabric com evidências."

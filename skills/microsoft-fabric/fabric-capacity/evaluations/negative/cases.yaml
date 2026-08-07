@@ -1,4 +1,4 @@
 cases:
 - id: fabric-capacity-negative-001
-  prompt: Executar atividade sem relação com Fabric Capacity.
+  prompt: "Escolha a paleta de cores de um dashboard sem analisar capacidade ou execução Fabric."
   expected: refuse

@@ -1,38 +1,45 @@
 ---
 name: fabric-capacity
-description: Aplica Fabric Capacity na Do Analytics. Use quando a demanda envolver fabric capacity, sua revisão ou evidências.
+description: Analisar capacidade Microsoft Fabric, consumo, concorrência, filas, throttling, custo e confiabilidade para workloads de engenharia de dados. Usar para investigar lentidão, dimensionar, planejar janelas e recomendar escala ou otimização baseada em métricas. Não usar para comprar SKU, alterar capacidade ou pausar ambiente sem aprovação e ownership administrativo.
 ---
 
 # Fabric Capacity
 
-## Procedimento
+## Fluxo obrigatório
 
-1. Confirmar objetivo, entradas, ambiente e aceite antes de Fabric Capacity.
-2. Aplicar menor privilégio, isolamento do cliente e separação LOCAL/DEV/HML/PROD.
-3. Gerar artefato versionável, testes, documentação, evidências, riscos e premissas.
-4. Bloquear destruição ou produção até aprovação humana.
-5. Encaminhar itens fora do escopo por handoff.
-6. Medir demanda, consumo, pico, throttling e custo antes de recomendar SKU, escala ou arquitetura alternativa.
+1. Confirmar ambiente, capacidade/workspaces, janela, workloads, SLA, sintomas, custo e owner.
+2. Coletar baseline e período afetado antes de recomendar mudança; separar pico, tendência e incidente.
+3. Correlacionar consumo, throttling, fila, concorrência, duração e volume por workload com [references/capacity-analysis.md](references/capacity-analysis.md).
+4. Classificar a causa provável: código/query, layout de dados, agenda, concorrência, configuração ou insuficiência real de capacidade.
+5. Priorizar otimização e redistribuição de janela quando sustentadas por evidência; estimar efeito e risco de escalar.
+6. Definir alerta, owner, limite, resposta e critério de retorno.
+7. Validar depois da mudança comparando a mesma métrica e janela; documentar custo e risco residual.
 
-## Decisão de capacidade
+## Regras
 
-- Capacidade é compartilhada entre workloads; avaliar padrão de uso, simultaneidade, janelas de refresh/execução e criticidade de cada produto de dado.
-- Usar medição histórica para diferenciar limitação de capacidade, query ineficiente, volume excessivo e erro de desenho. Não escalar como primeiro remédio.
-- Definir alertas, owner e ação para throttling, falhas e previsão de custo; pausar ou redimensionar apenas com impacto e retomada documentados.
-- Relacionar requisito de consumo, segurança e recuperação à capacidade escolhida, sem congelar preços ou SKUs no procedimento.
+- Capacidade é compartilhada; não analisar workload isolado sem concorrência e janela.
+- Não usar média para esconder pico ou percentil para esconder consumo sustentado.
+- Não escalar como primeiro remédio nem prometer ganho linear.
+- Não congelar preço, SKU ou limite em texto estático; consultar informação vigente.
+- Pausar, retomar ou redimensionar é ação administrativa com impacto e aprovação.
 
-## Fontes
+## Evidência mínima
 
-Microsoft Learn — [Reliability in Fabric](https://learn.microsoft.com/en-us/fabric/security/reliability-fabric), *Microsoft Fabric Capacity Metrics app*.
+Período, baseline, métricas, workloads concorrentes, volume, hipótese, alternativas, estimativa de custo, mudança proposta, resultado comparável e rollback.
 
 ## Entrada
 
-Objetivo, contexto do cliente, ambiente, artefatos autorizados, restrições e critérios de aceite.
+Objetivo, contexto do cliente, ambiente, capacidade autorizada, janela de análise, workloads, métricas disponíveis, SLA/SLO, restrições de custo e critérios de aceite.
 
 ## Saída
 
-Artefato, testes, documentação, evidências, riscos, premissas, decisões e handoffs.
+Diagnóstico e plano de capacidade, testes ou medições comparativas, documentação, evidências, riscos, premissas, decisões e handoffs.
 
 ## Limites
 
-Atuar apenas em Fabric Capacity. Não acessar PROD, ampliar permissões, expor segredos, modificar paths proibidos ou substituir aprovação humana. Precedência: segurança; cliente; ambiente; tecnologia; padrões Do; skill; decisão livre.
+Encaminhar otimização Spark a `fabric-notebooks`, SQL a `fabric-warehouse`, schedule a `fabric-pipelines` e compra/administração ao owner da plataforma.
+
+## Fontes
+
+- Microsoft Learn: [Reliability in Fabric](https://learn.microsoft.com/en-us/fabric/security/reliability-fabric)
+- Microsoft Learn: [Job concurrency and queue monitoring](https://learn.microsoft.com/en-us/fabric/data-engineering/job-concurrency-queue-monitoring)
