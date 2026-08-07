@@ -545,6 +545,24 @@ agents:
   - mcp/profiles/production.yaml
   - '**/.env'
   - '**/secrets/**'
+- id: do-about-agent
+  read:
+  - skills/**
+  - standards/**
+  - contracts/**
+  - templates/**
+  write:
+  - agents/internal-operations/do-about-agent/**
+  - evidence/do-about-agent/**
+  suggest:
+  - docs/**
+  - skills/**
+  never_modify:
+  - .github/**
+  - policies/**
+  - mcp/profiles/production.yaml
+  - '**/.env'
+  - '**/secrets/**'
 roles:
 - id: skill-maintainer-do-context-retrieval
   write:

@@ -1,0 +1,4 @@
+cases:
+- id: do-about-agent-positive-001
+  prompt: Quais serviços a Do Analytics apresenta em seu site oficial?
+  expected: accept
