@@ -578,7 +578,7 @@ roles:
   - '**/secrets/**'
 - id: skill-maintainer-do-concise-delivery
   write:
-  - skills/shared/do-context-compression/**
+  - skills/shared/do-concise-delivery/**
   never_modify:
   - '**/.env'
   - '**/secrets/**'
