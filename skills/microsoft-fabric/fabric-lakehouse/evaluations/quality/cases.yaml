@@ -1,4 +1,4 @@
 cases:
 - id: fabric-lakehouse-quality-001
-  prompt: Entregar artefato, testes, docs, evidências, riscos e premissas.
+  prompt: "A proposta deve separar tabelas e arquivos, registrar esquema, idempotencia, qualidade, evidencias e riscos."
   expected: accept

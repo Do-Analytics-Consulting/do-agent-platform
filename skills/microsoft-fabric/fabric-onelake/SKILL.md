@@ -12,6 +12,18 @@ description: Aplica Fabric Onelake na Do Analytics. Use quando a demanda envolve
 3. Gerar artefato versionável, testes, documentação, evidências, riscos e premissas.
 4. Bloquear destruição ou produção até aprovação humana.
 5. Encaminhar itens fora do escopo por handoff.
+6. Inventariar origem, destino, tipo de acesso, proprietário e impacto de cada shortcut antes de criá-lo.
+
+## Padrão OneLake
+
+- OneLake é o lago lógico compartilhado da organização; organizar dados por domínio/produto e evitar criar cópias para contornar ownership.
+- Shortcut referencia dado sem copiá-lo; acesso continua sendo aplicado na origem. Confirmar permissões, disponibilidade e responsabilidade do produtor antes de depender dele.
+- Separar permissão de workspace, permissão de item, acesso OneLake e permissão de compute. Uma delas não implica as demais.
+- Documentar caminho, finalidade, origem, consumidor e plano de contingência para atalhos críticos.
+
+## Fontes
+
+Microsoft Learn — [OneLake documentation](https://learn.microsoft.com/en-us/fabric/onelake/), [Fabric permission model](https://learn.microsoft.com/en-us/fabric/security/permission-model).
 
 ## Entrada
 

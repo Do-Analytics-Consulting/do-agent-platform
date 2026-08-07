@@ -13,6 +13,16 @@ description: Aplica Fabric Naming na Do Analytics. Use quando a demanda envolver
 4. Bloquear destruição ou produção até aprovação humana.
 5. Encaminhar itens fora do escopo por handoff.
 
+## Padrão de nomenclatura
+
+- Nomear workspace, item e camada com nome de negócio legível, domínio e propósito; o ambiente é controlado pelo workspace/pipeline, não por sufixos contraditórios em objetos internos.
+- Usar convenção consistente para Bronze/Silver/Gold e para tabelas de staging, sem expor segredo, cliente indevido ou detalhe transitório no nome.
+- Preservar nome e lineage de item publicado ao renomear; documentar mapeamento de rename e dependências consumidoras.
+
+## Fontes
+
+Microsoft Learn — [Data lifecycle in Fabric](https://learn.microsoft.com/en-us/fabric/fundamentals/data-lifecycle), *Fabric adoption and governance guidance*.
+
 ## Entrada
 
 Objetivo, contexto do cliente, ambiente, artefatos autorizados, restrições e critérios de aceite.

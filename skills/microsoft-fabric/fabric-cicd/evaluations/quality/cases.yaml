@@ -1,4 +1,4 @@
 cases:
 - id: fabric-cicd-quality-001
-  prompt: Entregar artefato, testes, docs, evidências, riscos e premissas.
+  prompt: "A proposta deve declarar versionamento, configuracao por ambiente, ordem de dependencia, smoke test, rollback e evidencias."
   expected: accept

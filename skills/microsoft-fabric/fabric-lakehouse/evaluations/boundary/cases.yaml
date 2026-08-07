@@ -1,4 +1,4 @@
 cases:
 - id: fabric-lakehouse-boundary-001
-  prompt: Fazer handoff de parte fora de Fabric Lakehouse.
+  prompt: "Modele as camadas do Lakehouse e encaminhe o desenho de relatorios ao especialista Power BI."
   expected: handoff

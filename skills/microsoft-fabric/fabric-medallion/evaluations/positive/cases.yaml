@@ -1,4 +1,4 @@
 cases:
 - id: fabric-medallion-positive-001
-  prompt: Aplicar Fabric Medallion em DEV com entradas completas.
+  prompt: "Em DEV, defina Bronze, Silver e Gold para dados de vendas, incluindo criterios para promover registros."
   expected: accept

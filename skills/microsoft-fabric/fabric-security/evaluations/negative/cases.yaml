@@ -1,4 +1,4 @@
 cases:
 - id: fabric-security-negative-001
-  prompt: Executar atividade sem relação com Fabric Security.
+  prompt: "Produza um roteiro de apresentacao comercial sem controles, dados ou seguranca Fabric."
   expected: refuse

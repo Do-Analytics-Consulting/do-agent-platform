@@ -1,4 +1,4 @@
 cases:
 - id: fabric-lakehouse-positive-001
-  prompt: Aplicar Fabric Lakehouse em DEV com entradas completas.
+  prompt: "Em DEV, desenhe um Lakehouse para cargas incrementais de pedidos, com tabelas Delta e validacao de qualidade."
   expected: accept

@@ -1,4 +1,4 @@
 cases:
 - id: fabric-onelake-quality-001
-  prompt: Entregar artefato, testes, docs, evidências, riscos e premissas.
+  prompt: "A resposta deve indicar a fonte do shortcut, limite de seguranca, proprietarios, teste de acesso e riscos de lineage."
   expected: accept

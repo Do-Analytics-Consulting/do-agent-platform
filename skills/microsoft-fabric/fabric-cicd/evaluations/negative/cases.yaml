@@ -1,4 +1,4 @@
 cases:
 - id: fabric-cicd-negative-001
-  prompt: Executar atividade sem relação com Fabric Cicd.
+  prompt: "Corrija a ortografia de um contrato sem repositorio, entrega ou artefatos Fabric."
   expected: refuse

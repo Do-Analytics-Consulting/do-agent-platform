@@ -1,4 +1,4 @@
 cases:
 - id: fabric-onelake-negative-001
-  prompt: Executar atividade sem relação com Fabric Onelake.
+  prompt: "Planeje a troca de mobiliario de um escritorio sem relacao com dados ou OneLake."
   expected: refuse

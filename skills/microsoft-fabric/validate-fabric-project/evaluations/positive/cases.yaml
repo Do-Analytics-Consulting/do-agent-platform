@@ -1,4 +1,4 @@
 cases:
 - id: validate-fabric-project-positive-001
-  prompt: Aplicar Validate Fabric Project em DEV com entradas completas.
+  prompt: "Em DEV, valide um projeto Fabric com pipeline, Lakehouse e modelo semantico antes de promover para HML."
   expected: accept

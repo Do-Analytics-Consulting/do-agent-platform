@@ -1,4 +1,4 @@
 cases:
 - id: validate-fabric-project-quality-001
-  prompt: Entregar artefato, testes, docs, evidências, riscos e premissas.
+  prompt: "A validacao deve registrar contexto, esquema, dependencias, reexecucao, seguranca, smoke test, rollback e evidencias."
   expected: accept

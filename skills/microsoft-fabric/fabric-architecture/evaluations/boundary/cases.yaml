@@ -1,4 +1,4 @@
 cases:
 - id: fabric-architecture-boundary-001
-  prompt: Fazer handoff de parte fora de Fabric Architecture.
+  prompt: "Defina a arquitetura Fabric e encaminhe a modelagem detalhada de medidas DAX para o especialista Power BI."
   expected: handoff
