@@ -1265,6 +1265,15 @@ do-agent-platform
 │   │   ├── docs
 │   │   │   └── README.md
 │   │   └── README.md
+│   ├── do-analytics
+│   │   ├── documents
+│   │   │   ├── Do_Analytics_Template_Corporativo.docx
+│   │   │   └── Do_Analytics_Template_Corporativo.dotx
+│   │   ├── presentations
+│   │   │   ├── Apresentacao_Comercial_Do_Analytics_2026.pptx
+│   │   │   └── Apresentacao_Comercial_Do_Analytics_2026.preview.png
+│   │   ├── manifest.yaml
+│   │   └── README.md
 │   ├── adr.md
 │   ├── change-request.yaml
 │   ├── evidence.yaml
@@ -1273,6 +1282,7 @@ do-agent-platform
 ├── tests
 │   ├── manifest.yaml
 │   ├── README.md
+│   ├── test_brand_templates.py
 │   ├── test_client_preflight.py
 │   └── test_platform.py
 ├── .gitattributes

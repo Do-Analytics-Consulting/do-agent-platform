@@ -12,6 +12,8 @@ description: Aplica Do Slides na Do Analytics. Use quando a demanda envolver do 
 3. Gerar artefato versionável, testes, documentação, evidências, riscos e premissas.
 4. Bloquear destruição ou produção até aprovação humana.
 5. Encaminhar itens fora do escopo por handoff.
+6. Para apresentações institucionais ou comerciais, usar `templates/do-analytics/presentations/Apresentacao_Comercial_Do_Analytics_2026.pptx` como autoridade visual: inventariar todos os slides, duplicar o layout-fonte e editar elementos herdados.
+7. Preservar mestres, layouts, tipografia, tamanhos, espaçamentos e logos; não reconstruir o template apenas pela paleta ou por screenshots.
 
 ## Entrada
 

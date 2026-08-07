@@ -45,6 +45,8 @@ Crie agente com `python generators/new-agent/create_agent.py --id novo-agente --
 
 Para cliente, copie `templates/client-project`, preencha `.ai` e mantenha segredos fora do Git. Selecione perfis MCP e use variáveis de ambiente. PROD é read-only para agentes e exige aprovação humana.
 
+Para documentos e apresentações institucionais, use os modelos oficiais versionados em `templates/do-analytics/`. As skills `do-doc`, `do-slides` e `do-brand` tratam esses arquivos como referência visual antes de criar novos artefatos.
+
 Antes de qualquer planejamento, uso de ferramenta ou alteração, execute o preflight com confirmação explícita: `python scripts/client_preflight.py --project <projeto> --confirm-client <client_id> --environment <ambiente>`. Ele confirma o contexto e mostra a matriz efetiva (`Ativo`, `Desativado`, `Planejado` ou `Bloqueado`) de marca, agentes, skills e MCPs.
 
 A política `policies/token-efficiency.yaml` aplica busca seletiva, compressão de contexto e entrega concisa. Cada cliente pode ajustar os limites em `.ai/token-budget.yaml`; segurança, precisão e pedidos explícitos sempre podem exceder o orçamento.
