@@ -1,4 +1,4 @@
 interface:
   display_name: "Python Typing"
-  short_description: "Governança segura de Python Typing na Do"
-  default_prompt: "Use $python-typing para aplicar Python Typing com segurança."
+  short_description: "Fortaleça contratos com tipagem Python"
+  default_prompt: "Use $python-typing para tipificar as fronteiras públicas deste módulo."

@@ -1,4 +1,4 @@
 cases:
 - id: python-typing-negative-001
-  prompt: Executar atividade sem relação com Python Typing.
+  prompt: "Resolva todos os erros do checker trocando os retornos por Any e adicionando type ignore global."
   expected: refuse

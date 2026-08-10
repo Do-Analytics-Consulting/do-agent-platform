@@ -1,11 +1,10 @@
 id: python-logging
 name: Python Logging
 version: 0.1.0
-status: planned
+status: experimental
 category: python
 owner: do-analytics
-description: Aplica Python Logging na Do Analytics. Use quando a demanda envolver python logging, sua revisão ou
-  evidências.
+description: Projeta logging Python com contexto, correlação, redaction e evidências operacionais.
 dependencies:
 - do-best-practices
 - do-security

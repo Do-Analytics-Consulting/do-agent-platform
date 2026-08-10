@@ -1,4 +1,4 @@
 cases:
 - id: python-code-quality-positive-001
-  prompt: Aplicar Python Code Quality em DEV com entradas completas.
+  prompt: "Configure formatter e lint no pyproject, execute os checks do escopo alterado e revise o diff de autofix."
   expected: accept

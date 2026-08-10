@@ -1,4 +1,4 @@
 cases:
 - id: python-testing-positive-001
-  prompt: Aplicar Python Testing em DEV com entradas completas.
+  prompt: "Crie testes parametrizados para regras de desconto, use fixture isolada e mockeie apenas o gateway de pagamento externo."
   expected: accept

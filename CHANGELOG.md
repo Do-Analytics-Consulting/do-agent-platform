@@ -2,6 +2,7 @@
 
 ## [Unreleased]
 
+- Aprofundadas as skills Python de arquitetura, qualidade, erros, logging, nomenclatura, empacotamento, desempenho, segurança, testes e tipagem, com procedimentos específicos, referências e avaliações revisadas.
 - Adicionados os templates corporativos oficiais de Word e PowerPoint da Do Analytics, com integridade SHA-256, prévia e integração às skills de marca, documentos e slides.
 - Adicionadas três skills de eficiência de tokens para busca seletiva, compressão de contexto e entrega concisa.
 - Adicionado preflight obrigatório por cliente com confirmação explícita, matriz efetiva de capacidades e bloqueio de divergências.

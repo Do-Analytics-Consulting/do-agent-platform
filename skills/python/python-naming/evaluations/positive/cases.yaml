@@ -1,4 +1,4 @@
 cases:
 - id: python-naming-positive-001
-  prompt: Aplicar Python Naming em DEV com entradas completas.
+  prompt: "Renomeie uma função interna para snake_case e mantenha os termos de domínio consistentes em código e testes."
   expected: accept

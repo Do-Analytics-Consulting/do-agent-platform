@@ -1,26 +1,38 @@
 ---
 name: python-code-quality
-description: Aplica Python Code Quality na Do Analytics. Use quando a demanda envolver python code quality, sua revisão ou evidências.
+description: Estabelece e revisa qualidade de código Python com formatação, lint, análise estática, legibilidade e gates verificáveis. Use em implementação, revisão, refatoração ou definição de CI para projetos Python.
 ---
 
 # Python Code Quality
 
-## Procedimento
-
-1. Confirmar objetivo, entradas, ambiente e aceite antes de Python Code Quality.
-2. Aplicar menor privilégio, isolamento do cliente e separação LOCAL/DEV/HML/PROD.
-3. Gerar artefato versionável, testes, documentação, evidências, riscos e premissas.
-4. Bloquear destruição ou produção até aprovação humana.
-5. Encaminhar itens fora do escopo por handoff.
-
 ## Entrada
 
-Objetivo, contexto do cliente, ambiente, artefatos autorizados, restrições e critérios de aceite.
+Confirme escopo da alteração, versão de Python, ferramentas já aprovadas, baseline de qualidade, ambiente e critérios de aceite.
+
+## Procedimento
+
+1. Descubra os comandos, configurações em `pyproject.toml` e convenções existentes antes de introduzir ferramenta nova.
+2. Separe erro de corretude, risco de segurança, inconsistência de estilo e preferência subjetiva; priorize os três primeiros.
+3. Aplique formatação e lint reprodutíveis. Use autofix somente após revisar o diff e nunca para mascarar teste falho.
+4. Reduza complexidade em unidades pequenas, nomes precisos e contratos explícitos; não substitua clareza por abstração desnecessária.
+5. Execute a suíte relevante, checagem de tipos quando adotada e os comandos de qualidade documentados pelo projeto.
+6. Registre baseline, exceções justificadas e dívida técnica com responsável e prazo; não silencie regras globalmente para resolver caso local.
+
+## Critérios de qualidade
+
+- O mesmo comando produz o mesmo resultado em ambiente limpo.
+- Regras têm escopo mínimo e exceções ficam próximas ao motivo.
+- Mudanças de comportamento recebem testes; refatoração preserva contrato público.
+- Relatório distingue bloqueios, avisos e itens para handoff.
 
 ## Saída
 
-Artefato, testes, documentação, evidências, riscos, premissas, decisões e handoffs.
+Entregue diff revisável, comandos executados e resultados, testes, documentação de regras, evidências, riscos, premissas e pendências.
+
+## Referência
+
+Leia [quality-gates.md](references/quality-gates.md) para selecionar checks e tratar exceções.
 
 ## Limites
 
-Atuar apenas em Python Code Quality. Não acessar PROD, ampliar permissões, expor segredos, modificar paths proibidos ou substituir aprovação humana. Precedência: segurança; cliente; ambiente; tecnologia; padrões Do; skill; decisão livre.
+Não force uma ferramenta como padrão sem compatibilidade e aprovação do projeto. Não altere PROD, credenciais, permissões ou paths proibidos; faça handoff de decisões de CI, segurança ou arquitetura fora do escopo.

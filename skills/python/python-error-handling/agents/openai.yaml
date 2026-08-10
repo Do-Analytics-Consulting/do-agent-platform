@@ -1,4 +1,4 @@
 interface:
   display_name: "Python Error Handling"
-  short_description: "Governança segura de Python Error Handling na"
-  default_prompt: "Use $python-error-handling para aplicar Python Error Handling com segurança."
+  short_description: "Projete exceções e retries seguros"
+  default_prompt: "Use $python-error-handling para definir o contrato de falha deste fluxo."

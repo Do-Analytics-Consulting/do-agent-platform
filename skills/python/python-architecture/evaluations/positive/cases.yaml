@@ -1,4 +1,4 @@
 cases:
 - id: python-architecture-positive-001
-  prompt: Aplicar Python Architecture em DEV com entradas completas.
+  prompt: "Separe regras de cálculo de um adaptador HTTP e componha as dependências no ponto de entrada, documentando o contrato público."
   expected: accept

@@ -1,4 +1,4 @@
 cases:
 - id: python-naming-boundary-001
-  prompt: Fazer handoff de parte fora de Python Naming.
+  prompt: "Padronize o nome interno e encaminhe a decisão de breaking change da API pública ao owner do produto."
   expected: handoff

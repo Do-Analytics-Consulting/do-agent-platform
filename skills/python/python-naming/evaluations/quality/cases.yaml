@@ -1,4 +1,4 @@
 cases:
 - id: python-naming-quality-001
-  prompt: Entregar artefato, testes, docs, evidências, riscos e premissas.
+  prompt: "Entregue glossário, plano de compatibilidade, busca de referências e testes para uma renomeação pública."
   expected: accept

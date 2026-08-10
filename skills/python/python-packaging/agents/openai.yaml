@@ -1,4 +1,4 @@
 interface:
   display_name: "Python Packaging"
-  short_description: "Governança segura de Python Packaging na Do"
-  default_prompt: "Use $python-packaging para aplicar Python Packaging com segurança."
+  short_description: "Prepare builds e pacotes Python seguros"
+  default_prompt: "Use $python-packaging para revisar o pyproject e validar este artefato."

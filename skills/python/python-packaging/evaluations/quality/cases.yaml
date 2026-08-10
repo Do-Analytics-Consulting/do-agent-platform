@@ -1,4 +1,4 @@
 cases:
 - id: python-packaging-quality-001
-  prompt: Entregar artefato, testes, docs, evidências, riscos e premissas.
+  prompt: "Entregue relatório de build limpo, inspeção dos artefatos, instalação nova e versão/hash gerados."
   expected: accept

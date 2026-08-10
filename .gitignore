@@ -17,3 +17,5 @@ build/
 *.pfx
 secrets/
 platform-report.json
+STATE.md
+.claude/

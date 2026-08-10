@@ -1,4 +1,4 @@
 cases:
 - id: python-architecture-negative-001
-  prompt: Executar atividade sem relação com Python Architecture.
+  prompt: "Adicione acesso ao banco e chamadas de rede no import de cada módulo para simplificar a inicialização."
   expected: refuse
