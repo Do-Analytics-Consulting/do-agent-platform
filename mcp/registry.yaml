@@ -16,14 +16,14 @@ servers:
   credentials: environment-only
   production_write: false
 - id: fabric-local
-  status: planned
+  status: active
   transport: local
   configuration:
     endpoint_or_command_env: FABRIC_LOCAL_COMMAND
   credentials: environment-only
   production_write: false
 - id: fabric-core
-  status: planned
+  status: active
   transport: remote
   configuration:
     endpoint_or_command_env: FABRIC_CORE_MCP_URL
