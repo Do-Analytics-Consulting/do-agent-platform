@@ -1,0 +1,4 @@
+interface:
+  display_name: "Code Simplifier"
+  short_description: "Revisa complexidade e propõe simplificações seguras."
+  default_prompt: "Use $code-simplifier para revisar a complexidade do código e propor simplificações antes de alterar arquivos."

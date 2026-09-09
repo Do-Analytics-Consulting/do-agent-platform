@@ -622,6 +622,20 @@ agents:
   category: internal-operations
   allowed_mcps: []
 skills:
+- id: code-simplifier
+  version: 0.1.0
+  status: experimental
+  path: skills/shared/code-simplifier
+  dependencies:
+  - do-security
+  - do-quality
+  - do-testing
+  - do-documentation
+  - do-git-delivery
+  owner: do-analytics
+  technologies:
+  - shared
+  category: shared
 - id: do-brand
   version: 0.1.0
   status: active

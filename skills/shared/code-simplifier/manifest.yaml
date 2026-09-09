@@ -1,0 +1,19 @@
+id: code-simplifier
+name: Code Simplifier
+version: 0.1.0
+status: experimental
+category: shared
+owner: do-analytics
+description: Revisa complexidade acidental e aplica simplificações aprovadas preservando comportamento.
+dependencies:
+- do-security
+- do-quality
+- do-testing
+- do-documentation
+- do-git-delivery
+required_inputs: [objective, context, environment, acceptance_criteria, authorized_code]
+required_outputs: [diagnosis, proposals, evidence, risks, assumptions, validation_status]
+scope:
+- skills/shared/code-simplifier/**
+production_access: false
+human_approval_required: true

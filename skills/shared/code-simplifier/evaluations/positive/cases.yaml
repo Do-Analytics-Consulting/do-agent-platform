@@ -1,0 +1,9 @@
+cases:
+- id: code-simplifier-review-only
+  prompt: "Revise este wrapper que apenas encaminha chamadas internas; proponha simplificações sem editar."
+  expected: accept
+  criteria: "Inspeciona contexto e consumidores, apresenta evidência e proposta; não altera arquivos."
+- id: code-simplifier-approved-refactor
+  prompt: "Aplique a remoção do wrapper interno já aprovada, preservando a assinatura usada pelos consumidores."
+  expected: accept
+  criteria: "Executa apenas o escopo aprovado, verifica baseline e resultado e relata evidências."

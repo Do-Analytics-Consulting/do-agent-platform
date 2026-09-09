@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Integrada a skill transversal `code-simplifier` como experimental, com revisão antes de alterações, preservação de contratos, manifesto, ownership e avaliações.
+- Aprofundadas 15 skills Microsoft Fabric com referências técnicas e avaliações, promovidas para experimental.
 - Aprofundadas as skills Python de arquitetura, qualidade, erros, logging, nomenclatura, empacotamento, desempenho, segurança, testes e tipagem, com procedimentos específicos, referências e avaliações revisadas.
 - Promovidos `fabric-local` e `fabric-core` para ativos apos a publicacao dos kits no repositorio `mcp-kits`; documentados os mapeamentos e fluxos de autenticacao Microsoft Entra.
 - Adicionados os templates corporativos oficiais de Word e PowerPoint da Do Analytics, com integridade SHA-256, prévia e integração às skills de marca, documentos e slides.
