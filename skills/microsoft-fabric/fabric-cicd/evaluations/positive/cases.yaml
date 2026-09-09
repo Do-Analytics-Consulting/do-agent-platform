@@ -1,4 +1,4 @@
 cases:
 - id: fabric-cicd-positive-001
-  prompt: Aplicar Fabric Cicd em DEV com entradas completas.
+  prompt: "Em DEV, descreva um fluxo Git e promocao de um Lakehouse e pipeline com configuracoes por ambiente."
   expected: accept

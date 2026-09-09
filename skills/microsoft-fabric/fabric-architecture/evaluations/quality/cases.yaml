@@ -1,4 +1,4 @@
 cases:
 - id: fabric-architecture-quality-001
-  prompt: Entregar artefato, testes, docs, evidências, riscos e premissas.
+  prompt: "A decisao de arquitetura deve explicitar artefatos, fluxo de dados, responsabilidades, premissas, riscos e validacao em DEV."
   expected: accept

@@ -1,11 +1,10 @@
 id: validate-fabric-project
 name: Validate Fabric Project
 version: 0.1.0
-status: planned
+status: experimental
 category: microsoft-fabric
 owner: do-analytics
-description: Aplica Validate Fabric Project na Do Analytics. Use quando a demanda envolver validate fabric project,
-  sua revisão ou evidências.
+description: Valida a prontidão de projetos Fabric por controles técnicos, testes, evidências, segurança, rollback e promoção.
 dependencies:
 - do-architecture
 - do-data-modeling

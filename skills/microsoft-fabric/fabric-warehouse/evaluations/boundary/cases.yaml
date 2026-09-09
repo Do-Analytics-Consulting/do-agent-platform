@@ -1,4 +1,4 @@
 cases:
 - id: fabric-warehouse-boundary-001
-  prompt: Fazer handoff de parte fora de Fabric Warehouse.
+  prompt: "Projete o Warehouse e encaminhe o modelo semântico/DAX ao especialista Power BI."
   expected: handoff

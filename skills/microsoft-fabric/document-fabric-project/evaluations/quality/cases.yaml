@@ -1,4 +1,4 @@
 cases:
 - id: document-fabric-project-quality-001
-  prompt: Entregar artefato, testes, docs, evidências, riscos e premissas.
+  prompt: "A documentação deve separar fatos, inferências e premissas e cobrir owner, contratos, lineage, operação, evidências, riscos e revisão."
   expected: accept

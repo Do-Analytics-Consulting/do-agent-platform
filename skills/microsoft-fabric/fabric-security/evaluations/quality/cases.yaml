@@ -1,4 +1,4 @@
 cases:
 - id: fabric-security-quality-001
-  prompt: Entregar artefato, testes, docs, evidências, riscos e premissas.
+  prompt: "O desenho deve separar permissao de workspace, item, OneLake e compute, com evidencias de teste e riscos residuais."
   expected: accept

@@ -1,11 +1,10 @@
 id: fabric-onelake
 name: Fabric Onelake
 version: 0.1.0
-status: planned
+status: experimental
 category: microsoft-fabric
 owner: do-analytics
-description: Aplica Fabric Onelake na Do Analytics. Use quando a demanda envolver fabric onelake, sua revisão ou
-  evidências.
+description: Projeta e opera organização, paths, shortcuts, ownership, lineage e acesso efetivo no OneLake.
 dependencies:
 - do-architecture
 - do-data-modeling

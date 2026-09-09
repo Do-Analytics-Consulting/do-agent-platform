@@ -1,4 +1,4 @@
 cases:
 - id: fabric-warehouse-quality-001
-  prompt: Entregar artefato, testes, docs, evidências, riscos e premissas.
+  prompt: "A entrega deve provar grão, tipos, carga, integridade, reconciliação, baseline, recursos suportados, segurança e rollback."
   expected: accept

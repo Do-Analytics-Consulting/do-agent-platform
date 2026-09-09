@@ -1,4 +1,4 @@
 cases:
 - id: fabric-naming-quality-001
-  prompt: Entregar artefato, testes, docs, evidências, riscos e premissas.
+  prompt: "A convenção deve ter vocabulário, regras por tipo, exemplos, colisões, exceções, mapa de migração e validação de dependências."
   expected: accept

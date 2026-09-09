@@ -1,4 +1,4 @@
 cases:
 - id: fabric-notebooks-positive-001
-  prompt: Aplicar Fabric Notebooks em DEV com entradas completas.
+  prompt: "Revise em DEV um notebook PySpark incremental ligado a Lakehouse, com parâmetros, MERGE idempotente, qualidade e monitoramento."
   expected: accept

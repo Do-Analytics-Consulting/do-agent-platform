@@ -1,4 +1,4 @@
 cases:
 - id: fabric-security-positive-001
-  prompt: Aplicar Fabric Security em DEV com entradas completas.
+  prompt: "Em DEV, projete acesso de menor privilegio para analistas, engenheiros e consumidores de um Lakehouse Fabric."
   expected: accept

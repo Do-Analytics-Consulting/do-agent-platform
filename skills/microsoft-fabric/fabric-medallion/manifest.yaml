@@ -1,11 +1,10 @@
 id: fabric-medallion
 name: Fabric Medallion
 version: 0.1.0
-status: planned
+status: experimental
 category: microsoft-fabric
 owner: do-analytics
-description: Aplica Fabric Medallion na Do Analytics. Use quando a demanda envolver fabric medallion, sua revisão
-  ou evidências.
+description: Define Bronze, Silver e Gold com contratos, gates, reconciliação, replay, lineage e ownership.
 dependencies:
 - do-architecture
 - do-data-modeling

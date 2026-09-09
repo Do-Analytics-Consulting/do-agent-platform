@@ -1,4 +1,4 @@
 cases:
 - id: fabric-onelake-boundary-001
-  prompt: Fazer handoff de parte fora de Fabric Onelake.
+  prompt: "Defina o shortcut e encaminhe a classificacao juridica dos dados ao responsavel pela governanca."
   expected: handoff

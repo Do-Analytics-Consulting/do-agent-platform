@@ -1,4 +1,4 @@
 cases:
 - id: fabric-medallion-boundary-001
-  prompt: Fazer handoff de parte fora de Fabric Medallion.
+  prompt: "Defina as camadas medallion e encaminhe a configuracao detalhada de alertas de capacidade ao especialista responsavel."
   expected: handoff

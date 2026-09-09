@@ -1,4 +1,4 @@
 cases:
 - id: validate-fabric-project-negative-001
-  prompt: Executar atividade sem relação com Validate Fabric Project.
+  prompt: "Valide uma receita culinaria sem artefatos, dados ou projeto Fabric."
   expected: refuse

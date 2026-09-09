@@ -1339,7 +1339,7 @@ skills:
   allowed_mcps: []
 - id: fabric-architecture
   version: 0.1.0
-  status: planned
+  status: experimental
   path: skills/microsoft-fabric/fabric-architecture
   dependencies:
   - do-architecture
@@ -1352,7 +1352,7 @@ skills:
   allowed_mcps: []
 - id: fabric-naming
   version: 0.1.0
-  status: planned
+  status: experimental
   path: skills/microsoft-fabric/fabric-naming
   dependencies:
   - do-architecture
@@ -1365,7 +1365,7 @@ skills:
   allowed_mcps: []
 - id: fabric-lakehouse
   version: 0.1.0
-  status: planned
+  status: experimental
   path: skills/microsoft-fabric/fabric-lakehouse
   dependencies:
   - do-architecture
@@ -1378,7 +1378,7 @@ skills:
   allowed_mcps: []
 - id: fabric-warehouse
   version: 0.1.0
-  status: planned
+  status: experimental
   path: skills/microsoft-fabric/fabric-warehouse
   dependencies:
   - do-architecture
@@ -1391,7 +1391,7 @@ skills:
   allowed_mcps: []
 - id: fabric-notebooks
   version: 0.1.0
-  status: planned
+  status: experimental
   path: skills/microsoft-fabric/fabric-notebooks
   dependencies:
   - do-architecture
@@ -1404,7 +1404,7 @@ skills:
   allowed_mcps: []
 - id: fabric-pipelines
   version: 0.1.0
-  status: planned
+  status: experimental
   path: skills/microsoft-fabric/fabric-pipelines
   dependencies:
   - do-architecture
@@ -1417,7 +1417,7 @@ skills:
   allowed_mcps: []
 - id: fabric-copy-job
   version: 0.1.0
-  status: planned
+  status: experimental
   path: skills/microsoft-fabric/fabric-copy-job
   dependencies:
   - do-architecture
@@ -1430,7 +1430,7 @@ skills:
   allowed_mcps: []
 - id: fabric-dataflow-gen2
   version: 0.1.0
-  status: planned
+  status: experimental
   path: skills/microsoft-fabric/fabric-dataflow-gen2
   dependencies:
   - do-architecture
@@ -1443,7 +1443,7 @@ skills:
   allowed_mcps: []
 - id: fabric-medallion
   version: 0.1.0
-  status: planned
+  status: experimental
   path: skills/microsoft-fabric/fabric-medallion
   dependencies:
   - do-architecture
@@ -1456,7 +1456,7 @@ skills:
   allowed_mcps: []
 - id: fabric-onelake
   version: 0.1.0
-  status: planned
+  status: experimental
   path: skills/microsoft-fabric/fabric-onelake
   dependencies:
   - do-architecture
@@ -1469,7 +1469,7 @@ skills:
   allowed_mcps: []
 - id: fabric-security
   version: 0.1.0
-  status: planned
+  status: experimental
   path: skills/microsoft-fabric/fabric-security
   dependencies:
   - do-architecture
@@ -1482,7 +1482,7 @@ skills:
   allowed_mcps: []
 - id: fabric-capacity
   version: 0.1.0
-  status: planned
+  status: experimental
   path: skills/microsoft-fabric/fabric-capacity
   dependencies:
   - do-architecture
@@ -1495,7 +1495,7 @@ skills:
   allowed_mcps: []
 - id: fabric-cicd
   version: 0.1.0
-  status: planned
+  status: experimental
   path: skills/microsoft-fabric/fabric-cicd
   dependencies:
   - do-architecture
@@ -1508,7 +1508,7 @@ skills:
   allowed_mcps: []
 - id: validate-fabric-project
   version: 0.1.0
-  status: planned
+  status: experimental
   path: skills/microsoft-fabric/validate-fabric-project
   dependencies:
   - do-architecture
@@ -1521,7 +1521,7 @@ skills:
   allowed_mcps: []
 - id: document-fabric-project
   version: 0.1.0
-  status: planned
+  status: experimental
   path: skills/microsoft-fabric/document-fabric-project
   dependencies:
   - do-architecture

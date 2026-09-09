@@ -1,4 +1,4 @@
 interface:
   display_name: "Fabric Capacity"
-  short_description: "Governança segura de Fabric Capacity na Do"
-  default_prompt: "Use $fabric-capacity para aplicar Fabric Capacity com segurança."
+  short_description: "Capacidade, filas, throttling e custo Fabric"
+  default_prompt: "Use $fabric-capacity para diagnosticar consumo Fabric e recomendar ações baseadas em métricas."

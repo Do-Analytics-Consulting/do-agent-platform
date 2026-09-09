@@ -1,4 +1,4 @@
 interface:
   display_name: "Validate Fabric Project"
-  short_description: "Governança segura de Validate Fabric Project n"
-  default_prompt: "Use $validate-fabric-project para aplicar Validate Fabric Project com segurança."
+  short_description: "Quality gate verificável para projetos Fabric"
+  default_prompt: "Use $validate-fabric-project para validar um projeto Fabric e emitir uma decisão baseada em evidências."

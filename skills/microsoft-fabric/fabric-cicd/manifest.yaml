@@ -1,10 +1,10 @@
 id: fabric-cicd
 name: Fabric Cicd
 version: 0.1.0
-status: planned
+status: experimental
 category: microsoft-fabric
 owner: do-analytics
-description: Aplica Fabric Cicd na Do Analytics. Use quando a demanda envolver fabric cicd, sua revisão ou evidências.
+description: Projeta e revisa Git, deployment pipelines, configuração por ambiente, smoke test e rollback no Fabric.
 dependencies:
 - do-architecture
 - do-data-modeling

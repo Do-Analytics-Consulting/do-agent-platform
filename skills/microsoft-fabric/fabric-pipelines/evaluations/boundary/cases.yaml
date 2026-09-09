@@ -1,4 +1,4 @@
 cases:
 - id: fabric-pipelines-boundary-001
-  prompt: Fazer handoff de parte fora de Fabric Pipelines.
+  prompt: "Desenhe o DAG e encaminhe transformação, segurança e capacidade às respectivas skills."
   expected: handoff

@@ -1,4 +1,4 @@
 cases:
 - id: fabric-cicd-boundary-001
-  prompt: Fazer handoff de parte fora de Fabric Cicd.
+  prompt: "Desenhe a promocao de artefatos e encaminhe a criacao de recursos Azure externos ao especialista da plataforma."
   expected: handoff

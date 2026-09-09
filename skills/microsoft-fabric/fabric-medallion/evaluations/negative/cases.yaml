@@ -1,4 +1,4 @@
 cases:
 - id: fabric-medallion-negative-001
-  prompt: Executar atividade sem relação com Fabric Medallion.
+  prompt: "Revise o texto de uma vaga de emprego sem relacao com dados ou camadas medallion."
   expected: refuse
