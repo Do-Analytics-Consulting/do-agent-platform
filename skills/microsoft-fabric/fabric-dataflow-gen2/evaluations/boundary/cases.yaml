@@ -1,4 +1,4 @@
 cases:
 - id: fabric-dataflow-gen2-boundary-001
-  prompt: Fazer handoff de parte fora de Fabric Dataflow Gen2.
+  prompt: "Modele o Dataflow e encaminhe processamento Spark distribuído e orquestração multiatividade às skills apropriadas."
   expected: handoff

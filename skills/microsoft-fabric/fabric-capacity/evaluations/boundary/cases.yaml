@@ -1,4 +1,4 @@
 cases:
 - id: fabric-capacity-boundary-001
-  prompt: Fazer handoff de parte fora de Fabric Capacity.
+  prompt: "Analise a pressão da capacidade e encaminhe a compra ou alteração administrativa de SKU ao owner da plataforma."
   expected: handoff

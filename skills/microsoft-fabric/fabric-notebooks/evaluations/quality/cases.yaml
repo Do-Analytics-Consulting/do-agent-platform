@@ -1,4 +1,4 @@
 cases:
 - id: fabric-notebooks-quality-001
-  prompt: Entregar artefato, testes, docs, evidências, riscos e premissas.
+  prompt: "A entrega deve provar runtime, binding, parâmetros, idempotência, job único, contagens, logs, watermark e rollback."
   expected: accept

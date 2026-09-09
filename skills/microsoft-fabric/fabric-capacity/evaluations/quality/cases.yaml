@@ -1,4 +1,4 @@
 cases:
 - id: fabric-capacity-quality-001
-  prompt: Entregar artefato, testes, docs, evidências, riscos e premissas.
+  prompt: "A análise deve correlacionar consumo, fila, throttling, concorrência, duração, volume, custo, baseline e resultado esperado."
   expected: accept

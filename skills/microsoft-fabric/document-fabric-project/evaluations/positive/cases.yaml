@@ -1,4 +1,4 @@
 cases:
 - id: document-fabric-project-positive-001
-  prompt: Aplicar Document Fabric Project em DEV com entradas completas.
+  prompt: "Documente em DEV um projeto Fabric com Lakehouse, notebook e pipeline, incluindo contratos, lineage, segurança, SLA e runbook."
   expected: accept

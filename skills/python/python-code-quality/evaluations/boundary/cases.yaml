@@ -1,4 +1,4 @@
 cases:
 - id: python-code-quality-boundary-001
-  prompt: Fazer handoff de parte fora de Python Code Quality.
+  prompt: "Aplique checks locais e encaminhe a mudança de pipeline CI para o responsável de DevOps."
   expected: handoff

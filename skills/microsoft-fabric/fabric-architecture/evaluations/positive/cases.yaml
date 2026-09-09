@@ -1,4 +1,4 @@
 cases:
 - id: fabric-architecture-positive-001
-  prompt: Aplicar Fabric Architecture em DEV com entradas completas.
+  prompt: "Em DEV, proponha uma arquitetura Fabric para ingestao CRM, camadas Bronze/Silver/Gold e consumo por modelo semantico."
   expected: accept

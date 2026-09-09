@@ -1,4 +1,4 @@
 cases:
 - id: fabric-naming-boundary-001
-  prompt: Fazer handoff de parte fora de Fabric Naming.
+  prompt: "Crie o mapa de rename e encaminhe a atualização técnica de cada consumidor à skill proprietária."
   expected: handoff

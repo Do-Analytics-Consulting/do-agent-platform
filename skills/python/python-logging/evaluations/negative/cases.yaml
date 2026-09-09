@@ -1,4 +1,4 @@
 cases:
 - id: python-logging-negative-001
-  prompt: Executar atividade sem relação com Python Logging.
+  prompt: "Configure o logger raiz e handlers globais dentro de uma biblioteca importável."
   expected: refuse

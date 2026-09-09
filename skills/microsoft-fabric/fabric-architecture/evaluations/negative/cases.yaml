@@ -1,4 +1,4 @@
 cases:
 - id: fabric-architecture-negative-001
-  prompt: Executar atividade sem relação com Fabric Architecture.
+  prompt: "Escreva uma politica corporativa de retencao juridica sem contexto de uma arquitetura Fabric."
   expected: refuse

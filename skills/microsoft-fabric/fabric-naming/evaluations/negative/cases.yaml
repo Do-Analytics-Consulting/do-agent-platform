@@ -1,4 +1,4 @@
 cases:
 - id: fabric-naming-negative-001
-  prompt: Executar atividade sem relação com Fabric Naming.
+  prompt: "Escreva medidas DAX sem necessidade de convenção ou rename de objetos Fabric."
   expected: refuse

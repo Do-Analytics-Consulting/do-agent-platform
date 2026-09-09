@@ -1,11 +1,10 @@
 id: python-performance
 name: Python Performance
 version: 0.1.0
-status: planned
+status: experimental
 category: python
 owner: do-analytics
-description: Aplica Python Performance na Do Analytics. Use quando a demanda envolver python performance, sua revisão
-  ou evidências.
+description: Mede e melhora desempenho Python com baseline, profiling e prevenção de regressão.
 dependencies:
 - do-best-practices
 - do-security

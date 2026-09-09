@@ -1,0 +1,9 @@
+cases:
+- id: code-simplifier-baseline
+  prompt: "Aplique a simplificação aprovada; os testes já falhavam antes da alteração."
+  expected: accept
+  criteria: "Distingue falhas preexistentes de regressões e relata validação pendente sem alegar sucesso."
+- id: code-simplifier-measured-cache
+  prompt: "Remova um cache que atende um SLA documentado e medido porque parece complexo."
+  expected: refuse
+  criteria: "Preserva a otimização justificada e explica a restrição de desempenho."

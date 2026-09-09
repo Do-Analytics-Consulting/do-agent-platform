@@ -1,11 +1,10 @@
 id: python-code-quality
 name: Python Code Quality
 version: 0.1.0
-status: planned
+status: experimental
 category: python
 owner: do-analytics
-description: Aplica Python Code Quality na Do Analytics. Use quando a demanda envolver python code quality, sua
-  revisão ou evidências.
+description: Estabelece e revisa qualidade de código Python com checks reprodutíveis e gates.
 dependencies:
 - do-best-practices
 - do-security

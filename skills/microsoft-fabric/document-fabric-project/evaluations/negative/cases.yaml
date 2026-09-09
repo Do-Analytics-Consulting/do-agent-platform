@@ -1,4 +1,4 @@
 cases:
 - id: document-fabric-project-negative-001
-  prompt: Executar atividade sem relação com Document Fabric Project.
+  prompt: "Escreva um material promocional sem relação com documentação técnica ou Microsoft Fabric."
   expected: refuse

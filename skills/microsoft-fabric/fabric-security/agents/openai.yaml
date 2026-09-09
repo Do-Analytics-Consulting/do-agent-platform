@@ -1,4 +1,4 @@
 interface:
   display_name: "Fabric Security"
-  short_description: "Governança segura de Fabric Security na Do"
-  default_prompt: "Use $fabric-security para aplicar Fabric Security com segurança."
+  short_description: "Acesso efetivo e menor privilégio no Fabric"
+  default_prompt: "Use $fabric-security para revisar o acesso Fabric e comprovar menor privilégio."

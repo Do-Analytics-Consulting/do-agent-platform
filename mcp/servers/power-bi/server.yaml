@@ -2,4 +2,5 @@ category: power-bi
 servers:
 - power-bi-local
 - power-bi-remote
+- power-bi-report-local
 credentials_in_git: false

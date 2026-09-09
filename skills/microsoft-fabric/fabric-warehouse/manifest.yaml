@@ -1,11 +1,10 @@
 id: fabric-warehouse
 name: Fabric Warehouse
 version: 0.1.0
-status: planned
+status: experimental
 category: microsoft-fabric
 owner: do-analytics
-description: Aplica Fabric Warehouse na Do Analytics. Use quando a demanda envolver fabric warehouse, sua revisão
-  ou evidências.
+description: Projeta, carrega e diagnostica Fabric Warehouse com T-SQL, serving dimensional e Query Insights.
 dependencies:
 - do-architecture
 - do-data-modeling

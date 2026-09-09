@@ -1,11 +1,10 @@
 id: fabric-lakehouse
 name: Fabric Lakehouse
 version: 0.1.0
-status: planned
+status: experimental
 category: microsoft-fabric
 owner: do-analytics
-description: Aplica Fabric Lakehouse na Do Analytics. Use quando a demanda envolver fabric lakehouse, sua revisão
-  ou evidências.
+description: Projeta, cria, revisa e opera Lakehouses Fabric com Delta, Files, schemas, incrementalidade, qualidade e manutenção.
 dependencies:
 - do-architecture
 - do-data-modeling

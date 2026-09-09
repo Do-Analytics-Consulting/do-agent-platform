@@ -1,4 +1,4 @@
 interface:
   display_name: "Python Architecture"
-  short_description: "Governança segura de Python Architecture na Do"
-  default_prompt: "Use $python-architecture para aplicar Python Architecture com segurança."
+  short_description: "Estruture módulos e fronteiras Python"
+  default_prompt: "Use $python-architecture para revisar as fronteiras e dependências deste pacote."

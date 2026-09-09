@@ -2,10 +2,17 @@ version: 0.1.0
 default_policy: deny
 servers:
 - id: power-bi-local
-  status: planned
+  status: active
   transport: local
   configuration:
     endpoint_or_command_env: POWER_BI_LOCAL_COMMAND
+  credentials: environment-only
+  production_write: false
+- id: power-bi-report-local
+  status: active
+  transport: local
+  configuration:
+    endpoint_or_command_env: POWER_BI_REPORT_LOCAL_COMMAND
   credentials: environment-only
   production_write: false
 - id: power-bi-remote
@@ -16,14 +23,14 @@ servers:
   credentials: environment-only
   production_write: false
 - id: fabric-local
-  status: planned
+  status: active
   transport: local
   configuration:
     endpoint_or_command_env: FABRIC_LOCAL_COMMAND
   credentials: environment-only
   production_write: false
 - id: fabric-core
-  status: planned
+  status: active
   transport: remote
   configuration:
     endpoint_or_command_env: FABRIC_CORE_MCP_URL
@@ -34,6 +41,13 @@ servers:
   transport: remote
   configuration:
     endpoint_or_command_env: DATABRICKS_MCP_URL
+  credentials: environment-only
+  production_write: false
+- id: databricks-local
+  status: active
+  transport: local
+  configuration:
+    endpoint_or_command_env: DATABRICKS_LOCAL_COMMAND
   credentials: environment-only
   production_write: false
 - id: dataverse

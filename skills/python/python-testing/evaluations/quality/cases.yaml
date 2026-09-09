@@ -1,4 +1,4 @@
 cases:
 - id: python-testing-quality-001
-  prompt: Entregar artefato, testes, docs, evidências, riscos e premissas.
+  prompt: "Entregue cenários de sucesso, erro e regressão, resultado da suíte e justificativa de cobertura/escopo."
   expected: accept

@@ -1,4 +1,4 @@
 cases:
 - id: python-logging-positive-001
-  prompt: Aplicar Python Logging em DEV com entradas completas.
+  prompt: "Instrumente o processamento de pedido com logger de módulo, correlação, duração e resultado sem registrar o payload."
   expected: accept

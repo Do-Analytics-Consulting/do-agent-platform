@@ -1,4 +1,4 @@
 cases:
 - id: fabric-naming-positive-001
-  prompt: Aplicar Fabric Naming em DEV com entradas completas.
+  prompt: "Defina em DEV uma convenção para workspaces, Lakehouses, notebooks, pipelines e tabelas de um domínio de vendas."
   expected: accept

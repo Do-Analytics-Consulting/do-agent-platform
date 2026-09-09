@@ -1,4 +1,4 @@
 cases:
 - id: python-error-handling-positive-001
-  prompt: Aplicar Python Error Handling em DEV com entradas completas.
+  prompt: "Traduza timeout do provedor para erro de integração, preserve a causa e aplique retry limitado em operação idempotente."
   expected: accept

@@ -1,4 +1,4 @@
 cases:
 - id: fabric-copy-job-boundary-001
-  prompt: Fazer handoff de parte fora de Fabric Copy Job.
+  prompt: "Defina a cópia e encaminhe a transformação complexa de regras de negócio para notebook ou Dataflow."
   expected: handoff

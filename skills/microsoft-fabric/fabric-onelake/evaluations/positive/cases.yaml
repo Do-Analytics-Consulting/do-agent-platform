@@ -1,4 +1,4 @@
 cases:
 - id: fabric-onelake-positive-001
-  prompt: Aplicar Fabric Onelake em DEV com entradas completas.
+  prompt: "Em DEV, proponha o uso de OneLake e um shortcut para dados de referencia, preservando o acesso na origem."
   expected: accept

@@ -1,4 +1,4 @@
 cases:
 - id: python-performance-boundary-001
-  prompt: Fazer handoff de parte fora de Python Performance.
+  prompt: "Otimize o processo Python e encaminhe a alteração de capacidade do banco ao responsável de infraestrutura."
   expected: handoff

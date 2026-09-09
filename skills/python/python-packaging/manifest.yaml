@@ -1,11 +1,10 @@
 id: python-packaging
 name: Python Packaging
 version: 0.1.0
-status: planned
+status: experimental
 category: python
 owner: do-analytics
-description: Aplica Python Packaging na Do Analytics. Use quando a demanda envolver python packaging, sua revisão
-  ou evidências.
+description: Cria e revisa empacotamento Python com pyproject.toml, build e distribuição segura.
 dependencies:
 - do-best-practices
 - do-security

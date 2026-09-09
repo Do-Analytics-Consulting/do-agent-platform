@@ -1,4 +1,4 @@
 interface:
   display_name: "Fabric Warehouse"
-  short_description: "Governança segura de Fabric Warehouse na Do"
-  default_prompt: "Use $fabric-warehouse para aplicar Fabric Warehouse com segurança."
+  short_description: "Serving T-SQL e diagnóstico de Warehouse"
+  default_prompt: "Use $fabric-warehouse para projetar, carregar ou diagnosticar um Warehouse Fabric."

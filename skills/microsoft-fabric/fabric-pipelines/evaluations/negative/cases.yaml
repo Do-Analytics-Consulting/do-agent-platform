@@ -1,4 +1,4 @@
 cases:
 - id: fabric-pipelines-negative-001
-  prompt: Executar atividade sem relação com Fabric Pipelines.
+  prompt: "Modele exclusivamente uma dimensão no Warehouse sem DAG, agenda ou pipeline."
   expected: refuse

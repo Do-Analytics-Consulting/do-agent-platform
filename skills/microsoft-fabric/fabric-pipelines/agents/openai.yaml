@@ -1,4 +1,4 @@
 interface:
   display_name: "Fabric Pipelines"
-  short_description: "Governança segura de Fabric Pipelines na Do"
-  default_prompt: "Use $fabric-pipelines para aplicar Fabric Pipelines com segurança."
+  short_description: "Orquestração Fabric idempotente e observável"
+  default_prompt: "Use $fabric-pipelines para desenhar ou diagnosticar um pipeline Fabric com replay seguro."

@@ -564,6 +564,12 @@ agents:
   - '**/.env'
   - '**/secrets/**'
 roles:
+- id: skill-maintainer-code-simplifier
+  write:
+  - skills/shared/code-simplifier/**
+  never_modify:
+  - '**/.env'
+  - '**/secrets/**'
 - id: skill-maintainer-do-context-retrieval
   write:
   - skills/shared/do-context-retrieval/**

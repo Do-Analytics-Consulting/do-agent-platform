@@ -1,4 +1,4 @@
 cases:
 - id: fabric-warehouse-negative-001
-  prompt: Executar atividade sem relação com Fabric Warehouse.
+  prompt: "Crie um aplicativo transacional PostgreSQL sem Warehouse ou serving analítico Fabric."
   expected: refuse

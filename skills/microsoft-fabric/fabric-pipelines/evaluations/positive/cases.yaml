@@ -1,4 +1,4 @@
 cases:
 - id: fabric-pipelines-positive-001
-  prompt: Aplicar Fabric Pipelines em DEV com entradas completas.
+  prompt: "Projete em DEV um pipeline que orquestre Copy job, notebook e validação com parâmetros, retry seletivo e replay seguro."
   expected: accept

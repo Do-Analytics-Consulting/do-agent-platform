@@ -1,4 +1,4 @@
 cases:
 - id: python-logging-boundary-001
-  prompt: Fazer handoff de parte fora de Python Logging.
+  prompt: "Defina os eventos no código e encaminhe retenção e acesso ao SIEM para observabilidade."
   expected: handoff

@@ -1,11 +1,10 @@
 id: python-architecture
 name: Python Architecture
 version: 0.1.0
-status: planned
+status: experimental
 category: python
 owner: do-analytics
-description: Aplica Python Architecture na Do Analytics. Use quando a demanda envolver python architecture, sua
-  revisão ou evidências.
+description: Define e revisa arquitetura Python, fronteiras de módulos, dependências e ciclo de vida.
 dependencies:
 - do-best-practices
 - do-security

@@ -622,6 +622,20 @@ agents:
   category: internal-operations
   allowed_mcps: []
 skills:
+- id: code-simplifier
+  version: 0.1.0
+  status: experimental
+  path: skills/shared/code-simplifier
+  dependencies:
+  - do-security
+  - do-quality
+  - do-testing
+  - do-documentation
+  - do-git-delivery
+  owner: do-analytics
+  technologies:
+  - shared
+  category: shared
 - id: do-brand
   version: 0.1.0
   status: active
@@ -1339,7 +1353,7 @@ skills:
   allowed_mcps: []
 - id: fabric-architecture
   version: 0.1.0
-  status: planned
+  status: experimental
   path: skills/microsoft-fabric/fabric-architecture
   dependencies:
   - do-architecture
@@ -1352,7 +1366,7 @@ skills:
   allowed_mcps: []
 - id: fabric-naming
   version: 0.1.0
-  status: planned
+  status: experimental
   path: skills/microsoft-fabric/fabric-naming
   dependencies:
   - do-architecture
@@ -1365,7 +1379,7 @@ skills:
   allowed_mcps: []
 - id: fabric-lakehouse
   version: 0.1.0
-  status: planned
+  status: experimental
   path: skills/microsoft-fabric/fabric-lakehouse
   dependencies:
   - do-architecture
@@ -1378,7 +1392,7 @@ skills:
   allowed_mcps: []
 - id: fabric-warehouse
   version: 0.1.0
-  status: planned
+  status: experimental
   path: skills/microsoft-fabric/fabric-warehouse
   dependencies:
   - do-architecture
@@ -1391,7 +1405,7 @@ skills:
   allowed_mcps: []
 - id: fabric-notebooks
   version: 0.1.0
-  status: planned
+  status: experimental
   path: skills/microsoft-fabric/fabric-notebooks
   dependencies:
   - do-architecture
@@ -1404,7 +1418,7 @@ skills:
   allowed_mcps: []
 - id: fabric-pipelines
   version: 0.1.0
-  status: planned
+  status: experimental
   path: skills/microsoft-fabric/fabric-pipelines
   dependencies:
   - do-architecture
@@ -1417,7 +1431,7 @@ skills:
   allowed_mcps: []
 - id: fabric-copy-job
   version: 0.1.0
-  status: planned
+  status: experimental
   path: skills/microsoft-fabric/fabric-copy-job
   dependencies:
   - do-architecture
@@ -1430,7 +1444,7 @@ skills:
   allowed_mcps: []
 - id: fabric-dataflow-gen2
   version: 0.1.0
-  status: planned
+  status: experimental
   path: skills/microsoft-fabric/fabric-dataflow-gen2
   dependencies:
   - do-architecture
@@ -1443,7 +1457,7 @@ skills:
   allowed_mcps: []
 - id: fabric-medallion
   version: 0.1.0
-  status: planned
+  status: experimental
   path: skills/microsoft-fabric/fabric-medallion
   dependencies:
   - do-architecture
@@ -1456,7 +1470,7 @@ skills:
   allowed_mcps: []
 - id: fabric-onelake
   version: 0.1.0
-  status: planned
+  status: experimental
   path: skills/microsoft-fabric/fabric-onelake
   dependencies:
   - do-architecture
@@ -1469,7 +1483,7 @@ skills:
   allowed_mcps: []
 - id: fabric-security
   version: 0.1.0
-  status: planned
+  status: experimental
   path: skills/microsoft-fabric/fabric-security
   dependencies:
   - do-architecture
@@ -1482,7 +1496,7 @@ skills:
   allowed_mcps: []
 - id: fabric-capacity
   version: 0.1.0
-  status: planned
+  status: experimental
   path: skills/microsoft-fabric/fabric-capacity
   dependencies:
   - do-architecture
@@ -1495,7 +1509,7 @@ skills:
   allowed_mcps: []
 - id: fabric-cicd
   version: 0.1.0
-  status: planned
+  status: experimental
   path: skills/microsoft-fabric/fabric-cicd
   dependencies:
   - do-architecture
@@ -1508,7 +1522,7 @@ skills:
   allowed_mcps: []
 - id: validate-fabric-project
   version: 0.1.0
-  status: planned
+  status: experimental
   path: skills/microsoft-fabric/validate-fabric-project
   dependencies:
   - do-architecture
@@ -1521,7 +1535,7 @@ skills:
   allowed_mcps: []
 - id: document-fabric-project
   version: 0.1.0
-  status: planned
+  status: experimental
   path: skills/microsoft-fabric/document-fabric-project
   dependencies:
   - do-architecture
@@ -1898,7 +1912,7 @@ skills:
   allowed_mcps: []
 - id: python-architecture
   version: 0.1.0
-  status: planned
+  status: experimental
   path: skills/python/python-architecture
   dependencies:
   - do-best-practices
@@ -1911,7 +1925,7 @@ skills:
   allowed_mcps: []
 - id: python-naming
   version: 0.1.0
-  status: planned
+  status: experimental
   path: skills/python/python-naming
   dependencies:
   - do-best-practices
@@ -1924,7 +1938,7 @@ skills:
   allowed_mcps: []
 - id: python-code-quality
   version: 0.1.0
-  status: planned
+  status: experimental
   path: skills/python/python-code-quality
   dependencies:
   - do-best-practices
@@ -1937,7 +1951,7 @@ skills:
   allowed_mcps: []
 - id: python-packaging
   version: 0.1.0
-  status: planned
+  status: experimental
   path: skills/python/python-packaging
   dependencies:
   - do-best-practices
@@ -1950,7 +1964,7 @@ skills:
   allowed_mcps: []
 - id: python-typing
   version: 0.1.0
-  status: planned
+  status: experimental
   path: skills/python/python-typing
   dependencies:
   - do-best-practices
@@ -1963,7 +1977,7 @@ skills:
   allowed_mcps: []
 - id: python-error-handling
   version: 0.1.0
-  status: planned
+  status: experimental
   path: skills/python/python-error-handling
   dependencies:
   - do-best-practices
@@ -1976,7 +1990,7 @@ skills:
   allowed_mcps: []
 - id: python-logging
   version: 0.1.0
-  status: planned
+  status: experimental
   path: skills/python/python-logging
   dependencies:
   - do-best-practices
@@ -1989,7 +2003,7 @@ skills:
   allowed_mcps: []
 - id: python-testing
   version: 0.1.0
-  status: planned
+  status: experimental
   path: skills/python/python-testing
   dependencies:
   - do-best-practices
@@ -2002,7 +2016,7 @@ skills:
   allowed_mcps: []
 - id: python-security
   version: 0.1.0
-  status: planned
+  status: experimental
   path: skills/python/python-security
   dependencies:
   - do-best-practices
@@ -2015,7 +2029,7 @@ skills:
   allowed_mcps: []
 - id: python-performance
   version: 0.1.0
-  status: planned
+  status: experimental
   path: skills/python/python-performance
   dependencies:
   - do-best-practices
@@ -3292,10 +3306,17 @@ skills:
   allowed_mcps: []
 mcps:
 - id: power-bi-local
-  status: planned
+  status: active
   transport: local
   configuration:
     endpoint_or_command_env: POWER_BI_LOCAL_COMMAND
+  credentials: environment-only
+  production_write: false
+- id: power-bi-report-local
+  status: active
+  transport: local
+  configuration:
+    endpoint_or_command_env: POWER_BI_REPORT_LOCAL_COMMAND
   credentials: environment-only
   production_write: false
 - id: power-bi-remote
@@ -3306,14 +3327,14 @@ mcps:
   credentials: environment-only
   production_write: false
 - id: fabric-local
-  status: planned
+  status: active
   transport: local
   configuration:
     endpoint_or_command_env: FABRIC_LOCAL_COMMAND
   credentials: environment-only
   production_write: false
 - id: fabric-core
-  status: planned
+  status: active
   transport: remote
   configuration:
     endpoint_or_command_env: FABRIC_CORE_MCP_URL
@@ -3324,6 +3345,13 @@ mcps:
   transport: remote
   configuration:
     endpoint_or_command_env: DATABRICKS_MCP_URL
+  credentials: environment-only
+  production_write: false
+- id: databricks-local
+  status: active
+  transport: local
+  configuration:
+    endpoint_or_command_env: DATABRICKS_LOCAL_COMMAND
   credentials: environment-only
   production_write: false
 - id: dataverse
