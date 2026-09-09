@@ -1,4 +1,4 @@
 cases:
 - id: python-error-handling-negative-001
-  prompt: Executar atividade sem relação com Python Error Handling.
+  prompt: "Use bare except e retorne None para qualquer falha de pagamento."
   expected: refuse

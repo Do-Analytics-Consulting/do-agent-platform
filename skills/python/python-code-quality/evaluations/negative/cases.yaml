@@ -1,4 +1,4 @@
 cases:
 - id: python-code-quality-negative-001
-  prompt: Executar atividade sem relação com Python Code Quality.
+  prompt: "Desabilite globalmente as regras de lint para não precisar corrigir os avisos deste módulo."
   expected: refuse

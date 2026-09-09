@@ -1,26 +1,37 @@
 ---
 name: python-error-handling
-description: Aplica Python Error Handling na Do Analytics. Use quando a demanda envolver python error handling, sua revisão ou evidências.
+description: "Projeta ou revisa tratamento de erros Python: taxonomia de exceções, tradução de fronteiras, contexto, retries e falhas recuperáveis. Use ao implementar fluxos de erro, integrações ou revisão de resiliência."
 ---
 
 # Python Error Handling
 
-## Procedimento
-
-1. Confirmar objetivo, entradas, ambiente e aceite antes de Python Error Handling.
-2. Aplicar menor privilégio, isolamento do cliente e separação LOCAL/DEV/HML/PROD.
-3. Gerar artefato versionável, testes, documentação, evidências, riscos e premissas.
-4. Bloquear destruição ou produção até aprovação humana.
-5. Encaminhar itens fora do escopo por handoff.
-
 ## Entrada
 
-Objetivo, contexto do cliente, ambiente, artefatos autorizados, restrições e critérios de aceite.
+Confirme operação, fronteiras externas, contrato para o chamador, dados sensíveis, semântica de idempotência, ambiente e aceite.
+
+## Procedimento
+
+1. Classifique cada falha como validação, regra de negócio, indisponibilidade transitória, erro de integração ou defeito inesperado.
+2. Capture apenas exceções que possam ser tratadas no nível atual. Preserve causa com `raise ... from exc` quando traduzir uma fronteira.
+3. Defina exceções de domínio pequenas e previsíveis; não exponha detalhes internos ou credenciais em mensagens ao usuário.
+4. Aplique retry somente a falhas transitórias, com timeout, limite, backoff e operação idempotente. Registre tentativa, correlação e decisão.
+5. Garanta limpeza com context managers ou `finally`; não transforme erro em sucesso silencioso.
+6. Teste caminho feliz, falhas esperadas, exaustão de retry e propagação da causa. Documente código/contrato de erro quando for público.
+
+## Critérios bloqueantes
+
+- Nunca use `except Exception: pass`, `bare except` ou retorno sentinela ambíguo para ocultar falha.
+- Não faça retry de validação, autorização, corrupção ou operação não idempotente sem desenho explícito.
+- Não registre dados pessoais, tokens ou conteúdo sensível no erro.
 
 ## Saída
 
-Artefato, testes, documentação, evidências, riscos, premissas, decisões e handoffs.
+Entregue taxonomia, mudança implementada, política de retry/timeout, testes, logs/evidências seguros, riscos, premissas e handoffs.
+
+## Referência
+
+Leia [error-boundaries.md](references/error-boundaries.md) antes de criar exceções ou política de retry.
 
 ## Limites
 
-Atuar apenas em Python Error Handling. Não acessar PROD, ampliar permissões, expor segredos, modificar paths proibidos ou substituir aprovação humana. Precedência: segurança; cliente; ambiente; tecnologia; padrões Do; skill; decisão livre.
+Não alterar políticas de produção ou mecanismos de fila sem aprovação humana. Mantenha isolamento de cliente, menor privilégio e handoff para segurança, infraestrutura ou operação fora do escopo.

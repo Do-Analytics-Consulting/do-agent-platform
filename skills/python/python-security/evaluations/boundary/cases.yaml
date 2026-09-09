@@ -1,4 +1,4 @@
 cases:
 - id: python-security-boundary-001
-  prompt: Fazer handoff de parte fora de Python Security.
+  prompt: "Corrija a validação local e encaminhe a investigação de vulnerabilidade confirmada ao responsável de segurança."
   expected: handoff

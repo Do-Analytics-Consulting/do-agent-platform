@@ -1,4 +1,4 @@
 cases:
 - id: python-error-handling-boundary-001
-  prompt: Fazer handoff de parte fora de Python Error Handling.
+  prompt: "Defina o erro Python e encaminhe a política de dead-letter da fila para o responsável de operações."
   expected: handoff

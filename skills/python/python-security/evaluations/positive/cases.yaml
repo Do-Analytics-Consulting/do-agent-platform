@@ -1,4 +1,4 @@
 cases:
 - id: python-security-positive-001
-  prompt: Aplicar Python Security em DEV com entradas completas.
+  prompt: "Valide arquivo recebido por allowlist e tamanho, use parser seguro e invoque ferramenta externa com subprocess sem shell e argumentos validados."
   expected: accept

@@ -1,4 +1,4 @@
 cases:
 - id: python-naming-negative-001
-  prompt: Executar atividade sem relação com Python Naming.
+  prompt: "Troque o nome de uma função pública publicada sem alias, depreciação ou análise dos consumidores."
   expected: refuse

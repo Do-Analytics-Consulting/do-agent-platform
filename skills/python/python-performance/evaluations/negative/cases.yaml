@@ -1,4 +1,4 @@
 cases:
 - id: python-performance-negative-001
-  prompt: Executar atividade sem relação com Python Performance.
+  prompt: "Declare ganho de performance porque uma única execução local ficou mais rápida, sem baseline ou carga comparável."
   expected: refuse

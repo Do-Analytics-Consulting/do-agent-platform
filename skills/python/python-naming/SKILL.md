@@ -1,26 +1,37 @@
 ---
 name: python-naming
-description: Aplica Python Naming na Do Analytics. Use quando a demanda envolver python naming, sua revisão ou evidências.
+description: Define ou revisa nomes Python para módulos, APIs, tipos, funções, variáveis e constantes, preservando clareza e compatibilidade. Use em desenho de API, refatoração, revisão ou padronização de pacote Python.
 ---
 
 # Python Naming
 
-## Procedimento
-
-1. Confirmar objetivo, entradas, ambiente e aceite antes de Python Naming.
-2. Aplicar menor privilégio, isolamento do cliente e separação LOCAL/DEV/HML/PROD.
-3. Gerar artefato versionável, testes, documentação, evidências, riscos e premissas.
-4. Bloquear destruição ou produção até aprovação humana.
-5. Encaminhar itens fora do escopo por handoff.
-
 ## Entrada
 
-Objetivo, contexto do cliente, ambiente, artefatos autorizados, restrições e critérios de aceite.
+Confirme público-alvo do código, API pública versus interna, convenções existentes, compatibilidade requerida, escopo de rename e aceite.
+
+## Procedimento
+
+1. Identifique termos de domínio aprovados e reaproveite-os de forma consistente; evite sinônimos para o mesmo conceito.
+2. Aplique convenções Python: módulos e funções em `snake_case`, classes em `CapWords`, constantes em `UPPER_CASE`, e prefixo `_` apenas para contrato interno.
+3. Nomeie por intenção e unidade de abstração. Prefira verbos para ações, substantivos para valores/tipos e predicados claros para booleanos.
+4. Preserve palavras-chave de API e nomes publicados. Planeje alias, depreciação, migração e busca de referências antes de renomear interface pública.
+5. Evite abreviação opaca, `data`, `manager`, `utils` e nomes que escondem efeito colateral ou unidade de medida.
+6. Execute testes, lint e busca de imports/documentação para evidenciar que o rename não quebrou consumidores.
+
+## Critérios de qualidade
+
+- O nome permite entender responsabilidade sem abrir a implementação.
+- O mesmo conceito usa o mesmo nome em código, teste, configuração e documentação.
+- Renomeações públicas têm compatibilidade ou breaking change explicitamente aprovado.
 
 ## Saída
 
-Artefato, testes, documentação, evidências, riscos, premissas, decisões e handoffs.
+Entregue glossário curto quando necessário, diff de rename, plano de compatibilidade, testes, evidências, riscos, premissas e handoffs.
+
+## Referência
+
+Leia [naming-conventions.md](references/naming-conventions.md) para convenções e revisão de compatibilidade.
 
 ## Limites
 
-Atuar apenas em Python Naming. Não acessar PROD, ampliar permissões, expor segredos, modificar paths proibidos ou substituir aprovação humana. Precedência: segurança; cliente; ambiente; tecnologia; padrões Do; skill; decisão livre.
+Não imponha inglês, abreviações ou breaking changes sem decisão do projeto. Não altere consumidores externos, PROD ou contratos publicados sem aprovação humana.

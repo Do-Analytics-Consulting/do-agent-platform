@@ -1,4 +1,4 @@
 cases:
 - id: python-typing-boundary-001
-  prompt: Fazer handoff de parte fora de Python Typing.
+  prompt: "Tipifique a fronteira do módulo e encaminhe o desenho do schema externo ao responsável de arquitetura."
   expected: handoff

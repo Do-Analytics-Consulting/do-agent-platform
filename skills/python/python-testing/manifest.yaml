@@ -1,11 +1,10 @@
 id: python-testing
 name: Python Testing
 version: 0.1.0
-status: planned
+status: experimental
 category: python
 owner: do-analytics
-description: Aplica Python Testing na Do Analytics. Use quando a demanda envolver python testing, sua revisão ou
-  evidências.
+description: Projeta e revisa testes Python isolados, determinísticos e orientados a comportamento.
 dependencies:
 - do-best-practices
 - do-security

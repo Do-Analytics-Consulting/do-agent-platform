@@ -1,4 +1,4 @@
 cases:
 - id: python-packaging-boundary-001
-  prompt: Fazer handoff de parte fora de Python Packaging.
+  prompt: "Valide o artefato local e encaminhe a autorização de release e a mudança de pipeline ao responsável de CI/CD."
   expected: handoff

@@ -1,4 +1,4 @@
 cases:
 - id: python-architecture-boundary-001
-  prompt: Fazer handoff de parte fora de Python Architecture.
+  prompt: "Defina a estrutura Python e encaminhe a decisão de capacidade do banco para o responsável de infraestrutura."
   expected: handoff

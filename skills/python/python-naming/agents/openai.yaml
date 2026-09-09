@@ -1,4 +1,4 @@
 interface:
   display_name: "Python Naming"
-  short_description: "Governança segura de Python Naming na Do"
-  default_prompt: "Use $python-naming para aplicar Python Naming com segurança."
+  short_description: "Padronize nomes e APIs Python"
+  default_prompt: "Use $python-naming para revisar os nomes e a compatibilidade desta API."
