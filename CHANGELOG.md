@@ -3,6 +3,7 @@
 ## [Unreleased]
 
 - Aprofundadas as skills Python de arquitetura, qualidade, erros, logging, nomenclatura, empacotamento, desempenho, segurança, testes e tipagem, com procedimentos específicos, referências e avaliações revisadas.
+- Promovidos `fabric-local` e `fabric-core` para ativos apos a publicacao dos kits no repositorio `mcp-kits`; documentados os mapeamentos e fluxos de autenticacao Microsoft Entra.
 - Adicionados os templates corporativos oficiais de Word e PowerPoint da Do Analytics, com integridade SHA-256, prévia e integração às skills de marca, documentos e slides.
 - Registrados os MCPs locais power-bi-local (ativado), power-bi-report-local e databricks-local no manifest de governança (`mcp/registry.yaml`, `catalog.yaml`, `mcp/servers/`).
 - Adicionadas três skills de eficiência de tokens para busca seletiva, compressão de contexto e entrega concisa.
