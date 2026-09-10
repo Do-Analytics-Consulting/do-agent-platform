@@ -16,6 +16,15 @@ from jsonschema import Draft202012Validator
 ROOT = Path(__file__).resolve().parents[1]
 EVALS = {"positive", "negative", "boundary", "security", "quality"}
 STATUSES = {"planned", "experimental", "active", "deprecated", "retired"}
+ENVIRONMENTS = {"local", "dev", "hml", "prod"}
+DISCOVERY_RULE_KINDS = {
+    "directory_names",
+    "directory_suffixes",
+    "file_extensions",
+    "file_names",
+    "path_globs",
+    "text_terms",
+}
 REQUIRED_AGENT_FILES = {"README.md", "manifest.yaml", "instructions.md", "workflow.md", "handoffs.yaml"}
 
 
@@ -112,6 +121,47 @@ def validate() -> list[str]:
     catalog_agents = {item["id"]: item for item in catalog.get("agents", [])}
     catalog_skills = {item["id"]: item for item in catalog.get("skills", [])}
     catalog_mcps = {item["id"] for item in catalog.get("mcps", [])}
+    discovery_path = ROOT / "adapters/project-discovery.yaml"
+    try:
+        discovery = load_yaml(discovery_path)
+        profiles = discovery["capabilities"]
+        if discovery.get("version") != 1 or not isinstance(profiles, list):
+            raise ValueError("version deve ser 1 e capabilities deve ser uma lista")
+        profile_ids = [profile.get("id") for profile in profiles]
+        if len(profile_ids) != len(set(profile_ids)):
+            errors.append("IDs duplicados em adapters/project-discovery.yaml")
+        for profile in profiles:
+            profile_id = profile.get("id", "desconhecido")
+            agent_id = profile.get("agent")
+            if agent_id not in catalog_agents:
+                errors.append(f"Perfil de descoberta {profile_id} referencia agente inexistente {agent_id}")
+            if not set(profile.get("environments", [])) <= ENVIRONMENTS:
+                errors.append(f"Perfil de descoberta {profile_id} possui ambiente inválido")
+            for mcp_id in profile.get("mcp_preferences", []):
+                if mcp_id not in catalog_mcps:
+                    errors.append(f"Perfil de descoberta {profile_id} referencia MCP inexistente {mcp_id}")
+            signals = profile.get("signals")
+            if not isinstance(signals, dict) or not signals:
+                errors.append(f"Perfil de descoberta {profile_id} não possui sinais")
+                continue
+            unknown_rules = set(signals) - DISCOVERY_RULE_KINDS
+            if unknown_rules:
+                errors.append(f"Perfil de descoberta {profile_id} possui regras desconhecidas {sorted(unknown_rules)}")
+            for rule_kind, rules in signals.items():
+                if not isinstance(rules, list):
+                    errors.append(f"Perfil de descoberta {profile_id}.{rule_kind} deve ser lista")
+                    continue
+                for rule in rules:
+                    if (
+                        not isinstance(rule, dict)
+                        or not isinstance(rule.get("value"), str)
+                        or not rule["value"]
+                        or not isinstance(rule.get("weight"), int)
+                        or rule["weight"] <= 0
+                    ):
+                        errors.append(f"Regra inválida em perfil de descoberta {profile_id}.{rule_kind}")
+    except (OSError, KeyError, TypeError, ValueError, yaml.YAMLError) as exc:
+        errors.append(f"Adaptador de descoberta inválido: {exc}")
     if capabilities:
         for capability in capabilities.get("capabilities", []):
             capability_id = capability.get("id", "desconhecida")

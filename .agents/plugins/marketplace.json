@@ -1,0 +1,20 @@
+{
+  "name": "do-analytics",
+  "interface": {
+    "displayName": "Do Analytics"
+  },
+  "plugins": [
+    {
+      "name": "do-agent",
+      "source": {
+        "source": "local",
+        "path": "./plugins/do-agent"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Developer Tools"
+    }
+  ]
+}

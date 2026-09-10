@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "do-agent-platform"
-version = "0.1.0"
+version = "0.2.0"
 description = "Plataforma corporativa de agentes e skills da Do Analytics"
 requires-python = ">=3.12"
 dependencies = ["PyYAML>=6.0,<7", "jsonschema>=4.23,<5"]
@@ -28,5 +28,5 @@ select = ["E", "F", "I", "UP", "B"]
 [tool.mypy]
 python_version = "3.12"
 ignore_missing_imports = true
-files = ["scripts", "generators"]
+files = ["scripts", "generators", "plugins/do-agent/runtime"]
 exclude = "(generators/.*/.*_template|scripts/scaffold_platform.py)"

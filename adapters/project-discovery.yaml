@@ -1,0 +1,196 @@
+version: 1
+excluded_directories:
+- .ai
+- .agents
+- .codex
+- .claude
+- .git
+- .mypy_cache
+- .pytest_cache
+- .ruff_cache
+- .venv
+- __pycache__
+- node_modules
+- venv
+text_extensions:
+- .json
+- .md
+- .py
+- .sql
+- .toml
+- .txt
+- .yaml
+- .yml
+max_text_bytes: 512000
+capabilities:
+- id: power-bi
+  label: Power BI
+  agent: power-bi-semantic-model-agent
+  environments: [local, dev, hml]
+  minimum_score: 3
+  high_confidence_score: 5
+  mcp_preferences: [power-bi-local]
+  signals:
+    file_extensions:
+    - {value: .pbix, weight: 5}
+    - {value: .pbip, weight: 5}
+    - {value: .pbit, weight: 5}
+    directory_suffixes:
+    - {value: .report, weight: 4}
+    - {value: .semanticmodel, weight: 4}
+    text_terms:
+    - {value: power bi, weight: 2}
+    - {value: powerbi, weight: 2}
+    - {value: dax, weight: 1}
+    - {value: tmdl, weight: 2}
+    - {value: pbir, weight: 2}
+- id: microsoft-fabric
+  label: Microsoft Fabric
+  agent: fabric-data-engineering-agent
+  environments: [local, dev, hml]
+  minimum_score: 3
+  high_confidence_score: 5
+  mcp_preferences: [fabric-local, fabric-core]
+  signals:
+    file_names:
+    - {value: fabric.yml, weight: 4}
+    - {value: fabric.yaml, weight: 4}
+    directory_names:
+    - {value: lakehouse, weight: 3}
+    text_terms:
+    - {value: microsoft fabric, weight: 3}
+    - {value: onelake, weight: 2}
+    - {value: fabric pipeline, weight: 2}
+    - {value: fabric notebook, weight: 2}
+- id: databricks
+  label: Databricks
+  agent: databricks-data-engineering-agent
+  environments: [local, dev, hml]
+  minimum_score: 3
+  high_confidence_score: 5
+  mcp_preferences: [databricks-local, databricks]
+  signals:
+    file_names:
+    - {value: databricks.yml, weight: 5}
+    - {value: databricks.yaml, weight: 5}
+    directory_names:
+    - {value: .databricks, weight: 5}
+    file_extensions:
+    - {value: .dbc, weight: 5}
+    text_terms:
+    - {value: databricks, weight: 3}
+    - {value: unity catalog, weight: 2}
+    - {value: delta lake, weight: 2}
+- id: database
+  label: Engenharia de banco de dados
+  agent: database-engineering-agent
+  environments: [local, dev, hml]
+  minimum_score: 3
+  high_confidence_score: 5
+  signals:
+    file_extensions:
+    - {value: .sql, weight: 2}
+    directory_names:
+    - {value: migrations, weight: 2}
+    text_terms:
+    - {value: postgresql, weight: 2}
+    - {value: sql server, weight: 2}
+    - {value: database schema, weight: 2}
+    - {value: create table, weight: 2}
+- id: power-automate
+  label: Power Automate
+  agent: power-automate-agent
+  environments: [local, dev, hml]
+  minimum_score: 3
+  high_confidence_score: 5
+  signals:
+    file_names:
+    - {value: solution.xml, weight: 3}
+    path_globs:
+    - {value: workflows/*.json, weight: 3}
+    - {value: process/*.json, weight: 3}
+    text_terms:
+    - {value: power automate, weight: 4}
+    - {value: cloud flow, weight: 2}
+    - {value: microsoft flow, weight: 2}
+- id: flask
+  label: Backend Flask
+  agent: flask-backend-agent
+  environments: [local, dev, hml]
+  minimum_score: 3
+  high_confidence_score: 5
+  signals:
+    file_names:
+    - {value: wsgi.py, weight: 2}
+    text_terms:
+    - {value: from flask import, weight: 4}
+    - {value: flask(__name__, weight: 4}
+    - {value: flask-sqlalchemy, weight: 2}
+- id: frontend
+  label: Aplicação frontend
+  agent: frontend-agent
+  environments: [local, dev, hml]
+  minimum_score: 3
+  high_confidence_score: 5
+  signals:
+    file_names:
+    - {value: package.json, weight: 1}
+    path_globs:
+    - {value: src/components/*, weight: 2}
+    text_terms:
+    - {value: react, weight: 3}
+    - {value: next.js, weight: 3}
+    - {value: vue, weight: 3}
+    - {value: angular, weight: 3}
+    - {value: vite, weight: 2}
+- id: infrastructure
+  label: Infraestrutura e DevOps
+  agent: infra-devops-agent
+  environments: [local, dev, hml]
+  minimum_score: 3
+  high_confidence_score: 5
+  signals:
+    file_names:
+    - {value: dockerfile, weight: 3}
+    - {value: docker-compose.yml, weight: 3}
+    - {value: docker-compose.yaml, weight: 3}
+    - {value: terraform.tf, weight: 4}
+    file_extensions:
+    - {value: .tf, weight: 3}
+    directory_names:
+    - {value: .github, weight: 1}
+    text_terms:
+    - {value: kubernetes, weight: 3}
+    - {value: github actions, weight: 2}
+- id: ux
+  label: Experiência do usuário
+  agent: ux-agent
+  environments: [local, dev, hml]
+  minimum_score: 3
+  high_confidence_score: 5
+  signals:
+    file_names:
+    - {value: user-flow.md, weight: 4}
+    - {value: user-journey.md, weight: 4}
+    directory_names:
+    - {value: wireframes, weight: 3}
+    text_terms:
+    - {value: usability test, weight: 2}
+    - {value: user research, weight: 2}
+    - {value: information architecture, weight: 2}
+- id: design-system
+  label: Design system
+  agent: design-system-agent
+  environments: [local, dev, hml]
+  minimum_score: 3
+  high_confidence_score: 5
+  signals:
+    file_names:
+    - {value: tokens.json, weight: 4}
+    directory_names:
+    - {value: design-tokens, weight: 4}
+    - {value: storybook, weight: 3}
+    text_terms:
+    - {value: design system, weight: 3}
+    - {value: storybook, weight: 2}
+    - {value: design tokens, weight: 2}
