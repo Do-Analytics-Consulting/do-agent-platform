@@ -39,10 +39,13 @@ def test_preflight_confirms_client_and_renders_effective_matrix(tmp_path: Path) 
     assert context["confirmation"]["confirmed"] is True
     assert by_id(context, "token-efficiency")["status_label"] == "Ativo"
     assert by_id(context, "brand")["status_label"] == "Ativo"
-    assert by_id(context, "microsoft-fabric")["status_label"] == "Ativo"
+    fabric = by_id(context, "microsoft-fabric")
+    assert fabric["configured_status"] == "active"
+    assert fabric["status_label"] == "Bloqueado"
+    assert "ainda planned" in fabric["notes"]
     assert by_id(context, "databricks")["status_label"] == "Desativado"
     markdown = render_markdown(context)
-    assert "| Microsoft Fabric | Ativo |" in markdown
+    assert "| Microsoft Fabric | Bloqueado |" in markdown
     assert "| Databricks | Desativado |" in markdown
 
 

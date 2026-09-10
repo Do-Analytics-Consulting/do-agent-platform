@@ -109,7 +109,7 @@ def test_adopt_preserves_existing_agents_file(tmp_path: Path) -> None:
     assert result["preserved"] == ["AGENTS.md"]
 
 
-def test_resolve_returns_only_requested_active_capability(tmp_path: Path) -> None:
+def test_resolve_returns_only_requested_effectively_active_capability(tmp_path: Path) -> None:
     runtime = load_runtime()
     platform = snapshot(tmp_path)
     project = tmp_path / "new-project"
@@ -128,16 +128,41 @@ def test_resolve_returns_only_requested_active_capability(tmp_path: Path) -> Non
         project=project,
         confirmed_client="acme",
         environment="dev",
-        capability_ids=["microsoft-fabric"],
-        task="Criar um pipeline no Fabric",
+        capability_ids=["token-efficiency"],
+        task="Planejar a execução com contexto conciso",
     )
 
     assert context["platform"]["commit"] == "abc123"
-    assert context["task"] == "Criar um pipeline no Fabric"
-    assert [item["id"] for item in context["capabilities"]] == ["microsoft-fabric"]
-    assert context["agents"] == ["fabric-data-engineering-agent"]
-    assert context["skills"] == ["fabric-architecture", "fabric-lakehouse", "fabric-pipelines"]
-    assert context["mcp_servers"] == ["fabric-core"]
+    assert context["task"] == "Planejar a execução com contexto conciso"
+    assert [item["id"] for item in context["capabilities"]] == ["token-efficiency"]
+    assert context["agents"] == ["delivery-orchestrator-agent"]
+    assert context["skills"] == ["do-context-retrieval", "do-context-compression", "do-concise-delivery"]
+    assert context["mcp_servers"] == []
+
+
+def test_resolve_blocks_configured_active_capability_when_agent_is_planned(tmp_path: Path) -> None:
+    runtime = load_runtime()
+    platform = snapshot(tmp_path)
+    project = tmp_path / "new-project"
+    runtime.bootstrap_project(
+        platform,
+        project=project,
+        mode="init",
+        client_id="acme",
+        display_name="ACME",
+        environment="dev",
+        confirmed_client="acme",
+    )
+
+    with pytest.raises(runtime.DoAgentError, match="não está ativa: Bloqueado"):
+        runtime.resolve_context(
+            platform,
+            project=project,
+            confirmed_client="acme",
+            environment="dev",
+            capability_ids=["microsoft-fabric"],
+            task="Criar um pipeline no Fabric",
+        )
 
 
 def test_resolve_blocks_disabled_capability(tmp_path: Path) -> None:

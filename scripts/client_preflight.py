@@ -84,10 +84,10 @@ def load_client_context(
     enabled_agents = set(agents_data.get("enabled", []))
     enabled_mcps = {item.get("server") for item in mcp_data.get("bindings", []) if item.get("enabled") is True}
     registry = load_yaml(ROOT / "mcp/registry.yaml")
-    registered_mcps = {item["id"] for item in registry.get("servers", [])}
+    registered_mcps = {item["id"]: item for item in registry.get("servers", [])}
     catalog = load_yaml(ROOT / "catalog.yaml")
-    known_agents = {item["id"] for item in catalog.get("agents", [])}
-    known_skills = {item["id"] for item in catalog.get("skills", [])}
+    known_agents = {item["id"]: item for item in catalog.get("agents", [])}
+    known_skills = {item["id"]: item for item in catalog.get("skills", [])}
 
     rows: list[dict[str, Any]] = []
     seen: set[str] = set()
@@ -110,16 +110,24 @@ def load_client_context(
                 blockers.append(f"indisponível em {environment.upper()}")
             if agent and agent not in known_agents:
                 blockers.append(f"agente {agent} não registrado")
-            elif agent and agent not in enabled_agents:
-                blockers.append(f"agente {agent} não habilitado")
+            elif agent:
+                if known_agents[agent].get("status") not in {"active", "experimental"}:
+                    blockers.append(f"agente {agent} ainda {known_agents[agent].get('status')}")
+                if agent not in enabled_agents:
+                    blockers.append(f"agente {agent} não habilitado")
             for skill in capability.get("skills", []):
                 if skill not in known_skills:
                     blockers.append(f"skill {skill} não registrada")
+                elif known_skills[skill].get("status") not in {"active", "experimental"}:
+                    blockers.append(f"skill {skill} ainda {known_skills[skill].get('status')}")
             for server in mcp_servers:
                 if server not in registered_mcps:
                     blockers.append(f"MCP {server} não registrado")
-                elif server not in enabled_mcps:
-                    blockers.append(f"MCP {server} não habilitado")
+                else:
+                    if registered_mcps[server].get("status") != "active":
+                        blockers.append(f"MCP {server} ainda {registered_mcps[server].get('status')}")
+                    if server not in enabled_mcps:
+                        blockers.append(f"MCP {server} não habilitado")
             if capability_id == "brand" and not (ai_dir / "brand/brand.yaml").is_file():
                 blockers.append("configuração de marca ausente")
             if blockers:

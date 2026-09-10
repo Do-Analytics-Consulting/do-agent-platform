@@ -13,9 +13,9 @@ O comando valida `.ai/capabilities.yaml`, os agentes habilitados e os MCPs e dev
 | Capacidade | Status |
 |---|---|
 | Marca | Ativo |
-| Microsoft Fabric | Ativo |
+| Microsoft Fabric | Bloqueado |
 | Databricks | Desativado |
 
-Uma divergência de cliente/ambiente encerra o preflight. Capacidades ativas sem dependências aparecem como `Bloqueado`.
+Uma divergência de cliente/ambiente encerra o preflight. O status efetivo também considera a maturidade do catálogo: uma capability configurada como ativa aparece como `Bloqueado` enquanto agente, skill ou MCP necessário ainda estiver planejado, ausente ou desabilitado.
 
 O perfil de economia de tokens fica em `.ai/token-budget.yaml`. Ajuste somente quando o cliente precisar de respostas mais detalhadas; segurança e precisão sempre prevalecem.
