@@ -11,6 +11,8 @@ codex plugin add do-agent@do-analytics
 
 Abra uma nova tarefa no Codex depois da instalação. Para testar uma versão ainda não integrada, substitua `main` pelo nome da branch publicada.
 
+Consulte o [guia de instalação e onboarding](../../docs/do-agent-installation.md) para o procedimento destinado à equipe.
+
 ## Requisitos do piloto
 
 - conta GitHub corporativa membro da organização `Do-Analytics-Consulting`, com ao menos leitura no repositório privado `do-agent-platform` e SSO autorizado quando exigido;

@@ -2,6 +2,8 @@
 
 O plugin `do-agent` é a porta de entrada do Codex para a governança versionada deste repositório. Ele é instalado uma vez em cada máquina; cada projeto mantém somente sua configuração `.ai/`.
 
+O procedimento completo para preparar uma nova máquina e iniciar ou adotar projetos está em [Instalação e onboarding do Do Agent](do-agent-installation.md).
+
 ## Limites do primeiro corte
 
 O piloto executa localmente e sempre busca a plataforma por uma URL HTTPS do GitHub. Ele inicializa ou adota projetos sem sobrescrever arquivos, reutiliza o preflight oficial da versão remota e resolve apenas capabilities ativas solicitadas pelo orquestrador.

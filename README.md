@@ -45,7 +45,7 @@ Crie agente com `python generators/new-agent/create_agent.py --id novo-agente --
 
 Para cliente, copie `templates/client-project`, preencha `.ai` e mantenha segredos fora do Git. Selecione perfis MCP e use variáveis de ambiente. PROD é read-only para agentes e exige aprovação humana.
 
-O piloto do plugin `do-agent` automatiza esse bootstrap no Codex. Instale o marketplace a partir do GitHub com `codex plugin marketplace add Do-Analytics-Consulting/do-agent-platform --ref main` e depois execute `codex plugin add do-agent@do-analytics`. Abra uma nova tarefa para inicializar uma pasta vazia ou adotar um repositório existente. O runtime continua local, mas usa e registra um snapshot versionado desta plataforma obtido do GitHub. Consulte `docs/do-agent-runtime-pilot.md`.
+O piloto do plugin `do-agent` automatiza esse bootstrap no Codex. Instale o marketplace a partir do GitHub com `codex plugin marketplace add Do-Analytics-Consulting/do-agent-platform --ref main` e depois execute `codex plugin add do-agent@do-analytics`. Abra uma nova tarefa para inicializar uma pasta vazia ou adotar um repositório existente. O runtime continua local, mas usa e registra um snapshot versionado desta plataforma obtido do GitHub. Consulte o [guia de instalação e onboarding](docs/do-agent-installation.md) e os [limites do piloto](docs/do-agent-runtime-pilot.md).
 
 Para documentos e apresentações institucionais, use os modelos oficiais versionados em `templates/do-analytics/`. As skills `do-doc`, `do-slides` e `do-brand` tratam esses arquivos como referência visual antes de criar novos artefatos.
 

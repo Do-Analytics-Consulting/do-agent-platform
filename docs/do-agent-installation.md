@@ -1,0 +1,71 @@
+# Instalação e onboarding do Do Agent
+
+Este guia padroniza a instalação do plugin `do-agent` em uma máquina Windows e a adoção de projetos pela `do-agent-platform`.
+
+## Pré-requisitos
+
+- Codex instalado e autenticado com a conta de trabalho;
+- Git disponível na máquina;
+- conta GitHub corporativa membro da organização `Do-Analytics-Consulting`;
+- ao menos permissão de leitura no repositório privado `do-agent-platform`;
+- SSO da organização autorizado, quando exigido;
+- transporte Git local autenticado com a mesma conta;
+- plugin GitHub do Codex instalado e conectado para operações de repositório, issues e PRs.
+
+A conexão do plugin GitHub e a autenticação do Git local são independentes. O plugin GitHub não fornece automaticamente credenciais ao comando usado para instalar o marketplace privado.
+
+## Instalação padrão
+
+Depois que o runtime estiver integrado à `main`, abra uma tarefa no Codex e envie:
+
+> Configure o Do Agent nesta máquina usando o repositório privado <https://github.com/Do-Analytics-Consulting/do-agent-platform>. Verifique primeiro se o Git local consegue acessar o repositório. Instale o marketplace a partir da `main` e depois instale o plugin `do-agent@do-analytics`. Se o `uv` não estiver disponível, peça minha autorização para instalá-lo. Não clone a plataforma dentro de um projeto de cliente. Ao terminar, confirme a versão instalada e informe que preciso abrir uma nova tarefa no Codex.
+
+Os comandos correspondentes são:
+
+```powershell
+codex plugin marketplace add Do-Analytics-Consulting/do-agent-platform --ref main
+codex plugin add do-agent@do-analytics
+```
+
+Para testar uma versão ainda não integrada, substitua `main` pelo nome exato da branch publicada. Para a PR do piloto:
+
+```powershell
+codex plugin marketplace add Do-Analytics-Consulting/do-agent-platform --ref codex/platform-maintainer/do-agent-runtime-pilot
+codex plugin add do-agent@do-analytics
+```
+
+Após a instalação, abra uma nova tarefa no Codex para carregar as skills do plugin.
+
+## Projeto novo
+
+Crie ou abra uma pasta vazia no Codex e envie:
+
+> Inicialize esta pasta como um projeto governado pelo Do Agent. O cliente é `<client_id>`, nome `<nome do cliente>`, ambiente `<local|dev|hml|prod>`. Confirmo que o cliente é `<client_id>`.
+
+O bootstrap cria `.ai/` e cria `AGENTS.md` somente se ele ainda não existir.
+
+## Projeto existente
+
+Abra o repositório existente no Codex e envie:
+
+> Adote este repositório no Do Agent. O cliente é `<client_id>`, nome `<nome do cliente>`, ambiente `<local|dev|hml|prod>`. Confirmo que o cliente é `<client_id>`. Preserve todos os arquivos existentes.
+
+O runtime recusa sobrescrever uma pasta `.ai/` existente e preserva um `AGENTS.md` já presente.
+
+## Verificação e solução de acesso
+
+Se a instalação não conseguir ler o repositório, peça ao Codex para verificar o acesso do Git local com:
+
+```powershell
+git ls-remote https://github.com/Do-Analytics-Consulting/do-agent-platform.git HEAD
+```
+
+Se houver falha, autentique o Git da máquina com a conta corporativa, confirme a permissão no repositório e autorize o SSO. Não copie tokens ou credenciais para prompts, arquivos do projeto ou commits.
+
+Ao concluir a instalação ou o bootstrap, registre:
+
+- versão instalada do plugin;
+- referência e commit da plataforma;
+- cliente e ambiente confirmados;
+- arquivos criados e preservados;
+- resultado da validação do projeto.
