@@ -1,6 +1,6 @@
 {
   "name": "do-agent",
-  "version": "0.1.0+codex.20260910180537",
+  "version": "0.2.0+codex.20260910180537",
   "description": "Descobre, adota e compõe projetos governados pela do-agent-platform.",
   "author": {
     "name": "Do Analytics",
