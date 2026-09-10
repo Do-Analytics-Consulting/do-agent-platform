@@ -1,6 +1,6 @@
 {
   "name": "do-agent",
-  "version": "0.1.0",
+  "version": "0.1.0+codex.local-20260910-160118",
   "description": "Inicializa e adota projetos governados pela do-agent-platform.",
   "author": {
     "name": "Do Analytics",
