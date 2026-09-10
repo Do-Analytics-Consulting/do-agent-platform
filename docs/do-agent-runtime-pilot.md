@@ -16,6 +16,8 @@ Ainda não fazem parte deste corte: criação automática de subagentes, provisi
 4. Solicitar a inicialização ou adoção com confirmação explícita do cliente e ambiente.
 5. Em cada tarefa, validar o projeto e resolver as capabilities necessárias antes de editar.
 
+Como o repositório é privado, o usuário deve entrar com sua conta GitHub corporativa, ser membro da organização `Do-Analytics-Consulting`, receber ao menos leitura em `do-agent-platform` e autorizar o SSO quando exigido. O transporte Git usado pelo marketplace deve estar autenticado com essa conta. O plugin GitHub do Codex atende às operações de API do agente, mas sua autenticação não é tratada como credencial implícita para essa instalação local. Se `uv` estiver ausente, o Codex pode instalá-lo após confirmação do usuário.
+
 ## Evidência mínima
 
 Uma validação do piloto deve registrar:

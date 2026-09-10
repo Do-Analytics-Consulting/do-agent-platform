@@ -13,12 +13,15 @@ Abra uma nova tarefa no Codex depois da instalação. Para testar uma versão ai
 
 ## Requisitos do piloto
 
-- Git disponível no `PATH`;
-- `uv` disponível no `PATH`.
+- conta GitHub corporativa membro da organização `Do-Analytics-Consulting`, com ao menos leitura no repositório privado `do-agent-platform` e SSO autorizado quando exigido;
+- transporte Git da máquina autenticado com essa mesma conta para a instalação e atualização do marketplace;
+- `uv`, que pode ser instalado pelo próprio Codex na primeira utilização, após autorização do usuário.
 
 O script declara Python 3.12 e suas dependências em metadados próprios; o `uv` prepara e mantém esse ambiente em cache na primeira execução.
 
 Use `runtime/do-agent.ps1` como entrada. O lançador procura primeiro o Python empacotado pelo Codex e aceita `DO_AGENT_PYTHON` como sobrescrita explícita.
+
+O plugin GitHub do Codex continua útil para ler e operar repositórios, issues e PRs. A autenticação dele não deve ser presumida como credencial do transporte Git local usado por `codex plugin marketplace add`.
 
 O runtime executa localmente, mas obtém o template, o catálogo e o preflight do repositório GitHub. O snapshot fica em cache e cada resposta registra a referência e o commit exatos.
 
