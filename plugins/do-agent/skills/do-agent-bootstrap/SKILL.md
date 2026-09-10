@@ -1,6 +1,6 @@
 ---
 name: do-agent-bootstrap
-description: Inicializa, adota, valida ou prepara a execução de projetos governados pela do-agent-platform. Use quando o usuário pedir para criar ou adotar um projeto com Do Agent, ou quando o projeto já contiver `.ai/` da Do Analytics.
+description: Descobre, inicializa, adota, compõe ou valida projetos governados pela do-agent-platform. Use quando o usuário pedir para usar o Do Agent em um projeto novo ou existente, ou quando o projeto já contiver `.ai/` da Do Analytics.
 ---
 
 # Do Agent Bootstrap
@@ -13,7 +13,9 @@ Antes de chamar o lançador, verifique se `uv` está disponível. Se não estive
 
 - Use `init` somente para diretório inexistente ou vazio.
 - Use `adopt` para repositório existente.
+- Em projeto existente, execute `discover` antes de solicitar os dados do cliente. A descoberta é somente leitura e orientada pelos perfis versionados da plataforma: apresente todas as capabilities propostas, as evidências e a maturidade (`ready`, `planned` ou `blocked`).
 - Antes de executar, obtenha `client_id`, nome do cliente e ambiente (`local`, `dev`, `hml` ou `prod`). Exija confirmação explícita do `client_id`.
+- Exija também confirmação explícita de cada capability proposta. Evidência permite propor, nunca ativar silenciosamente.
 - Informe ao usuário os arquivos propostos. A execução cria `.ai/` e cria `AGENTS.md` somente quando ele não existe; nunca substitui `.ai/` ou `AGENTS.md` existentes.
 
 ```powershell
@@ -22,12 +24,21 @@ Antes de chamar o lançador, verifique se `uv` está disponível. Se não estive
 
 Troque `init` por `adopt` para um repositório existente.
 
+Depois da adoção, execute `compose` somente com as capabilities confirmadas e marcadas como `ready`. A composição ativa o contexto em `.ai/`, copia apenas as skills resolvidas para `.agents/skills` e cria os agentes Codex correspondentes em `.codex/agents`. Uma capability detectada, mas ainda `planned` ou `blocked` na plataforma, deve ser explicada ao usuário e não pode ser ativada. Conflitos locais bloqueiam a execução; não sobrescreva conteúdo existente.
+
+```powershell
+& <plugin-root>\runtime\do-agent.ps1 discover --project <projeto>
+& <plugin-root>\runtime\do-agent.ps1 compose --project <projeto> --confirm-client <cliente> --environment dev --approve-capability <id>
+```
+
+Ao concluir `compose`, informe que uma nova tarefa do Codex é necessária para carregar as skills e os agentes específicos do projeto.
+
 ## Trabalho em projeto governado
 
 Antes de planejar, usar ferramentas ou editar:
 
 1. Leia `.ai/project.yaml` e `.ai/capabilities.yaml`.
-2. Identifique a capability configurada que corresponde à tarefa. Não habilite capabilities por inferência; se houver ambiguidade, peça ao usuário que escolha.
+2. Identifique a capability configurada que corresponde à tarefa. Se ela ainda não estiver ativa, execute `discover`, apresente as evidências e peça confirmação antes de `compose`; nunca habilite por inferência silenciosa.
 3. Execute `validate` com o cliente e ambiente confirmados.
 4. Execute `resolve`, passando cada capability selecionada com `--capability`.
 5. Use somente os agentes, skills e MCPs retornados. Aplique a precedência e as permissões referenciadas em `.ai/`.

@@ -27,6 +27,9 @@ def snapshot(tmp_path: Path):
     shutil.copytree(ROOT / "scripts", platform / "scripts")
     shutil.copytree(ROOT / "contracts", platform / "contracts")
     shutil.copytree(ROOT / "mcp", platform / "mcp")
+    shutil.copytree(ROOT / "agents", platform / "agents")
+    shutil.copytree(ROOT / "skills", platform / "skills")
+    shutil.copytree(ROOT / "adapters", platform / "adapters")
     shutil.copy2(ROOT / "catalog.yaml", platform / "catalog.yaml")
     return runtime.PlatformSnapshot(
         path=platform,
@@ -160,3 +163,158 @@ def test_resolve_blocks_disabled_capability(tmp_path: Path) -> None:
             capability_ids=["databricks"],
             task="Criar um job Databricks",
         )
+
+
+def test_discover_detects_power_bi_from_pbix_and_context(tmp_path: Path) -> None:
+    runtime = load_runtime()
+    project = tmp_path / "power-bi-project"
+    project.mkdir()
+    (project / "report.pbix").write_bytes(b"fake-pbix")
+    (project / "CONTEXT.md").write_text("Modelo Power BI com medidas DAX.", encoding="utf-8")
+
+    result = runtime.discover_project(snapshot(tmp_path), project)
+
+    proposal = result["proposals"][0]
+    assert proposal["capability_id"] == "power-bi"
+    assert proposal["confidence"] == "high"
+    assert proposal["requires_confirmation"] is True
+    assert any(item["path"] == "report.pbix" for item in proposal["evidence"])
+
+
+def test_discover_does_not_propose_power_bi_without_evidence(tmp_path: Path) -> None:
+    runtime = load_runtime()
+    project = tmp_path / "python-project"
+    project.mkdir()
+    (project / "app.py").write_text("print('ok')\n", encoding="utf-8")
+    (project / "notes.md").write_text("Revenue, rectangular layout and interactive behavior.\n", encoding="utf-8")
+    (project / ".claude/skills/powerbi").mkdir(parents=True)
+    (project / ".claude/skills/powerbi/SKILL.md").write_text("Power BI with DAX and TMDL.\n", encoding="utf-8")
+
+    result = runtime.discover_project(snapshot(tmp_path), project)
+
+    assert result["proposals"] == []
+
+
+def test_discover_uses_generic_profiles_and_reports_platform_readiness(tmp_path: Path) -> None:
+    runtime = load_runtime()
+    platform = snapshot(tmp_path)
+    project = tmp_path / "databricks-project"
+    project.mkdir()
+    (project / "databricks.yml").write_text("bundle:\n  name: analytics\n", encoding="utf-8")
+
+    result = runtime.discover_project(platform, project)
+
+    proposal = next(item for item in result["proposals"] if item["capability_id"] == "databricks")
+    assert proposal["confidence"] == "high"
+    assert proposal["readiness"] == "planned"
+    assert "databricks-data-engineering-agent" in proposal["blockers"][0]
+
+
+def test_compose_blocks_detected_but_planned_capability_without_mutation(tmp_path: Path) -> None:
+    runtime = load_runtime()
+    platform = snapshot(tmp_path)
+    project = tmp_path / "databricks-project"
+    project.mkdir()
+    (project / "databricks.yml").write_text("bundle:\n  name: analytics\n", encoding="utf-8")
+    runtime.bootstrap_project(
+        platform,
+        project=project,
+        mode="adopt",
+        client_id="acme",
+        display_name="ACME",
+        environment="dev",
+        confirmed_client="acme",
+    )
+    original = (project / ".ai/capabilities.yaml").read_text(encoding="utf-8")
+
+    with pytest.raises(runtime.DoAgentError, match="detectada, mas ainda planned"):
+        runtime.compose_project(
+            platform,
+            project=project,
+            confirmed_client="acme",
+            environment="dev",
+            capability_ids=["databricks"],
+        )
+
+    assert (project / ".ai/capabilities.yaml").read_text(encoding="utf-8") == original
+    assert not (project / ".agents").exists()
+    assert not (project / ".codex").exists()
+
+
+def test_compose_materializes_confirmed_power_bi_context(tmp_path: Path) -> None:
+    runtime = load_runtime()
+    platform = snapshot(tmp_path)
+    project = tmp_path / "power-bi-project"
+    project.mkdir()
+    (project / "report.pbix").write_bytes(b"fake-pbix")
+    runtime.bootstrap_project(
+        platform,
+        project=project,
+        mode="adopt",
+        client_id="acme",
+        display_name="ACME",
+        environment="dev",
+        confirmed_client="acme",
+    )
+
+    result = runtime.compose_project(
+        platform,
+        project=project,
+        confirmed_client="acme",
+        environment="dev",
+        capability_ids=["power-bi"],
+    )
+
+    capabilities = yaml.safe_load((project / ".ai/capabilities.yaml").read_text(encoding="utf-8"))
+    power_bi = next(item for item in capabilities["capabilities"] if item["id"] == "power-bi")
+    assert power_bi["status"] == "active"
+    assert "power-bi-tmdl-standard" in power_bi["skills"]
+    assert power_bi["mcp_servers"] == ["power-bi-local"]
+    assert (project / ".agents/skills/power-bi-modeling/SKILL.md").is_file()
+    assert (project / ".agents/skills/do-security/SKILL.md").is_file()
+    assert (project / ".codex/agents/power-bi-semantic-model-agent.toml").is_file()
+    assert (project / ".ai/resolved-context.yaml").is_file()
+    assert result["new_task_required"] is True
+
+    resolved = runtime.resolve_context(
+        platform,
+        project=project,
+        confirmed_client="acme",
+        environment="dev",
+        capability_ids=["power-bi"],
+        task="Revisar as medidas DAX",
+    )
+    assert resolved["agents"] == ["power-bi-semantic-model-agent"]
+    assert "power-bi-modeling" in resolved["skills"]
+    assert resolved["mcp_servers"] == ["power-bi-local"]
+
+
+def test_compose_refuses_undetected_capability_without_mutation(tmp_path: Path) -> None:
+    runtime = load_runtime()
+    platform = snapshot(tmp_path)
+    project = tmp_path / "python-project"
+    project.mkdir()
+    (project / "app.py").write_text("print('ok')\n", encoding="utf-8")
+    runtime.bootstrap_project(
+        platform,
+        project=project,
+        mode="adopt",
+        client_id="acme",
+        display_name="ACME",
+        environment="dev",
+        confirmed_client="acme",
+    )
+    original = (project / ".ai/capabilities.yaml").read_text(encoding="utf-8")
+
+    with pytest.raises(runtime.DoAgentError, match="sem evidência detectada"):
+        runtime.compose_project(
+            platform,
+            project=project,
+            confirmed_client="acme",
+            environment="dev",
+            capability_ids=["power-bi"],
+        )
+
+    assert (project / ".ai/capabilities.yaml").read_text(encoding="utf-8") == original
+    assert not (project / ".agents").exists()
+    assert not (project / ".codex").exists()

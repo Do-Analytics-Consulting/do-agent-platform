@@ -8,10 +8,12 @@
 from __future__ import annotations
 
 import argparse
+import fnmatch
 import hashlib
 import importlib.util
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -25,6 +27,15 @@ import yaml
 
 DEFAULT_REPOSITORY = "https://github.com/Do-Analytics-Consulting/do-agent-platform.git"
 ENVIRONMENTS = {"local", "dev", "hml", "prod"}
+READY_STATUSES = {"active", "experimental"}
+DISCOVERY_RULE_KINDS = {
+    "directory_names",
+    "directory_suffixes",
+    "file_extensions",
+    "file_names",
+    "path_globs",
+    "text_terms",
+}
 
 
 class DoAgentError(RuntimeError):
@@ -107,6 +118,384 @@ def _write_yaml(path: Path, value: dict[str, Any]) -> None:
         yaml.safe_dump(value, sort_keys=False, allow_unicode=True),
         encoding="utf-8",
     )
+
+
+def _load_discovery_profiles(snapshot: PlatformSnapshot) -> dict[str, Any]:
+    path = snapshot.path / "adapters/project-discovery.yaml"
+    if not path.is_file():
+        raise DoAgentError("adaptador de descoberta ausente no snapshot da plataforma")
+    registry = _load_yaml(path)
+    if registry.get("version") != 1 or not isinstance(registry.get("capabilities"), list):
+        raise DoAgentError(f"adaptador de descoberta inválido: {path}")
+    return registry
+
+
+def _project_inventory(project: Path, registry: dict[str, Any]) -> dict[str, Any]:
+    excluded = {str(item).lower() for item in registry.get("excluded_directories", [])}
+    text_extensions = {str(item).lower() for item in registry.get("text_extensions", [])}
+    max_text_bytes = int(registry.get("max_text_bytes", 512_000))
+    directories: list[tuple[str, str]] = []
+    files: list[tuple[str, str, str]] = []
+    text_files: list[tuple[str, str]] = []
+
+    for path in sorted(project.rglob("*"), key=lambda item: str(item).lower()):
+        relative = path.relative_to(project)
+        if any(part.lower() in excluded for part in relative.parts):
+            continue
+        relative_text = relative.as_posix()
+        if path.is_dir():
+            directories.append((relative_text, path.name.lower()))
+            continue
+        if not path.is_file():
+            continue
+        name = path.name.lower()
+        suffix = path.suffix.lower()
+        files.append((relative_text, name, suffix))
+        if suffix not in text_extensions:
+            continue
+        try:
+            if path.stat().st_size <= max_text_bytes:
+                text_files.append((relative_text, path.read_text(encoding="utf-8", errors="ignore").lower()))
+        except OSError:
+            continue
+    return {"directories": directories, "files": files, "text_files": text_files}
+
+
+def _profile_evidence(profile: dict[str, Any], inventory: dict[str, Any]) -> tuple[int, list[dict[str, Any]]]:
+    rules = profile.get("signals", {})
+    unknown = set(rules) - DISCOVERY_RULE_KINDS
+    if unknown:
+        raise DoAgentError(
+            f"regras de descoberta desconhecidas em {profile.get('id', '<sem-id>')}: {', '.join(sorted(unknown))}"
+        )
+    evidence: list[dict[str, Any]] = []
+    score = 0
+
+    def record(kind: str, path: str, signal: str, weight: int) -> None:
+        nonlocal score
+        score += weight
+        evidence.append({"kind": kind, "path": path, "signal": signal, "weight": weight})
+
+    directories = inventory["directories"]
+    files = inventory["files"]
+    for rule in rules.get("directory_names", []):
+        value = str(rule["value"]).lower()
+        match = next((path for path, name in directories if name == value), None)
+        if match:
+            record("directory", match, value, int(rule["weight"]))
+    for rule in rules.get("directory_suffixes", []):
+        value = str(rule["value"]).lower()
+        match = next((path for path, name in directories if name.endswith(value)), None)
+        if match:
+            record("directory", match, value, int(rule["weight"]))
+    for rule in rules.get("file_extensions", []):
+        value = str(rule["value"]).lower()
+        match = next((path for path, _name, suffix in files if suffix == value), None)
+        if match:
+            record("file", match, value, int(rule["weight"]))
+    for rule in rules.get("file_names", []):
+        value = str(rule["value"]).lower()
+        match = next((path for path, name, _suffix in files if name == value), None)
+        if match:
+            record("file", match, value, int(rule["weight"]))
+    for rule in rules.get("path_globs", []):
+        value = str(rule["value"]).lower()
+        paths = [path for path, _name in directories] + [path for path, _name, _suffix in files]
+        match = next((path for path in paths if fnmatch.fnmatch(path.lower(), value)), None)
+        if match:
+            record("path", match, value, int(rule["weight"]))
+    for rule in rules.get("text_terms", []):
+        value = str(rule["value"]).lower()
+        pattern = re.compile(rf"(?<![a-z0-9]){re.escape(value)}(?![a-z0-9])")
+        match = next(
+            (path for path, content in inventory["text_files"] if pattern.search(f"{path.lower()}\n{content}")),
+            None,
+        )
+        if match:
+            record("text", match, value, int(rule["weight"]))
+    return score, evidence
+
+
+def _profile_readiness(profile: dict[str, Any], catalog: dict[str, Any]) -> tuple[str, list[str]]:
+    agents = {item["id"]: item for item in catalog.get("agents", [])}
+    skills = {item["id"]: item for item in catalog.get("skills", [])}
+    agent_id = profile.get("agent")
+    agent = agents.get(agent_id)
+    if agent is None:
+        return "blocked", [f"agente não registrado: {agent_id}"]
+    blockers: list[str] = []
+    if agent.get("status") not in READY_STATUSES:
+        blockers.append(f"agente {agent_id}: {agent.get('status', 'sem status')}")
+    for skill_id in agent.get("dependencies", []):
+        skill = skills.get(skill_id)
+        if skill is None:
+            blockers.append(f"skill não registrada: {skill_id}")
+        elif skill.get("status") not in READY_STATUSES:
+            blockers.append(f"skill {skill_id}: {skill.get('status', 'sem status')}")
+    if not blockers:
+        return "ready", []
+    if agent.get("status") == "planned":
+        return "planned", blockers
+    return "blocked", blockers
+
+
+def discover_project(snapshot: PlatformSnapshot, project: Path) -> dict[str, Any]:
+    """Inspect project signals using versioned profiles, without modifying files."""
+    project = project.resolve()
+    if not project.is_dir():
+        raise DoAgentError(f"projeto inexistente: {project}")
+    registry = _load_discovery_profiles(snapshot)
+    catalog = _load_yaml(snapshot.path / "catalog.yaml")
+    inventory = _project_inventory(project, registry)
+    proposals: list[dict[str, Any]] = []
+    for profile in registry["capabilities"]:
+        if not isinstance(profile, dict) or not profile.get("id") or not profile.get("agent"):
+            raise DoAgentError("perfil de descoberta sem id ou agent")
+        score, evidence = _profile_evidence(profile, inventory)
+        minimum_score = int(profile.get("minimum_score", 1))
+        if score < minimum_score:
+            continue
+        readiness, blockers = _profile_readiness(profile, catalog)
+        proposals.append(
+            {
+                "capability_id": profile["id"],
+                "label": profile.get("label", profile["id"]),
+                "confidence": (
+                    "high" if score >= int(profile.get("high_confidence_score", minimum_score + 2)) else "medium"
+                ),
+                "score": score,
+                "readiness": readiness,
+                "blockers": blockers,
+                "evidence": evidence[:20],
+                "requires_confirmation": True,
+            }
+        )
+    proposals.sort(key=lambda item: (-item["score"], item["capability_id"]))
+    return {"project": str(project), "proposals": proposals}
+
+
+def _directory_digest(path: Path) -> str:
+    digest = hashlib.sha256()
+    for item in sorted((entry for entry in path.rglob("*") if entry.is_file()), key=lambda entry: str(entry)):
+        digest.update(str(item.relative_to(path)).replace("\\", "/").encode("utf-8"))
+        digest.update(item.read_bytes())
+    return digest.hexdigest()
+
+
+def _agent_toml(agent: dict[str, Any]) -> str:
+    responsibilities = "\n".join(f"- {item}" for item in agent.get("responsibilities", []))
+    forbidden = "\n".join(f"- {item}" for item in agent.get("forbidden_responsibilities", []))
+    instructions = (
+        f"Objetivo: {agent.get('objective', agent.get('description', ''))}\n\n"
+        f"Responsabilidades:\n{responsibilities}\n\n"
+        f"Limites:\n{forbidden}\n\n"
+        "Respeite AGENTS.md, .ai/ e a precedência da plataforma. "
+        "Não acesse PROD nem execute mudanças destrutivas sem aprovação humana."
+    )
+    return "\n".join(
+        [
+            f"name = {json.dumps(agent['id'], ensure_ascii=False)}",
+            f"description = {json.dumps(agent.get('description', agent['id']), ensure_ascii=False)}",
+            f"developer_instructions = {json.dumps(instructions, ensure_ascii=False)}",
+            "",
+        ]
+    )
+
+
+def _configuration_env_prefix(server_id: str) -> str:
+    return f"CLIENT_{server_id.replace('-', '_').upper()}"
+
+
+def compose_project(
+    snapshot: PlatformSnapshot,
+    *,
+    project: Path,
+    confirmed_client: str,
+    environment: str,
+    capability_ids: list[str],
+) -> dict[str, Any]:
+    """Activate confirmed detected capabilities and materialize their local Codex context."""
+    project = project.resolve()
+    requested = _unique([item.strip() for item in capability_ids])
+    if not requested:
+        raise DoAgentError("confirme ao menos uma capability para compor o projeto")
+    validated = validate_project(
+        snapshot,
+        project=project,
+        confirmed_client=confirmed_client,
+        environment=environment,
+    )
+    discovered = discover_project(snapshot, project)
+    proposals = {item["capability_id"]: item for item in discovered["proposals"]}
+    proposed_ids = set(proposals)
+    undetected = [item for item in requested if item not in proposed_ids]
+    if undetected:
+        raise DoAgentError(f"capability confirmada sem evidência detectada: {', '.join(undetected)}")
+
+    ai_dir = project / ".ai"
+    capability_data = _load_yaml(ai_dir / "capabilities.yaml")
+    agents_data = _load_yaml(ai_dir / "agents.yaml")
+    mcp_data = _load_yaml(ai_dir / "mcp-bindings.yaml")
+    catalog = _load_yaml(snapshot.path / "catalog.yaml")
+    registry = _load_yaml(snapshot.path / "mcp/registry.yaml")
+    catalog_agents = {item["id"]: item for item in catalog.get("agents", [])}
+    catalog_skills = {item["id"]: item for item in catalog.get("skills", [])}
+    registered_mcps = {item["id"]: item for item in registry.get("servers", [])}
+    profiles = {
+        item["id"]: item
+        for item in _load_discovery_profiles(snapshot).get("capabilities", [])
+        if isinstance(item, dict) and item.get("id")
+    }
+    configured_capabilities = {
+        item["id"]: item for item in capability_data.get("capabilities", []) if isinstance(item, dict)
+    }
+
+    selected_agents: list[str] = []
+    selected_skills: list[str] = []
+    selected_mcps: list[str] = []
+    for capability_id in requested:
+        proposal = proposals[capability_id]
+        if proposal["readiness"] != "ready":
+            blockers = "; ".join(proposal["blockers"])
+            raise DoAgentError(f"capability {capability_id} detectada, mas ainda {proposal['readiness']}: {blockers}")
+        profile = profiles[capability_id]
+        capability = configured_capabilities.get(capability_id)
+        if capability is None:
+            capability = {
+                "id": capability_id,
+                "label": profile.get("label", capability_id),
+                "status": "planned",
+                "environments": profile.get("environments", ["local", "dev", "hml"]),
+                "agent": profile["agent"],
+                "skills": [],
+                "mcp_servers": [],
+                "notes": "Proposta pelo adaptador de descoberta da plataforma.",
+            }
+            capability_data.setdefault("capabilities", []).append(capability)
+            configured_capabilities[capability_id] = capability
+        if environment not in capability.get("environments", []):
+            raise DoAgentError(f"capability {capability_id} indisponível em {environment.upper()}")
+        agent_id = profile["agent"]
+        if not agent_id or agent_id not in catalog_agents:
+            raise DoAgentError(f"agente da capability {capability_id} não registrado")
+        agent = catalog_agents[agent_id]
+        if agent.get("status") not in READY_STATUSES:
+            raise DoAgentError(f"agente {agent_id} não está disponível: {agent.get('status')}")
+        skill_ids = _unique([*capability.get("skills", []), *agent.get("dependencies", [])])
+        unavailable_skills = [
+            item
+            for item in skill_ids
+            if item not in catalog_skills or catalog_skills[item].get("status") not in READY_STATUSES
+        ]
+        if unavailable_skills:
+            raise DoAgentError(f"skills indisponíveis para {capability_id}: {', '.join(unavailable_skills)}")
+        preferred_mcps = profile.get("mcp_preferences") or capability.get("mcp_servers", [])
+        allowed_mcps = set(agent.get("allowed_mcps", []))
+        mcp_ids = [
+            item
+            for item in preferred_mcps
+            if item in allowed_mcps
+            and item in registered_mcps
+            and registered_mcps[item].get("status") == "active"
+        ]
+
+        capability["status"] = "active"
+        capability["agent"] = agent_id
+        capability["skills"] = skill_ids
+        capability["mcp_servers"] = mcp_ids
+        capability["notes"] = "Ativada após descoberta do projeto e confirmação humana explícita."
+        selected_agents.append(agent_id)
+        selected_skills.extend(skill_ids)
+        selected_mcps.extend(mcp_ids)
+
+    selected_agents = _unique(selected_agents)
+    selected_skills = _unique(selected_skills)
+    selected_mcps = _unique(selected_mcps)
+
+    skill_targets: list[tuple[str, Path, Path]] = []
+    for skill_id in selected_skills:
+        source = snapshot.path / catalog_skills[skill_id]["path"]
+        target = project / ".agents/skills" / skill_id
+        if not source.is_dir():
+            raise DoAgentError(f"diretório da skill ausente no snapshot: {skill_id}")
+        if target.exists() and (not target.is_dir() or _directory_digest(source) != _directory_digest(target)):
+            raise DoAgentError(f"skill local conflitante; composição não sobrescreveu: {target}")
+        skill_targets.append((skill_id, source, target))
+
+    agent_targets: list[tuple[str, str, Path]] = []
+    for agent_id in selected_agents:
+        source_manifest = snapshot.path / catalog_agents[agent_id]["path"] / "manifest.yaml"
+        if not source_manifest.is_file():
+            raise DoAgentError(f"manifesto do agente ausente no snapshot: {agent_id}")
+        rendered = _agent_toml(_load_yaml(source_manifest))
+        target = project / ".codex/agents" / f"{agent_id}.toml"
+        if target.exists() and target.read_text(encoding="utf-8") != rendered:
+            raise DoAgentError(f"agente local conflitante; composição não sobrescreveu: {target}")
+        agent_targets.append((agent_id, rendered, target))
+
+    enabled_agents = _unique([*agents_data.get("enabled", []), *selected_agents])
+    agents_data["enabled"] = enabled_agents
+    bindings = list(mcp_data.get("bindings", []))
+    existing_bindings = {item.get("server"): item for item in bindings if isinstance(item, dict)}
+    for server_id in selected_mcps:
+        binding = existing_bindings.get(server_id)
+        if binding is None:
+            bindings.append(
+                {
+                    "server": server_id,
+                    "enabled": True,
+                    "configuration_env_prefix": _configuration_env_prefix(server_id),
+                }
+            )
+        else:
+            binding["enabled"] = True
+    mcp_data["bindings"] = bindings
+
+    created: list[str] = []
+    preserved: list[str] = []
+    for _skill_id, source, target in skill_targets:
+        if target.exists():
+            preserved.append(str(target.relative_to(project)))
+            continue
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copytree(source, target)
+        created.append(str(target.relative_to(project)))
+    for _agent_id, rendered, target in agent_targets:
+        if target.exists():
+            preserved.append(str(target.relative_to(project)))
+            continue
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text(rendered, encoding="utf-8")
+        created.append(str(target.relative_to(project)))
+
+    _write_yaml(ai_dir / "capabilities.yaml", capability_data)
+    _write_yaml(ai_dir / "agents.yaml", agents_data)
+    _write_yaml(ai_dir / "mcp-bindings.yaml", mcp_data)
+    resolved_context = {
+        "version": 1,
+        "client_id": validated["confirmation"]["client_id"],
+        "environment": environment,
+        "capabilities": requested,
+        "agents": selected_agents,
+        "skills": selected_skills,
+        "mcp_servers": selected_mcps,
+        "platform": {
+            "repository": snapshot.repository,
+            "ref": snapshot.ref,
+            "commit": snapshot.commit,
+        },
+    }
+    _write_yaml(ai_dir / "resolved-context.yaml", resolved_context)
+    created.append(".ai/resolved-context.yaml")
+    return {
+        "project": str(project),
+        "confirmation": validated["confirmation"],
+        "discovery": discovered,
+        "resolved": resolved_context,
+        "created": created,
+        "preserved": preserved,
+        "new_task_required": True,
+    }
 
 
 def bootstrap_project(
@@ -299,6 +688,17 @@ def build_parser() -> argparse.ArgumentParser:
     validate.add_argument("--environment", required=True)
     _add_platform_arguments(validate)
 
+    discover = subparsers.add_parser("discover")
+    discover.add_argument("--project", type=Path, required=True)
+    _add_platform_arguments(discover)
+
+    compose = subparsers.add_parser("compose")
+    compose.add_argument("--project", type=Path, required=True)
+    compose.add_argument("--confirm-client", required=True)
+    compose.add_argument("--environment", required=True)
+    compose.add_argument("--approve-capability", action="append", required=True)
+    _add_platform_arguments(compose)
+
     resolve = subparsers.add_parser("resolve")
     resolve.add_argument("--project", type=Path, required=True)
     resolve.add_argument("--confirm-client", required=True)
@@ -329,6 +729,21 @@ def main(argv: list[str] | None = None) -> int:
                 project=args.project,
                 confirmed_client=args.confirm_client,
                 environment=args.environment,
+            )
+        elif args.command == "discover":
+            result = discover_project(snapshot, args.project)
+            result["platform"] = {
+                "repository": snapshot.repository,
+                "ref": snapshot.ref,
+                "commit": snapshot.commit,
+            }
+        elif args.command == "compose":
+            result = compose_project(
+                snapshot,
+                project=args.project,
+                confirmed_client=args.confirm_client,
+                environment=args.environment,
+                capability_ids=args.approve_capability,
             )
         else:
             result = resolve_context(

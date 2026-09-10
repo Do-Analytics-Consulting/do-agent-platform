@@ -50,7 +50,9 @@ Abra o repositório existente no Codex e envie:
 
 > Adote este repositório no Do Agent. O cliente é `<client_id>`, nome `<nome do cliente>`, ambiente `<local|dev|hml|prod>`. Confirmo que o cliente é `<client_id>`. Preserve todos os arquivos existentes.
 
-O runtime recusa sobrescrever uma pasta `.ai/` existente e preserva um `AGENTS.md` já presente.
+Antes de ativar qualquer capability, o Do Agent inspeciona o projeto em modo somente leitura, apresenta os domínios detectados, as evidências e a maturidade atual de cada conjunto e solicita confirmação explícita. A descoberta é genérica e dirigida pelos perfis da plataforma, não por uma tecnologia fixa. Depois da confirmação, materializa somente as skills em `.agents/skills` e os agentes em `.codex/agents` necessários para o projeto. Itens ainda `planned` podem ser propostos, mas não são ativados. Abra uma nova tarefa após essa composição.
+
+O runtime recusa sobrescrever uma pasta `.ai/` existente, um `AGENTS.md` já presente ou skills/agentes locais conflitantes.
 
 ## Verificação e solução de acesso
 

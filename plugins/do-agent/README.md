@@ -1,6 +1,6 @@
 # Do Agent
 
-Plugin do Codex para inicializar, adotar, validar e resolver o contexto de projetos governados pela `do-agent-platform`.
+Plugin do Codex para descobrir, inicializar, adotar, compor, validar e resolver o contexto de projetos governados pela `do-agent-platform`.
 
 ## Instalação pelo GitHub
 
@@ -32,6 +32,10 @@ O runtime executa localmente, mas obtém o template, o catálogo e o preflight d
 ```text
 do_agent.py init      # pasta nova ou vazia
 do_agent.py adopt     # repositório existente
+do_agent.py discover  # detecta capabilities por evidências, sem alterar arquivos
+do_agent.py compose   # ativa capabilities confirmadas e materializa contexto local
 do_agent.py validate  # valida cliente, ambiente e capacidades
 do_agent.py resolve   # produz agentes, skills e MCPs permitidos
 ```
+
+Os sinais de tecnologia são dados versionados em `adapters/project-discovery.yaml`. O runtime pode detectar diferentes domínios e separa detecção de disponibilidade: agentes ou dependências `planned` são apresentados, mas nunca ativados como se estivessem prontos.
