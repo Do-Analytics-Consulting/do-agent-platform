@@ -22,6 +22,15 @@ text_extensions:
 - .yaml
 - .yml
 max_text_bytes: 512000
+known_gaps:
+- id: google-drive-ingestion
+  label: Ingestão Google Drive
+  intent_terms: [google drive, google-drive]
+  message: Não há capability ou conector governado para ingestão do Google Drive.
+- id: report-visuals
+  label: Camada de visuais e relatórios
+  intent_terms: [visuais, visualizações, visualizacoes, dashboards, dashboard, pbir]
+  message: Não há capability ativa para a camada de visuais e relatórios.
 capabilities:
 - id: power-bi
   label: Power BI
@@ -30,6 +39,7 @@ capabilities:
   minimum_score: 3
   high_confidence_score: 5
   mcp_preferences: [power-bi-local]
+  intent_terms: [power bi, powerbi, dax, tmdl, modelo semântico, modelo semantico]
   signals:
     file_extensions:
     - {value: .pbix, weight: 5}
@@ -51,6 +61,7 @@ capabilities:
   minimum_score: 3
   high_confidence_score: 5
   mcp_preferences: [fabric-local, fabric-core]
+  intent_terms: [microsoft fabric, fabric, onelake, lakehouse]
   signals:
     file_names:
     - {value: fabric.yml, weight: 4}
@@ -69,6 +80,7 @@ capabilities:
   minimum_score: 3
   high_confidence_score: 5
   mcp_preferences: [databricks-local, databricks]
+  intent_terms: [databricks, unity catalog, delta lake, pyspark]
   signals:
     file_names:
     - {value: databricks.yml, weight: 5}
@@ -87,6 +99,7 @@ capabilities:
   environments: [local, dev, hml]
   minimum_score: 3
   high_confidence_score: 5
+  intent_terms: [modelagem de dados, banco de dados, database, postgresql, sql server]
   signals:
     file_extensions:
     - {value: .sql, weight: 2}
@@ -103,6 +116,7 @@ capabilities:
   environments: [local, dev, hml]
   minimum_score: 3
   high_confidence_score: 5
+  intent_terms: [power automate, cloud flow, microsoft flow]
   signals:
     file_names:
     - {value: solution.xml, weight: 3}
@@ -119,6 +133,7 @@ capabilities:
   environments: [local, dev, hml]
   minimum_score: 3
   high_confidence_score: 5
+  intent_terms: [flask, flask-sqlalchemy]
   signals:
     file_names:
     - {value: wsgi.py, weight: 2}
@@ -132,6 +147,7 @@ capabilities:
   environments: [local, dev, hml]
   minimum_score: 3
   high_confidence_score: 5
+  intent_terms: [react, next.js, vue, angular, frontend]
   signals:
     file_names:
     - {value: package.json, weight: 1}
@@ -149,6 +165,7 @@ capabilities:
   environments: [local, dev, hml]
   minimum_score: 3
   high_confidence_score: 5
+  intent_terms: [kubernetes, terraform, devops, infraestrutura]
   signals:
     file_names:
     - {value: dockerfile, weight: 3}
@@ -168,6 +185,7 @@ capabilities:
   environments: [local, dev, hml]
   minimum_score: 3
   high_confidence_score: 5
+  intent_terms: [user research, pesquisa de usuário, pesquisa de usuario, ux, wireframe]
   signals:
     file_names:
     - {value: user-flow.md, weight: 4}
@@ -184,6 +202,7 @@ capabilities:
   environments: [local, dev, hml]
   minimum_score: 3
   high_confidence_score: 5
+  intent_terms: [design system, design tokens, storybook]
   signals:
     file_names:
     - {value: tokens.json, weight: 4}

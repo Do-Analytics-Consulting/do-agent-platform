@@ -11,20 +11,22 @@ Antes de chamar o lançador, verifique se `uv` está disponível. Se não estive
 
 ## Projeto novo ou existente
 
-- Use `init` somente para diretório inexistente ou vazio.
+- Use `init` somente para diretório inexistente ou vazio. Antes de pedir dados do cliente, pergunte em linguagem natural qual problema o projeto resolve, tecnologias, fontes de dados e entregáveis. Não peça credenciais nem segredos.
 - Use `adopt` para repositório existente.
+- Em projeto novo ou vazio, execute `plan` com a resposta. É somente leitura: apresente capabilities candidatas e sua maturidade (`ready`, `planned` ou `blocked`), além de lacunas da plataforma. Não invente conectores, agentes ou alternativas que não estejam governados.
 - Em projeto existente, execute `discover` antes de solicitar os dados do cliente. A descoberta é somente leitura e orientada pelos perfis versionados da plataforma: apresente todas as capabilities propostas, as evidências e a maturidade (`ready`, `planned` ou `blocked`).
 - Antes de executar, obtenha `client_id`, nome do cliente e ambiente (`local`, `dev`, `hml` ou `prod`). Exija confirmação explícita do `client_id`.
 - Exija também confirmação explícita de cada capability proposta. Evidência permite propor, nunca ativar silenciosamente.
 - Informe ao usuário os arquivos propostos. A execução cria `.ai/` e cria `AGENTS.md` somente quando ele não existe; nunca substitui `.ai/` ou `AGENTS.md` existentes.
 
 ```powershell
-& <plugin-root>\runtime\do-agent.ps1 init --project <projeto> --client-id <cliente> --display-name <nome> --environment dev --confirm-client <cliente>
+& <plugin-root>\runtime\do-agent.ps1 plan --project <projeto> --intent "<objetivo, tecnologias, dados e entregáveis>"
+& <plugin-root>\runtime\do-agent.ps1 init --project <projeto> --client-id <cliente> --display-name <nome> --environment dev --confirm-client <cliente> --intent "<objetivo confirmado>"
 ```
 
 Troque `init` por `adopt` para um repositório existente.
 
-Depois da adoção, execute `compose` somente com as capabilities confirmadas e marcadas como `ready`. A composição ativa o contexto em `.ai/`, copia apenas as skills resolvidas para `.agents/skills` e cria os agentes Codex correspondentes em `.codex/agents`. Uma capability detectada, mas ainda `planned` ou `blocked` na plataforma, deve ser explicada ao usuário e não pode ser ativada. Conflitos locais bloqueiam a execução; não sobrescreva conteúdo existente.
+Depois da adoção ou inicialização, execute `compose` somente com as capabilities confirmadas e marcadas como `ready`. A composição aceita evidência de artefatos ou intenção registrada em `.ai/project-intent.yaml`; copia apenas as skills resolvidas para `.agents/skills` e cria os agentes Codex correspondentes em `.codex/agents`. Uma capability detectada, mas ainda `planned` ou `blocked` na plataforma, deve ser explicada ao usuário e não pode ser ativada. Conflitos locais bloqueiam a execução; não sobrescreva conteúdo existente.
 
 ```powershell
 & <plugin-root>\runtime\do-agent.ps1 discover --project <projeto>

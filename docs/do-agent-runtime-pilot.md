@@ -6,7 +6,7 @@ O procedimento completo para preparar uma nova máquina e iniciar ou adotar proj
 
 ## Limites do primeiro corte
 
-O piloto executa localmente e sempre busca a plataforma por uma URL HTTPS do GitHub. Ele inicializa ou adota projetos sem sobrescrever arquivos, descobre capabilities por evidências, exige confirmação antes de ativá-las, materializa somente as skills e os agentes resolvidos e reutiliza o preflight oficial da versão remota.
+O piloto executa localmente e sempre busca a plataforma por uma URL HTTPS do GitHub. Em uma pasta nova, ele primeiro entende a intenção declarada do projeto; em um projeto existente, também descobre capabilities por evidências. Ele exige confirmação antes de ativá-las, materializa somente as skills e os agentes resolvidos e reutiliza o preflight oficial da versão remota.
 
 A descoberta não contém lógica exclusiva de Power BI. O motor interpreta os perfis versionados em `adapters/project-discovery.yaml`; a plataforma pode acrescentar tecnologias e sinais sem alterar o runtime. Uma detecção informa também a maturidade real do conjunto (`ready`, `planned` ou `blocked`). Capability detectada cujo agente ou dependência ainda esteja planejado não é ativada nem materializada.
 
@@ -17,8 +17,8 @@ Ainda não fazem parte deste corte: execução automática de subagentes, provis
 1. Instalar o marketplace e o plugin a partir de uma referência do GitHub.
 2. Abrir uma nova tarefa no Codex.
 3. Criar uma pasta vazia ou abrir um repositório existente.
-4. Em projeto existente, executar descoberta somente leitura e revisar as evidências.
-5. Solicitar a inicialização ou adoção com confirmação explícita do cliente, ambiente e capabilities propostas.
+4. Em projeto novo, descrever objetivo, tecnologias, fontes de dados e entregáveis; o plano somente leitura apresenta capabilities e lacunas governadas. Em projeto existente, executar descoberta somente leitura e revisar as evidências.
+5. Solicitar a inicialização ou adoção com confirmação explícita do cliente, ambiente e capabilities propostas. A intenção confirmada fica em `.ai/project-intent.yaml`.
 6. Compor o contexto específico do projeto e abrir uma nova tarefa para carregar skills e agentes.
 7. Em cada tarefa, validar o projeto e resolver as capabilities necessárias antes de editar.
 

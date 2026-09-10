@@ -38,11 +38,15 @@ Após a instalação, abra uma nova tarefa no Codex para carregar as skills do p
 
 ## Projeto novo
 
-Crie ou abra uma pasta vazia no Codex e envie:
+Crie ou abra uma pasta vazia no Codex e envie primeiro:
+
+> Preciso iniciar um projeto com o Do Agent. Ele será para `<objetivo, tecnologias, fontes de dados e entregáveis>`. Mostre as capabilities disponíveis, bloqueadas e as lacunas da plataforma antes de criar arquivos.
+
+O planejamento é somente leitura. Depois de revisar o resultado, envie:
 
 > Inicialize esta pasta como um projeto governado pelo Do Agent. O cliente é `<client_id>`, nome `<nome do cliente>`, ambiente `<local|dev|hml|prod>`. Confirmo que o cliente é `<client_id>`.
 
-O bootstrap cria `.ai/` e cria `AGENTS.md` somente se ele ainda não existir.
+O bootstrap registra a intenção confirmada em `.ai/project-intent.yaml`, cria `.ai/` e cria `AGENTS.md` somente se ele ainda não existir. Capabilities apenas `planned`, `blocked` ou ausentes na plataforma são explicadas, mas não ativadas.
 
 ## Projeto existente
 

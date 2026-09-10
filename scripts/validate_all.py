@@ -140,6 +140,11 @@ def validate() -> list[str]:
             for mcp_id in profile.get("mcp_preferences", []):
                 if mcp_id not in catalog_mcps:
                     errors.append(f"Perfil de descoberta {profile_id} referencia MCP inexistente {mcp_id}")
+            intent_terms = profile.get("intent_terms", [])
+            if not isinstance(intent_terms, list) or any(
+                not isinstance(item, str) or not item for item in intent_terms
+            ):
+                errors.append(f"Perfil de descoberta {profile_id} possui intent_terms inválidos")
             signals = profile.get("signals")
             if not isinstance(signals, dict) or not signals:
                 errors.append(f"Perfil de descoberta {profile_id} não possui sinais")
@@ -160,6 +165,19 @@ def validate() -> list[str]:
                         or rule["weight"] <= 0
                     ):
                         errors.append(f"Regra inválida em perfil de descoberta {profile_id}.{rule_kind}")
+        for gap in discovery.get("known_gaps", []):
+            if (
+                not isinstance(gap, dict)
+                or not isinstance(gap.get("id"), str)
+                or not gap["id"]
+                or not isinstance(gap.get("label"), str)
+                or not gap["label"]
+                or not isinstance(gap.get("message"), str)
+                or not gap["message"]
+                or not isinstance(gap.get("intent_terms"), list)
+                or any(not isinstance(item, str) or not item for item in gap["intent_terms"])
+            ):
+                errors.append("Lacuna inválida em adapters/project-discovery.yaml")
     except (OSError, KeyError, TypeError, ValueError, yaml.YAMLError) as exc:
         errors.append(f"Adaptador de descoberta inválido: {exc}")
     if capabilities:
