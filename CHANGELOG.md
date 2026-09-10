@@ -2,6 +2,7 @@
 
 ## [Unreleased]
 
+- Adicionado o piloto do plugin/runtime `do-agent`, com instalação via marketplace Git, bootstrap seguro e resolução de contexto a partir de snapshots versionados do GitHub.
 - Integrada a skill transversal `code-simplifier` como experimental, com revisão antes de alterações, preservação de contratos, manifesto, ownership e avaliações.
 - Aprofundadas 15 skills Microsoft Fabric com referências técnicas e avaliações, promovidas para experimental.
 - Aprofundadas as skills Python de arquitetura, qualidade, erros, logging, nomenclatura, empacotamento, desempenho, segurança, testes e tipagem, com procedimentos específicos, referências e avaliações revisadas.

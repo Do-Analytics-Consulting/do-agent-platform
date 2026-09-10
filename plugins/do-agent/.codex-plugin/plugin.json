@@ -1,0 +1,26 @@
+{
+  "name": "do-agent",
+  "version": "0.1.0",
+  "description": "Inicializa e adota projetos governados pela do-agent-platform.",
+  "author": {
+    "name": "Do Analytics",
+    "url": "https://github.com/Do-Analytics-Consulting"
+  },
+  "repository": "https://github.com/Do-Analytics-Consulting/do-agent-platform",
+  "keywords": ["agents", "governance", "bootstrap", "codex"],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Do Agent",
+    "shortDescription": "Projetos governados pela Do Analytics",
+    "longDescription": "Inicializa, adota, valida e resolve o contexto permitido para projetos que usam a do-agent-platform.",
+    "developerName": "Do Analytics",
+    "category": "Developer Tools",
+    "capabilities": ["Read", "Write"],
+    "defaultPrompt": [
+      "Inicialize este projeto com o Do Agent.",
+      "Adote este repositório no Do Agent.",
+      "Resolva o contexto permitido para esta tarefa."
+    ],
+    "brandColor": "#FA7F03"
+  }
+}

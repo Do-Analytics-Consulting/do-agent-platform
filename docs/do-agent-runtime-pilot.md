@@ -1,0 +1,27 @@
+# Piloto do runtime Do Agent
+
+O plugin `do-agent` é a porta de entrada do Codex para a governança versionada deste repositório. Ele é instalado uma vez em cada máquina; cada projeto mantém somente sua configuração `.ai/`.
+
+## Limites do primeiro corte
+
+O piloto executa localmente e sempre busca a plataforma por uma URL HTTPS do GitHub. Ele inicializa ou adota projetos sem sobrescrever arquivos, reutiliza o preflight oficial da versão remota e resolve apenas capabilities ativas solicitadas pelo orquestrador.
+
+Ainda não fazem parte deste corte: criação automática de subagentes, provisionamento de credenciais, escrita em produção, atualização silenciosa e instalação automática de ferramentas externas.
+
+## Fluxo
+
+1. Instalar o marketplace e o plugin a partir de uma referência do GitHub.
+2. Abrir uma nova tarefa no Codex.
+3. Criar uma pasta vazia ou abrir um repositório existente.
+4. Solicitar a inicialização ou adoção com confirmação explícita do cliente e ambiente.
+5. Em cada tarefa, validar o projeto e resolver as capabilities necessárias antes de editar.
+
+## Evidência mínima
+
+Uma validação do piloto deve registrar:
+
+- URL, referência e commit baixados do GitHub;
+- arquivos criados e preservados pelo bootstrap;
+- cliente e ambiente confirmados;
+- capabilities, agentes, skills e MCPs resolvidos;
+- resultado dos testes e das validações do repositório.
