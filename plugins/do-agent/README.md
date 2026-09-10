@@ -32,10 +32,11 @@ O runtime executa localmente, mas obtém o template, o catálogo e o preflight d
 ```text
 do_agent.py init      # pasta nova ou vazia
 do_agent.py adopt     # repositório existente
+do_agent.py plan      # mapeia a intenção declarada, sem alterar arquivos
 do_agent.py discover  # detecta capabilities por evidências, sem alterar arquivos
 do_agent.py compose   # ativa capabilities confirmadas e materializa contexto local
 do_agent.py validate  # valida cliente, ambiente e capacidades
 do_agent.py resolve   # produz agentes, skills e MCPs permitidos
 ```
 
-Os sinais de tecnologia são dados versionados em `adapters/project-discovery.yaml`. O runtime pode detectar diferentes domínios e separa detecção de disponibilidade: agentes ou dependências `planned` são apresentados, mas nunca ativados como se estivessem prontos.
+Os sinais de tecnologia e termos de intenção são dados versionados em `adapters/project-discovery.yaml`. Em projeto novo, o runtime primeiro mapeia o objetivo declarado para capabilities candidatas e lacunas conhecidas; em projeto existente, também usa evidências dos artefatos. Agentes ou dependências `planned` são apresentados, mas nunca ativados como se estivessem prontos.

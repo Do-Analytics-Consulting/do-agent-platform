@@ -239,6 +239,67 @@ def _profile_readiness(profile: dict[str, Any], catalog: dict[str, Any]) -> tupl
     return "blocked", blockers
 
 
+def _intent_evidence(intent: str, terms: list[Any]) -> list[dict[str, Any]]:
+    """Return declared-intent terms found with word boundaries, without inferring intent."""
+    evidence: list[dict[str, Any]] = []
+    for raw_term in terms:
+        term = str(raw_term).strip().lower()
+        if not term:
+            continue
+        pattern = re.compile(rf"(?<![a-z0-9]){re.escape(term)}(?![a-z0-9])")
+        if pattern.search(intent.lower()):
+            evidence.append({"kind": "intent", "signal": term})
+    return evidence
+
+
+def plan_project_intent(snapshot: PlatformSnapshot, intent: str, project: Path | None = None) -> dict[str, Any]:
+    """Map an explicit project brief to governed capabilities without changing files."""
+    summary = intent.strip()
+    if not summary:
+        raise DoAgentError("descreva o objetivo, tecnologias, fontes de dados ou entregáveis do projeto")
+    registry = _load_discovery_profiles(snapshot)
+    catalog = _load_yaml(snapshot.path / "catalog.yaml")
+    proposals: list[dict[str, Any]] = []
+    for profile in registry["capabilities"]:
+        if not isinstance(profile, dict) or not profile.get("id") or not profile.get("agent"):
+            raise DoAgentError("perfil de descoberta sem id ou agent")
+        evidence = _intent_evidence(summary, profile.get("intent_terms", []))
+        if not evidence:
+            continue
+        readiness, blockers = _profile_readiness(profile, catalog)
+        proposals.append(
+            {
+                "capability_id": profile["id"],
+                "label": profile.get("label", profile["id"]),
+                "readiness": readiness,
+                "blockers": blockers,
+                "evidence": evidence,
+                "requires_confirmation": True,
+            }
+        )
+    gaps: list[dict[str, Any]] = []
+    for gap in registry.get("known_gaps", []):
+        if not isinstance(gap, dict) or not gap.get("id"):
+            raise DoAgentError("lacuna de intenção sem id")
+        evidence = _intent_evidence(summary, gap.get("intent_terms", []))
+        if evidence:
+            gaps.append(
+                {
+                    "id": gap["id"],
+                    "label": gap.get("label", gap["id"]),
+                    "status": "unavailable",
+                    "message": gap.get("message", "não há capability governada disponível na plataforma"),
+                    "evidence": evidence,
+                }
+            )
+    proposals.sort(key=lambda item: item["capability_id"])
+    gaps.sort(key=lambda item: item["id"])
+    result: dict[str, Any] = {"intent": summary, "proposals": proposals, "gaps": gaps}
+    if project is not None:
+        result["project"] = str(project.resolve())
+    return result
+
+
 def discover_project(snapshot: PlatformSnapshot, project: Path) -> dict[str, Any]:
     """Inspect project signals using versioned profiles, without modifying files."""
     project = project.resolve()
@@ -327,10 +388,22 @@ def compose_project(
     )
     discovered = discover_project(snapshot, project)
     proposals = {item["capability_id"]: item for item in discovered["proposals"]}
+    intent_plan: dict[str, Any] | None = None
+    intent_path = project / ".ai/project-intent.yaml"
+    if intent_path.is_file():
+        intent_data = _load_yaml(intent_path)
+        if intent_data.get("version") != 1 or not isinstance(intent_data.get("summary"), str):
+            raise DoAgentError(f"intenção do projeto inválida: {intent_path}")
+        intent_plan = plan_project_intent(snapshot, intent_data["summary"], project)
+        for proposal in intent_plan["proposals"]:
+            proposals.setdefault(proposal["capability_id"], proposal)
     proposed_ids = set(proposals)
     undetected = [item for item in requested if item not in proposed_ids]
     if undetected:
-        raise DoAgentError(f"capability confirmada sem evidência detectada: {', '.join(undetected)}")
+        raise DoAgentError(
+            "capability confirmada sem evidência detectada ou intenção registrada: "
+            f"{', '.join(undetected)}"
+        )
 
     ai_dir = project / ".ai"
     capability_data = _load_yaml(ai_dir / "capabilities.yaml")
@@ -491,6 +564,7 @@ def compose_project(
         "project": str(project),
         "confirmation": validated["confirmation"],
         "discovery": discovered,
+        "intent": intent_plan,
         "resolved": resolved_context,
         "created": created,
         "preserved": preserved,
@@ -507,6 +581,7 @@ def bootstrap_project(
     display_name: str,
     environment: str,
     confirmed_client: str,
+    intent: str | None = None,
 ) -> dict[str, Any]:
     """Create .ai from the selected platform without overwriting project files."""
     if mode not in {"init", "adopt"}:
@@ -526,6 +601,8 @@ def bootstrap_project(
         raise DoAgentError("projeto não está vazio; use adopt")
     if (project / ".ai").exists():
         raise DoAgentError(f"projeto já possui .ai: {project}")
+
+    intent_plan = plan_project_intent(snapshot, intent, project) if intent and intent.strip() else None
 
     source_ai = snapshot.path / "templates/client-project/.ai"
     if not source_ai.is_dir():
@@ -552,6 +629,17 @@ def bootstrap_project(
             commit=snapshot.commit,
         )
         _write_yaml(temporary_ai / "agent-platform.yaml", platform_config)
+        if intent_plan is not None:
+            _write_yaml(
+                temporary_ai / "project-intent.yaml",
+                {
+                    "version": 1,
+                    "summary": intent_plan["intent"],
+                    "proposed_capabilities": [item["capability_id"] for item in intent_plan["proposals"]],
+                    "known_gaps": [item["id"] for item in intent_plan["gaps"]],
+                    "platform": platform_config,
+                },
+            )
         temporary_ai.rename(project / ".ai")
     except Exception:
         if temporary_ai.exists():
@@ -577,6 +665,7 @@ def bootstrap_project(
         "project": str(project),
         "created": created,
         "preserved": preserved,
+        "intent": intent_plan,
         "platform": {
             "repository": snapshot.repository,
             "ref": snapshot.ref,
@@ -680,6 +769,7 @@ def build_parser() -> argparse.ArgumentParser:
         current.add_argument("--display-name", required=True)
         current.add_argument("--environment", required=True)
         current.add_argument("--confirm-client", required=True)
+        current.add_argument("--intent")
         _add_platform_arguments(current)
 
     validate = subparsers.add_parser("validate")
@@ -691,6 +781,11 @@ def build_parser() -> argparse.ArgumentParser:
     discover = subparsers.add_parser("discover")
     discover.add_argument("--project", type=Path, required=True)
     _add_platform_arguments(discover)
+
+    plan = subparsers.add_parser("plan")
+    plan.add_argument("--project", type=Path)
+    plan.add_argument("--intent", required=True)
+    _add_platform_arguments(plan)
 
     compose = subparsers.add_parser("compose")
     compose.add_argument("--project", type=Path, required=True)
@@ -722,6 +817,7 @@ def main(argv: list[str] | None = None) -> int:
                 display_name=args.display_name,
                 environment=args.environment,
                 confirmed_client=args.confirm_client,
+                intent=args.intent,
             )
         elif args.command == "validate":
             result = validate_project(
@@ -732,6 +828,13 @@ def main(argv: list[str] | None = None) -> int:
             )
         elif args.command == "discover":
             result = discover_project(snapshot, args.project)
+            result["platform"] = {
+                "repository": snapshot.repository,
+                "ref": snapshot.ref,
+                "commit": snapshot.commit,
+            }
+        elif args.command == "plan":
+            result = plan_project_intent(snapshot, args.intent, args.project)
             result["platform"] = {
                 "repository": snapshot.repository,
                 "ref": snapshot.ref,

@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Adicionado planejamento por intenção ao runtime Do Agent para projetos novos ou vazios, com capacidades candidatas, maturidade e lacunas governadas antes da criação de `.ai/`.
+
 ## [0.2.0] - 2026-09-10
 
 - Adicionado o piloto do plugin/runtime `do-agent`, com instalação via marketplace Git, bootstrap seguro, descoberta por evidências e composição confirmada de skills e agentes a partir de snapshots versionados do GitHub.

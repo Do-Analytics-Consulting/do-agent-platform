@@ -1,7 +1,7 @@
 {
   "name": "do-agent",
-  "version": "0.2.0+codex.20260910180537",
-  "description": "Descobre, adota e compõe projetos governados pela do-agent-platform.",
+  "version": "0.2.0+codex.20260910190708",
+  "description": "Descobre, adota e comp\u00f5e projetos governados pela do-agent-platform.",
   "author": {
     "name": "Do Analytics",
     "url": "https://github.com/Do-Analytics-Consulting"
@@ -17,7 +17,7 @@
   "interface": {
     "displayName": "Do Agent",
     "shortDescription": "Projetos governados pela Do Analytics",
-    "longDescription": "Descobre tecnologias por evidências e inicializa, adota, compõe, valida e resolve o contexto permitido para projetos que usam a do-agent-platform.",
+    "longDescription": "Descobre tecnologias por evid\u00eancias e inicializa, adota, comp\u00f5e, valida e resolve o contexto permitido para projetos que usam a do-agent-platform.",
     "developerName": "Do Analytics",
     "category": "Developer Tools",
     "capabilities": [
@@ -27,6 +27,7 @@
     "defaultPrompt": [
       "Inicialize este projeto com o Do Agent.",
       "Adote este reposit\u00f3rio no Do Agent.",
+      "Planeje as capabilities necess\u00e1rias para um projeto novo.",
       "Descubra e proponha as capabilities necess\u00e1rias para este projeto.",
       "Resolva o contexto permitido para esta tarefa."
     ],

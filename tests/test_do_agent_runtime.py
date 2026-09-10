@@ -65,6 +65,46 @@ def test_init_creates_governed_project_from_platform_snapshot(tmp_path: Path) ->
     assert result["created"] == [".ai", "AGENTS.md"]
 
 
+def test_plan_maps_explicit_intent_without_changing_empty_project(tmp_path: Path) -> None:
+    runtime = load_runtime()
+    project = tmp_path / "new-project"
+    project.mkdir()
+
+    result = runtime.plan_project_intent(
+        snapshot(tmp_path),
+        "Projeto Databricks com dados do Google Drive, modelagem de dados completa e visuais.",
+        project,
+    )
+
+    databricks = next(item for item in result["proposals"] if item["capability_id"] == "databricks")
+    database = next(item for item in result["proposals"] if item["capability_id"] == "database")
+    assert databricks["readiness"] == "planned"
+    assert database["readiness"] == "planned"
+    assert {item["id"] for item in result["gaps"]} == {"google-drive-ingestion", "report-visuals"}
+    assert list(project.iterdir()) == []
+
+
+def test_init_records_explicit_intent_for_later_confirmed_composition(tmp_path: Path) -> None:
+    runtime = load_runtime()
+    project = tmp_path / "new-project"
+
+    result = runtime.bootstrap_project(
+        snapshot(tmp_path),
+        project=project,
+        mode="init",
+        client_id="acme",
+        display_name="ACME",
+        environment="dev",
+        confirmed_client="acme",
+        intent="Criar um modelo semântico Power BI.",
+    )
+
+    intent = yaml.safe_load((project / ".ai/project-intent.yaml").read_text(encoding="utf-8"))
+    assert intent["summary"] == "Criar um modelo semântico Power BI."
+    assert intent["proposed_capabilities"] == ["power-bi"]
+    assert result["intent"]["proposals"][0]["capability_id"] == "power-bi"
+
+
 def test_bootstrap_refuses_to_overwrite_existing_ai_directory(tmp_path: Path) -> None:
     runtime = load_runtime()
     project = tmp_path / "existing-project"
@@ -312,6 +352,33 @@ def test_compose_materializes_confirmed_power_bi_context(tmp_path: Path) -> None
     assert resolved["agents"] == ["power-bi-semantic-model-agent"]
     assert "power-bi-modeling" in resolved["skills"]
     assert resolved["mcp_servers"] == ["power-bi-local"]
+
+
+def test_compose_materializes_ready_capability_from_registered_intent(tmp_path: Path) -> None:
+    runtime = load_runtime()
+    platform = snapshot(tmp_path)
+    project = tmp_path / "power-bi-project"
+    runtime.bootstrap_project(
+        platform,
+        project=project,
+        mode="init",
+        client_id="acme",
+        display_name="ACME",
+        environment="dev",
+        confirmed_client="acme",
+        intent="Criar um modelo semântico Power BI.",
+    )
+
+    result = runtime.compose_project(
+        platform,
+        project=project,
+        confirmed_client="acme",
+        environment="dev",
+        capability_ids=["power-bi"],
+    )
+
+    assert result["intent"]["proposals"][0]["capability_id"] == "power-bi"
+    assert (project / ".agents/skills/power-bi-modeling/SKILL.md").is_file()
 
 
 def test_compose_refuses_undetected_capability_without_mutation(tmp_path: Path) -> None:
