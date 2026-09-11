@@ -1,4 +1,0 @@
-cases:
-- id: databricks-naming-positive-001
-  prompt: Aplicar Databricks Naming em DEV com entradas completas.
-  expected: accept

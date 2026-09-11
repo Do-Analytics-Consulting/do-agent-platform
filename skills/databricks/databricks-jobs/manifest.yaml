@@ -1,7 +1,7 @@
 id: databricks-jobs
 name: Databricks Jobs
 version: 0.1.0
-status: planned
+status: experimental
 category: databricks
 owner: do-analytics
 description: Aplica Databricks Jobs na Do Analytics. Use quando a demanda envolver databricks jobs, sua revisão

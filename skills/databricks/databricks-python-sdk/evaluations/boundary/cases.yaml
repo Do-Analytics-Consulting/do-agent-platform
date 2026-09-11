@@ -1,0 +1,4 @@
+cases:
+- id: databricks-python-sdk-boundary-001
+  prompt: Fazer handoff de parte fora de databricks-python-sdk.
+  expected: handoff

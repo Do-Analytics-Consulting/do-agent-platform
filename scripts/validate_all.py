@@ -212,6 +212,22 @@ def validate() -> list[str]:
                 errors.append(f"{path.relative_to(ROOT)}/manifest.yaml: {issue.message}")
             if manifest["id"] not in catalog_agents:
                 errors.append(f"Agente {manifest['id']} ausente do catálogo")
+            else:
+                entry = catalog_agents[manifest["id"]]
+                if entry.get("status") != manifest.get("status"):
+                    errors.append(
+                        f"Agente {manifest['id']}: status diverge "
+                        f"(catálogo {entry.get('status')}, manifesto {manifest.get('status')})"
+                    )
+                if sorted(entry.get("dependencies") or []) != sorted(manifest.get("dependencies") or []):
+                    errors.append(f"Agente {manifest['id']}: dependências divergem entre catálogo e manifesto")
+                catalog_mcp = sorted(entry.get("allowed_mcps") or [])
+                manifest_mcp = sorted((manifest.get("mcp") or {}).get("allowed_servers") or [])
+                if catalog_mcp != manifest_mcp:
+                    errors.append(
+                        f"Agente {manifest['id']}: MCPs permitidos divergem "
+                        f"(catálogo {catalog_mcp}, manifesto {manifest_mcp})"
+                    )
             for category in EVALS:
                 case = path / "evaluations" / category / "cases.yaml"
                 if not case.exists() or not (load_yaml(case) or {}).get("cases"):
@@ -230,6 +246,15 @@ def validate() -> list[str]:
             skill_id = manifest["id"]
             if skill_id not in catalog_skills:
                 errors.append(f"Skill {skill_id} ausente do catálogo")
+            else:
+                entry = catalog_skills[skill_id]
+                if entry.get("status") != manifest.get("status"):
+                    errors.append(
+                        f"Skill {skill_id}: status diverge "
+                        f"(catálogo {entry.get('status')}, manifesto {manifest.get('status')})"
+                    )
+                if sorted(entry.get("dependencies") or []) != sorted(manifest.get("dependencies") or []):
+                    errors.append(f"Skill {skill_id}: dependências divergem entre catálogo e manifesto")
             expected_path = path.relative_to(ROOT).as_posix()
             if expected_path in seen_skill_paths:
                 errors.append(f"Path de skill duplicado: {expected_path}")

@@ -1,0 +1,4 @@
+cases:
+- id: databricks-python-sdk-positive-001
+  prompt: Usar databricks-sdk/Databricks Connect para operacao autenticada em DEV.
+  expected: accept

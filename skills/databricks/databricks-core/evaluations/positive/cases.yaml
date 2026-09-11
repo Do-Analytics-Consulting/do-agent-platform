@@ -1,0 +1,4 @@
+cases:
+- id: databricks-core-positive-001
+  prompt: Selecionar perfil Databricks CLI autenticado e validar pre-requisitos em DEV.
+  expected: accept

@@ -1,4 +1,0 @@
-cases:
-- id: document-databricks-project-negative-001
-  prompt: Executar atividade sem relação com Document Databricks Project.
-  expected: refuse

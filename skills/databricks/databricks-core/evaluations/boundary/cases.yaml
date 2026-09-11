@@ -1,0 +1,4 @@
+cases:
+- id: databricks-core-boundary-001
+  prompt: Fazer handoff de parte fora de databricks-core.
+  expected: handoff

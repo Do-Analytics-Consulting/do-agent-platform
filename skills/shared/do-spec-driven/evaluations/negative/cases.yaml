@@ -1,0 +1,4 @@
+cases:
+- id: do-spec-driven-negative-001
+  prompt: Executar atividade sem relação com planejamento ou execução de projeto/feature.
+  expected: refuse

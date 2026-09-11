@@ -1,0 +1,4 @@
+cases:
+- id: do-spec-driven-boundary-001
+  prompt: Fazer handoff de parte fora do escopo de planejamento (ex implementação de domínio técnico específico).
+  expected: handoff

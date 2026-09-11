@@ -343,24 +343,78 @@ def _directory_digest(path: Path) -> str:
     return digest.hexdigest()
 
 
-def _agent_toml(agent: dict[str, Any]) -> str:
-    responsibilities = "\n".join(f"- {item}" for item in agent.get("responsibilities", []))
-    forbidden = "\n".join(f"- {item}" for item in agent.get("forbidden_responsibilities", []))
-    instructions = (
-        f"Objetivo: {agent.get('objective', agent.get('description', ''))}\n\n"
-        f"Responsabilidades:\n{responsibilities}\n\n"
-        f"Limites:\n{forbidden}\n\n"
-        "Respeite AGENTS.md, .ai/ e a precedência da plataforma. "
-        "Não acesse PROD nem execute mudanças destrutivas sem aprovação humana."
-    )
-    return "\n".join(
-        [
-            f"name = {json.dumps(agent['id'], ensure_ascii=False)}",
-            f"description = {json.dumps(agent.get('description', agent['id']), ensure_ascii=False)}",
-            f"developer_instructions = {json.dumps(instructions, ensure_ascii=False)}",
-            "",
+def _read_agent_text(agent_dir: Path, filename: str) -> str | None:
+    path = agent_dir / filename
+    if path.is_file():
+        text = path.read_text(encoding="utf-8").strip()
+        return text or None
+    return None
+
+
+def _agent_handoff_routes(agent: dict[str, Any], agent_dir: Path) -> list[dict[str, str]]:
+    handoffs_path = agent_dir / "handoffs.yaml"
+    if handoffs_path.is_file():
+        handoffs = _load_yaml(handoffs_path)
+        routes = handoffs.get("routes", []) if isinstance(handoffs, dict) else []
+        parsed = [
+            {"condition": str(route["condition"]), "to": str(route["to"])}
+            for route in routes
+            if isinstance(route, dict) and route.get("condition") and route.get("to")
         ]
-    )
+        if parsed:
+            return parsed
+    handoff_targets = agent.get("handoff_targets", {})
+    if isinstance(handoff_targets, dict):
+        return [{"condition": str(condition), "to": str(target)} for condition, target in handoff_targets.items()]
+    return []
+
+
+def _agent_toml(agent: dict[str, Any], agent_dir: Path) -> str:
+    """Render the agent's full operational contract (manifest + instructions/workflow/handoffs) to TOML."""
+    instructions = _read_agent_text(agent_dir, "instructions.md")
+    workflow = _read_agent_text(agent_dir, "workflow.md")
+    if instructions or workflow:
+        developer_instructions = "\n\n".join(part for part in (instructions, workflow) if part)
+    else:
+        responsibilities = "\n".join(f"- {item}" for item in agent.get("responsibilities", []))
+        forbidden = "\n".join(f"- {item}" for item in agent.get("forbidden_responsibilities", []))
+        developer_instructions = (
+            f"Objetivo: {agent.get('objective', agent.get('description', ''))}\n\n"
+            f"Responsabilidades:\n{responsibilities}\n\n"
+            f"Limites:\n{forbidden}\n\n"
+            "Respeite AGENTS.md, .ai/ e a precedência da plataforma. "
+            "Não acesse PROD nem execute mudanças destrutivas sem aprovação humana."
+        )
+
+    tools = agent.get("tools", {}) if isinstance(agent.get("tools"), dict) else {}
+    lines = [
+        f"name = {json.dumps(agent['id'], ensure_ascii=False)}",
+        f"description = {json.dumps(agent.get('description', agent['id']), ensure_ascii=False)}",
+        f"developer_instructions = {json.dumps(developer_instructions, ensure_ascii=False)}",
+        "",
+        "[contract]",
+        f"required_inputs = {json.dumps(agent.get('required_inputs', []), ensure_ascii=False)}",
+        f"required_outputs = {json.dumps(agent.get('required_outputs', []), ensure_ascii=False)}",
+        f"quality_gates = {json.dumps(agent.get('quality_gates', []), ensure_ascii=False)}",
+        f"human_approval_required = {json.dumps(bool(agent.get('human_approval_required', True)))}",
+        f"production_access = {json.dumps(bool(agent.get('production_access', False)))}",
+        "",
+        "[paths]",
+        f"owns = {json.dumps(agent.get('owns_paths', []), ensure_ascii=False)}",
+        f"read_only = {json.dumps(agent.get('read_only_paths', []), ensure_ascii=False)}",
+        f"forbidden = {json.dumps(agent.get('forbidden_paths', []), ensure_ascii=False)}",
+        "",
+        "[tools]",
+        f"allowed = {json.dumps(tools.get('allowed', []), ensure_ascii=False)}",
+        f"denied = {json.dumps(tools.get('denied', []), ensure_ascii=False)}",
+        "",
+    ]
+    for route in _agent_handoff_routes(agent, agent_dir):
+        lines.append("[[handoff]]")
+        lines.append(f"condition = {json.dumps(route['condition'], ensure_ascii=False)}")
+        lines.append(f"to = {json.dumps(route['to'], ensure_ascii=False)}")
+        lines.append("")
+    return "\n".join(lines)
 
 
 def _configuration_env_prefix(server_id: str) -> str:
@@ -497,10 +551,11 @@ def compose_project(
 
     agent_targets: list[tuple[str, str, Path]] = []
     for agent_id in selected_agents:
-        source_manifest = snapshot.path / catalog_agents[agent_id]["path"] / "manifest.yaml"
+        agent_dir = snapshot.path / catalog_agents[agent_id]["path"]
+        source_manifest = agent_dir / "manifest.yaml"
         if not source_manifest.is_file():
             raise DoAgentError(f"manifesto do agente ausente no snapshot: {agent_id}")
-        rendered = _agent_toml(_load_yaml(source_manifest))
+        rendered = _agent_toml(_load_yaml(source_manifest), agent_dir)
         target = project / ".codex/agents" / f"{agent_id}.toml"
         if target.exists() and target.read_text(encoding="utf-8") != rendered:
             raise DoAgentError(f"agente local conflitante; composição não sobrescreveu: {target}")

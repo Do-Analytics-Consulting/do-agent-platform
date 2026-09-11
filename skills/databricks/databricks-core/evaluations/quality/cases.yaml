@@ -1,0 +1,4 @@
+cases:
+- id: databricks-core-quality-001
+  prompt: Entregar artefato, testes, docs, evidencias, riscos e premissas.
+  expected: accept

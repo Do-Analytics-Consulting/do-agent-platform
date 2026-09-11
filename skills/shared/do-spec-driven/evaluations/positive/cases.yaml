@@ -1,0 +1,4 @@
+cases:
+- id: do-spec-driven-positive-001
+  prompt: Especificar feature nova com requisitos rastreáveis (Specify) em projeto existente.
+  expected: accept

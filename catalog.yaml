@@ -39,10 +39,21 @@ agents:
   - do-git-delivery
   - do-client-isolation
   - do-environment-management
+  - power-bi-architecture
+  - power-bi-naming
   - power-bi-modeling
   - power-bi-dax-standard
   - power-bi-tmdl-standard
+  - inspect-semantic-model
+  - design-star-schema
+  - create-calendar-tmdl
+  - create-relationships
+  - create-dax-measures
+  - create-time-intelligence
+  - organize-measures
   - validate-semantic-model
+  - optimize-semantic-model
+  - document-semantic-model
   owner: do-analytics
   technologies:
   - client-delivery
@@ -53,7 +64,7 @@ agents:
   - power-bi-remote
 - id: fabric-data-engineering-agent
   version: 0.1.0
-  status: planned
+  status: experimental
   path: agents/client-delivery/fabric-data-engineering-agent
   dependencies:
   - do-security
@@ -63,9 +74,20 @@ agents:
   - do-client-isolation
   - do-environment-management
   - fabric-architecture
+  - fabric-naming
   - fabric-lakehouse
+  - fabric-warehouse
+  - fabric-notebooks
   - fabric-pipelines
+  - fabric-copy-job
+  - fabric-dataflow-gen2
+  - fabric-medallion
+  - fabric-onelake
+  - fabric-security
+  - fabric-capacity
+  - fabric-cicd
   - validate-fabric-project
+  - document-fabric-project
   owner: do-analytics
   technologies:
   - client-delivery
@@ -76,7 +98,7 @@ agents:
   - fabric-core
 - id: databricks-data-engineering-agent
   version: 0.1.0
-  status: planned
+  status: experimental
   path: agents/client-delivery/databricks-data-engineering-agent
   dependencies:
   - do-security
@@ -85,16 +107,22 @@ agents:
   - do-git-delivery
   - do-client-isolation
   - do-environment-management
-  - databricks-architecture
-  - databricks-delta
+  - databricks-core
   - databricks-jobs
-  - databricks-data-quality
+  - databricks-pipelines
+  - databricks-unity-catalog
+  - databricks-dbsql
+  - databricks-dabs
+  - databricks-execution-compute
+  - databricks-docs
+  - databricks-python-sdk
   owner: do-analytics
   technologies:
   - client-delivery
   category: client-delivery
   allowed_mcps:
   - github
+  - databricks-local
   - databricks
 - id: database-engineering-agent
   version: 0.1.0
@@ -834,6 +862,19 @@ skills:
   - shared
   category: shared
   allowed_mcps: []
+- id: do-spec-driven
+  version: 0.1.0
+  status: planned
+  path: skills/shared/do-spec-driven
+  dependencies:
+  - do-project-delivery
+  - do-documentation
+  - do-git-delivery
+  owner: do-analytics
+  technologies:
+  - shared
+  category: shared
+  allowed_mcps: []
 - id: do-technical-writing
   version: 0.1.0
   status: active
@@ -1546,88 +1587,10 @@ skills:
   - microsoft-fabric
   category: microsoft-fabric
   allowed_mcps: []
-- id: databricks-architecture
+- id: databricks-core
   version: 0.1.0
-  status: planned
-  path: skills/databricks/databricks-architecture
-  dependencies:
-  - do-architecture
-  - do-data-modeling
-  - do-security
-  owner: do-analytics
-  technologies:
-  - databricks
-  category: databricks
-  allowed_mcps: []
-- id: databricks-naming
-  version: 0.1.0
-  status: planned
-  path: skills/databricks/databricks-naming
-  dependencies:
-  - do-architecture
-  - do-data-modeling
-  - do-security
-  owner: do-analytics
-  technologies:
-  - databricks
-  category: databricks
-  allowed_mcps: []
-- id: databricks-notebooks
-  version: 0.1.0
-  status: planned
-  path: skills/databricks/databricks-notebooks
-  dependencies:
-  - do-architecture
-  - do-data-modeling
-  - do-security
-  owner: do-analytics
-  technologies:
-  - databricks
-  category: databricks
-  allowed_mcps: []
-- id: databricks-pyspark
-  version: 0.1.0
-  status: planned
-  path: skills/databricks/databricks-pyspark
-  dependencies:
-  - do-architecture
-  - do-data-modeling
-  - do-security
-  owner: do-analytics
-  technologies:
-  - databricks
-  category: databricks
-  allowed_mcps: []
-- id: databricks-sql
-  version: 0.1.0
-  status: planned
-  path: skills/databricks/databricks-sql
-  dependencies:
-  - do-architecture
-  - do-data-modeling
-  - do-security
-  owner: do-analytics
-  technologies:
-  - databricks
-  category: databricks
-  allowed_mcps: []
-- id: databricks-delta
-  version: 0.1.0
-  status: planned
-  path: skills/databricks/databricks-delta
-  dependencies:
-  - do-architecture
-  - do-data-modeling
-  - do-security
-  owner: do-analytics
-  technologies:
-  - databricks
-  category: databricks
-  allowed_mcps: []
-- id: databricks-unity-catalog
-  version: 0.1.0
-  status: planned
-  path: skills/databricks/databricks-unity-catalog
+  status: experimental
+  path: skills/databricks/databricks-core
   dependencies:
   - do-architecture
   - do-data-modeling
@@ -1639,7 +1602,7 @@ skills:
   allowed_mcps: []
 - id: databricks-jobs
   version: 0.1.0
-  status: planned
+  status: experimental
   path: skills/databricks/databricks-jobs
   dependencies:
   - do-architecture
@@ -1650,10 +1613,10 @@ skills:
   - databricks
   category: databricks
   allowed_mcps: []
-- id: databricks-cdc
+- id: databricks-pipelines
   version: 0.1.0
-  status: planned
-  path: skills/databricks/databricks-cdc
+  status: experimental
+  path: skills/databricks/databricks-pipelines
   dependencies:
   - do-architecture
   - do-data-modeling
@@ -1663,10 +1626,10 @@ skills:
   - databricks
   category: databricks
   allowed_mcps: []
-- id: databricks-data-quality
+- id: databricks-unity-catalog
   version: 0.1.0
-  status: planned
-  path: skills/databricks/databricks-data-quality
+  status: experimental
+  path: skills/databricks/databricks-unity-catalog
   dependencies:
   - do-architecture
   - do-data-modeling
@@ -1676,10 +1639,10 @@ skills:
   - databricks
   category: databricks
   allowed_mcps: []
-- id: databricks-clustering
+- id: databricks-dbsql
   version: 0.1.0
-  status: planned
-  path: skills/databricks/databricks-clustering
+  status: experimental
+  path: skills/databricks/databricks-dbsql
   dependencies:
   - do-architecture
   - do-data-modeling
@@ -1689,10 +1652,10 @@ skills:
   - databricks
   category: databricks
   allowed_mcps: []
-- id: databricks-performance
+- id: databricks-dabs
   version: 0.1.0
-  status: planned
-  path: skills/databricks/databricks-performance
+  status: experimental
+  path: skills/databricks/databricks-dabs
   dependencies:
   - do-architecture
   - do-data-modeling
@@ -1702,10 +1665,10 @@ skills:
   - databricks
   category: databricks
   allowed_mcps: []
-- id: databricks-cicd
+- id: databricks-execution-compute
   version: 0.1.0
-  status: planned
-  path: skills/databricks/databricks-cicd
+  status: experimental
+  path: skills/databricks/databricks-execution-compute
   dependencies:
   - do-architecture
   - do-data-modeling
@@ -1715,10 +1678,23 @@ skills:
   - databricks
   category: databricks
   allowed_mcps: []
-- id: document-databricks-project
+- id: databricks-docs
   version: 0.1.0
-  status: planned
-  path: skills/databricks/document-databricks-project
+  status: experimental
+  path: skills/databricks/databricks-docs
+  dependencies:
+  - do-architecture
+  - do-data-modeling
+  - do-security
+  owner: do-analytics
+  technologies:
+  - databricks
+  category: databricks
+  allowed_mcps: []
+- id: databricks-python-sdk
+  version: 0.1.0
+  status: experimental
+  path: skills/databricks/databricks-python-sdk
   dependencies:
   - do-architecture
   - do-data-modeling

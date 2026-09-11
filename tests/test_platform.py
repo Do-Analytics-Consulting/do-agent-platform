@@ -25,7 +25,7 @@ def test_baseline_is_valid() -> None:
 def test_inventory_counts_and_statuses() -> None:
     data = catalog()
     assert len(data["agents"]) == 31
-    assert len(data["skills"]) == 211
+    assert len(data["skills"]) == 207
     assert {item["status"] for item in data["agents"]} <= {
         "active",
         "experimental",
@@ -95,7 +95,7 @@ def test_production_is_human_gated() -> None:
 def test_report_is_consistent() -> None:
     report = build_report()
     assert report["agents"]["total"] == 31
-    assert report["skills"]["total"] == 211
+    assert report["skills"]["total"] == 207
     assert report["production_access"]["agents_with_direct_access"] == 0
 
 

@@ -1,4 +1,0 @@
-cases:
-- id: databricks-data-quality-boundary-001
-  prompt: Fazer handoff de parte fora de Databricks Data Quality.
-  expected: handoff

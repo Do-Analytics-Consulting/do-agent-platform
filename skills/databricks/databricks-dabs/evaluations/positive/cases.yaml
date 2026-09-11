@@ -1,0 +1,4 @@
+cases:
+- id: databricks-dabs-positive-001
+  prompt: Criar e validar bundle (databricks.yml) para deploy multi-ambiente em DEV.
+  expected: accept

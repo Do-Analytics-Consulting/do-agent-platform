@@ -1,0 +1,27 @@
+id: do-spec-driven
+name: Do Spec-Driven
+version: 0.1.0
+status: planned
+category: shared
+owner: do-analytics
+description: Planejamento e execução de projeto/feature em 4 fases adaptativas (Specify, Design, Tasks, Execute) com rastreabilidade de requisito, tarefas atômicas e memória persistente entre sessões.
+dependencies:
+- do-project-delivery
+- do-documentation
+- do-git-delivery
+required_inputs:
+- objective
+- context
+- environment
+- acceptance_criteria
+required_outputs:
+- artifact
+- tests
+- documentation
+- evidence
+- risks
+- assumptions
+scope:
+- skills/shared/do-spec-driven/**
+production_access: false
+human_approval_required: true

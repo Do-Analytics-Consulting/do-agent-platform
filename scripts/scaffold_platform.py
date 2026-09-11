@@ -30,7 +30,7 @@ SKILLS = {
     "database": "postgresql sql-server fabric-warehouse databricks",
     "power-bi": "power-bi-architecture power-bi-modeling power-bi-naming power-bi-dax-standard power-bi-tmdl-standard inspect-semantic-model design-star-schema create-calendar-tmdl create-relationships create-dax-measures create-time-intelligence organize-measures validate-semantic-model optimize-semantic-model document-semantic-model",
     "microsoft-fabric": "fabric-architecture fabric-naming fabric-lakehouse fabric-warehouse fabric-notebooks fabric-pipelines fabric-copy-job fabric-dataflow-gen2 fabric-medallion fabric-onelake fabric-security fabric-capacity fabric-cicd validate-fabric-project document-fabric-project",
-    "databricks": "databricks-architecture databricks-naming databricks-notebooks databricks-pyspark databricks-sql databricks-delta databricks-unity-catalog databricks-jobs databricks-cdc databricks-data-quality databricks-clustering databricks-performance databricks-cicd document-databricks-project",
+    "databricks": "databricks-core databricks-jobs databricks-pipelines databricks-unity-catalog databricks-dbsql databricks-dabs databricks-execution-compute databricks-docs databricks-python-sdk",
     "power-automate": "power-automate-architecture power-automate-naming design-cloud-flow define-trigger define-actions expressions connectors error-handling retry-policy environment-variables solutions security testing documentation",
     "python": "python-architecture python-naming python-code-quality python-packaging python-typing python-error-handling python-logging python-testing python-security python-performance",
     "flask": "flask-architecture flask-app-factory flask-blueprints flask-api-design flask-authentication flask-authorization flask-validation flask-error-handling flask-session-security flask-testing flask-documentation",
@@ -453,7 +453,7 @@ def agent_dependencies(agent_id: str) -> list[str]:
     mapping = {
         "power-bi": ["power-bi-modeling", "power-bi-dax-standard", "power-bi-tmdl-standard", "validate-semantic-model"],
         "fabric": ["fabric-architecture", "fabric-lakehouse", "fabric-pipelines", "validate-fabric-project"],
-        "databricks": ["databricks-architecture", "databricks-delta", "databricks-jobs", "databricks-data-quality"],
+        "databricks": ["databricks-core", "databricks-jobs", "databricks-pipelines", "databricks-unity-catalog"],
         "database": ["database-architecture", "key-strategy", "indexing-strategy", "migration-safety"],
         "flask": ["flask-architecture", "flask-app-factory", "flask-testing", "python-security"],
         "frontend": ["frontend-architecture", "accessibility-wcag", "frontend-testing"],
@@ -548,7 +548,7 @@ def agent(group: str, agent_id: str) -> dict[str, Any]:
     for marker, extra in {
         "power-bi": ["power-bi-local", "power-bi-remote"],
         "fabric": ["fabric-local", "fabric-core"],
-        "databricks": ["databricks"],
+        "databricks": ["databricks-local", "databricks"],
         "power-automate": ["dataverse"],
     }.items():
         if marker in agent_id:
@@ -860,6 +860,7 @@ def governance(agent_entries: list[dict[str, Any]]) -> None:
             ("fabric-local", "local", "FABRIC_LOCAL_COMMAND"),
             ("fabric-core", "remote", "FABRIC_CORE_MCP_URL"),
             ("databricks", "remote", "DATABRICKS_MCP_URL"),
+            ("databricks-local", "local", "DATABRICKS_LOCAL_COMMAND"),
             ("dataverse", "remote", "DATAVERSE_MCP_URL"),
             ("github", "remote", "GITHUB_MCP_URL"),
         ]
@@ -868,7 +869,7 @@ def governance(agent_entries: list[dict[str, Any]]) -> None:
     for directory, ids in {
         "power-bi": ["power-bi-local", "power-bi-remote"],
         "microsoft-fabric": ["fabric-local", "fabric-core"],
-        "databricks": ["databricks"],
+        "databricks": ["databricks-local", "databricks"],
         "power-platform": ["dataverse"],
         "github": ["github"],
         "documentation": [],
@@ -1312,8 +1313,8 @@ def extras() -> None:
                     "status": "disabled",
                     "environments": ["dev", "hml"],
                     "agent": "databricks-data-engineering-agent",
-                    "skills": ["databricks-architecture", "databricks-delta", "databricks-jobs"],
-                    "mcp_servers": ["databricks"],
+                    "skills": ["databricks-core", "databricks-jobs", "databricks-pipelines", "databricks-unity-catalog"],
+                    "mcp_servers": ["databricks-local"],
                     "notes": "Habilitar explicitamente quando o cliente contratar esta capacidade.",
                 },
             ],

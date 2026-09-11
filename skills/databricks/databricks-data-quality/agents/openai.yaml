@@ -1,4 +1,0 @@
-interface:
-  display_name: "Databricks Data Quality"
-  short_description: "Governança segura de Databricks Data Quality n"
-  default_prompt: "Use $databricks-data-quality para aplicar Databricks Data Quality com segurança."

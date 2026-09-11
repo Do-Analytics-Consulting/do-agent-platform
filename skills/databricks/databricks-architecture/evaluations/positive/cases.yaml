@@ -1,4 +1,0 @@
-cases:
-- id: databricks-architecture-positive-001
-  prompt: Aplicar Databricks Architecture em DEV com entradas completas.
-  expected: accept

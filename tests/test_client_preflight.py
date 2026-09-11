@@ -41,12 +41,29 @@ def test_preflight_confirms_client_and_renders_effective_matrix(tmp_path: Path) 
     assert by_id(context, "brand")["status_label"] == "Ativo"
     fabric = by_id(context, "microsoft-fabric")
     assert fabric["configured_status"] == "active"
-    assert fabric["status_label"] == "Bloqueado"
-    assert "ainda planned" in fabric["notes"]
+    assert fabric["status_label"] == "Ativo"
     assert by_id(context, "databricks")["status_label"] == "Desativado"
     markdown = render_markdown(context)
-    assert "| Microsoft Fabric | Bloqueado |" in markdown
+    assert "| Microsoft Fabric | Ativo |" in markdown
     assert "| Databricks | Desativado |" in markdown
+
+
+def test_active_capability_is_blocked_when_agent_is_still_planned(tmp_path: Path) -> None:
+    project = configured_project(tmp_path)
+    capabilities_path = project / ".ai/capabilities.yaml"
+    capabilities = yaml.safe_load(capabilities_path.read_text(encoding="utf-8"))
+    fabric = next(item for item in capabilities["capabilities"] if item["id"] == "microsoft-fabric")
+    fabric["agent"] = "database-engineering-agent"
+    capabilities_path.write_text(
+        yaml.safe_dump(capabilities, sort_keys=False, allow_unicode=True),
+        encoding="utf-8",
+    )
+
+    context = load_client_context(project, "acme", "dev")
+
+    blocked = by_id(context, "microsoft-fabric")
+    assert blocked["status_label"] == "Bloqueado"
+    assert "ainda planned" in blocked["notes"]
 
 
 def test_preflight_blocks_client_mismatch(tmp_path: Path) -> None:

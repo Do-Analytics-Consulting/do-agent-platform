@@ -53,11 +53,12 @@ capabilities:
   - hml
   agent: databricks-data-engineering-agent
   skills:
-  - databricks-architecture
-  - databricks-delta
+  - databricks-core
   - databricks-jobs
+  - databricks-pipelines
+  - databricks-unity-catalog
   mcp_servers:
-  - databricks
+  - databricks-local
   notes: Habilitar explicitamente quando o cliente contratar esta capacidade.
 - id: power-bi
   label: Power BI
