@@ -1,7 +1,7 @@
 id: inspect-semantic-model
 name: Inspect Semantic Model
 version: 0.1.0
-status: experimental
+status: active
 category: power-bi
 owner: do-analytics
 description: Aplica Inspect Semantic Model na Do Analytics. Use quando a demanda envolver inspect semantic model,

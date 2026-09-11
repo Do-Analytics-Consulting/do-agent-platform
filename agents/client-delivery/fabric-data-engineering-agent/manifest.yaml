@@ -1,7 +1,7 @@
 id: fabric-data-engineering-agent
 name: Fabric Data Engineering
 version: 0.1.0
-status: planned
+status: active
 type: specialist
 domain: client-delivery
 owner: do-analytics
@@ -41,9 +41,20 @@ dependencies:
 - do-client-isolation
 - do-environment-management
 - fabric-architecture
+- fabric-naming
 - fabric-lakehouse
+- fabric-warehouse
+- fabric-notebooks
 - fabric-pipelines
+- fabric-copy-job
+- fabric-dataflow-gen2
+- fabric-medallion
+- fabric-onelake
+- fabric-security
+- fabric-capacity
+- fabric-cicd
 - validate-fabric-project
+- document-fabric-project
 tools:
   allowed:
   - filesystem:scoped

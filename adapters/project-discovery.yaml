@@ -141,6 +141,29 @@ capabilities:
     - {value: from flask import, weight: 4}
     - {value: flask(__name__, weight: 4}
     - {value: flask-sqlalchemy, weight: 2}
+- id: python
+  label: Python
+  agent: python-application-agent
+  environments: [local, dev, hml]
+  minimum_score: 3
+  high_confidence_score: 5
+  intent_terms: [python, pyproject, pytest, mypy, ruff, uv]
+  signals:
+    file_names:
+    - {value: pyproject.toml, weight: 4}
+    - {value: requirements.txt, weight: 3}
+    - {value: uv.lock, weight: 4}
+    - {value: poetry.lock, weight: 4}
+    - {value: pdm.lock, weight: 4}
+    - {value: setup.py, weight: 3}
+    - {value: setup.cfg, weight: 3}
+    file_extensions:
+    - {value: .py, weight: 1}
+    text_terms:
+    - {value: requires-python, weight: 2}
+    - {value: pytest, weight: 2}
+    - {value: mypy, weight: 2}
+    - {value: ruff, weight: 2}
 - id: frontend
   label: Aplicação frontend
   agent: frontend-agent

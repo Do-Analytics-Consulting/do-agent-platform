@@ -1,7 +1,7 @@
 id: python-performance
 name: Python Performance
 version: 0.1.0
-status: experimental
+status: active
 category: python
 owner: do-analytics
 description: Mede e melhora desempenho Python com baseline, profiling e prevenção de regressão.

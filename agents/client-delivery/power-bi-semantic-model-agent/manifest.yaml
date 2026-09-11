@@ -1,7 +1,7 @@
 id: power-bi-semantic-model-agent
 name: Power BI Semantic Model
 version: 0.1.0
-status: experimental
+status: active
 type: specialist
 domain: client-delivery
 owner: do-analytics
@@ -44,10 +44,21 @@ dependencies:
 - do-git-delivery
 - do-client-isolation
 - do-environment-management
+- power-bi-architecture
+- power-bi-naming
 - power-bi-modeling
 - power-bi-dax-standard
 - power-bi-tmdl-standard
+- inspect-semantic-model
+- design-star-schema
+- create-calendar-tmdl
+- create-relationships
+- create-dax-measures
+- create-time-intelligence
+- organize-measures
 - validate-semantic-model
+- optimize-semantic-model
+- document-semantic-model
 tools:
   allowed:
   - filesystem:scoped

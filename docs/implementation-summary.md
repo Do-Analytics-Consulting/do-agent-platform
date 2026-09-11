@@ -2,10 +2,10 @@
 
 ## Resultado
 
-- Versão: `0.1.0`.
-- Agentes: 30.
-- Skills: 210.
-- MCPs conceituais: 7.
+- Versão: `0.2.1`.
+- Agentes: 32.
+- Skills: 207.
+- MCPs conceituais: 9.
 - Logos oficiais: 6 SVGs íntegros e versionados em `do-brand`.
 - Acesso direto de agentes a PROD: zero.
 - Segredos reais adicionados: nenhum.
@@ -16,6 +16,9 @@ A árvore detalhada até o quarto nível está em `docs/repository-tree.txt`.
 
 ```text
 do-agent-platform
+├── .agents
+│   └── plugins
+│       └── marketplace.json
 ├── .github
 │   ├── ISSUE_TEMPLATE
 │   │   └── change.yml
@@ -26,9 +29,16 @@ do-agent-platform
 │   ├── branch-protection.md
 │   ├── CODEOWNERS
 │   └── pull_request_template.md
+├── .specs
+│   └── features
+│       └── active-analytics-capabilities
+│           ├── design.md
+│           ├── spec.md
+│           └── tasks.md
 ├── adapters
 │   ├── example.adapter.yaml
 │   ├── manifest.yaml
+│   ├── project-discovery.yaml
 │   └── README.md
 ├── agents
 │   ├── _template
@@ -66,6 +76,13 @@ do-agent-platform
 │   │   │   ├── README.md
 │   │   │   └── workflow.md
 │   │   ├── frontend-agent
+│   │   │   ├── evaluations
+│   │   │   ├── handoffs.yaml
+│   │   │   ├── instructions.md
+│   │   │   ├── manifest.yaml
+│   │   │   ├── README.md
+│   │   │   └── workflow.md
+│   │   ├── python-application-agent
 │   │   │   ├── evaluations
 │   │   │   ├── handoffs.yaml
 │   │   │   ├── instructions.md
@@ -118,30 +135,13 @@ do-agent-platform
 │   │   │   └── workflow.md
 │   │   ├── database-engineering-agent
 │   │   │   ├── evaluations
-│   │   │   ├── handoffs.yaml
-│   │   │   ├── instructions.md
-│   │   │   ├── manifest.yaml
-│   │   │   ├── README.md
-│   │   │   └── workflow.md
-│   │   ├── databricks-data-engineering-agent
-│   │   │   ├── evaluations
-│   │   │   ├── handoffs.yaml
-│   │   │   ├── instructions.md
-│   │   │   ├── manifest.yaml
-│   │   │   ├── README.md
-│   │   │   └── workflow.md
-│   │   ├── fabric-data-engineering-agent
-│   │   │   ├── evaluations
-│   │   │   ├── handoffs.yaml
-│   │   │   ├── instructions.md
-│   │   │   ├── manifest.yaml
 ```
 
 ## Agentes
 
 ### application-development
 
-`solution-architect-agent`, `flask-backend-agent`, `frontend-agent`, `database-application-agent`, `ux-agent`, `ui-agent`, `design-system-agent`
+`solution-architect-agent`, `flask-backend-agent`, `frontend-agent`, `database-application-agent`, `ux-agent`, `ui-agent`, `design-system-agent`, `python-application-agent`
 
 ### client-delivery
 
@@ -149,7 +149,7 @@ do-agent-platform
 
 ### internal-operations
 
-`project-manager-agent`, `recruitment-agent`, `marketing-agent`, `sales-agent`, `finance-agent`, `customer-success-agent`, `operations-agent`, `knowledge-management-agent`, `executive-management-agent`
+`project-manager-agent`, `recruitment-agent`, `marketing-agent`, `sales-agent`, `finance-agent`, `customer-success-agent`, `operations-agent`, `knowledge-management-agent`, `executive-management-agent`, `do-about-agent`
 
 ### orchestration
 
@@ -199,7 +199,7 @@ do-agent-platform
 
 ### databricks
 
-`databricks-architecture`, `databricks-naming`, `databricks-notebooks`, `databricks-pyspark`, `databricks-sql`, `databricks-delta`, `databricks-unity-catalog`, `databricks-jobs`, `databricks-cdc`, `databricks-data-quality`, `databricks-clustering`, `databricks-performance`, `databricks-cicd`, `document-databricks-project`
+`databricks-core`, `databricks-jobs`, `databricks-pipelines`, `databricks-unity-catalog`, `databricks-dbsql`, `databricks-dabs`, `databricks-execution-compute`, `databricks-docs`, `databricks-python-sdk`
 
 ### flask
 
@@ -235,7 +235,7 @@ do-agent-platform
 
 ### shared
 
-`do-brand`, `do-doc`, `do-slides`, `do-diagram`, `do-spreadsheet`, `do-architecture`, `do-data-modeling`, `do-naming`, `do-best-practices`, `do-security`, `do-quality`, `do-testing`, `do-documentation`, `do-git-delivery`, `do-client-isolation`, `do-environment-management`, `do-observability`, `do-project-delivery`, `do-technical-writing`, `do-context-retrieval`, `do-context-compression`, `do-concise-delivery`
+`code-simplifier`, `do-brand`, `do-doc`, `do-slides`, `do-diagram`, `do-spreadsheet`, `do-architecture`, `do-data-modeling`, `do-naming`, `do-best-practices`, `do-security`, `do-quality`, `do-testing`, `do-documentation`, `do-git-delivery`, `do-client-isolation`, `do-environment-management`, `do-observability`, `do-project-delivery`, `do-spec-driven`, `do-technical-writing`, `do-context-retrieval`, `do-context-compression`, `do-concise-delivery`
 
 ### ui
 
@@ -266,12 +266,11 @@ do-agent-platform
 
 ## Evidências executadas
 
-- `validate_all.py`: 30 agentes, 210 skills e 7 MCPs válidos.
-- `pytest`: 18 testes aprovados.
-- `run_evaluations.py`: 1.206 casos básicos aprovados.
-- `quick_validate.py`: 210 skills aprovadas pelo validador oficial.
+- `validate_all.py`: 32 agentes, 207 skills e 9 MCPs válidos.
+- `pytest`: 42 funções de teste versionadas; casos parametrizados são expandidos pelo runner.
+- `run_evaluations.py`: 1.205 casos básicos aprovados.
 - `ruff check .`: aprovado.
-- `mypy`: 11 arquivos sem erros.
+- `mypy`: aprovado.
 - `scan_secrets.py`: nenhum segredo de alta confiança.
 - `check_links.py`: links internos válidos.
 

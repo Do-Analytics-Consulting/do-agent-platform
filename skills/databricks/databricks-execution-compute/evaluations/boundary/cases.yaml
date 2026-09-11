@@ -1,0 +1,4 @@
+cases:
+- id: databricks-execution-compute-boundary-001
+  prompt: Fazer handoff de parte fora de databricks-execution-compute.
+  expected: handoff

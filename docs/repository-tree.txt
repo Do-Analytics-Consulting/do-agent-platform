@@ -1,4 +1,7 @@
 do-agent-platform
+├── .agents
+│   └── plugins
+│       └── marketplace.json
 ├── .github
 │   ├── ISSUE_TEMPLATE
 │   │   └── change.yml
@@ -9,9 +12,16 @@ do-agent-platform
 │   ├── branch-protection.md
 │   ├── CODEOWNERS
 │   └── pull_request_template.md
+├── .specs
+│   └── features
+│       └── active-analytics-capabilities
+│           ├── design.md
+│           ├── spec.md
+│           └── tasks.md
 ├── adapters
 │   ├── example.adapter.yaml
 │   ├── manifest.yaml
+│   ├── project-discovery.yaml
 │   └── README.md
 ├── agents
 │   ├── _template
@@ -49,6 +59,13 @@ do-agent-platform
 │   │   │   ├── README.md
 │   │   │   └── workflow.md
 │   │   ├── frontend-agent
+│   │   │   ├── evaluations
+│   │   │   ├── handoffs.yaml
+│   │   │   ├── instructions.md
+│   │   │   ├── manifest.yaml
+│   │   │   ├── README.md
+│   │   │   └── workflow.md
+│   │   ├── python-application-agent
 │   │   │   ├── evaluations
 │   │   │   ├── handoffs.yaml
 │   │   │   ├── instructions.md
@@ -142,6 +159,14 @@ do-agent-platform
 │   │   │   ├── instructions.md
 │   │   │   ├── manifest.yaml
 │   │   │   ├── README.md
+│   │   │   └── workflow.md
+│   │   ├── do-about-agent
+│   │   │   ├── evaluations
+│   │   │   ├── handoffs.yaml
+│   │   │   ├── instructions.md
+│   │   │   ├── manifest.yaml
+│   │   │   ├── README.md
+│   │   │   ├── sources.yaml
 │   │   │   └── workflow.md
 │   │   ├── executive-management-agent
 │   │   │   ├── evaluations
@@ -265,6 +290,9 @@ do-agent-platform
 │   └── task-input.example.yaml
 ├── docs
 │   ├── architecture.md
+│   ├── consolidated-skills-mcps.md
+│   ├── do-agent-installation.md
+│   ├── do-agent-runtime.md
 │   ├── implementation-summary.md
 │   ├── manifest.yaml
 │   ├── operations.md
@@ -333,6 +361,18 @@ do-agent-platform
 │   ├── manifest.yaml
 │   ├── README.md
 │   └── registry.yaml
+├── plugins
+│   ├── do-agent
+│   │   ├── .codex-plugin
+│   │   │   └── plugin.json
+│   │   ├── runtime
+│   │   │   ├── do-agent.ps1
+│   │   │   └── do_agent.py
+│   │   ├── skills
+│   │   │   └── do-agent-bootstrap
+│   │   └── README.md
+│   ├── manifest.yaml
+│   └── README.md
 ├── policies
 │   ├── client-context-confirmation.yaml
 │   ├── client-isolation.yaml
@@ -466,33 +506,23 @@ do-agent-platform
 │   │   │   └── README.md
 │   │   └── README.md
 │   ├── databricks
-│   │   ├── databricks-architecture
-│   │   │   ├── agents
+│   │   ├── databricks-core
 │   │   │   ├── evaluations
 │   │   │   ├── manifest.yaml
 │   │   │   └── SKILL.md
-│   │   ├── databricks-cdc
-│   │   │   ├── agents
+│   │   ├── databricks-dabs
 │   │   │   ├── evaluations
 │   │   │   ├── manifest.yaml
 │   │   │   └── SKILL.md
-│   │   ├── databricks-cicd
-│   │   │   ├── agents
+│   │   ├── databricks-dbsql
 │   │   │   ├── evaluations
 │   │   │   ├── manifest.yaml
 │   │   │   └── SKILL.md
-│   │   ├── databricks-clustering
-│   │   │   ├── agents
+│   │   ├── databricks-docs
 │   │   │   ├── evaluations
 │   │   │   ├── manifest.yaml
 │   │   │   └── SKILL.md
-│   │   ├── databricks-data-quality
-│   │   │   ├── agents
-│   │   │   ├── evaluations
-│   │   │   ├── manifest.yaml
-│   │   │   └── SKILL.md
-│   │   ├── databricks-delta
-│   │   │   ├── agents
+│   │   ├── databricks-execution-compute
 │   │   │   ├── evaluations
 │   │   │   ├── manifest.yaml
 │   │   │   └── SKILL.md
@@ -501,37 +531,15 @@ do-agent-platform
 │   │   │   ├── evaluations
 │   │   │   ├── manifest.yaml
 │   │   │   └── SKILL.md
-│   │   ├── databricks-naming
-│   │   │   ├── agents
+│   │   ├── databricks-pipelines
 │   │   │   ├── evaluations
 │   │   │   ├── manifest.yaml
 │   │   │   └── SKILL.md
-│   │   ├── databricks-notebooks
-│   │   │   ├── agents
-│   │   │   ├── evaluations
-│   │   │   ├── manifest.yaml
-│   │   │   └── SKILL.md
-│   │   ├── databricks-performance
-│   │   │   ├── agents
-│   │   │   ├── evaluations
-│   │   │   ├── manifest.yaml
-│   │   │   └── SKILL.md
-│   │   ├── databricks-pyspark
-│   │   │   ├── agents
-│   │   │   ├── evaluations
-│   │   │   ├── manifest.yaml
-│   │   │   └── SKILL.md
-│   │   ├── databricks-sql
-│   │   │   ├── agents
+│   │   ├── databricks-python-sdk
 │   │   │   ├── evaluations
 │   │   │   ├── manifest.yaml
 │   │   │   └── SKILL.md
 │   │   ├── databricks-unity-catalog
-│   │   │   ├── agents
-│   │   │   ├── evaluations
-│   │   │   ├── manifest.yaml
-│   │   │   └── SKILL.md
-│   │   ├── document-databricks-project
 │   │   │   ├── agents
 │   │   │   ├── evaluations
 │   │   │   ├── manifest.yaml
@@ -717,76 +725,91 @@ do-agent-platform
 │   │   ├── document-fabric-project
 │   │   │   ├── agents
 │   │   │   ├── evaluations
+│   │   │   ├── references
 │   │   │   ├── manifest.yaml
 │   │   │   └── SKILL.md
 │   │   ├── fabric-architecture
 │   │   │   ├── agents
 │   │   │   ├── evaluations
+│   │   │   ├── references
 │   │   │   ├── manifest.yaml
 │   │   │   └── SKILL.md
 │   │   ├── fabric-capacity
 │   │   │   ├── agents
 │   │   │   ├── evaluations
+│   │   │   ├── references
 │   │   │   ├── manifest.yaml
 │   │   │   └── SKILL.md
 │   │   ├── fabric-cicd
 │   │   │   ├── agents
 │   │   │   ├── evaluations
+│   │   │   ├── references
 │   │   │   ├── manifest.yaml
 │   │   │   └── SKILL.md
 │   │   ├── fabric-copy-job
 │   │   │   ├── agents
 │   │   │   ├── evaluations
+│   │   │   ├── references
 │   │   │   ├── manifest.yaml
 │   │   │   └── SKILL.md
 │   │   ├── fabric-dataflow-gen2
 │   │   │   ├── agents
 │   │   │   ├── evaluations
+│   │   │   ├── references
 │   │   │   ├── manifest.yaml
 │   │   │   └── SKILL.md
 │   │   ├── fabric-lakehouse
 │   │   │   ├── agents
 │   │   │   ├── evaluations
+│   │   │   ├── references
 │   │   │   ├── manifest.yaml
 │   │   │   └── SKILL.md
 │   │   ├── fabric-medallion
 │   │   │   ├── agents
 │   │   │   ├── evaluations
+│   │   │   ├── references
 │   │   │   ├── manifest.yaml
 │   │   │   └── SKILL.md
 │   │   ├── fabric-naming
 │   │   │   ├── agents
 │   │   │   ├── evaluations
+│   │   │   ├── references
 │   │   │   ├── manifest.yaml
 │   │   │   └── SKILL.md
 │   │   ├── fabric-notebooks
 │   │   │   ├── agents
 │   │   │   ├── evaluations
+│   │   │   ├── references
 │   │   │   ├── manifest.yaml
 │   │   │   └── SKILL.md
 │   │   ├── fabric-onelake
 │   │   │   ├── agents
 │   │   │   ├── evaluations
+│   │   │   ├── references
 │   │   │   ├── manifest.yaml
 │   │   │   └── SKILL.md
 │   │   ├── fabric-pipelines
 │   │   │   ├── agents
 │   │   │   ├── evaluations
+│   │   │   ├── references
 │   │   │   ├── manifest.yaml
 │   │   │   └── SKILL.md
 │   │   ├── fabric-security
 │   │   │   ├── agents
 │   │   │   ├── evaluations
+│   │   │   ├── references
 │   │   │   ├── manifest.yaml
 │   │   │   └── SKILL.md
 │   │   ├── fabric-warehouse
 │   │   │   ├── agents
 │   │   │   ├── evaluations
+│   │   │   ├── references
 │   │   │   ├── manifest.yaml
 │   │   │   └── SKILL.md
 │   │   ├── validate-fabric-project
 │   │   │   ├── agents
 │   │   │   ├── evaluations
+│   │   │   ├── references
 │   │   │   ├── manifest.yaml
 │   │   │   └── SKILL.md
 │   │   └── README.md
@@ -943,51 +966,61 @@ do-agent-platform
 │   │   ├── python-architecture
 │   │   │   ├── agents
 │   │   │   ├── evaluations
+│   │   │   ├── references
 │   │   │   ├── manifest.yaml
 │   │   │   └── SKILL.md
 │   │   ├── python-code-quality
 │   │   │   ├── agents
 │   │   │   ├── evaluations
+│   │   │   ├── references
 │   │   │   ├── manifest.yaml
 │   │   │   └── SKILL.md
 │   │   ├── python-error-handling
 │   │   │   ├── agents
 │   │   │   ├── evaluations
+│   │   │   ├── references
 │   │   │   ├── manifest.yaml
 │   │   │   └── SKILL.md
 │   │   ├── python-logging
 │   │   │   ├── agents
 │   │   │   ├── evaluations
+│   │   │   ├── references
 │   │   │   ├── manifest.yaml
 │   │   │   └── SKILL.md
 │   │   ├── python-naming
 │   │   │   ├── agents
 │   │   │   ├── evaluations
+│   │   │   ├── references
 │   │   │   ├── manifest.yaml
 │   │   │   └── SKILL.md
 │   │   ├── python-packaging
 │   │   │   ├── agents
 │   │   │   ├── evaluations
+│   │   │   ├── references
 │   │   │   ├── manifest.yaml
 │   │   │   └── SKILL.md
 │   │   ├── python-performance
 │   │   │   ├── agents
 │   │   │   ├── evaluations
+│   │   │   ├── references
 │   │   │   ├── manifest.yaml
 │   │   │   └── SKILL.md
 │   │   ├── python-security
 │   │   │   ├── agents
 │   │   │   ├── evaluations
+│   │   │   ├── references
 │   │   │   ├── manifest.yaml
 │   │   │   └── SKILL.md
 │   │   ├── python-testing
 │   │   │   ├── agents
 │   │   │   ├── evaluations
+│   │   │   ├── references
 │   │   │   ├── manifest.yaml
 │   │   │   └── SKILL.md
 │   │   ├── python-typing
 │   │   │   ├── agents
 │   │   │   ├── evaluations
+│   │   │   ├── references
 │   │   │   ├── manifest.yaml
 │   │   │   └── SKILL.md
 │   │   └── README.md
@@ -1049,6 +1082,11 @@ do-agent-platform
 │   │   │   └── SKILL.md
 │   │   └── README.md
 │   ├── shared
+│   │   ├── code-simplifier
+│   │   │   ├── agents
+│   │   │   ├── evaluations
+│   │   │   ├── manifest.yaml
+│   │   │   └── SKILL.md
 │   │   ├── do-architecture
 │   │   │   ├── agents
 │   │   │   ├── evaluations
@@ -1145,6 +1183,12 @@ do-agent-platform
 │   │   │   ├── agents
 │   │   │   ├── evaluations
 │   │   │   ├── manifest.yaml
+│   │   │   └── SKILL.md
+│   │   ├── do-spec-driven
+│   │   │   ├── evaluations
+│   │   │   ├── references
+│   │   │   ├── manifest.yaml
+│   │   │   ├── README.md
 │   │   │   └── SKILL.md
 │   │   ├── do-spreadsheet
 │   │   │   ├── agents
@@ -1284,7 +1328,9 @@ do-agent-platform
 │   ├── README.md
 │   ├── test_brand_templates.py
 │   ├── test_client_preflight.py
-│   └── test_platform.py
+│   ├── test_do_agent_runtime.py
+│   ├── test_platform.py
+│   └── test_render_tree.py
 ├── .gitattributes
 ├── .gitignore
 ├── AGENTS.md

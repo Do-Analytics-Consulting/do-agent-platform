@@ -1,7 +1,7 @@
 id: python-error-handling
 name: Python Error Handling
 version: 0.1.0
-status: experimental
+status: active
 category: python
 owner: do-analytics
 description: Projeta tratamento de erros Python com exceções, contexto, retries e contratos seguros.

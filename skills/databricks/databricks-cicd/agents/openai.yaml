@@ -1,4 +1,0 @@
-interface:
-  display_name: "Databricks Cicd"
-  short_description: "Governança segura de Databricks Cicd na Do"
-  default_prompt: "Use $databricks-cicd para aplicar Databricks Cicd com segurança."

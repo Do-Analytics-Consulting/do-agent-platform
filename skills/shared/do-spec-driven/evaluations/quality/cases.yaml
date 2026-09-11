@@ -1,0 +1,4 @@
+cases:
+- id: do-spec-driven-quality-001
+  prompt: Entregar spec/tasks com IDs rastreáveis, commits atômicos e critério de verificação por task.
+  expected: accept

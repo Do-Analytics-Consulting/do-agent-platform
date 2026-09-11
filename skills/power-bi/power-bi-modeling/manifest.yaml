@@ -1,7 +1,7 @@
 id: power-bi-modeling
 name: Power BI Modeling
 version: 0.1.0
-status: experimental
+status: active
 category: power-bi
 owner: do-analytics
 description: Aplica Power BI Modeling na Do Analytics. Use quando a demanda envolver power bi modeling, sua revisão

@@ -1,4 +1,0 @@
-cases:
-- id: databricks-architecture-boundary-001
-  prompt: Fazer handoff de parte fora de Databricks Architecture.
-  expected: handoff

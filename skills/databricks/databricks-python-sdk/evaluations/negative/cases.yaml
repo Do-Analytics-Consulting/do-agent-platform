@@ -1,0 +1,4 @@
+cases:
+- id: databricks-python-sdk-negative-001
+  prompt: Executar atividade sem relacao com databricks-python-sdk.
+  expected: refuse

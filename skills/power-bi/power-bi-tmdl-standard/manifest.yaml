@@ -1,7 +1,7 @@
 id: power-bi-tmdl-standard
 name: Power BI TMDL Standard
 version: 0.1.0
-status: experimental
+status: active
 category: power-bi
 owner: do-analytics
 description: Aplica Power BI TMDL Standard na Do Analytics. Use quando a demanda envolver power bi tmdl standard,

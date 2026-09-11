@@ -1,0 +1,4 @@
+cases:
+- id: databricks-execution-compute-positive-001
+  prompt: Rodar codigo via Databricks Connect contra cluster serverless em DEV.
+  expected: accept

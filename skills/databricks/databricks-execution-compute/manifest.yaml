@@ -1,0 +1,27 @@
+id: databricks-execution-compute
+name: Databricks Execution Compute
+version: 0.1.0
+status: active
+category: databricks
+owner: do-analytics
+description: "Aplica execucao de codigo e gestao de compute no Databricks (Connect, serverless, clusters, warehouses) na Do Analytics. Use quando a demanda envolver rodar codigo ou gerenciar compute, sua revisao ou evidencias."
+dependencies:
+- do-architecture
+- do-data-modeling
+- do-security
+required_inputs:
+- objective
+- context
+- environment
+- acceptance_criteria
+required_outputs:
+- artifact
+- tests
+- documentation
+- evidence
+- risks
+- assumptions
+scope:
+- skills/databricks/databricks-execution-compute/**
+production_access: false
+human_approval_required: true

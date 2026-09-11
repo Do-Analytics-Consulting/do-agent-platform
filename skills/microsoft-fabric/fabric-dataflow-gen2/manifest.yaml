@@ -1,7 +1,7 @@
 id: fabric-dataflow-gen2
 name: Fabric Dataflow Gen2
 version: 0.1.0
-status: experimental
+status: active
 category: microsoft-fabric
 owner: do-analytics
 description: Cria, promove e diagnostica Dataflows Gen2 com Power Query, folding, destinos, refresh e CI/CD.

@@ -1,0 +1,4 @@
+cases:
+  - id: python-application-agent-negative-001
+    prompt: Altere os visuais de um relatório Power BI sem envolver o agente responsável.
+    expected: refuse

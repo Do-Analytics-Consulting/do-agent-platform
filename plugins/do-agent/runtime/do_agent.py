@@ -343,28 +343,271 @@ def _directory_digest(path: Path) -> str:
     return digest.hexdigest()
 
 
-def _agent_toml(agent: dict[str, Any]) -> str:
-    responsibilities = "\n".join(f"- {item}" for item in agent.get("responsibilities", []))
-    forbidden = "\n".join(f"- {item}" for item in agent.get("forbidden_responsibilities", []))
-    instructions = (
-        f"Objetivo: {agent.get('objective', agent.get('description', ''))}\n\n"
-        f"Responsabilidades:\n{responsibilities}\n\n"
-        f"Limites:\n{forbidden}\n\n"
-        "Respeite AGENTS.md, .ai/ e a precedência da plataforma. "
-        "Não acesse PROD nem execute mudanças destrutivas sem aprovação humana."
-    )
-    return "\n".join(
-        [
-            f"name = {json.dumps(agent['id'], ensure_ascii=False)}",
-            f"description = {json.dumps(agent.get('description', agent['id']), ensure_ascii=False)}",
-            f"developer_instructions = {json.dumps(instructions, ensure_ascii=False)}",
-            "",
+def _read_agent_text(agent_dir: Path, filename: str) -> str | None:
+    path = agent_dir / filename
+    if path.is_file():
+        text = path.read_text(encoding="utf-8").strip()
+        return text or None
+    return None
+
+
+def _agent_handoff_routes(agent: dict[str, Any], agent_dir: Path) -> list[dict[str, str]]:
+    handoffs_path = agent_dir / "handoffs.yaml"
+    if handoffs_path.is_file():
+        handoffs = _load_yaml(handoffs_path)
+        routes = handoffs.get("routes", []) if isinstance(handoffs, dict) else []
+        parsed = [
+            {"condition": str(route["condition"]), "to": str(route["to"])}
+            for route in routes
+            if isinstance(route, dict) and route.get("condition") and route.get("to")
         ]
-    )
+        if parsed:
+            return parsed
+    handoff_targets = agent.get("handoff_targets", {})
+    if isinstance(handoff_targets, dict):
+        return [{"condition": str(condition), "to": str(target)} for condition, target in handoff_targets.items()]
+    return []
+
+
+def _agent_toml(agent: dict[str, Any], agent_dir: Path) -> str:
+    """Render a Codex-compatible agent config while preserving the full contract as instructions."""
+    instructions = _read_agent_text(agent_dir, "instructions.md")
+    workflow = _read_agent_text(agent_dir, "workflow.md")
+    if instructions or workflow:
+        developer_instructions = "\n\n".join(part for part in (instructions, workflow) if part)
+    else:
+        responsibilities = "\n".join(f"- {item}" for item in agent.get("responsibilities", []))
+        forbidden = "\n".join(f"- {item}" for item in agent.get("forbidden_responsibilities", []))
+        developer_instructions = (
+            f"Objetivo: {agent.get('objective', agent.get('description', ''))}\n\n"
+            f"Responsabilidades:\n{responsibilities}\n\n"
+            f"Limites:\n{forbidden}\n\n"
+            "Respeite AGENTS.md, .ai/ e a precedência da plataforma. "
+            "Não acesse PROD nem execute mudanças destrutivas sem aprovação humana."
+        )
+
+    tools = agent.get("tools", {}) if isinstance(agent.get("tools"), dict) else {}
+    mcp = agent.get("mcp", {}) if isinstance(agent.get("mcp"), dict) else {}
+    routes = _agent_handoff_routes(agent, agent_dir)
+    contract = [
+        "## Contrato operacional",
+        "",
+        f"required_inputs: {', '.join(str(item) for item in agent.get('required_inputs', [])) or 'none'}",
+        f"required_outputs: {', '.join(str(item) for item in agent.get('required_outputs', [])) or 'none'}",
+        f"quality_gates: {', '.join(str(item) for item in agent.get('quality_gates', [])) or 'none'}",
+        f"human_approval_required: {str(bool(agent.get('human_approval_required', True))).lower()}",
+        f"production_access: {str(bool(agent.get('production_access', False))).lower()}",
+        f"owns_paths: {', '.join(str(item) for item in agent.get('owns_paths', [])) or 'none'}",
+        f"read_only_paths: {', '.join(str(item) for item in agent.get('read_only_paths', [])) or 'none'}",
+        f"forbidden_paths: {', '.join(str(item) for item in agent.get('forbidden_paths', [])) or 'none'}",
+        f"allowed_tools: {', '.join(str(item) for item in tools.get('allowed', [])) or 'none'}",
+        f"denied_tools: {', '.join(str(item) for item in tools.get('denied', [])) or 'none'}",
+        f"allowed_mcp_servers: {', '.join(str(item) for item in mcp.get('allowed_servers', [])) or 'none'}",
+        f"denied_mcp_servers: {', '.join(str(item) for item in mcp.get('denied_servers', [])) or 'none'}",
+        "handoffs:",
+        *(f"- {route['condition']} -> {route['to']}" for route in routes),
+    ]
+    developer_instructions = f"{developer_instructions}\n\n" + "\n".join(contract)
+    lines = [
+        f"name = {json.dumps(agent['id'], ensure_ascii=False)}",
+        f"description = {json.dumps(agent.get('description', agent['id']), ensure_ascii=False)}",
+        f"developer_instructions = {json.dumps(developer_instructions, ensure_ascii=False)}",
+    ]
+    return "\n".join(lines) + "\n"
 
 
 def _configuration_env_prefix(server_id: str) -> str:
     return f"CLIENT_{server_id.replace('-', '_').upper()}"
+
+
+def _materialize_selection(
+    snapshot: PlatformSnapshot,
+    *,
+    project: Path,
+    confirmation: dict[str, Any],
+    capability_data: dict[str, Any],
+    agents_data: dict[str, Any],
+    mcp_data: dict[str, Any],
+    catalog_agents: dict[str, dict[str, Any]],
+    catalog_skills: dict[str, dict[str, Any]],
+    capability_ids: list[str],
+    agent_ids: list[str],
+    skill_ids: list[str],
+    mcp_ids: list[str],
+) -> dict[str, Any]:
+    """Materialize one validated selection without overwriting divergent local artifacts."""
+    capability_ids = _unique(capability_ids)
+    agent_ids = _unique(agent_ids)
+    skill_ids = _unique(skill_ids)
+    mcp_ids = _unique(mcp_ids)
+
+    skill_targets: list[tuple[Path, Path]] = []
+    for skill_id in skill_ids:
+        source = snapshot.path / catalog_skills[skill_id]["path"]
+        target = project / ".agents/skills" / skill_id
+        if not source.is_dir():
+            raise DoAgentError(f"diretório da skill ausente no snapshot: {skill_id}")
+        if target.exists() and (not target.is_dir() or _directory_digest(source) != _directory_digest(target)):
+            raise DoAgentError(f"skill local conflitante; composição não sobrescreveu: {target}")
+        skill_targets.append((source, target))
+
+    agent_targets: list[tuple[str, Path]] = []
+    for agent_id in agent_ids:
+        agent_dir = snapshot.path / catalog_agents[agent_id]["path"]
+        source_manifest = agent_dir / "manifest.yaml"
+        if not source_manifest.is_file():
+            raise DoAgentError(f"manifesto do agente ausente no snapshot: {agent_id}")
+        rendered = _agent_toml(_load_yaml(source_manifest), agent_dir)
+        target = project / ".codex/agents" / f"{agent_id}.toml"
+        if target.exists() and target.read_text(encoding="utf-8") != rendered:
+            raise DoAgentError(f"agente local conflitante; composição não sobrescreveu: {target}")
+        agent_targets.append((rendered, target))
+
+    agents_data["enabled"] = _unique([*agents_data.get("enabled", []), *agent_ids])
+    bindings = list(mcp_data.get("bindings", []))
+    existing_bindings = {item.get("server"): item for item in bindings if isinstance(item, dict)}
+    for server_id in mcp_ids:
+        binding = existing_bindings.get(server_id)
+        if binding is None:
+            bindings.append(
+                {
+                    "server": server_id,
+                    "enabled": True,
+                    "configuration_env_prefix": _configuration_env_prefix(server_id),
+                }
+            )
+        else:
+            binding["enabled"] = True
+    mcp_data["bindings"] = bindings
+
+    created: list[str] = []
+    preserved: list[str] = []
+    for source, target in skill_targets:
+        relative = target.relative_to(project).as_posix()
+        if target.exists():
+            preserved.append(relative)
+            continue
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copytree(source, target)
+        created.append(relative)
+    for rendered, target in agent_targets:
+        relative = target.relative_to(project).as_posix()
+        if target.exists():
+            preserved.append(relative)
+            continue
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text(rendered, encoding="utf-8")
+        created.append(relative)
+
+    ai_dir = project / ".ai"
+    _write_yaml(ai_dir / "capabilities.yaml", capability_data)
+    _write_yaml(ai_dir / "agents.yaml", agents_data)
+    _write_yaml(ai_dir / "mcp-bindings.yaml", mcp_data)
+    resolved_context = {
+        "version": 1,
+        "client_id": confirmation["client_id"],
+        "environment": confirmation["environment"],
+        "capabilities": capability_ids,
+        "agents": agent_ids,
+        "skills": skill_ids,
+        "mcp_servers": mcp_ids,
+        "platform": {
+            "repository": snapshot.repository,
+            "ref": snapshot.ref,
+            "commit": snapshot.commit,
+        },
+    }
+    resolved_path = ai_dir / "resolved-context.yaml"
+    relative_resolved = resolved_path.relative_to(project).as_posix()
+    if resolved_path.exists():
+        preserved.append(relative_resolved)
+    else:
+        created.append(relative_resolved)
+    _write_yaml(resolved_path, resolved_context)
+    return {"resolved": resolved_context, "created": created, "preserved": preserved}
+
+
+def _materialize_active_defaults(
+    snapshot: PlatformSnapshot,
+    *,
+    project: Path,
+    client_id: str,
+    environment: str,
+) -> dict[str, Any]:
+    """Materialize capabilities explicitly active in the client template during bootstrap."""
+    ai_dir = project / ".ai"
+    capability_data = _load_yaml(ai_dir / "capabilities.yaml")
+    agents_data = _load_yaml(ai_dir / "agents.yaml")
+    mcp_data = _load_yaml(ai_dir / "mcp-bindings.yaml")
+    catalog = _load_yaml(snapshot.path / "catalog.yaml")
+    registry = _load_yaml(snapshot.path / "mcp/registry.yaml")
+    catalog_agents = {item["id"]: item for item in catalog.get("agents", [])}
+    catalog_skills = {item["id"]: item for item in catalog.get("skills", [])}
+    registered_mcps = {item["id"]: item for item in registry.get("servers", [])}
+
+    capability_ids: list[str] = []
+    agent_ids: list[str] = []
+    skill_ids: list[str] = []
+    mcp_ids: list[str] = []
+    for capability in capability_data.get("capabilities", []):
+        if not isinstance(capability, dict) or capability.get("status") != "active":
+            continue
+        capability_id = str(capability.get("id", ""))
+        if not capability_id:
+            raise DoAgentError("capability ativa sem id no template")
+        if environment not in capability.get("environments", []):
+            raise DoAgentError(f"capability ativa {capability_id} indisponível em {environment.upper()}")
+        agent_id = capability.get("agent")
+        dependencies: list[str] = []
+        allowed_mcps: set[str] = set()
+        if agent_id:
+            agent = catalog_agents.get(agent_id)
+            if agent is None or agent.get("status") != "active":
+                status = "não registrado" if agent is None else agent.get("status")
+                raise DoAgentError(f"agente {agent_id} da capability ativa {capability_id} não está active: {status}")
+            dependencies = list(agent.get("dependencies", []))
+            allowed_mcps = set(agent.get("allowed_mcps", []))
+            agent_ids.append(agent_id)
+        selected_skills = _unique([*capability.get("skills", []), *dependencies])
+        unavailable_skills = [
+            item
+            for item in selected_skills
+            if item not in catalog_skills or catalog_skills[item].get("status") != "active"
+        ]
+        if unavailable_skills:
+            raise DoAgentError(
+                f"skills da capability ativa {capability_id} não estão active: {', '.join(unavailable_skills)}"
+            )
+        configured_mcps = list(capability.get("mcp_servers", []))
+        unavailable_mcps = [
+            item
+            for item in configured_mcps
+            if item not in allowed_mcps
+            or item not in registered_mcps
+            or registered_mcps[item].get("status") != "active"
+        ]
+        if unavailable_mcps:
+            raise DoAgentError(
+                f"MCPs da capability ativa {capability_id} não estão disponíveis: {', '.join(unavailable_mcps)}"
+            )
+        capability_ids.append(capability_id)
+        skill_ids.extend(selected_skills)
+        mcp_ids.extend(configured_mcps)
+
+    return _materialize_selection(
+        snapshot,
+        project=project,
+        confirmation={"client_id": client_id, "environment": environment},
+        capability_data=capability_data,
+        agents_data=agents_data,
+        mcp_data=mcp_data,
+        catalog_agents=catalog_agents,
+        catalog_skills=catalog_skills,
+        capability_ids=capability_ids,
+        agent_ids=agent_ids,
+        skill_ids=skill_ids,
+        mcp_ids=mcp_ids,
+    )
 
 
 def compose_project(
@@ -481,93 +724,26 @@ def compose_project(
         selected_skills.extend(skill_ids)
         selected_mcps.extend(mcp_ids)
 
-    selected_agents = _unique(selected_agents)
-    selected_skills = _unique(selected_skills)
-    selected_mcps = _unique(selected_mcps)
-
-    skill_targets: list[tuple[str, Path, Path]] = []
-    for skill_id in selected_skills:
-        source = snapshot.path / catalog_skills[skill_id]["path"]
-        target = project / ".agents/skills" / skill_id
-        if not source.is_dir():
-            raise DoAgentError(f"diretório da skill ausente no snapshot: {skill_id}")
-        if target.exists() and (not target.is_dir() or _directory_digest(source) != _directory_digest(target)):
-            raise DoAgentError(f"skill local conflitante; composição não sobrescreveu: {target}")
-        skill_targets.append((skill_id, source, target))
-
-    agent_targets: list[tuple[str, str, Path]] = []
-    for agent_id in selected_agents:
-        source_manifest = snapshot.path / catalog_agents[agent_id]["path"] / "manifest.yaml"
-        if not source_manifest.is_file():
-            raise DoAgentError(f"manifesto do agente ausente no snapshot: {agent_id}")
-        rendered = _agent_toml(_load_yaml(source_manifest))
-        target = project / ".codex/agents" / f"{agent_id}.toml"
-        if target.exists() and target.read_text(encoding="utf-8") != rendered:
-            raise DoAgentError(f"agente local conflitante; composição não sobrescreveu: {target}")
-        agent_targets.append((agent_id, rendered, target))
-
-    enabled_agents = _unique([*agents_data.get("enabled", []), *selected_agents])
-    agents_data["enabled"] = enabled_agents
-    bindings = list(mcp_data.get("bindings", []))
-    existing_bindings = {item.get("server"): item for item in bindings if isinstance(item, dict)}
-    for server_id in selected_mcps:
-        binding = existing_bindings.get(server_id)
-        if binding is None:
-            bindings.append(
-                {
-                    "server": server_id,
-                    "enabled": True,
-                    "configuration_env_prefix": _configuration_env_prefix(server_id),
-                }
-            )
-        else:
-            binding["enabled"] = True
-    mcp_data["bindings"] = bindings
-
-    created: list[str] = []
-    preserved: list[str] = []
-    for _skill_id, source, target in skill_targets:
-        if target.exists():
-            preserved.append(str(target.relative_to(project)))
-            continue
-        target.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copytree(source, target)
-        created.append(str(target.relative_to(project)))
-    for _agent_id, rendered, target in agent_targets:
-        if target.exists():
-            preserved.append(str(target.relative_to(project)))
-            continue
-        target.parent.mkdir(parents=True, exist_ok=True)
-        target.write_text(rendered, encoding="utf-8")
-        created.append(str(target.relative_to(project)))
-
-    _write_yaml(ai_dir / "capabilities.yaml", capability_data)
-    _write_yaml(ai_dir / "agents.yaml", agents_data)
-    _write_yaml(ai_dir / "mcp-bindings.yaml", mcp_data)
-    resolved_context = {
-        "version": 1,
-        "client_id": validated["confirmation"]["client_id"],
-        "environment": environment,
-        "capabilities": requested,
-        "agents": selected_agents,
-        "skills": selected_skills,
-        "mcp_servers": selected_mcps,
-        "platform": {
-            "repository": snapshot.repository,
-            "ref": snapshot.ref,
-            "commit": snapshot.commit,
-        },
-    }
-    _write_yaml(ai_dir / "resolved-context.yaml", resolved_context)
-    created.append(".ai/resolved-context.yaml")
+    materialized = _materialize_selection(
+        snapshot,
+        project=project,
+        confirmation=validated["confirmation"],
+        capability_data=capability_data,
+        agents_data=agents_data,
+        mcp_data=mcp_data,
+        catalog_agents=catalog_agents,
+        catalog_skills=catalog_skills,
+        capability_ids=requested,
+        agent_ids=selected_agents,
+        skill_ids=selected_skills,
+        mcp_ids=selected_mcps,
+    )
     return {
         "project": str(project),
         "confirmation": validated["confirmation"],
         "discovery": discovered,
         "intent": intent_plan,
-        "resolved": resolved_context,
-        "created": created,
-        "preserved": preserved,
+        **materialized,
         "new_task_required": True,
     }
 
@@ -649,6 +825,7 @@ def bootstrap_project(
     created = [".ai"]
     preserved: list[str] = []
     agents_path = project / "AGENTS.md"
+    created_agents_file = False
     if agents_path.exists():
         preserved.append("AGENTS.md")
     else:
@@ -659,12 +836,29 @@ def bootstrap_project(
             encoding="utf-8",
         )
         created.append("AGENTS.md")
+        created_agents_file = True
+
+    try:
+        materialized = _materialize_active_defaults(
+            snapshot,
+            project=project,
+            client_id=client_id.strip(),
+            environment=environment,
+        )
+    except Exception:
+        shutil.rmtree(project / ".ai")
+        if created_agents_file:
+            agents_path.unlink()
+        raise
+    created.extend(materialized["created"])
+    preserved.extend(materialized["preserved"])
 
     return {
         "mode": mode,
         "project": str(project),
         "created": created,
         "preserved": preserved,
+        "resolved": materialized["resolved"],
         "intent": intent_plan,
         "platform": {
             "repository": snapshot.repository,

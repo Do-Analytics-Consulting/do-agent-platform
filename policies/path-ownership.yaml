@@ -563,6 +563,22 @@ agents:
   - mcp/profiles/production.yaml
   - '**/.env'
   - '**/secrets/**'
+- id: python-application-agent
+  read:
+  - skills/**
+  - standards/**
+  - contracts/**
+  write:
+  - agents/application-development/python-application-agent/**
+  - evidence/python-application-agent/**
+  suggest:
+  - docs/**
+  - skills/**
+  never_modify:
+  - .github/**
+  - policies/**
+  - '**/.env'
+  - '**/secrets/**'
 roles:
 - id: skill-maintainer-code-simplifier
   write:

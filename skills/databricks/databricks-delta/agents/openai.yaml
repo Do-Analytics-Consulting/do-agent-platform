@@ -1,4 +1,0 @@
-interface:
-  display_name: "Databricks Delta"
-  short_description: "Governança segura de Databricks Delta na Do"
-  default_prompt: "Use $databricks-delta para aplicar Databricks Delta com segurança."

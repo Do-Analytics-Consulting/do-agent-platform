@@ -1,7 +1,7 @@
 id: create-calendar-tmdl
 name: Create Calendar TMDL
 version: 0.1.0
-status: experimental
+status: active
 category: power-bi
 owner: do-analytics
 description: Aplica Create Calendar TMDL na Do Analytics. Use quando a demanda envolver create calendar tmdl, sua

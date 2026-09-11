@@ -1,4 +1,0 @@
-interface:
-  display_name: "Databricks SQL"
-  short_description: "Governança segura de Databricks SQL na Do"
-  default_prompt: "Use $databricks-sql para aplicar Databricks SQL com segurança."

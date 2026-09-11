@@ -1,7 +1,7 @@
 id: python-typing
 name: Python Typing
 version: 0.1.0
-status: experimental
+status: active
 category: python
 owner: do-analytics
 description: Adiciona e revisa tipagem Python em APIs e fronteiras externas de forma incremental.

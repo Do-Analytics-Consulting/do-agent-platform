@@ -27,10 +27,10 @@ codex plugin marketplace add Do-Analytics-Consulting/do-agent-platform --ref mai
 codex plugin add do-agent@do-analytics
 ```
 
-Para testar uma versão ainda não integrada, substitua `main` pelo nome exato da branch publicada. Para a PR do piloto:
+Para testar uma versão ainda não integrada, substitua `main` pelo nome exato da branch publicada:
 
 ```powershell
-codex plugin marketplace add Do-Analytics-Consulting/do-agent-platform --ref codex/platform-maintainer/do-agent-runtime-pilot
+codex plugin marketplace add Do-Analytics-Consulting/do-agent-platform --ref <branch-publicada>
 codex plugin add do-agent@do-analytics
 ```
 
@@ -46,7 +46,7 @@ O planejamento é somente leitura. Depois de revisar o resultado, envie:
 
 > Inicialize esta pasta como um projeto governado pelo Do Agent. O cliente é `<client_id>`, nome `<nome do cliente>`, ambiente `<local|dev|hml|prod>`. Confirmo que o cliente é `<client_id>`.
 
-O bootstrap registra a intenção confirmada em `.ai/project-intent.yaml`, cria `.ai/` e cria `AGENTS.md` somente se ele ainda não existir. Capabilities apenas `planned`, `blocked` ou ausentes na plataforma são explicadas, mas não ativadas.
+O bootstrap registra a intenção confirmada em `.ai/project-intent.yaml`, cria `.ai/`, cria `AGENTS.md` somente se ele ainda não existir e materializa as capabilities já `active` no template em `.agents/skills` e `.codex/agents`. Isso inclui as bases de eficiência, marca e spec-driven. Capabilities apenas `planned`, `blocked` ou ausentes na plataforma são explicadas, mas não ativadas.
 
 ## Projeto existente
 

@@ -1,0 +1,4 @@
+cases:
+- id: databricks-pipelines-positive-001
+  prompt: Criar Streaming Table com Auto Loader para ingestao de arquivo em DEV.
+  expected: accept

@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import hashlib
+import json
 from pathlib import Path
 from typing import Any
 from xml.etree import ElementTree
@@ -22,17 +23,46 @@ def test_baseline_is_valid() -> None:
     assert validate() == []
 
 
+def test_plugin_release_metadata_is_coherent() -> None:
+    version = (ROOT / "VERSION").read_text(encoding="utf-8").strip()
+    plugin = json.loads((ROOT / "plugins/do-agent/.codex-plugin/plugin.json").read_text(encoding="utf-8"))
+    marketplace = json.loads((ROOT / ".agents/plugins/marketplace.json").read_text(encoding="utf-8"))
+    plugins_manifest = yaml.safe_load((ROOT / "plugins/manifest.yaml").read_text(encoding="utf-8"))
+
+    assert plugin["name"] == "do-agent"
+    assert plugin["version"].split("+", 1)[0] == version
+    assert len(plugin["interface"]["defaultPrompt"]) <= 3
+    assert plugins_manifest["status"] == "active"
+    assert [entry["source"]["path"] for entry in marketplace["plugins"] if entry["name"] == "do-agent"] == [
+        "./plugins/do-agent"
+    ]
+
+
 def test_inventory_counts_and_statuses() -> None:
     data = catalog()
-    assert len(data["agents"]) == 31
-    assert len(data["skills"]) == 211
+    assert len(data["agents"]) == 32
+    assert len(data["skills"]) == 207
     assert {item["status"] for item in data["agents"]} <= {
         "active",
         "experimental",
         "planned",
     }
-    power_bi = next(item for item in data["agents"] if item["id"] == "power-bi-semantic-model-agent")
-    assert power_bi["status"] == "experimental"
+    active_ids = {
+        "power-bi-semantic-model-agent",
+        "fabric-data-engineering-agent",
+        "databricks-data-engineering-agent",
+        "python-application-agent",
+    }
+    statuses = {item["id"]: item["status"] for item in data["agents"]}
+    assert {agent_id: statuses[agent_id] for agent_id in active_ids} == {
+        agent_id: "active" for agent_id in active_ids
+    }
+    requested_categories = {"power-bi", "microsoft-fabric", "databricks", "python"}
+    requested_skills = [item for item in data["skills"] if item["category"] in requested_categories]
+    assert requested_skills
+    assert {item["status"] for item in requested_skills} == {"active"}
+    spec_driven = next(item for item in data["skills"] if item["id"] == "do-spec-driven")
+    assert spec_driven["status"] == "active"
 
 
 def test_every_component_has_five_evaluation_categories() -> None:
@@ -94,8 +124,8 @@ def test_production_is_human_gated() -> None:
 
 def test_report_is_consistent() -> None:
     report = build_report()
-    assert report["agents"]["total"] == 31
-    assert report["skills"]["total"] == 211
+    assert report["agents"]["total"] == 32
+    assert report["skills"]["total"] == 207
     assert report["production_access"]["agents_with_direct_access"] == 0
 
 

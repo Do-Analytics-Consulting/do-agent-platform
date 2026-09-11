@@ -1,7 +1,7 @@
 id: python-logging
 name: Python Logging
 version: 0.1.0
-status: experimental
+status: active
 category: python
 owner: do-analytics
 description: Projeta logging Python com contexto, correlação, redaction e evidências operacionais.

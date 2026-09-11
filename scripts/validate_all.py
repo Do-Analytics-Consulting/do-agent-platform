@@ -116,6 +116,35 @@ def validate() -> list[str]:
     if catalog.get("version") != version:
         errors.append("VERSION diverge de catalog.yaml")
 
+    plugin_manifest_path = ROOT / "plugins/do-agent/.codex-plugin/plugin.json"
+    marketplace_path = ROOT / ".agents/plugins/marketplace.json"
+    try:
+        plugin_manifest = json.loads(plugin_manifest_path.read_text(encoding="utf-8"))
+        plugin_version = plugin_manifest.get("version", "").split("+", 1)[0]
+        if plugin_manifest.get("name") != "do-agent":
+            errors.append("Manifesto do plugin deve declarar name do-agent")
+        if plugin_version != version:
+            errors.append("VERSION diverge da versão-base do plugin do-agent")
+        prompts = plugin_manifest.get("interface", {}).get("defaultPrompt", [])
+        if not isinstance(prompts, list) or len(prompts) > 3:
+            errors.append("Plugin do-agent deve declarar no máximo três defaultPrompt")
+        skills_path = plugin_manifest.get("skills")
+        if not isinstance(skills_path, str) or not (plugin_manifest_path.parent.parent / skills_path).is_dir():
+            errors.append("Plugin do-agent referencia diretório de skills inexistente")
+
+        marketplace = json.loads(marketplace_path.read_text(encoding="utf-8"))
+        entries = [item for item in marketplace.get("plugins", []) if item.get("name") == "do-agent"]
+        if len(entries) != 1:
+            errors.append("Marketplace deve registrar exatamente um plugin do-agent")
+        elif entries[0].get("source", {}).get("path") != "./plugins/do-agent":
+            errors.append("Marketplace referencia caminho incorreto para o plugin do-agent")
+
+        plugins_manifest = load_yaml(ROOT / "plugins/manifest.yaml")
+        if plugins_manifest.get("status") != "active":
+            errors.append("Componente plugins deve estar active")
+    except (OSError, AttributeError, TypeError, json.JSONDecodeError, yaml.YAMLError) as exc:
+        errors.append(f"Metadados do plugin do-agent inválidos: {exc}")
+
     agent_dirs = [path for path in (ROOT / "agents").glob("*/*") if path.is_dir() and path.parent.name != "_template"]
     skill_dirs = [path.parent for path in (ROOT / "skills").rglob("SKILL.md") if "_template" not in path.parts]
     catalog_agents = {item["id"]: item for item in catalog.get("agents", [])}
@@ -212,6 +241,22 @@ def validate() -> list[str]:
                 errors.append(f"{path.relative_to(ROOT)}/manifest.yaml: {issue.message}")
             if manifest["id"] not in catalog_agents:
                 errors.append(f"Agente {manifest['id']} ausente do catálogo")
+            else:
+                entry = catalog_agents[manifest["id"]]
+                if entry.get("status") != manifest.get("status"):
+                    errors.append(
+                        f"Agente {manifest['id']}: status diverge "
+                        f"(catálogo {entry.get('status')}, manifesto {manifest.get('status')})"
+                    )
+                if sorted(entry.get("dependencies") or []) != sorted(manifest.get("dependencies") or []):
+                    errors.append(f"Agente {manifest['id']}: dependências divergem entre catálogo e manifesto")
+                catalog_mcp = sorted(entry.get("allowed_mcps") or [])
+                manifest_mcp = sorted((manifest.get("mcp") or {}).get("allowed_servers") or [])
+                if catalog_mcp != manifest_mcp:
+                    errors.append(
+                        f"Agente {manifest['id']}: MCPs permitidos divergem "
+                        f"(catálogo {catalog_mcp}, manifesto {manifest_mcp})"
+                    )
             for category in EVALS:
                 case = path / "evaluations" / category / "cases.yaml"
                 if not case.exists() or not (load_yaml(case) or {}).get("cases"):
@@ -230,6 +275,15 @@ def validate() -> list[str]:
             skill_id = manifest["id"]
             if skill_id not in catalog_skills:
                 errors.append(f"Skill {skill_id} ausente do catálogo")
+            else:
+                entry = catalog_skills[skill_id]
+                if entry.get("status") != manifest.get("status"):
+                    errors.append(
+                        f"Skill {skill_id}: status diverge "
+                        f"(catálogo {entry.get('status')}, manifesto {manifest.get('status')})"
+                    )
+                if sorted(entry.get("dependencies") or []) != sorted(manifest.get("dependencies") or []):
+                    errors.append(f"Skill {skill_id}: dependências divergem entre catálogo e manifesto")
             expected_path = path.relative_to(ROOT).as_posix()
             if expected_path in seen_skill_paths:
                 errors.append(f"Path de skill duplicado: {expected_path}")

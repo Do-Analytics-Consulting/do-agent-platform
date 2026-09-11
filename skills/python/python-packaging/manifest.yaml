@@ -1,7 +1,7 @@
 id: python-packaging
 name: Python Packaging
 version: 0.1.0
-status: experimental
+status: active
 category: python
 owner: do-analytics
 description: Cria e revisa empacotamento Python com pyproject.toml, build e distribuição segura.

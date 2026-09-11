@@ -1,7 +1,7 @@
 id: python-testing
 name: Python Testing
 version: 0.1.0
-status: experimental
+status: active
 category: python
 owner: do-analytics
 description: Projeta e revisa testes Python isolados, determinísticos e orientados a comportamento.

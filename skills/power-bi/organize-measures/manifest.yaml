@@ -1,7 +1,7 @@
 id: organize-measures
 name: Organize Measures
 version: 0.1.0
-status: experimental
+status: active
 category: power-bi
 owner: do-analytics
 description: Aplica Organize Measures na Do Analytics. Use quando a demanda envolver organize measures, sua revisão

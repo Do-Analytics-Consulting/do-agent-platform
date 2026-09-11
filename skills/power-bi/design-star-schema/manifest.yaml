@@ -1,7 +1,7 @@
 id: design-star-schema
 name: Design Star Schema
 version: 0.1.0
-status: experimental
+status: active
 category: power-bi
 owner: do-analytics
 description: Aplica Design Star Schema na Do Analytics. Use quando a demanda envolver design star schema, sua revisão

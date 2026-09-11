@@ -1,4 +1,0 @@
-interface:
-  display_name: "Databricks Architecture"
-  short_description: "Governança segura de Databricks Architecture n"
-  default_prompt: "Use $databricks-architecture para aplicar Databricks Architecture com segurança."

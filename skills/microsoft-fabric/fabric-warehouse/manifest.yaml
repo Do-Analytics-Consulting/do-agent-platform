@@ -1,7 +1,7 @@
 id: fabric-warehouse
 name: Fabric Warehouse
 version: 0.1.0
-status: experimental
+status: active
 category: microsoft-fabric
 owner: do-analytics
 description: Projeta, carrega e diagnostica Fabric Warehouse com T-SQL, serving dimensional e Query Insights.

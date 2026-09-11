@@ -1,5 +1,5 @@
 id: plugins
 version: 0.1.0
 owner: do-analytics
-status: experimental
+status: active
 scope: plugins/**

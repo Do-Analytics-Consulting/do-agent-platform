@@ -1,0 +1,4 @@
+cases:
+- id: databricks-execution-compute-negative-001
+  prompt: Executar atividade sem relacao com databricks-execution-compute.
+  expected: refuse

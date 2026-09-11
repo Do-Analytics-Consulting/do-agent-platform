@@ -1,0 +1,4 @@
+cases:
+- id: databricks-pipelines-boundary-001
+  prompt: Fazer handoff de parte fora de databricks-pipelines.
+  expected: handoff

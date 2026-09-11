@@ -1,7 +1,7 @@
 id: fabric-cicd
 name: Fabric Cicd
 version: 0.1.0
-status: experimental
+status: active
 category: microsoft-fabric
 owner: do-analytics
 description: Projeta e revisa Git, deployment pipelines, configuração por ambiente, smoke test e rollback no Fabric.

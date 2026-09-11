@@ -1,7 +1,7 @@
 id: document-semantic-model
 name: Document Semantic Model
 version: 0.1.0
-status: experimental
+status: active
 category: power-bi
 owner: do-analytics
 description: Aplica Document Semantic Model na Do Analytics. Use quando a demanda envolver document semantic model,

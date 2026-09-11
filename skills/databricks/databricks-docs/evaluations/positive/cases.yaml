@@ -1,0 +1,4 @@
+cases:
+- id: databricks-docs-positive-001
+  prompt: Consultar documentacao oficial (llms.txt) para topico nao coberto por outra skill.
+  expected: accept

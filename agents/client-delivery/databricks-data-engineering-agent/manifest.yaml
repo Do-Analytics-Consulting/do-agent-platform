@@ -1,7 +1,7 @@
 id: databricks-data-engineering-agent
 name: Databricks Data Engineering
 version: 0.1.0
-status: planned
+status: active
 type: specialist
 domain: client-delivery
 owner: do-analytics
@@ -40,10 +40,15 @@ dependencies:
 - do-git-delivery
 - do-client-isolation
 - do-environment-management
-- databricks-architecture
-- databricks-delta
+- databricks-core
 - databricks-jobs
-- databricks-data-quality
+- databricks-pipelines
+- databricks-unity-catalog
+- databricks-dbsql
+- databricks-dabs
+- databricks-execution-compute
+- databricks-docs
+- databricks-python-sdk
 tools:
   allowed:
   - filesystem:scoped
@@ -57,6 +62,7 @@ tools:
 mcp:
   allowed_servers:
   - github
+  - databricks-local
   - databricks
   denied_servers:
   - unregistered

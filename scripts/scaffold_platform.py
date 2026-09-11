@@ -19,7 +19,7 @@ EVALS = ("positive", "negative", "boundary", "security", "quality")
 AGENTS = {
     "orchestration": "delivery-orchestrator-agent",
     "client-delivery": "power-bi-semantic-model-agent fabric-data-engineering-agent databricks-data-engineering-agent database-engineering-agent power-automate-agent data-quality-agent data-architecture-agent analytics-documentation-agent",
-    "application-development": "solution-architect-agent flask-backend-agent frontend-agent database-application-agent ux-agent ui-agent design-system-agent",
+    "application-development": "solution-architect-agent python-application-agent flask-backend-agent frontend-agent database-application-agent ux-agent ui-agent design-system-agent",
     "platform-operations": "security-agent infra-devops-agent qa-automation-agent observability-agent documentation-agent",
     "internal-operations": "project-manager-agent recruitment-agent marketing-agent sales-agent finance-agent customer-success-agent operations-agent knowledge-management-agent executive-management-agent",
 }
@@ -30,7 +30,7 @@ SKILLS = {
     "database": "postgresql sql-server fabric-warehouse databricks",
     "power-bi": "power-bi-architecture power-bi-modeling power-bi-naming power-bi-dax-standard power-bi-tmdl-standard inspect-semantic-model design-star-schema create-calendar-tmdl create-relationships create-dax-measures create-time-intelligence organize-measures validate-semantic-model optimize-semantic-model document-semantic-model",
     "microsoft-fabric": "fabric-architecture fabric-naming fabric-lakehouse fabric-warehouse fabric-notebooks fabric-pipelines fabric-copy-job fabric-dataflow-gen2 fabric-medallion fabric-onelake fabric-security fabric-capacity fabric-cicd validate-fabric-project document-fabric-project",
-    "databricks": "databricks-architecture databricks-naming databricks-notebooks databricks-pyspark databricks-sql databricks-delta databricks-unity-catalog databricks-jobs databricks-cdc databricks-data-quality databricks-clustering databricks-performance databricks-cicd document-databricks-project",
+    "databricks": "databricks-core databricks-jobs databricks-pipelines databricks-unity-catalog databricks-dbsql databricks-dabs databricks-execution-compute databricks-docs databricks-python-sdk",
     "power-automate": "power-automate-architecture power-automate-naming design-cloud-flow define-trigger define-actions expressions connectors error-handling retry-policy environment-variables solutions security testing documentation",
     "python": "python-architecture python-naming python-code-quality python-packaging python-typing python-error-handling python-logging python-testing python-security python-performance",
     "flask": "flask-architecture flask-app-factory flask-blueprints flask-api-design flask-authentication flask-authorization flask-validation flask-error-handling flask-session-security flask-testing flask-documentation",
@@ -230,7 +230,7 @@ def skill(group: str, skill_id: str) -> dict[str, Any]:
         except UnicodeDecodeError:
             interface_text = raw.decode("cp1252")
         interface_path.write_text(interface_text, encoding="utf-8", newline="\n")
-    status = "active" if group == "shared" else ("experimental" if group == "power-bi" else "planned")
+    status = "active" if group in {"shared", "power-bi", "microsoft-fabric", "databricks", "python"} else "planned"
     description = (
         f"Aplica {name} na Do Analytics. Use quando a demanda envolver {name.lower()}, sua revisão ou evidências."
     )
@@ -451,9 +451,10 @@ def agent_dependencies(agent_id: str) -> list[str]:
         "do-environment-management",
     ]
     mapping = {
-        "power-bi": ["power-bi-modeling", "power-bi-dax-standard", "power-bi-tmdl-standard", "validate-semantic-model"],
-        "fabric": ["fabric-architecture", "fabric-lakehouse", "fabric-pipelines", "validate-fabric-project"],
-        "databricks": ["databricks-architecture", "databricks-delta", "databricks-jobs", "databricks-data-quality"],
+        "power-bi": SKILLS["power-bi"].split(),
+        "fabric": SKILLS["microsoft-fabric"].split(),
+        "databricks": SKILLS["databricks"].split(),
+        "python": SKILLS["python"].split(),
         "database": ["database-architecture", "key-strategy", "indexing-strategy", "migration-safety"],
         "flask": ["flask-architecture", "flask-app-factory", "flask-testing", "python-security"],
         "frontend": ["frontend-architecture", "accessibility-wcag", "frontend-testing"],
@@ -480,6 +481,7 @@ def agent_dependencies(agent_id: str) -> list[str]:
             "do-context-retrieval",
             "do-context-compression",
             "do-concise-delivery",
+            "do-spec-driven",
         ]
     if "documentation" in agent_id:
         result += ["do-doc", "do-technical-writing", "do-diagram"]
@@ -494,11 +496,14 @@ def agent(group: str, agent_id: str) -> dict[str, Any]:
     coordinator = agent_id in {"delivery-orchestrator-agent", "project-manager-agent"}
     reviewer = agent_id in {"security-agent", "qa-automation-agent"}
     kind = "coordinator" if coordinator else ("reviewer" if reviewer else "specialist")
-    status = (
-        "active"
-        if agent_id == "delivery-orchestrator-agent"
-        else ("experimental" if agent_id == "power-bi-semantic-model-agent" else "planned")
-    )
+    active_agents = {
+        "delivery-orchestrator-agent",
+        "power-bi-semantic-model-agent",
+        "fabric-data-engineering-agent",
+        "databricks-data-engineering-agent",
+        "python-application-agent",
+    }
+    status = "active" if agent_id in active_agents else "planned"
     responsibilities = [
         f"Analisar requisitos autorizados de {name}",
         f"Produzir ou revisar apenas entregáveis de {name}",
@@ -548,7 +553,7 @@ def agent(group: str, agent_id: str) -> dict[str, Any]:
     for marker, extra in {
         "power-bi": ["power-bi-local", "power-bi-remote"],
         "fabric": ["fabric-local", "fabric-core"],
-        "databricks": ["databricks"],
+        "databricks": ["databricks-local", "databricks"],
         "power-automate": ["dataverse"],
     }.items():
         if marker in agent_id:
@@ -705,6 +710,9 @@ dependencies = ["PyYAML>=6.0,<7", "jsonschema>=4.23,<5"]
 [project.optional-dependencies]
 dev = ["pytest>=8.3,<10", "ruff>=0.9,<1", "mypy>=1.14,<3"]
 
+[tool.setuptools]
+packages = []
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "-q"
@@ -721,7 +729,7 @@ select = ["E", "F", "I", "UP", "B"]
 [tool.mypy]
 python_version = "3.12"
 ignore_missing_imports = true
-files = ["scripts", "generators"]
+files = ["scripts", "generators", "plugins/do-agent/runtime"]
 exclude = "(generators/.*/.*_template|scripts/scaffold_platform.py)"
 """,
     )
@@ -860,6 +868,7 @@ def governance(agent_entries: list[dict[str, Any]]) -> None:
             ("fabric-local", "local", "FABRIC_LOCAL_COMMAND"),
             ("fabric-core", "remote", "FABRIC_CORE_MCP_URL"),
             ("databricks", "remote", "DATABRICKS_MCP_URL"),
+            ("databricks-local", "local", "DATABRICKS_LOCAL_COMMAND"),
             ("dataverse", "remote", "DATAVERSE_MCP_URL"),
             ("github", "remote", "GITHUB_MCP_URL"),
         ]
@@ -868,7 +877,7 @@ def governance(agent_entries: list[dict[str, Any]]) -> None:
     for directory, ids in {
         "power-bi": ["power-bi-local", "power-bi-remote"],
         "microsoft-fabric": ["fabric-local", "fabric-core"],
-        "databricks": ["databricks"],
+        "databricks": ["databricks-local", "databricks"],
         "power-platform": ["dataverse"],
         "github": ["github"],
         "documentation": [],
@@ -1256,13 +1265,13 @@ def extras() -> None:
     )
     dump(
         f"{c}/.ai/agents.yaml",
-        {"enabled": ["delivery-orchestrator-agent", "fabric-data-engineering-agent"], "disabled_by_default": True},
+        {"enabled": ["delivery-orchestrator-agent"], "disabled_by_default": True},
     )
     dump(
         f"{c}/.ai/mcp-bindings.yaml",
         {
             "profile": "read-only",
-            "bindings": [{"server": "fabric-core", "enabled": True, "configuration_env_prefix": "CLIENT_FABRIC"}],
+            "bindings": [],
             "credentials": "environment-only",
         },
     )
@@ -1299,22 +1308,42 @@ def extras() -> None:
                 {
                     "id": "microsoft-fabric",
                     "label": "Microsoft Fabric",
-                    "status": "active",
-                    "environments": ["dev", "hml"],
+                    "status": "planned",
+                    "environments": ["local", "dev", "hml"],
                     "agent": "fabric-data-engineering-agent",
                     "skills": ["fabric-architecture", "fabric-lakehouse", "fabric-pipelines"],
                     "mcp_servers": ["fabric-core"],
-                    "notes": "Exemplo ativo em DEV e HML com agente e MCP dedicados.",
+                    "notes": "Disponível para ativação após evidência ou intenção e confirmação do cliente.",
                 },
                 {
                     "id": "databricks",
                     "label": "Databricks",
-                    "status": "disabled",
-                    "environments": ["dev", "hml"],
+                    "status": "planned",
+                    "environments": ["local", "dev", "hml"],
                     "agent": "databricks-data-engineering-agent",
-                    "skills": ["databricks-architecture", "databricks-delta", "databricks-jobs"],
-                    "mcp_servers": ["databricks"],
-                    "notes": "Habilitar explicitamente quando o cliente contratar esta capacidade.",
+                    "skills": ["databricks-core", "databricks-jobs", "databricks-pipelines", "databricks-unity-catalog"],
+                    "mcp_servers": ["databricks-local"],
+                    "notes": "Disponível para ativação após evidência ou intenção e confirmação do cliente.",
+                },
+                {
+                    "id": "power-bi",
+                    "label": "Power BI",
+                    "status": "planned",
+                    "environments": ["local", "dev", "hml"],
+                    "agent": "power-bi-semantic-model-agent",
+                    "skills": ["power-bi-modeling", "power-bi-dax-standard"],
+                    "mcp_servers": ["power-bi-local"],
+                    "notes": "Disponível para ativação após evidência ou intenção e confirmação do cliente.",
+                },
+                {
+                    "id": "python",
+                    "label": "Python",
+                    "status": "planned",
+                    "environments": ["local", "dev", "hml"],
+                    "agent": "python-application-agent",
+                    "skills": SKILLS["python"].split(),
+                    "mcp_servers": [],
+                    "notes": "Disponível para ativação após evidência ou intenção e confirmação do cliente.",
                 },
             ],
         },
@@ -1441,10 +1470,23 @@ flowchart TD
 
 
 def main() -> int:
-    if not INIT.exists():
-        raise SystemExit(f"Skill initializer missing: {INIT}")
     core_files()
     skills = [skill(group, item) for group, items in SKILLS.items() for item in items.split()]
+    spec_path = ROOT / "skills/shared/do-spec-driven"
+    spec_manifest = yaml.safe_load((spec_path / "manifest.yaml").read_text(encoding="utf-8"))
+    skills.append(
+        {
+            "id": spec_manifest["id"],
+            "version": spec_manifest["version"],
+            "status": spec_manifest["status"],
+            "path": spec_path.relative_to(ROOT).as_posix(),
+            "dependencies": spec_manifest["dependencies"],
+            "owner": spec_manifest["owner"],
+            "technologies": ["shared"],
+            "category": "shared",
+            "allowed_mcps": [],
+        }
+    )
     agents = [agent(group, item) for group, items in AGENTS.items() for item in items.split()]
     governance(agents)
     extras()

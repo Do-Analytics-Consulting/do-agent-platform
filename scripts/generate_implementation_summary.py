@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import sys
 from collections import defaultdict
 from pathlib import Path
 from typing import Any
@@ -10,23 +11,10 @@ from typing import Any
 import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
-IGNORED = {".git", ".venv", "__pycache__", ".pytest_cache", ".mypy_cache", ".ruff_cache"}
+if not __package__:
+    sys.path.insert(0, str(ROOT))
 
-
-def tree(path: Path, depth: int, prefix: str = "") -> list[str]:
-    if depth < 0:
-        return []
-    children = sorted(
-        (item for item in path.iterdir() if item.name not in IGNORED),
-        key=lambda item: (item.is_file(), item.name.lower()),
-    )
-    result: list[str] = []
-    for index, child in enumerate(children):
-        last = index == len(children) - 1
-        result.append(prefix + ("└── " if last else "├── ") + child.name)
-        if child.is_dir() and depth:
-            result.extend(tree(child, depth - 1, prefix + ("    " if last else "│   ")))
-    return result
+from scripts.render_tree import repository_tree  # noqa: E402
 
 
 def grouped(items: list[dict[str, Any]]) -> dict[str, list[str]]:
@@ -44,7 +32,7 @@ def main() -> int:
         for path in ROOT.rglob("evaluations/*/cases.yaml")
         if not any(part == "_template" or part.endswith("_template") for part in path.parts)
     )
-    tree_lines = [ROOT.name, *tree(ROOT, 3)]
+    tree_lines = repository_tree(3)
     (ROOT / "docs/repository-tree.txt").write_text("\n".join(tree_lines) + "\n", encoding="utf-8")
     lines = [
         "# Resumo da implementação",
@@ -111,11 +99,10 @@ def main() -> int:
             f"- §validate_all.py§: {len(catalog['agents'])} agentes, "
             f"{len(catalog['skills'])} skills e {len(catalog['mcps'])} MCPs válidos."
         ),
-        f"- §pytest§: {test_count} testes aprovados.",
+        f"- §pytest§: {test_count} funções de teste versionadas; casos parametrizados são expandidos pelo runner.",
         f"- §run_evaluations.py§: {evaluation_count:,} casos básicos aprovados.".replace(",", "."),
-        f"- §quick_validate.py§: {len(catalog['skills'])} skills aprovadas pelo validador oficial.",
         "- §ruff check .§: aprovado.",
-        "- §mypy§: 11 arquivos sem erros.",
+        "- §mypy§: aprovado.",
         "- §scan_secrets.py§: nenhum segredo de alta confiança.",
         "- §check_links.py§: links internos válidos.",
         "",

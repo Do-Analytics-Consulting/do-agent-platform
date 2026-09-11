@@ -1,7 +1,7 @@
 id: python-naming
 name: Python Naming
 version: 0.1.0
-status: experimental
+status: active
 category: python
 owner: do-analytics
 description: Define e revisa nomes Python preservando clareza, consistência e compatibilidade de API.

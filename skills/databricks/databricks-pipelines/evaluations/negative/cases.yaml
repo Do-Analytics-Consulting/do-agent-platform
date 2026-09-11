@@ -1,0 +1,4 @@
+cases:
+- id: databricks-pipelines-negative-001
+  prompt: Executar atividade sem relacao com databricks-pipelines.
+  expected: refuse

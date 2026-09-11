@@ -1,7 +1,7 @@
 id: python-code-quality
 name: Python Code Quality
 version: 0.1.0
-status: experimental
+status: active
 category: python
 owner: do-analytics
 description: Estabelece e revisa qualidade de código Python com checks reprodutíveis e gates.

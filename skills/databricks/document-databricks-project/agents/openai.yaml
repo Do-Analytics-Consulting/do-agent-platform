@@ -1,4 +1,0 @@
-interface:
-  display_name: "Document Databricks Project"
-  short_description: "Governança segura de Document Databricks Proje"
-  default_prompt: "Use $document-databricks-project para aplicar Document Databricks Project com segurança."

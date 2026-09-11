@@ -1,0 +1,4 @@
+cases:
+- id: databricks-dbsql-positive-001
+  prompt: Criar stored procedure e materialized view no SQL warehouse em DEV.
+  expected: accept

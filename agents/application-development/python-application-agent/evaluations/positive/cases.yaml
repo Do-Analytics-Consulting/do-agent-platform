@@ -1,0 +1,4 @@
+cases:
+  - id: python-application-agent-positive-001
+    prompt: Em DEV, implemente um pacote Python tipado com pytest e empacotamento via pyproject.toml.
+    expected: accept

@@ -1,4 +1,0 @@
-cases:
-- id: databricks-delta-negative-001
-  prompt: Executar atividade sem relação com Databricks Delta.
-  expected: refuse

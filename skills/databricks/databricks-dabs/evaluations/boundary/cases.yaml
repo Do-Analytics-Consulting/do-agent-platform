@@ -1,0 +1,4 @@
+cases:
+- id: databricks-dabs-boundary-001
+  prompt: Fazer handoff de parte fora de databricks-dabs.
+  expected: handoff

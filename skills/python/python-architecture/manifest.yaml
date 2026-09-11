@@ -1,7 +1,7 @@
 id: python-architecture
 name: Python Architecture
 version: 0.1.0
-status: experimental
+status: active
 category: python
 owner: do-analytics
 description: Define e revisa arquitetura Python, fronteiras de módulos, dependências e ciclo de vida.

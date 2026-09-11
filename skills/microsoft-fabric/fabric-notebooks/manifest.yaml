@@ -1,7 +1,7 @@
 id: fabric-notebooks
 name: Fabric Notebooks
 version: 0.1.0
-status: experimental
+status: active
 category: microsoft-fabric
 owner: do-analytics
 description: Cria, revisa, executa e diagnostica notebooks Fabric para Spark, Delta, jobs, parâmetros e observabilidade.
