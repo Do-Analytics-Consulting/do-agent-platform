@@ -1,7 +1,7 @@
 id: fabric-copy-job
 name: Fabric Copy Job
 version: 0.1.0
-status: experimental
+status: active
 category: microsoft-fabric
 owner: do-analytics
 description: Projeta, executa e diagnostica Copy jobs Fabric para cópia full, incremental e reconciliável.

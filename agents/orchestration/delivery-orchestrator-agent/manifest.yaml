@@ -49,6 +49,7 @@ dependencies:
 - do-context-retrieval
 - do-context-compression
 - do-concise-delivery
+- do-spec-driven
 tools:
   allowed:
   - filesystem:scoped

@@ -1,12 +1,12 @@
-# Piloto do runtime Do Agent
+# Runtime Do Agent
 
 O plugin `do-agent` é a porta de entrada do Codex para a governança versionada deste repositório. Ele é instalado uma vez em cada máquina; cada projeto mantém somente sua configuração `.ai/`.
 
 O procedimento completo para preparar uma nova máquina e iniciar ou adotar projetos está em [Instalação e onboarding do Do Agent](do-agent-installation.md).
 
-## Limites do primeiro corte
+## Limites operacionais
 
-O piloto executa localmente e sempre busca a plataforma por uma URL HTTPS do GitHub. Em uma pasta nova, ele primeiro entende a intenção declarada do projeto; em um projeto existente, também descobre capabilities por evidências. Ele exige confirmação antes de ativá-las, materializa somente as skills e os agentes resolvidos e reutiliza o preflight oficial da versão remota.
+O runtime executa localmente e sempre busca a plataforma por uma URL HTTPS do GitHub. Em uma pasta nova, ele primeiro entende a intenção declarada do projeto; em um projeto existente, também descobre capabilities por evidências. O bootstrap materializa as bases já ativas no template; qualquer capability tecnológica adicional exige confirmação antes de ser ativada. O runtime materializa somente as skills e os agentes resolvidos e reutiliza o preflight oficial da versão remota.
 
 A descoberta não contém lógica exclusiva de Power BI. O motor interpreta os perfis versionados em `adapters/project-discovery.yaml`; a plataforma pode acrescentar tecnologias e sinais sem alterar o runtime. Uma detecção informa também a maturidade real do conjunto (`ready`, `planned` ou `blocked`). Capability detectada cujo agente ou dependência ainda esteja planejado não é ativada nem materializada.
 
@@ -26,7 +26,7 @@ Como o repositório é privado, o usuário deve entrar com sua conta GitHub corp
 
 ## Evidência mínima
 
-Uma validação do piloto deve registrar:
+Uma validação do runtime deve registrar:
 
 - URL, referência e commit baixados do GitHub;
 - arquivos criados e preservados pelo bootstrap;

@@ -1,7 +1,7 @@
 id: databricks-dabs
 name: Databricks Dabs
 version: 0.1.0
-status: experimental
+status: active
 category: databricks
 owner: do-analytics
 description: "Aplica Databricks Asset Bundles / Declarative Automation Bundles (DABs) na Do Analytics. Use quando a demanda envolver deploy multi-ambiente via bundle, sua revisao ou evidencias."

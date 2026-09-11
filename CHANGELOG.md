@@ -2,7 +2,13 @@
 
 ## [Unreleased]
 
+## [0.2.1] - 2026-09-11
+
 - Adicionado planejamento por intenção ao runtime Do Agent para projetos novos ou vazios, com capacidades candidatas, maturidade e lacunas governadas antes da criação de `.ai/`.
+- Corrigida a materialização automática das capabilities ativas do template e de suas dependências transitivas, incluindo `do-spec-driven`.
+- Promovidos Power BI, Microsoft Fabric, Databricks, Python e `do-spec-driven` para uso ativo, com descoberta, composição, agentes, ownership e avaliações coerentes.
+- Adicionado o agente de aplicações Python e alinhados runtime, templates, documentação e scaffolding ao fluxo governado.
+- Promovido o plugin `do-agent` de piloto experimental para componente ativo da plataforma.
 
 ## [0.2.0] - 2026-09-10
 

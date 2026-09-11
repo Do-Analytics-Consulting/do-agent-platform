@@ -1,7 +1,7 @@
 id: databricks-dbsql
 name: Databricks Dbsql
 version: 0.1.0
-status: experimental
+status: active
 category: databricks
 owner: do-analytics
 description: "Aplica Databricks SQL (DBSQL, warehouses, stored procedures, materialized views) na Do Analytics. Use quando a demanda envolver SQL avancado no Databricks, sua revisao ou evidencias."

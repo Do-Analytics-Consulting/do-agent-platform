@@ -1,7 +1,7 @@
 id: validate-semantic-model
 name: Validate Semantic Model
 version: 0.1.0
-status: experimental
+status: active
 category: power-bi
 owner: do-analytics
 description: Aplica Validate Semantic Model na Do Analytics. Use quando a demanda envolver validate semantic model,

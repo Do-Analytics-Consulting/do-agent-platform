@@ -1,7 +1,7 @@
 id: fabric-security
 name: Fabric Security
 version: 0.1.0
-status: experimental
+status: active
 category: microsoft-fabric
 owner: do-analytics
 description: Projeta e revisa acesso efetivo no Fabric entre workspace, item, OneLake, compute, identidades e rede.

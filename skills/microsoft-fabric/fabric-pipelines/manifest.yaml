@@ -1,7 +1,7 @@
 id: fabric-pipelines
 name: Fabric Pipelines
 version: 0.1.0
-status: experimental
+status: active
 category: microsoft-fabric
 owner: do-analytics
 description: Projeta, executa e diagnostica pipelines Fabric com DAGs, parâmetros, retry, monitoramento e replay seguro.

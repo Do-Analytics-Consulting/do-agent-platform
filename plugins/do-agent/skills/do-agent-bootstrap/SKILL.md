@@ -7,7 +7,7 @@ description: Descobre, inicializa, adota, compõe ou valida projetos governados 
 
 Use o runtime incluído neste plugin para obter a plataforma do GitHub e aplicar sua governança no projeto atual. O lançador está em `../../runtime/do-agent.ps1`, relativo a este arquivo.
 
-Antes de chamar o lançador, verifique se `uv` está disponível. Se não estiver, explique que ele é uma dependência local do piloto e peça autorização para o Codex instalá-lo; nunca instale software silenciosamente. Retome o bootstrap somente depois de confirmar a instalação.
+Antes de chamar o lançador, verifique se `uv` está disponível. Se não estiver, explique que ele é uma dependência local do runtime e peça autorização para o Codex instalá-lo; nunca instale software silenciosamente. Retome o bootstrap somente depois de confirmar a instalação.
 
 ## Projeto novo ou existente
 
@@ -26,7 +26,7 @@ Antes de chamar o lançador, verifique se `uv` está disponível. Se não estive
 
 Troque `init` por `adopt` para um repositório existente.
 
-Depois da adoção ou inicialização, execute `compose` somente com as capabilities confirmadas e marcadas como `ready`. A composição aceita evidência de artefatos ou intenção registrada em `.ai/project-intent.yaml`; copia apenas as skills resolvidas para `.agents/skills` e cria os agentes Codex correspondentes em `.codex/agents`. Uma capability detectada, mas ainda `planned` ou `blocked` na plataforma, deve ser explicada ao usuário e não pode ser ativada. Conflitos locais bloqueiam a execução; não sobrescreva conteúdo existente.
+O bootstrap materializa imediatamente as capabilities que já chegam `active` no template, incluindo suas dependências transitivas; isso entrega as bases `token-efficiency`, `brand` e `do-spec-driven` sem exigir uma descoberta artificial. Depois da adoção ou inicialização, execute `compose` somente com as demais capabilities confirmadas e marcadas como `ready`. A composição aceita evidência de artefatos ou intenção registrada em `.ai/project-intent.yaml`; copia apenas as skills resolvidas para `.agents/skills` e cria os agentes Codex correspondentes em `.codex/agents`. Uma capability detectada, mas ainda `planned` ou `blocked` na plataforma, deve ser explicada ao usuário e não pode ser ativada. Conflitos locais bloqueiam a execução; não sobrescreva conteúdo existente.
 
 ```powershell
 & <plugin-root>\runtime\do-agent.ps1 discover --project <projeto>

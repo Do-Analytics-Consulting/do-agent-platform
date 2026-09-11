@@ -1,6 +1,6 @@
 {
   "name": "do-agent",
-  "version": "0.2.0+codex.20260910190708",
+  "version": "0.2.1+codex.20260911184524",
   "description": "Descobre, adota e comp\u00f5e projetos governados pela do-agent-platform.",
   "author": {
     "name": "Do Analytics",
@@ -25,11 +25,9 @@
       "Write"
     ],
     "defaultPrompt": [
-      "Inicialize este projeto com o Do Agent.",
-      "Adote este reposit\u00f3rio no Do Agent.",
-      "Planeje as capabilities necess\u00e1rias para um projeto novo.",
-      "Descubra e proponha as capabilities necess\u00e1rias para este projeto.",
-      "Resolva o contexto permitido para esta tarefa."
+      "Inicialize ou adote este projeto com o Do Agent.",
+      "Planeje, descubra e proponha as capabilities necess\u00e1rias.",
+      "Valide e resolva o contexto permitido para esta tarefa."
     ],
     "brandColor": "#FA7F03"
   }

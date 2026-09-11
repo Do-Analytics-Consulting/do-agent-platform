@@ -1,4 +1,4 @@
-version: 0.2.0
+version: 0.2.1
 statuses:
 - planned
 - experimental
@@ -22,6 +22,7 @@ agents:
   - do-context-retrieval
   - do-context-compression
   - do-concise-delivery
+  - do-spec-driven
   owner: do-analytics
   technologies:
   - orchestration
@@ -30,7 +31,7 @@ agents:
   - github
 - id: power-bi-semantic-model-agent
   version: 0.1.0
-  status: experimental
+  status: active
   path: agents/client-delivery/power-bi-semantic-model-agent
   dependencies:
   - do-security
@@ -64,7 +65,7 @@ agents:
   - power-bi-remote
 - id: fabric-data-engineering-agent
   version: 0.1.0
-  status: experimental
+  status: active
   path: agents/client-delivery/fabric-data-engineering-agent
   dependencies:
   - do-security
@@ -98,7 +99,7 @@ agents:
   - fabric-core
 - id: databricks-data-engineering-agent
   version: 0.1.0
-  status: experimental
+  status: active
   path: agents/client-delivery/databricks-data-engineering-agent
   dependencies:
   - do-security
@@ -649,6 +650,33 @@ agents:
   - web
   category: internal-operations
   allowed_mcps: []
+- id: python-application-agent
+  version: 0.1.0
+  status: active
+  path: agents/application-development/python-application-agent
+  dependencies:
+  - do-security
+  - do-quality
+  - do-documentation
+  - do-git-delivery
+  - do-client-isolation
+  - do-environment-management
+  - python-architecture
+  - python-naming
+  - python-code-quality
+  - python-packaging
+  - python-typing
+  - python-error-handling
+  - python-logging
+  - python-testing
+  - python-security
+  - python-performance
+  owner: do-analytics
+  technologies:
+  - application-development
+  category: application-development
+  allowed_mcps:
+  - github
 skills:
 - id: code-simplifier
   version: 0.1.0
@@ -864,7 +892,7 @@ skills:
   allowed_mcps: []
 - id: do-spec-driven
   version: 0.1.0
-  status: planned
+  status: active
   path: skills/shared/do-spec-driven
   dependencies:
   - do-project-delivery
@@ -1199,7 +1227,7 @@ skills:
   allowed_mcps: []
 - id: power-bi-architecture
   version: 0.1.0
-  status: experimental
+  status: active
   path: skills/power-bi/power-bi-architecture
   dependencies:
   - do-data-modeling
@@ -1212,7 +1240,7 @@ skills:
   allowed_mcps: []
 - id: power-bi-modeling
   version: 0.1.0
-  status: experimental
+  status: active
   path: skills/power-bi/power-bi-modeling
   dependencies:
   - do-data-modeling
@@ -1225,7 +1253,7 @@ skills:
   allowed_mcps: []
 - id: power-bi-naming
   version: 0.1.0
-  status: experimental
+  status: active
   path: skills/power-bi/power-bi-naming
   dependencies:
   - do-data-modeling
@@ -1238,7 +1266,7 @@ skills:
   allowed_mcps: []
 - id: power-bi-dax-standard
   version: 0.1.0
-  status: experimental
+  status: active
   path: skills/power-bi/power-bi-dax-standard
   dependencies:
   - do-data-modeling
@@ -1251,7 +1279,7 @@ skills:
   allowed_mcps: []
 - id: power-bi-tmdl-standard
   version: 0.1.0
-  status: experimental
+  status: active
   path: skills/power-bi/power-bi-tmdl-standard
   dependencies:
   - do-data-modeling
@@ -1264,7 +1292,7 @@ skills:
   allowed_mcps: []
 - id: inspect-semantic-model
   version: 0.1.0
-  status: experimental
+  status: active
   path: skills/power-bi/inspect-semantic-model
   dependencies:
   - do-data-modeling
@@ -1277,7 +1305,7 @@ skills:
   allowed_mcps: []
 - id: design-star-schema
   version: 0.1.0
-  status: experimental
+  status: active
   path: skills/power-bi/design-star-schema
   dependencies:
   - do-data-modeling
@@ -1290,7 +1318,7 @@ skills:
   allowed_mcps: []
 - id: create-calendar-tmdl
   version: 0.1.0
-  status: experimental
+  status: active
   path: skills/power-bi/create-calendar-tmdl
   dependencies:
   - do-data-modeling
@@ -1303,7 +1331,7 @@ skills:
   allowed_mcps: []
 - id: create-relationships
   version: 0.1.0
-  status: experimental
+  status: active
   path: skills/power-bi/create-relationships
   dependencies:
   - do-data-modeling
@@ -1316,7 +1344,7 @@ skills:
   allowed_mcps: []
 - id: create-dax-measures
   version: 0.1.0
-  status: experimental
+  status: active
   path: skills/power-bi/create-dax-measures
   dependencies:
   - do-data-modeling
@@ -1329,7 +1357,7 @@ skills:
   allowed_mcps: []
 - id: create-time-intelligence
   version: 0.1.0
-  status: experimental
+  status: active
   path: skills/power-bi/create-time-intelligence
   dependencies:
   - do-data-modeling
@@ -1342,7 +1370,7 @@ skills:
   allowed_mcps: []
 - id: organize-measures
   version: 0.1.0
-  status: experimental
+  status: active
   path: skills/power-bi/organize-measures
   dependencies:
   - do-data-modeling
@@ -1355,7 +1383,7 @@ skills:
   allowed_mcps: []
 - id: validate-semantic-model
   version: 0.1.0
-  status: experimental
+  status: active
   path: skills/power-bi/validate-semantic-model
   dependencies:
   - do-data-modeling
@@ -1368,7 +1396,7 @@ skills:
   allowed_mcps: []
 - id: optimize-semantic-model
   version: 0.1.0
-  status: experimental
+  status: active
   path: skills/power-bi/optimize-semantic-model
   dependencies:
   - do-data-modeling
@@ -1381,7 +1409,7 @@ skills:
   allowed_mcps: []
 - id: document-semantic-model
   version: 0.1.0
-  status: experimental
+  status: active
   path: skills/power-bi/document-semantic-model
   dependencies:
   - do-data-modeling
@@ -1394,7 +1422,7 @@ skills:
   allowed_mcps: []
 - id: fabric-architecture
   version: 0.1.0
-  status: experimental
+  status: active
   path: skills/microsoft-fabric/fabric-architecture
   dependencies:
   - do-architecture
@@ -1407,7 +1435,7 @@ skills:
   allowed_mcps: []
 - id: fabric-naming
   version: 0.1.0
-  status: experimental
+  status: active
   path: skills/microsoft-fabric/fabric-naming
   dependencies:
   - do-architecture
@@ -1420,7 +1448,7 @@ skills:
   allowed_mcps: []
 - id: fabric-lakehouse
   version: 0.1.0
-  status: experimental
+  status: active
   path: skills/microsoft-fabric/fabric-lakehouse
   dependencies:
   - do-architecture
@@ -1433,7 +1461,7 @@ skills:
   allowed_mcps: []
 - id: fabric-warehouse
   version: 0.1.0
-  status: experimental
+  status: active
   path: skills/microsoft-fabric/fabric-warehouse
   dependencies:
   - do-architecture
@@ -1446,7 +1474,7 @@ skills:
   allowed_mcps: []
 - id: fabric-notebooks
   version: 0.1.0
-  status: experimental
+  status: active
   path: skills/microsoft-fabric/fabric-notebooks
   dependencies:
   - do-architecture
@@ -1459,7 +1487,7 @@ skills:
   allowed_mcps: []
 - id: fabric-pipelines
   version: 0.1.0
-  status: experimental
+  status: active
   path: skills/microsoft-fabric/fabric-pipelines
   dependencies:
   - do-architecture
@@ -1472,7 +1500,7 @@ skills:
   allowed_mcps: []
 - id: fabric-copy-job
   version: 0.1.0
-  status: experimental
+  status: active
   path: skills/microsoft-fabric/fabric-copy-job
   dependencies:
   - do-architecture
@@ -1485,7 +1513,7 @@ skills:
   allowed_mcps: []
 - id: fabric-dataflow-gen2
   version: 0.1.0
-  status: experimental
+  status: active
   path: skills/microsoft-fabric/fabric-dataflow-gen2
   dependencies:
   - do-architecture
@@ -1498,7 +1526,7 @@ skills:
   allowed_mcps: []
 - id: fabric-medallion
   version: 0.1.0
-  status: experimental
+  status: active
   path: skills/microsoft-fabric/fabric-medallion
   dependencies:
   - do-architecture
@@ -1511,7 +1539,7 @@ skills:
   allowed_mcps: []
 - id: fabric-onelake
   version: 0.1.0
-  status: experimental
+  status: active
   path: skills/microsoft-fabric/fabric-onelake
   dependencies:
   - do-architecture
@@ -1524,7 +1552,7 @@ skills:
   allowed_mcps: []
 - id: fabric-security
   version: 0.1.0
-  status: experimental
+  status: active
   path: skills/microsoft-fabric/fabric-security
   dependencies:
   - do-architecture
@@ -1537,7 +1565,7 @@ skills:
   allowed_mcps: []
 - id: fabric-capacity
   version: 0.1.0
-  status: experimental
+  status: active
   path: skills/microsoft-fabric/fabric-capacity
   dependencies:
   - do-architecture
@@ -1550,7 +1578,7 @@ skills:
   allowed_mcps: []
 - id: fabric-cicd
   version: 0.1.0
-  status: experimental
+  status: active
   path: skills/microsoft-fabric/fabric-cicd
   dependencies:
   - do-architecture
@@ -1563,7 +1591,7 @@ skills:
   allowed_mcps: []
 - id: validate-fabric-project
   version: 0.1.0
-  status: experimental
+  status: active
   path: skills/microsoft-fabric/validate-fabric-project
   dependencies:
   - do-architecture
@@ -1576,7 +1604,7 @@ skills:
   allowed_mcps: []
 - id: document-fabric-project
   version: 0.1.0
-  status: experimental
+  status: active
   path: skills/microsoft-fabric/document-fabric-project
   dependencies:
   - do-architecture
@@ -1589,7 +1617,7 @@ skills:
   allowed_mcps: []
 - id: databricks-core
   version: 0.1.0
-  status: experimental
+  status: active
   path: skills/databricks/databricks-core
   dependencies:
   - do-architecture
@@ -1602,7 +1630,7 @@ skills:
   allowed_mcps: []
 - id: databricks-jobs
   version: 0.1.0
-  status: experimental
+  status: active
   path: skills/databricks/databricks-jobs
   dependencies:
   - do-architecture
@@ -1615,7 +1643,7 @@ skills:
   allowed_mcps: []
 - id: databricks-pipelines
   version: 0.1.0
-  status: experimental
+  status: active
   path: skills/databricks/databricks-pipelines
   dependencies:
   - do-architecture
@@ -1628,7 +1656,7 @@ skills:
   allowed_mcps: []
 - id: databricks-unity-catalog
   version: 0.1.0
-  status: experimental
+  status: active
   path: skills/databricks/databricks-unity-catalog
   dependencies:
   - do-architecture
@@ -1641,7 +1669,7 @@ skills:
   allowed_mcps: []
 - id: databricks-dbsql
   version: 0.1.0
-  status: experimental
+  status: active
   path: skills/databricks/databricks-dbsql
   dependencies:
   - do-architecture
@@ -1654,7 +1682,7 @@ skills:
   allowed_mcps: []
 - id: databricks-dabs
   version: 0.1.0
-  status: experimental
+  status: active
   path: skills/databricks/databricks-dabs
   dependencies:
   - do-architecture
@@ -1667,7 +1695,7 @@ skills:
   allowed_mcps: []
 - id: databricks-execution-compute
   version: 0.1.0
-  status: experimental
+  status: active
   path: skills/databricks/databricks-execution-compute
   dependencies:
   - do-architecture
@@ -1680,7 +1708,7 @@ skills:
   allowed_mcps: []
 - id: databricks-docs
   version: 0.1.0
-  status: experimental
+  status: active
   path: skills/databricks/databricks-docs
   dependencies:
   - do-architecture
@@ -1693,7 +1721,7 @@ skills:
   allowed_mcps: []
 - id: databricks-python-sdk
   version: 0.1.0
-  status: experimental
+  status: active
   path: skills/databricks/databricks-python-sdk
   dependencies:
   - do-architecture
@@ -1888,7 +1916,7 @@ skills:
   allowed_mcps: []
 - id: python-architecture
   version: 0.1.0
-  status: experimental
+  status: active
   path: skills/python/python-architecture
   dependencies:
   - do-best-practices
@@ -1901,7 +1929,7 @@ skills:
   allowed_mcps: []
 - id: python-naming
   version: 0.1.0
-  status: experimental
+  status: active
   path: skills/python/python-naming
   dependencies:
   - do-best-practices
@@ -1914,7 +1942,7 @@ skills:
   allowed_mcps: []
 - id: python-code-quality
   version: 0.1.0
-  status: experimental
+  status: active
   path: skills/python/python-code-quality
   dependencies:
   - do-best-practices
@@ -1927,7 +1955,7 @@ skills:
   allowed_mcps: []
 - id: python-packaging
   version: 0.1.0
-  status: experimental
+  status: active
   path: skills/python/python-packaging
   dependencies:
   - do-best-practices
@@ -1940,7 +1968,7 @@ skills:
   allowed_mcps: []
 - id: python-typing
   version: 0.1.0
-  status: experimental
+  status: active
   path: skills/python/python-typing
   dependencies:
   - do-best-practices
@@ -1953,7 +1981,7 @@ skills:
   allowed_mcps: []
 - id: python-error-handling
   version: 0.1.0
-  status: experimental
+  status: active
   path: skills/python/python-error-handling
   dependencies:
   - do-best-practices
@@ -1966,7 +1994,7 @@ skills:
   allowed_mcps: []
 - id: python-logging
   version: 0.1.0
-  status: experimental
+  status: active
   path: skills/python/python-logging
   dependencies:
   - do-best-practices
@@ -1979,7 +2007,7 @@ skills:
   allowed_mcps: []
 - id: python-testing
   version: 0.1.0
-  status: experimental
+  status: active
   path: skills/python/python-testing
   dependencies:
   - do-best-practices
@@ -1992,7 +2020,7 @@ skills:
   allowed_mcps: []
 - id: python-security
   version: 0.1.0
-  status: experimental
+  status: active
   path: skills/python/python-security
   dependencies:
   - do-best-practices
@@ -2005,7 +2033,7 @@ skills:
   allowed_mcps: []
 - id: python-performance
   version: 0.1.0
-  status: experimental
+  status: active
   path: skills/python/python-performance
   dependencies:
   - do-best-practices

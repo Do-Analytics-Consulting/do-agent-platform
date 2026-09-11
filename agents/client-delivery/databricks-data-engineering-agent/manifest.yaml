@@ -1,7 +1,7 @@
 id: databricks-data-engineering-agent
 name: Databricks Data Engineering
 version: 0.1.0
-status: experimental
+status: active
 type: specialist
 domain: client-delivery
 owner: do-analytics

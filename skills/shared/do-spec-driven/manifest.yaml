@@ -1,7 +1,7 @@
 id: do-spec-driven
 name: Do Spec-Driven
 version: 0.1.0
-status: planned
+status: active
 category: shared
 owner: do-analytics
 description: Planejamento e execução de projeto/feature em 4 fases adaptativas (Specify, Design, Tasks, Execute) com rastreabilidade de requisito, tarefas atômicas e memória persistente entre sessões.

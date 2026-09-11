@@ -2,8 +2,8 @@
 
 ## Resultado
 
-- Versão: `0.2.0`.
-- Agentes: 31.
+- Versão: `0.2.1`.
+- Agentes: 32.
 - Skills: 207.
 - MCPs conceituais: 9.
 - Logos oficiais: 6 SVGs íntegros e versionados em `do-brand`.
@@ -29,6 +29,12 @@ do-agent-platform
 │   ├── branch-protection.md
 │   ├── CODEOWNERS
 │   └── pull_request_template.md
+├── .specs
+│   └── features
+│       └── active-analytics-capabilities
+│           ├── design.md
+│           ├── spec.md
+│           └── tasks.md
 ├── adapters
 │   ├── example.adapter.yaml
 │   ├── manifest.yaml
@@ -70,6 +76,13 @@ do-agent-platform
 │   │   │   ├── README.md
 │   │   │   └── workflow.md
 │   │   ├── frontend-agent
+│   │   │   ├── evaluations
+│   │   │   ├── handoffs.yaml
+│   │   │   ├── instructions.md
+│   │   │   ├── manifest.yaml
+│   │   │   ├── README.md
+│   │   │   └── workflow.md
+│   │   ├── python-application-agent
 │   │   │   ├── evaluations
 │   │   │   ├── handoffs.yaml
 │   │   │   ├── instructions.md
@@ -122,26 +135,13 @@ do-agent-platform
 │   │   │   └── workflow.md
 │   │   ├── database-engineering-agent
 │   │   │   ├── evaluations
-│   │   │   ├── handoffs.yaml
-│   │   │   ├── instructions.md
-│   │   │   ├── manifest.yaml
-│   │   │   ├── README.md
-│   │   │   └── workflow.md
-│   │   ├── databricks-data-engineering-agent
-│   │   │   ├── evaluations
-│   │   │   ├── handoffs.yaml
-│   │   │   ├── instructions.md
-│   │   │   ├── manifest.yaml
-│   │   │   ├── README.md
-│   │   │   └── workflow.md
-│   │   ├── fabric-data-engineering-agent
 ```
 
 ## Agentes
 
 ### application-development
 
-`solution-architect-agent`, `flask-backend-agent`, `frontend-agent`, `database-application-agent`, `ux-agent`, `ui-agent`, `design-system-agent`
+`solution-architect-agent`, `flask-backend-agent`, `frontend-agent`, `database-application-agent`, `ux-agent`, `ui-agent`, `design-system-agent`, `python-application-agent`
 
 ### client-delivery
 
@@ -266,9 +266,9 @@ do-agent-platform
 
 ## Evidências executadas
 
-- `validate_all.py`: 31 agentes, 207 skills e 9 MCPs válidos.
-- `pytest`: 38 testes aprovados.
-- `run_evaluations.py`: 1.200 casos básicos aprovados.
+- `validate_all.py`: 32 agentes, 207 skills e 9 MCPs válidos.
+- `pytest`: 42 funções de teste versionadas; casos parametrizados são expandidos pelo runner.
+- `run_evaluations.py`: 1.205 casos básicos aprovados.
 - `ruff check .`: aprovado.
 - `mypy`: aprovado.
 - `scan_secrets.py`: nenhum segredo de alta confiança.

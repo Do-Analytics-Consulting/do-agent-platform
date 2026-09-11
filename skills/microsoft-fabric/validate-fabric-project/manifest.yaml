@@ -1,7 +1,7 @@
 id: validate-fabric-project
 name: Validate Fabric Project
 version: 0.1.0
-status: experimental
+status: active
 category: microsoft-fabric
 owner: do-analytics
 description: Valida a prontidão de projetos Fabric por controles técnicos, testes, evidências, segurança, rollback e promoção.

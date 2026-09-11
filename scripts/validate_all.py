@@ -116,6 +116,35 @@ def validate() -> list[str]:
     if catalog.get("version") != version:
         errors.append("VERSION diverge de catalog.yaml")
 
+    plugin_manifest_path = ROOT / "plugins/do-agent/.codex-plugin/plugin.json"
+    marketplace_path = ROOT / ".agents/plugins/marketplace.json"
+    try:
+        plugin_manifest = json.loads(plugin_manifest_path.read_text(encoding="utf-8"))
+        plugin_version = plugin_manifest.get("version", "").split("+", 1)[0]
+        if plugin_manifest.get("name") != "do-agent":
+            errors.append("Manifesto do plugin deve declarar name do-agent")
+        if plugin_version != version:
+            errors.append("VERSION diverge da versão-base do plugin do-agent")
+        prompts = plugin_manifest.get("interface", {}).get("defaultPrompt", [])
+        if not isinstance(prompts, list) or len(prompts) > 3:
+            errors.append("Plugin do-agent deve declarar no máximo três defaultPrompt")
+        skills_path = plugin_manifest.get("skills")
+        if not isinstance(skills_path, str) or not (plugin_manifest_path.parent.parent / skills_path).is_dir():
+            errors.append("Plugin do-agent referencia diretório de skills inexistente")
+
+        marketplace = json.loads(marketplace_path.read_text(encoding="utf-8"))
+        entries = [item for item in marketplace.get("plugins", []) if item.get("name") == "do-agent"]
+        if len(entries) != 1:
+            errors.append("Marketplace deve registrar exatamente um plugin do-agent")
+        elif entries[0].get("source", {}).get("path") != "./plugins/do-agent":
+            errors.append("Marketplace referencia caminho incorreto para o plugin do-agent")
+
+        plugins_manifest = load_yaml(ROOT / "plugins/manifest.yaml")
+        if plugins_manifest.get("status") != "active":
+            errors.append("Componente plugins deve estar active")
+    except (OSError, AttributeError, TypeError, json.JSONDecodeError, yaml.YAMLError) as exc:
+        errors.append(f"Metadados do plugin do-agent inválidos: {exc}")
+
     agent_dirs = [path for path in (ROOT / "agents").glob("*/*") if path.is_dir() and path.parent.name != "_template"]
     skill_dirs = [path.parent for path in (ROOT / "skills").rglob("SKILL.md") if "_template" not in path.parts]
     catalog_agents = {item["id"]: item for item in catalog.get("agents", [])}

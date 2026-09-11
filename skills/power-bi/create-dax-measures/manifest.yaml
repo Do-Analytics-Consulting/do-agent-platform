@@ -1,7 +1,7 @@
 id: create-dax-measures
 name: Create DAX Measures
 version: 0.1.0
-status: experimental
+status: active
 category: power-bi
 owner: do-analytics
 description: Aplica Create DAX Measures na Do Analytics. Use quando a demanda envolver create dax measures, sua

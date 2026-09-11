@@ -4,13 +4,16 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "do-agent-platform"
-version = "0.2.0"
+version = "0.2.1"
 description = "Plataforma corporativa de agentes e skills da Do Analytics"
 requires-python = ">=3.12"
 dependencies = ["PyYAML>=6.0,<7", "jsonschema>=4.23,<5"]
 
 [project.optional-dependencies]
 dev = ["pytest>=8.3,<10", "ruff>=0.9,<1", "mypy>=1.14,<3"]
+
+[tool.setuptools]
+packages = []
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

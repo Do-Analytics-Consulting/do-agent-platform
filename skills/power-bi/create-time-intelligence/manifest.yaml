@@ -1,7 +1,7 @@
 id: create-time-intelligence
 name: Create Time Intelligence
 version: 0.1.0
-status: experimental
+status: active
 category: power-bi
 owner: do-analytics
 description: Aplica Create Time Intelligence na Do Analytics. Use quando a demanda envolver create time intelligence,

@@ -13,7 +13,7 @@ Abra uma nova tarefa no Codex depois da instalação. Para testar uma versão ai
 
 Consulte o [guia de instalação e onboarding](../../docs/do-agent-installation.md) para o procedimento destinado à equipe.
 
-## Requisitos do piloto
+## Requisitos
 
 - conta GitHub corporativa membro da organização `Do-Analytics-Consulting`, com ao menos leitura no repositório privado `do-agent-platform` e SSO autorizado quando exigido;
 - transporte Git da máquina autenticado com essa mesma conta para a instalação e atualização do marketplace;
@@ -38,5 +38,7 @@ do_agent.py compose   # ativa capabilities confirmadas e materializa contexto lo
 do_agent.py validate  # valida cliente, ambiente e capacidades
 do_agent.py resolve   # produz agentes, skills e MCPs permitidos
 ```
+
+O bootstrap já materializa as capabilities configuradas como `active` no template e suas dependências transitivas. As tecnologias de cliente permanecem `planned` até descoberta ou intenção registrada e confirmação explícita no `compose`.
 
 Os sinais de tecnologia e termos de intenção são dados versionados em `adapters/project-discovery.yaml`. Em projeto novo, o runtime primeiro mapeia o objetivo declarado para capabilities candidatas e lacunas conhecidas; em projeto existente, também usa evidências dos artefatos. Agentes ou dependências `planned` são apresentados, mas nunca ativados como se estivessem prontos.

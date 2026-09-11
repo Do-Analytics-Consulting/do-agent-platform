@@ -1,7 +1,7 @@
 id: fabric-capacity
 name: Fabric Capacity
 version: 0.1.0
-status: experimental
+status: active
 category: microsoft-fabric
 owner: do-analytics
 description: Analisa consumo, concorrência, filas, throttling, custo e confiabilidade de capacidades Fabric.

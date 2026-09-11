@@ -3,15 +3,18 @@
 
 from __future__ import annotations
 
+import sys
 from collections import defaultdict
 from pathlib import Path
 from typing import Any
 
 import yaml
 
-from scripts.render_tree import repository_tree
-
 ROOT = Path(__file__).resolve().parents[1]
+if not __package__:
+    sys.path.insert(0, str(ROOT))
+
+from scripts.render_tree import repository_tree  # noqa: E402
 
 
 def grouped(items: list[dict[str, Any]]) -> dict[str, list[str]]:
@@ -96,7 +99,7 @@ def main() -> int:
             f"- §validate_all.py§: {len(catalog['agents'])} agentes, "
             f"{len(catalog['skills'])} skills e {len(catalog['mcps'])} MCPs válidos."
         ),
-        f"- §pytest§: {test_count} testes aprovados.",
+        f"- §pytest§: {test_count} funções de teste versionadas; casos parametrizados são expandidos pelo runner.",
         f"- §run_evaluations.py§: {evaluation_count:,} casos básicos aprovados.".replace(",", "."),
         "- §ruff check .§: aprovado.",
         "- §mypy§: aprovado.",

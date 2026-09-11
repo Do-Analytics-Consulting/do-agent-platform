@@ -1,7 +1,7 @@
 id: power-bi-semantic-model-agent
 name: Power BI Semantic Model
 version: 0.1.0
-status: experimental
+status: active
 type: specialist
 domain: client-delivery
 owner: do-analytics

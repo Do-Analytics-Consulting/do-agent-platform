@@ -1,7 +1,7 @@
 id: databricks-python-sdk
 name: Databricks Python Sdk
 version: 0.1.0
-status: experimental
+status: active
 category: databricks
 owner: do-analytics
 description: "Aplica Databricks Python SDK, Databricks Connect e REST API na Do Analytics. Use quando a demanda envolver automacao via SDK/API Databricks, sua revisao ou evidencias."

@@ -1,7 +1,7 @@
 id: optimize-semantic-model
 name: Optimize Semantic Model
 version: 0.1.0
-status: experimental
+status: active
 category: power-bi
 owner: do-analytics
 description: Aplica Optimize Semantic Model na Do Analytics. Use quando a demanda envolver optimize semantic model,

@@ -1,4 +1,3 @@
 enabled:
 - delivery-orchestrator-agent
-- fabric-data-engineering-agent
 disabled_by_default: true

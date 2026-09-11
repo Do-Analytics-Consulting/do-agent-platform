@@ -1,7 +1,7 @@
 id: fabric-lakehouse
 name: Fabric Lakehouse
 version: 0.1.0
-status: experimental
+status: active
 category: microsoft-fabric
 owner: do-analytics
 description: Projeta, cria, revisa e opera Lakehouses Fabric com Delta, Files, schemas, incrementalidade, qualidade e manutenção.

@@ -1,7 +1,7 @@
 id: fabric-medallion
 name: Fabric Medallion
 version: 0.1.0
-status: experimental
+status: active
 category: microsoft-fabric
 owner: do-analytics
 description: Define Bronze, Silver e Gold com contratos, gates, reconciliação, replay, lineage e ownership.

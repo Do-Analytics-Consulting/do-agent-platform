@@ -1,7 +1,7 @@
 id: power-bi-dax-standard
 name: Power BI DAX Standard
 version: 0.1.0
-status: experimental
+status: active
 category: power-bi
 owner: do-analytics
 description: Aplica Power BI DAX Standard na Do Analytics. Use quando a demanda envolver power bi dax standard,

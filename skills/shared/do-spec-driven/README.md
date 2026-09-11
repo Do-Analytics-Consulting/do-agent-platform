@@ -15,7 +15,7 @@
 </p>
 
 <p align="center">
-  <strong>Author:</strong> <a href="https://github.com/felipfr">Felipe Rodrigues</a> · 
+  <strong>Author:</strong> <a href="https://github.com/felipfr">Felipe Rodrigues</a> ·
   <a href="https://linkedin.com/in/felipfr">LinkedIn</a>
 </p>
 

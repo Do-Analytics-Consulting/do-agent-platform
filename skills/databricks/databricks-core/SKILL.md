@@ -46,4 +46,4 @@ Atuar apenas em setup de CLI/autenticação/perfil. Não escolher perfil sem con
 
 ## Fontes
 
-[databricks/databricks-agent-skills — databricks-core](https://github.com/databricks/databricks-agent-skills/tree/main/skills/databricks-core), instalável via `databricks aitools install` (Databricks CLI ≥1.0.0).
+[databricks/databricks-agent-skills — databricks-core](https://github.com/databricks/databricks-agent-skills/tree/main/skills/databricks-core), instalável via `databricks aitools install` (Databricks CLI ≥0.292.0).

@@ -63,7 +63,22 @@ def test_init_creates_governed_project_from_platform_snapshot(tmp_path: Path) ->
     assert platform_config["ref"] == "main"
     assert platform_config["commit"] == "abc123"
     assert (project / "AGENTS.md").is_file()
-    assert result["created"] == [".ai", "AGENTS.md"]
+    assert (project / ".agents/skills/do-spec-driven/SKILL.md").is_file()
+    assert (project / ".agents/skills/do-brand/SKILL.md").is_file()
+    agent_path = project / ".codex/agents/delivery-orchestrator-agent.toml"
+    assert agent_path.is_file()
+    assert set(tomllib.loads(agent_path.read_text(encoding="utf-8"))) == {
+        "name",
+        "description",
+        "developer_instructions",
+    }
+    assert result["resolved"]["capabilities"] == ["token-efficiency", "brand"]
+    assert ".ai/resolved-context.yaml" in result["created"]
+    capabilities = yaml.safe_load((project / ".ai/capabilities.yaml").read_text(encoding="utf-8"))["capabilities"]
+    for capability_id in ["power-bi", "microsoft-fabric", "databricks", "python"]:
+        capability = next(item for item in capabilities if item["id"] == capability_id)
+        assert capability["status"] == "planned"
+        assert not (project / ".codex/agents" / f"{capability['agent']}.toml").exists()
 
 
 def test_plan_maps_explicit_intent_without_changing_empty_project(tmp_path: Path) -> None:
@@ -127,6 +142,30 @@ def test_bootstrap_refuses_to_overwrite_existing_ai_directory(tmp_path: Path) ->
     assert marker.read_text(encoding="utf-8") == "preserve"
 
 
+def test_bootstrap_rejects_conflicting_active_default_without_leaving_governance_files(tmp_path: Path) -> None:
+    runtime = load_runtime()
+    project = tmp_path / "existing-project"
+    (project / ".agents/skills/do-brand").mkdir(parents=True)
+    marker = project / ".agents/skills/do-brand/SKILL.md"
+    marker.write_text("local content\n", encoding="utf-8")
+    (project / "app.py").write_text("print('ok')\n", encoding="utf-8")
+
+    with pytest.raises(runtime.DoAgentError, match="skill local conflitante"):
+        runtime.bootstrap_project(
+            snapshot(tmp_path),
+            project=project,
+            mode="adopt",
+            client_id="acme",
+            display_name="ACME",
+            environment="dev",
+            confirmed_client="acme",
+        )
+
+    assert marker.read_text(encoding="utf-8") == "local content\n"
+    assert not (project / ".ai").exists()
+    assert not (project / "AGENTS.md").exists()
+
+
 def test_adopt_preserves_existing_agents_file(tmp_path: Path) -> None:
     runtime = load_runtime()
     project = tmp_path / "existing-project"
@@ -146,7 +185,7 @@ def test_adopt_preserves_existing_agents_file(tmp_path: Path) -> None:
     )
 
     assert agents.read_text(encoding="utf-8") == "# Existing rules\n"
-    assert result["created"] == [".ai"]
+    assert ".ai" in result["created"]
     assert result["preserved"] == ["AGENTS.md"]
 
 
@@ -197,6 +236,7 @@ def test_resolve_blocks_configured_active_capability_when_agent_is_planned(tmp_p
     capabilities_path = project / ".ai/capabilities.yaml"
     capabilities = yaml.safe_load(capabilities_path.read_text(encoding="utf-8"))
     fabric = next(item for item in capabilities["capabilities"] if item["id"] == "microsoft-fabric")
+    fabric["status"] = "active"
     fabric["agent"] = "database-engineering-agent"
     capabilities_path.write_text(
         yaml.safe_dump(capabilities, sort_keys=False, allow_unicode=True),
@@ -325,8 +365,8 @@ def test_compose_blocks_detected_but_planned_capability_without_mutation(tmp_pat
         )
 
     assert (project / ".ai/capabilities.yaml").read_text(encoding="utf-8") == original
-    assert not (project / ".agents").exists()
-    assert not (project / ".codex").exists()
+    assert not (project / ".agents/skills/database-architecture").exists()
+    assert not (project / ".codex/agents/database-engineering-agent.toml").exists()
 
 
 def test_compose_materializes_confirmed_power_bi_context(tmp_path: Path) -> None:
@@ -431,8 +471,8 @@ def test_compose_refuses_undetected_capability_without_mutation(tmp_path: Path) 
         )
 
     assert (project / ".ai/capabilities.yaml").read_text(encoding="utf-8") == original
-    assert not (project / ".agents").exists()
-    assert not (project / ".codex").exists()
+    assert not (project / ".agents/skills/power-bi-modeling").exists()
+    assert not (project / ".codex/agents/power-bi-semantic-model-agent.toml").exists()
 
 
 def test_agent_toml_materializes_full_contract_from_instructions_workflow_handoffs() -> None:
@@ -450,24 +490,19 @@ def test_agent_toml_materializes_full_contract_from_instructions_workflow_handof
     assert instructions_text in parsed["developer_instructions"]
     assert workflow_text in parsed["developer_instructions"]
 
-    assert parsed["contract"]["required_inputs"] == manifest["required_inputs"]
-    assert parsed["contract"]["required_outputs"] == manifest["required_outputs"]
-    assert parsed["contract"]["quality_gates"] == manifest["quality_gates"]
-    assert parsed["contract"]["human_approval_required"] is True
-    assert parsed["contract"]["production_access"] is False
-
-    assert parsed["paths"]["owns"] == manifest["owns_paths"]
-    assert parsed["paths"]["read_only"] == manifest["read_only_paths"]
-    assert parsed["paths"]["forbidden"] == manifest["forbidden_paths"]
-
-    assert parsed["tools"]["allowed"] == manifest["tools"]["allowed"]
-    assert parsed["tools"]["denied"] == manifest["tools"]["denied"]
-
+    assert set(parsed) == {"name", "description", "developer_instructions"}
+    contract_text = parsed["developer_instructions"]
+    assert "## Contrato operacional" in contract_text
+    assert "human_approval_required: true" in contract_text
+    assert "production_access: false" in contract_text
+    for required_input in manifest["required_inputs"]:
+        assert required_input in contract_text
+    for owned_path in manifest["owns_paths"]:
+        assert owned_path in contract_text
     handoffs = yaml.safe_load((agent_dir / "handoffs.yaml").read_text(encoding="utf-8"))
-    rendered_conditions = {route["condition"] for route in parsed["handoff"]}
-    source_conditions = {route["condition"] for route in handoffs["routes"]}
-    assert rendered_conditions == source_conditions
-    assert len(parsed["handoff"]) == len(handoffs["routes"])
+    for route in handoffs["routes"]:
+        assert route["condition"] in contract_text
+        assert route["to"] in contract_text
 
 
 def test_agent_toml_falls_back_to_synthesized_text_without_source_files(tmp_path: Path) -> None:
@@ -487,9 +522,8 @@ def test_agent_toml_falls_back_to_synthesized_text_without_source_files(tmp_path
     parsed = tomllib.loads(rendered)
 
     assert "Objetivo: Entregar legado com segurança." in parsed["developer_instructions"]
-    assert parsed["contract"]["required_inputs"] == []
-    assert parsed["paths"]["owns"] == []
-    assert parsed["handoff"] == [{"condition": "coordination", "to": "delivery-orchestrator-agent"}]
+    assert set(parsed) == {"name", "description", "developer_instructions"}
+    assert "coordination -> delivery-orchestrator-agent" in parsed["developer_instructions"]
 
 
 def test_compose_materializes_full_contract_for_power_bi(tmp_path: Path) -> None:
@@ -523,5 +557,69 @@ def test_compose_materializes_full_contract_for_power_bi(tmp_path: Path) -> None
     agent_dir = ROOT / "agents/client-delivery/power-bi-semantic-model-agent"
     instructions_text = (agent_dir / "instructions.md").read_text(encoding="utf-8").strip()
     assert instructions_text in parsed["developer_instructions"]
-    assert parsed["contract"]["human_approval_required"] is True
-    assert len(parsed["handoff"]) == 4
+    assert set(parsed) == {"name", "description", "developer_instructions"}
+    assert "human_approval_required: true" in parsed["developer_instructions"]
+
+
+@pytest.mark.parametrize(
+    ("capability_id", "evidence_name", "evidence_content", "agent_id", "skill_id"),
+    [
+        ("power-bi", "report.pbix", b"pbix", "power-bi-semantic-model-agent", "power-bi-modeling"),
+        ("microsoft-fabric", "fabric.yml", b"workspace: dev\n", "fabric-data-engineering-agent", "fabric-architecture"),
+        (
+            "databricks",
+            "databricks.yml",
+            b"bundle:\n  name: demo\n",
+            "databricks-data-engineering-agent",
+            "databricks-core",
+        ),
+        (
+            "python",
+            "pyproject.toml",
+            b"[project]\nname = 'demo'\nrequires-python = '>=3.12'\n",
+            "python-application-agent",
+            "python-architecture",
+        ),
+    ],
+)
+def test_compose_materializes_each_active_analytics_capability(
+    tmp_path: Path,
+    capability_id: str,
+    evidence_name: str,
+    evidence_content: bytes,
+    agent_id: str,
+    skill_id: str,
+) -> None:
+    runtime = load_runtime()
+    platform = snapshot(tmp_path)
+    project = tmp_path / f"{capability_id}-project"
+    project.mkdir()
+    (project / evidence_name).write_bytes(evidence_content)
+    runtime.bootstrap_project(
+        platform,
+        project=project,
+        mode="adopt",
+        client_id="acme",
+        display_name="ACME",
+        environment="dev",
+        confirmed_client="acme",
+    )
+
+    proposal = next(
+        item for item in runtime.discover_project(platform, project)["proposals"]
+        if item["capability_id"] == capability_id
+    )
+    assert proposal["readiness"] == "ready"
+
+    result = runtime.compose_project(
+        platform,
+        project=project,
+        confirmed_client="acme",
+        environment="dev",
+        capability_ids=[capability_id],
+    )
+
+    assert result["resolved"]["capabilities"] == [capability_id]
+    assert (project / ".agents/skills" / skill_id / "SKILL.md").is_file()
+    parsed = tomllib.loads((project / ".codex/agents" / f"{agent_id}.toml").read_text(encoding="utf-8"))
+    assert set(parsed) == {"name", "description", "developer_instructions"}

@@ -1,7 +1,7 @@
 id: databricks-pipelines
 name: Databricks Pipelines
 version: 0.1.0
-status: experimental
+status: active
 category: databricks
 owner: do-analytics
 description: "Aplica Databricks Pipelines (Lakeflow Spark Declarative Pipelines, streaming/batch, CDC) na Do Analytics. Use quando a demanda envolver pipeline declarativo, sua revisao ou evidencias."

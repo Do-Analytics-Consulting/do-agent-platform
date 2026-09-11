@@ -1,7 +1,7 @@
 id: databricks-docs
 name: Databricks Docs
 version: 0.1.0
-status: experimental
+status: active
 category: databricks
 owner: do-analytics
 description: "Aplica consulta a documentacao oficial Databricks (indice llms.txt) na Do Analytics. Use quando outra skill nao cobrir o topico ou for necessaria referencia autoritativa."

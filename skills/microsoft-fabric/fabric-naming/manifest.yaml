@@ -1,7 +1,7 @@
 id: fabric-naming
 name: Fabric Naming
 version: 0.1.0
-status: experimental
+status: active
 category: microsoft-fabric
 owner: do-analytics
 description: Define, revisa e migra nomes de workspaces, itens, tabelas e objetos Fabric com segurança.

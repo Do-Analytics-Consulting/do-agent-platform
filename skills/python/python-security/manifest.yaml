@@ -1,7 +1,7 @@
 id: python-security
 name: Python Security
 version: 0.1.0
-status: experimental
+status: active
 category: python
 owner: do-analytics
 description: Avalia e implementa segurança Python para entradas, subprocessos, segredos e dependências.

@@ -1,6 +1,3 @@
 profile: read-only
-bindings:
-- server: fabric-core
-  enabled: true
-  configuration_env_prefix: CLIENT_FABRIC
+bindings: []
 credentials: environment-only

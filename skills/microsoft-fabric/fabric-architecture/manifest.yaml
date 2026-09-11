@@ -1,7 +1,7 @@
 id: fabric-architecture
 name: Fabric Architecture
 version: 0.1.0
-status: experimental
+status: active
 category: microsoft-fabric
 owner: do-analytics
 description: Projeta e revisa arquiteturas Microsoft Fabric, workloads, topologia, fluxo de dados, segurança, capacidade e operação.

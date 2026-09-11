@@ -1,7 +1,7 @@
 id: databricks-unity-catalog
 name: Databricks Unity Catalog
 version: 0.1.0
-status: experimental
+status: active
 category: databricks
 owner: do-analytics
 description: Aplica Databricks Unity Catalog na Do Analytics. Use quando a demanda envolver databricks unity catalog,

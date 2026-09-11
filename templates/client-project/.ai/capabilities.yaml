@@ -33,8 +33,9 @@ capabilities:
   notes: Identidade base ativa; sobrescritas do cliente são opcionais e isoladas.
 - id: microsoft-fabric
   label: Microsoft Fabric
-  status: active
+  status: planned
   environments:
+  - local
   - dev
   - hml
   agent: fabric-data-engineering-agent
@@ -44,11 +45,12 @@ capabilities:
   - fabric-pipelines
   mcp_servers:
   - fabric-core
-  notes: Exemplo ativo em DEV e HML com agente e MCP dedicados.
+  notes: Disponível para ativação após evidência ou intenção e confirmação do cliente.
 - id: databricks
   label: Databricks
-  status: disabled
+  status: planned
   environments:
+  - local
   - dev
   - hml
   agent: databricks-data-engineering-agent
@@ -59,11 +61,12 @@ capabilities:
   - databricks-unity-catalog
   mcp_servers:
   - databricks-local
-  notes: Habilitar explicitamente quando o cliente contratar esta capacidade.
+  notes: Disponível para ativação após evidência ou intenção e confirmação do cliente.
 - id: power-bi
   label: Power BI
   status: planned
   environments:
+  - local
   - dev
   - hml
   agent: power-bi-semantic-model-agent
@@ -71,5 +74,26 @@ capabilities:
   - power-bi-modeling
   - power-bi-dax-standard
   mcp_servers:
-  - power-bi-remote
-  notes: Planejado; ativação depende de agente, MCP e aceite do cliente.
+  - power-bi-local
+  notes: Disponível para ativação após evidência ou intenção e confirmação do cliente.
+- id: python
+  label: Python
+  status: planned
+  environments:
+  - local
+  - dev
+  - hml
+  agent: python-application-agent
+  skills:
+  - python-architecture
+  - python-naming
+  - python-code-quality
+  - python-packaging
+  - python-typing
+  - python-error-handling
+  - python-logging
+  - python-testing
+  - python-security
+  - python-performance
+  mcp_servers: []
+  notes: Disponível para ativação após evidência ou intenção e confirmação do cliente.

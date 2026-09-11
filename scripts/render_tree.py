@@ -18,8 +18,15 @@ class TreeError(RuntimeError):
 def tracked_paths() -> list[tuple[str, ...]]:
     """List versioned files plus new ones Git would accept, honouring .gitignore."""
     try:
-        completed = subprocess.run(
+        listed = subprocess.run(
             ["git", "ls-files", "--cached", "--others", "--exclude-standard"],
+            cwd=ROOT,
+            capture_output=True,
+            text=True,
+            check=True,
+        )
+        deleted = subprocess.run(
+            ["git", "ls-files", "--deleted"],
             cwd=ROOT,
             capture_output=True,
             text=True,
@@ -27,7 +34,8 @@ def tracked_paths() -> list[tuple[str, ...]]:
         )
     except (OSError, subprocess.CalledProcessError) as exc:
         raise TreeError(f"não foi possível listar os arquivos versionados: {exc}") from exc
-    return [tuple(line.split("/")) for line in completed.stdout.splitlines() if line]
+    deleted_paths = set(deleted.stdout.splitlines())
+    return [tuple(line.split("/")) for line in listed.stdout.splitlines() if line and line not in deleted_paths]
 
 
 def build(paths: list[tuple[str, ...]]) -> dict:
