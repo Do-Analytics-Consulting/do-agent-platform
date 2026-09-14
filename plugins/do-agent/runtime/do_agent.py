@@ -18,6 +18,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import tomllib
 from pathlib import Path
 from types import ModuleType
 from typing import Any, NamedTuple
@@ -27,6 +28,7 @@ import yaml
 
 DEFAULT_REPOSITORY = "https://github.com/Do-Analytics-Consulting/do-agent-platform.git"
 ENVIRONMENTS = {"local", "dev", "hml", "prod"}
+INVALID_OWNER_VALUES = {"", "replace-me", "client-project"}
 READY_STATUSES = {"active", "experimental"}
 DISCOVERY_RULE_KINDS = {
     "directory_names",
@@ -118,6 +120,100 @@ def _write_yaml(path: Path, value: dict[str, Any]) -> None:
         yaml.safe_dump(value, sort_keys=False, allow_unicode=True),
         encoding="utf-8",
     )
+
+
+def _mcp_configuration_names(path: Path) -> tuple[set[str], bool]:
+    """Return declared MCP names without retaining configuration values."""
+    try:
+        content = path.read_text(encoding="utf-8")
+        if path.suffix.lower() == ".json":
+            data = json.loads(content)
+            sections = [data.get("mcpServers", {}), data.get("mcp_servers", {})]
+        elif path.suffix.lower() == ".toml":
+            data = tomllib.loads(content)
+            sections = [data.get("mcp_servers", {})]
+        else:
+            return set(), True
+    except (OSError, UnicodeDecodeError, ValueError, tomllib.TOMLDecodeError):
+        return set(), True
+
+    names: set[str] = set()
+    for section in sections:
+        if isinstance(section, dict):
+            names.update(str(name) for name in section if isinstance(name, str))
+    return names, False
+
+
+def _mcp_configuration_inventory(project: Path) -> tuple[dict[str, set[str]], bool]:
+    """Inspect only configured server names in known project and Codex files."""
+    locations: dict[str, list[Path]] = {
+        "project": [project / ".mcp.json", project / ".codex" / "config.toml"],
+        "global": [Path.home() / ".codex" / "config.toml"],
+    }
+    app_data = os.environ.get("APPDATA")
+    if app_data:
+        locations["global"].append(Path(app_data) / "Codex" / "config.toml")
+
+    inventory = {scope: set() for scope in locations}
+    unreadable = False
+    seen: set[Path] = set()
+    for scope, paths in locations.items():
+        for path in paths:
+            resolved = path.resolve(strict=False)
+            if resolved in seen or not path.is_file():
+                continue
+            seen.add(resolved)
+            names, failed = _mcp_configuration_names(path)
+            inventory[scope].update(names)
+            unreadable = unreadable or failed
+    return inventory, unreadable
+
+
+def _mcp_details(snapshot: PlatformSnapshot, project: Path, server_ids: list[str]) -> list[dict[str, Any]]:
+    """Describe readiness from catalog data and non-sensitive local evidence."""
+    registry = _load_yaml(snapshot.path / "mcp/registry.yaml")
+    servers = {item.get("id"): item for item in registry.get("servers", []) if isinstance(item, dict)}
+    inventory, unreadable_configuration = _mcp_configuration_inventory(project)
+    configured_names = inventory["project"] | inventory["global"]
+    details: list[dict[str, Any]] = []
+
+    for server_id in server_ids:
+        server = servers.get(server_id)
+        if not isinstance(server, dict):
+            raise DoAgentError(f"MCP ausente do catálogo: {server_id}")
+        readiness = server.get("readiness")
+        if not isinstance(readiness, dict):
+            details.append({"id": server_id, "state": "not-applicable"})
+            continue
+        preparation = readiness.get("preparation") if isinstance(readiness.get("preparation"), dict) else {}
+        authentication = readiness.get("authentication") if isinstance(readiness.get("authentication"), dict) else {}
+        aliases = [str(item) for item in readiness.get("aliases", []) if isinstance(item, str)]
+        configured = bool(({server_id, *aliases}) & configured_names)
+        required_variables = [str(item) for item in preparation.get("required_environment_variables", []) if isinstance(item, str)]
+        variables_present = all(bool(os.environ.get(name)) for name in required_variables)
+
+        if configured and authentication.get("oauth_required"):
+            state = "needs-auth"
+        elif configured and variables_present:
+            state = "ready"
+        elif configured:
+            state = "needs-configuration"
+        elif unreadable_configuration:
+            state = "configured-unverified"
+        elif server.get("transport") == "local":
+            state = "needs-install"
+        else:
+            state = "needs-configuration"
+
+        details.append({
+            "id": server_id,
+            "state": state,
+            "transport": server.get("transport"),
+            "aliases": aliases,
+            "preparation": {key: preparation[key] for key in ("mode", "kit", "documentation", "project_configuration", "required_environment_variables") if key in preparation},
+            "authentication": {key: authentication[key] for key in ("type", "oauth_required") if key in authentication},
+        })
+    return details
 
 
 def _load_discovery_profiles(snapshot: PlatformSnapshot) -> dict[str, Any]:
@@ -404,6 +500,7 @@ def _agent_toml(agent: dict[str, Any], agent_dir: Path) -> str:
         f"denied_tools: {', '.join(str(item) for item in tools.get('denied', [])) or 'none'}",
         f"allowed_mcp_servers: {', '.join(str(item) for item in mcp.get('allowed_servers', [])) or 'none'}",
         f"denied_mcp_servers: {', '.join(str(item) for item in mcp.get('denied_servers', [])) or 'none'}",
+        "mcp_readiness: consulte .ai/resolved-context.yaml antes de alegar ausência de MCP ou solicitar instalação, configuração ou autenticação.",
         "handoffs:",
         *(f"- {route['condition']} -> {route['to']}" for route in routes),
     ]
@@ -511,6 +608,7 @@ def _materialize_selection(
         "agents": agent_ids,
         "skills": skill_ids,
         "mcp_servers": mcp_ids,
+        "mcp_details": _mcp_details(snapshot, project, mcp_ids),
         "platform": {
             "repository": snapshot.repository,
             "ref": snapshot.ref,
@@ -738,6 +836,7 @@ def compose_project(
         skill_ids=selected_skills,
         mcp_ids=selected_mcps,
     )
+    mcp_ids = _unique(selected_mcps)
     return {
         "project": str(project),
         "confirmation": validated["confirmation"],
@@ -757,6 +856,7 @@ def bootstrap_project(
     display_name: str,
     environment: str,
     confirmed_client: str,
+    owner: str = "platform-owner",
     intent: str | None = None,
 ) -> dict[str, Any]:
     """Create .ai from the selected platform without overwriting project files."""
@@ -764,6 +864,9 @@ def bootstrap_project(
         raise DoAgentError(f"modo inválido: {mode}")
     if not client_id.strip() or not display_name.strip():
         raise DoAgentError("cliente e nome de exibição são obrigatórios")
+    owner = owner.strip()
+    if owner.lower() in INVALID_OWNER_VALUES:
+        raise DoAgentError("owner explícito e válido é obrigatório")
     if confirmed_client.strip() != client_id.strip():
         raise DoAgentError("cliente confirmado diverge do cliente informado")
     environment = environment.lower().strip()
@@ -798,6 +901,7 @@ def bootstrap_project(
         project_config.update(
             client_id=client_id.strip(),
             display_name=display_name.strip(),
+            owner=owner,
             environment=environment,
         )
         _write_yaml(temporary_ai / "project.yaml", project_config)
@@ -963,6 +1067,8 @@ def resolve_context(
             raise DoAgentError(f"capability {capability_id} não está ativa: {capability['status_label']}")
         selected.append(capability)
 
+    mcp_ids = _unique([server for item in selected for server in item["mcp_servers"]])
+
     return {
         "task": task.strip(),
         "project": validated["confirmation"],
@@ -970,7 +1076,8 @@ def resolve_context(
         "capabilities": selected,
         "agents": _unique([item["agent"] for item in selected if item["agent"]]),
         "skills": _unique([skill for item in selected for skill in item["skills"]]),
-        "mcp_servers": _unique([server for item in selected for server in item["mcp_servers"]]),
+        "mcp_servers": mcp_ids,
+        "mcp_details": _mcp_details(snapshot, project.resolve(), mcp_ids),
     }
 
 
@@ -989,6 +1096,7 @@ def build_parser() -> argparse.ArgumentParser:
         current.add_argument("--project", type=Path, required=True)
         current.add_argument("--client-id", required=True)
         current.add_argument("--display-name", required=True)
+        current.add_argument("--owner", required=True)
         current.add_argument("--environment", required=True)
         current.add_argument("--confirm-client", required=True)
         current.add_argument("--intent")
@@ -1037,6 +1145,7 @@ def main(argv: list[str] | None = None) -> int:
                 mode=args.command,
                 client_id=args.client_id,
                 display_name=args.display_name,
+                owner=args.owner,
                 environment=args.environment,
                 confirmed_client=args.confirm_client,
                 intent=args.intent,

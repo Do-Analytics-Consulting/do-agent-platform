@@ -53,11 +53,14 @@ def load_client_context(
     project_data = load_yaml(ai_dir / "project.yaml")
     client_id = str(project_data.get("client_id", "")).strip()
     display_name = str(project_data.get("display_name", "")).strip()
+    owner = str(project_data.get("owner", "")).strip()
     configured_environment = str(project_data.get("environment", "")).lower().strip()
     confirmation = project_data.get("confirmation", {})
 
     if client_id in PLACEHOLDERS or display_name.lower() in PLACEHOLDERS:
         raise ClientContextError("project.yaml ainda contém identificação de cliente incompleta")
+    if owner.lower() in PLACEHOLDERS:
+        raise ClientContextError("project.yaml exige owner explícito e válido")
     if confirmation.get("required") is not True or confirmation.get("mode") != "explicit":
         raise ClientContextError("confirmação explícita do cliente deve estar habilitada")
     confirmed_client = confirmed_client.strip()
@@ -155,6 +158,7 @@ def load_client_context(
             "confirmed": True,
             "client_id": client_id,
             "display_name": display_name,
+            "owner": owner,
             "environment": environment,
             "repository": str(ai_dir.parent),
         },

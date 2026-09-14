@@ -21,7 +21,7 @@ def configured_project(tmp_path: Path) -> Path:
     shutil.copytree(TEMPLATE, project)
     config_path = project / ".ai/project.yaml"
     config = yaml.safe_load(config_path.read_text(encoding="utf-8"))
-    config.update(client_id="acme", display_name="ACME", environment="dev")
+    config.update(client_id="acme", display_name="ACME", owner="acme-platform", environment="dev")
     config_path.write_text(
         yaml.safe_dump(config, sort_keys=False, allow_unicode=True),
         encoding="utf-8",
@@ -89,6 +89,18 @@ def test_preflight_blocks_client_mismatch(tmp_path: Path) -> None:
 def test_preflight_blocks_environment_mismatch(tmp_path: Path) -> None:
     with pytest.raises(ClientContextError, match="ambiente confirmado"):
         load_client_context(configured_project(tmp_path), "acme", "hml")
+
+
+@pytest.mark.parametrize("owner", ["", "replace-me", "client-project"])
+def test_preflight_blocks_invalid_owner(tmp_path: Path, owner: str) -> None:
+    project = configured_project(tmp_path)
+    config_path = project / ".ai/project.yaml"
+    config = yaml.safe_load(config_path.read_text(encoding="utf-8"))
+    config["owner"] = owner
+    config_path.write_text(yaml.safe_dump(config, sort_keys=False, allow_unicode=True), encoding="utf-8")
+
+    with pytest.raises(ClientContextError, match="owner explícito e válido"):
+        load_client_context(project, "acme", "dev")
 
 
 def test_active_capability_is_blocked_without_enabled_agent(tmp_path: Path) -> None:

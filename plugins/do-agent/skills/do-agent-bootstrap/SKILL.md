@@ -43,7 +43,7 @@ Antes de planejar, usar ferramentas ou editar:
 2. Identifique a capability configurada que corresponde à tarefa. Se ela ainda não estiver ativa, execute `discover`, apresente as evidências e peça confirmação antes de `compose`; nunca habilite por inferência silenciosa.
 3. Execute `validate` com o cliente e ambiente confirmados.
 4. Execute `resolve`, passando cada capability selecionada com `--capability`.
-5. Use somente os agentes, skills e MCPs retornados. Aplique a precedência e as permissões referenciadas em `.ai/`.
+5. Consulte `mcp_details` no resultado de `resolve` e em `.ai/resolved-context.yaml` antes de alegar ausência de MCP ou solicitar instalação, configuração ou autenticação. Use somente os agentes, skills e MCPs retornados; os detalhes são orientação, não autorização para instalar, fazer login ou gravar credenciais.
 
 ```powershell
 & <plugin-root>\runtime\do-agent.ps1 resolve --project <projeto> --confirm-client <cliente> --environment dev --capability <id> --task "<tarefa>"
