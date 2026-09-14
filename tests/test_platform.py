@@ -66,6 +66,33 @@ def test_inventory_counts_and_statuses() -> None:
     assert spec_driven["status"] == "active"
 
 
+def test_active_mcps_declare_non_sensitive_readiness_metadata() -> None:
+    registry = yaml.safe_load((ROOT / "mcp/registry.yaml").read_text(encoding="utf-8"))
+    active_servers = [server for server in registry["servers"] if server["status"] == "active"]
+    assert active_servers
+    for server in active_servers:
+        readiness = server["readiness"]
+        preparation = readiness["preparation"]
+        authentication = readiness["authentication"]
+        assert isinstance(readiness["aliases"], list)
+        assert server["transport"] in {"local", "remote"}
+        assert preparation["mode"]
+        assert preparation["documentation"].startswith("mcp/servers/")
+        assert all(isinstance(name, str) and name.isupper() for name in preparation["required_environment_variables"])
+        assert isinstance(authentication["oauth_required"], bool)
+
+    by_id = {server["id"]: server for server in active_servers}
+    assert by_id["power-bi-local"]["readiness"]["aliases"] == ["powerbi-modeling-mcp"]
+    assert by_id["databricks-local"]["readiness"]["preparation"]["required_environment_variables"] == [
+        "DATABRICKS_LOCAL_COMMAND",
+        "DATABRICKS_LOCAL_PROFILE",
+    ]
+    fabric_core = by_id["fabric-core"]
+    assert fabric_core["transport"] == "remote"
+    assert fabric_core["readiness"]["preparation"]["mode"] == "remote-oauth"
+    assert fabric_core["readiness"]["authentication"] == {"type": "oauth2", "oauth_required": True}
+
+
 def test_vendored_domain_sources_preserve_provenance_and_license() -> None:
     databricks = list((ROOT / "skills/databricks").glob("*/SKILL.md"))
     assert len(databricks) == 31

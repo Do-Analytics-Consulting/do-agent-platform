@@ -6,6 +6,19 @@ servers:
   transport: local
   configuration:
     endpoint_or_command_env: POWER_BI_LOCAL_COMMAND
+  readiness:
+    aliases:
+    - powerbi-modeling-mcp
+    preparation:
+      mode: managed-local-kit
+      kit: powerbi_modeling_mcp
+      documentation: mcp/servers/power-bi/README.md
+      project_configuration: .mcp.json
+      required_environment_variables:
+      - POWER_BI_LOCAL_COMMAND
+    authentication:
+      type: local-client
+      oauth_required: false
   credentials: environment-only
   production_write: false
 - id: power-bi-report-local
@@ -13,6 +26,18 @@ servers:
   transport: local
   configuration:
     endpoint_or_command_env: POWER_BI_REPORT_LOCAL_COMMAND
+  readiness:
+    aliases: []
+    preparation:
+      mode: managed-local-kit
+      kit: powerbi_report_mcp
+      documentation: mcp/servers/power-bi/README.md
+      project_configuration: .mcp.json
+      required_environment_variables:
+      - POWER_BI_REPORT_LOCAL_COMMAND
+    authentication:
+      type: local-client
+      oauth_required: false
   credentials: environment-only
   production_write: false
 - id: power-bi-remote
@@ -27,6 +52,18 @@ servers:
   transport: local
   configuration:
     endpoint_or_command_env: FABRIC_LOCAL_COMMAND
+  readiness:
+    aliases: []
+    preparation:
+      mode: managed-local-kit
+      kit: fabric_local_mcp
+      documentation: mcp/servers/microsoft-fabric/README.md
+      project_configuration: .mcp.json
+      required_environment_variables:
+      - FABRIC_LOCAL_COMMAND
+    authentication:
+      type: local-client
+      oauth_required: false
   credentials: environment-only
   production_write: false
 - id: fabric-core
@@ -34,6 +71,16 @@ servers:
   transport: remote
   configuration:
     endpoint_or_command_env: FABRIC_CORE_MCP_URL
+  readiness:
+    aliases: []
+    preparation:
+      mode: remote-oauth
+      documentation: mcp/servers/microsoft-fabric/README.md
+      required_environment_variables:
+      - FABRIC_CORE_MCP_URL
+    authentication:
+      type: oauth2
+      oauth_required: true
   credentials: environment-only
   production_write: false
 - id: databricks
@@ -48,6 +95,20 @@ servers:
   transport: local
   configuration:
     endpoint_or_command_env: DATABRICKS_LOCAL_COMMAND
+  readiness:
+    aliases:
+    - databricks-mcp
+    preparation:
+      mode: managed-local-kit
+      kit: databricks-mcp
+      documentation: mcp/servers/databricks/README.md
+      project_configuration: .mcp.json
+      required_environment_variables:
+      - DATABRICKS_LOCAL_COMMAND
+      - DATABRICKS_LOCAL_PROFILE
+    authentication:
+      type: local-profile
+      oauth_required: false
   credentials: environment-only
   production_write: false
 - id: dataverse
