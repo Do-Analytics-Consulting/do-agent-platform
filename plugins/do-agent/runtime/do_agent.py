@@ -18,6 +18,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import tomllib
 from pathlib import Path
 from types import ModuleType
 from typing import Any, NamedTuple
@@ -118,6 +119,100 @@ def _write_yaml(path: Path, value: dict[str, Any]) -> None:
         yaml.safe_dump(value, sort_keys=False, allow_unicode=True),
         encoding="utf-8",
     )
+
+
+def _mcp_configuration_names(path: Path) -> tuple[set[str], bool]:
+    """Return declared MCP names without retaining configuration values."""
+    try:
+        content = path.read_text(encoding="utf-8")
+        if path.suffix.lower() == ".json":
+            data = json.loads(content)
+            sections = [data.get("mcpServers", {}), data.get("mcp_servers", {})]
+        elif path.suffix.lower() == ".toml":
+            data = tomllib.loads(content)
+            sections = [data.get("mcp_servers", {})]
+        else:
+            return set(), True
+    except (OSError, UnicodeDecodeError, ValueError, tomllib.TOMLDecodeError):
+        return set(), True
+
+    names: set[str] = set()
+    for section in sections:
+        if isinstance(section, dict):
+            names.update(str(name) for name in section if isinstance(name, str))
+    return names, False
+
+
+def _mcp_configuration_inventory(project: Path) -> tuple[dict[str, set[str]], bool]:
+    """Inspect only configured server names in known project and Codex files."""
+    locations: dict[str, list[Path]] = {
+        "project": [project / ".mcp.json", project / ".codex" / "config.toml"],
+        "global": [Path.home() / ".codex" / "config.toml"],
+    }
+    app_data = os.environ.get("APPDATA")
+    if app_data:
+        locations["global"].append(Path(app_data) / "Codex" / "config.toml")
+
+    inventory = {scope: set() for scope in locations}
+    unreadable = False
+    seen: set[Path] = set()
+    for scope, paths in locations.items():
+        for path in paths:
+            resolved = path.resolve(strict=False)
+            if resolved in seen or not path.is_file():
+                continue
+            seen.add(resolved)
+            names, failed = _mcp_configuration_names(path)
+            inventory[scope].update(names)
+            unreadable = unreadable or failed
+    return inventory, unreadable
+
+
+def _mcp_details(snapshot: PlatformSnapshot, project: Path, server_ids: list[str]) -> list[dict[str, Any]]:
+    """Describe readiness from catalog data and non-sensitive local evidence."""
+    registry = _load_yaml(snapshot.path / "mcp/registry.yaml")
+    servers = {item.get("id"): item for item in registry.get("servers", []) if isinstance(item, dict)}
+    inventory, unreadable_configuration = _mcp_configuration_inventory(project)
+    configured_names = inventory["project"] | inventory["global"]
+    details: list[dict[str, Any]] = []
+
+    for server_id in server_ids:
+        server = servers.get(server_id)
+        if not isinstance(server, dict):
+            raise DoAgentError(f"MCP ausente do catálogo: {server_id}")
+        readiness = server.get("readiness")
+        if not isinstance(readiness, dict):
+            details.append({"id": server_id, "state": "not-applicable"})
+            continue
+        preparation = readiness.get("preparation") if isinstance(readiness.get("preparation"), dict) else {}
+        authentication = readiness.get("authentication") if isinstance(readiness.get("authentication"), dict) else {}
+        aliases = [str(item) for item in readiness.get("aliases", []) if isinstance(item, str)]
+        configured = bool(({server_id, *aliases}) & configured_names)
+        required_variables = [str(item) for item in preparation.get("required_environment_variables", []) if isinstance(item, str)]
+        variables_present = all(bool(os.environ.get(name)) for name in required_variables)
+
+        if configured and authentication.get("oauth_required"):
+            state = "needs-auth"
+        elif configured and variables_present:
+            state = "ready"
+        elif configured:
+            state = "needs-configuration"
+        elif unreadable_configuration:
+            state = "configured-unverified"
+        elif server.get("transport") == "local":
+            state = "needs-install"
+        else:
+            state = "needs-configuration"
+
+        details.append({
+            "id": server_id,
+            "state": state,
+            "transport": server.get("transport"),
+            "aliases": aliases,
+            "preparation": {key: preparation[key] for key in ("mode", "kit", "documentation", "project_configuration", "required_environment_variables") if key in preparation},
+            "authentication": {key: authentication[key] for key in ("type", "oauth_required") if key in authentication},
+        })
+    return details
 
 
 def _load_discovery_profiles(snapshot: PlatformSnapshot) -> dict[str, Any]:
@@ -511,6 +606,7 @@ def _materialize_selection(
         "agents": agent_ids,
         "skills": skill_ids,
         "mcp_servers": mcp_ids,
+        "mcp_details": _mcp_details(snapshot, project, mcp_ids),
         "platform": {
             "repository": snapshot.repository,
             "ref": snapshot.ref,
@@ -738,6 +834,7 @@ def compose_project(
         skill_ids=selected_skills,
         mcp_ids=selected_mcps,
     )
+    mcp_ids = _unique(selected_mcps)
     return {
         "project": str(project),
         "confirmation": validated["confirmation"],
@@ -963,6 +1060,8 @@ def resolve_context(
             raise DoAgentError(f"capability {capability_id} não está ativa: {capability['status_label']}")
         selected.append(capability)
 
+    mcp_ids = _unique([server for item in selected for server in item["mcp_servers"]])
+
     return {
         "task": task.strip(),
         "project": validated["confirmation"],
@@ -970,7 +1069,8 @@ def resolve_context(
         "capabilities": selected,
         "agents": _unique([item["agent"] for item in selected if item["agent"]]),
         "skills": _unique([skill for item in selected for skill in item["skills"]]),
-        "mcp_servers": _unique([server for item in selected for server in item["mcp_servers"]]),
+        "mcp_servers": mcp_ids,
+        "mcp_details": _mcp_details(snapshot, project.resolve(), mcp_ids),
     }
 
 

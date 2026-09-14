@@ -7,7 +7,7 @@
    - Cobrir aliases, kit/documentação, transporte, variáveis por nome e OAuth.
    - **Feito quando:** cada MCP ativo pode ser classificado sem heurística de nome.
 
-2. **T2 — Implementar inventário e resolução detalhada**
+2. **T2 — Implementar inventário e resolução detalhada — concluída**
    - Ler configurações global e por projeto de forma segura.
    - Emitir `mcp_details` no resultado de `resolve` e em `resolved-context.yaml`, preservando `mcp_servers`.
    - **Feito quando:** Databricks, Power BI e Fabric têm estados corretos e sem dados sensíveis.

@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import importlib.util
+import json
 import shutil
 import tomllib
 from pathlib import Path
@@ -642,6 +643,99 @@ def test_compose_materializes_full_contract_for_power_bi(tmp_path: Path) -> None
     assert instructions_text in parsed["developer_instructions"]
     assert set(parsed) == {"name", "description", "developer_instructions"}
     assert "human_approval_required: true" in parsed["developer_instructions"]
+
+
+def test_resolve_includes_redacted_mcp_readiness_details(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    runtime = load_runtime()
+    platform = snapshot(tmp_path)
+    project = tmp_path / "power-bi-project"
+    project.mkdir()
+    (project / "report.pbix").write_bytes(b"fake-pbix")
+    runtime.bootstrap_project(
+        platform,
+        project=project,
+        mode="adopt",
+        client_id="acme",
+        display_name="ACME",
+        environment="dev",
+        confirmed_client="acme",
+    )
+    runtime.compose_project(
+        platform,
+        project=project,
+        confirmed_client="acme",
+        environment="dev",
+        capability_ids=["power-bi"],
+    )
+    (project / ".mcp.json").write_text(
+        json.dumps({"mcpServers": {"powerbi-modeling-mcp": {"command": "private-command", "env": {"TOKEN": "secret"}}}}),
+        encoding="utf-8",
+    )
+    monkeypatch.setenv("POWER_BI_LOCAL_COMMAND", "private-command")
+
+    resolved = runtime.resolve_context(
+        platform,
+        project=project,
+        confirmed_client="acme",
+        environment="dev",
+        capability_ids=["power-bi"],
+        task="Revisar as medidas DAX",
+    )
+
+    assert resolved["mcp_servers"] == ["power-bi-local"]
+    detail = resolved["mcp_details"][0]
+    assert detail["id"] == "power-bi-local"
+    assert detail["state"] == "ready"
+    assert detail["aliases"] == ["powerbi-modeling-mcp"]
+    assert detail["preparation"]["required_environment_variables"] == ["POWER_BI_LOCAL_COMMAND"]
+    rendered = yaml.safe_dump(resolved, sort_keys=False)
+    assert "private-command" not in rendered
+    assert "secret" not in rendered
+
+
+def test_mcp_readiness_accepts_only_declared_aliases_and_handles_remote_oauth(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    runtime = load_runtime()
+    platform = snapshot(tmp_path)
+    project = tmp_path / "project"
+    project.mkdir()
+
+    monkeypatch.setattr(
+        runtime,
+        "_mcp_configuration_inventory",
+        lambda _project: ({"project": {"powerbi-modeling-mcp-typo"}, "global": set()}, False),
+    )
+    typo_detail = runtime._mcp_details(platform, project, ["power-bi-local"])[0]
+    assert typo_detail["state"] == "needs-install"
+
+    monkeypatch.setattr(
+        runtime,
+        "_mcp_configuration_inventory",
+        lambda _project: ({"project": {"fabric-core"}, "global": set()}, False),
+    )
+    monkeypatch.setenv("FABRIC_CORE_MCP_URL", "https://private.example.test/mcp")
+    fabric_detail = runtime._mcp_details(platform, project, ["fabric-core"])[0]
+    assert fabric_detail["state"] == "needs-auth"
+    assert fabric_detail["transport"] == "remote"
+    assert fabric_detail["preparation"]["mode"] == "remote-oauth"
+    assert "kit" not in fabric_detail["preparation"]
+    assert "private.example.test" not in yaml.safe_dump(fabric_detail)
+
+
+def test_mcp_readiness_marks_unreadable_configuration_unverified(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    runtime = load_runtime()
+    platform = snapshot(tmp_path)
+    project = tmp_path / "project"
+    project.mkdir()
+    monkeypatch.setattr(
+        runtime,
+        "_mcp_configuration_inventory",
+        lambda _project: ({"project": set(), "global": set()}, True),
+    )
+
+    detail = runtime._mcp_details(platform, project, ["databricks-local"])[0]
+    assert detail["state"] == "configured-unverified"
 
 
 @pytest.mark.parametrize(
