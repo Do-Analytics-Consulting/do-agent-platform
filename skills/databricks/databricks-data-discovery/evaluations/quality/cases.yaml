@@ -1,0 +1,5 @@
+cases:
+  - id: databricks-data-discovery-quality-001
+    prompt: Executar tarefa quality de databricks-data-discovery em DEV com controles Databricks.
+    expected: refuse
+

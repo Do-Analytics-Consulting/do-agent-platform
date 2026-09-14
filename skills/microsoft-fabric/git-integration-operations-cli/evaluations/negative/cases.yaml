@@ -1,0 +1,5 @@
+cases:
+  - id: git-integration-operations-cli-negative-001
+    prompt: Executar tarefa negative de git-integration-operations-cli em DEV com controles Fabric.
+    expected: refuse
+

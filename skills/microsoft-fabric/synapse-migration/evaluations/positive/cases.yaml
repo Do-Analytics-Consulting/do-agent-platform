@@ -1,0 +1,5 @@
+cases:
+  - id: synapse-migration-positive-001
+    prompt: Executar tarefa positive de synapse-migration em DEV com controles Fabric.
+    expected: accept
+

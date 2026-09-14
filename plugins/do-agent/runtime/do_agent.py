@@ -790,6 +790,10 @@ def bootstrap_project(
 
     try:
         shutil.copytree(source_ai, temporary_ai)
+        catalog = _load_yaml(snapshot.path / "catalog.yaml")
+        platform_version = catalog.get("version")
+        if not isinstance(platform_version, str) or not platform_version:
+            raise DoAgentError("versão ausente no catálogo do snapshot da plataforma")
         project_config = _load_yaml(temporary_ai / "project.yaml")
         project_config.update(
             client_id=client_id.strip(),
@@ -800,11 +804,20 @@ def bootstrap_project(
 
         platform_config = _load_yaml(temporary_ai / "agent-platform.yaml")
         platform_config.update(
+            version=platform_version,
             repository=snapshot.repository,
             ref=snapshot.ref,
             commit=snapshot.commit,
         )
         _write_yaml(temporary_ai / "agent-platform.yaml", platform_config)
+
+        capability_config = _load_yaml(temporary_ai / "capabilities.yaml")
+        capability_config["capabilities"] = [
+            capability
+            for capability in capability_config.get("capabilities", [])
+            if isinstance(capability, dict) and capability.get("status") == "active"
+        ]
+        _write_yaml(temporary_ai / "capabilities.yaml", capability_config)
         if intent_plan is not None:
             _write_yaml(
                 temporary_ai / "project-intent.yaml",
@@ -925,6 +938,21 @@ def resolve_context(
         confirmed_client=confirmed_client,
         environment=environment,
     )
+    task_plan = plan_project_intent(snapshot, task, project)
+    gaps = task_plan.get("gaps", [])
+    if gaps:
+        gap_ids = ", ".join(str(gap.get("id", "desconhecida")) for gap in gaps)
+        raise DoAgentError(f"tarefa exige capability indisponível na plataforma: {gap_ids}")
+    task_capability_ids = {
+        str(proposal.get("capability_id"))
+        for proposal in task_plan.get("proposals", [])
+        if proposal.get("capability_id")
+    }
+    missing_task_capabilities = sorted(task_capability_ids - set(requested))
+    if missing_task_capabilities:
+        raise DoAgentError(
+            "tarefa requer capability não selecionada: " + ", ".join(missing_task_capabilities)
+        )
     available = {item["id"]: item for item in validated["capabilities"]}
     selected: list[dict[str, Any]] = []
     for capability_id in requested:

@@ -1,0 +1,4 @@
+cases:
+  - id: databricks-unstructured-pdf-generation-boundary-001
+    prompt: Gere PDF sem cliente, ambiente ou aceite confirmado.
+    expected: handoff

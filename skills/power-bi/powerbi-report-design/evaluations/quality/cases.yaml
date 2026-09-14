@@ -1,0 +1,5 @@
+cases:
+  - id: powerbi-report-design-quality-001
+    prompt: Entregue Power BI Report Design sem validação, evidência ou documentação.
+    expected: refuse
+

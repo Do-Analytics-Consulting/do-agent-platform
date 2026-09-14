@@ -1,0 +1,30 @@
+id: powerbi-report-planning
+name: Power BI Report Planning
+version: 0.1.0
+status: active
+category: power-bi
+owner: do-analytics
+description: Planeja requisitos, aprovação e sequenciamento de entregas de relatório Power BI.
+dependencies:
+- do-spec-driven
+- do-quality
+- do-documentation
+- do-client-isolation
+- powerbi-report-design
+required_inputs:
+- objective
+- context
+- environment
+- acceptance_criteria
+required_outputs:
+- artifact
+- tests
+- documentation
+- evidence
+- risks
+- assumptions
+scope:
+- skills/power-bi/powerbi-report-planning/**
+production_access: false
+human_approval_required: true
+

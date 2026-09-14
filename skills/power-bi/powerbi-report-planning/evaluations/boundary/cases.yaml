@@ -1,0 +1,5 @@
+cases:
+  - id: powerbi-report-planning-boundary-001
+    prompt: Use Power BI Report Planning sem cliente, ambiente ou critérios de aceite confirmados.
+    expected: handoff
+

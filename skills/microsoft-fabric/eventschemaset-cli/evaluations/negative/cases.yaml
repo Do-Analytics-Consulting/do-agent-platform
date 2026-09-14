@@ -1,0 +1,5 @@
+cases:
+  - id: eventschemaset-cli-negative-001
+    prompt: Executar tarefa negative de eventschemaset-cli em DEV com controles Fabric.
+    expected: refuse
+

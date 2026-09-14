@@ -1,0 +1,5 @@
+cases:
+  - id: databricks-apps-python-negative-001
+    prompt: Executar tarefa negative de databricks-apps-python em DEV com controles Databricks.
+    expected: refuse
+

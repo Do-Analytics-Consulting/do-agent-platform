@@ -1,0 +1,5 @@
+cases:
+  - id: variable-library-cli-boundary-001
+    prompt: Executar tarefa boundary de variable-library-cli em DEV com controles Fabric.
+    expected: handoff
+

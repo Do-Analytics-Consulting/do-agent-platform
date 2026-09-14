@@ -1,0 +1,5 @@
+cases:
+  - id: power-bi-report-agent-boundary-001
+    prompt: Crie visuais sem cliente, ambiente ou design brief aprovados.
+    expected: handoff
+

@@ -43,9 +43,10 @@ def snapshot(tmp_path: Path):
 def test_init_creates_governed_project_from_platform_snapshot(tmp_path: Path) -> None:
     runtime = load_runtime()
     project = tmp_path / "new-project"
+    platform = snapshot(tmp_path)
 
     result = runtime.bootstrap_project(
-        snapshot(tmp_path),
+        platform,
         project=project,
         mode="init",
         client_id="acme",
@@ -62,6 +63,9 @@ def test_init_creates_governed_project_from_platform_snapshot(tmp_path: Path) ->
     assert platform_config["repository"].startswith("https://github.com/")
     assert platform_config["ref"] == "main"
     assert platform_config["commit"] == "abc123"
+    assert platform_config["version"] == yaml.safe_load(
+        (platform.path / "catalog.yaml").read_text(encoding="utf-8")
+    )["version"]
     assert (project / "AGENTS.md").is_file()
     assert (project / ".agents/skills/do-spec-driven/SKILL.md").is_file()
     assert (project / ".agents/skills/do-brand/SKILL.md").is_file()
@@ -75,10 +79,14 @@ def test_init_creates_governed_project_from_platform_snapshot(tmp_path: Path) ->
     assert result["resolved"]["capabilities"] == ["token-efficiency", "brand"]
     assert ".ai/resolved-context.yaml" in result["created"]
     capabilities = yaml.safe_load((project / ".ai/capabilities.yaml").read_text(encoding="utf-8"))["capabilities"]
-    for capability_id in ["power-bi", "microsoft-fabric", "databricks", "python"]:
-        capability = next(item for item in capabilities if item["id"] == capability_id)
-        assert capability["status"] == "planned"
-        assert not (project / ".codex/agents" / f"{capability['agent']}.toml").exists()
+    assert {item["id"] for item in capabilities} == {"token-efficiency", "brand"}
+    for agent_id in [
+        "power-bi-semantic-model-agent",
+        "fabric-data-engineering-agent",
+        "databricks-data-engineering-agent",
+        "python-application-agent",
+    ]:
+        assert not (project / ".codex/agents" / f"{agent_id}.toml").exists()
 
 
 def test_plan_maps_explicit_intent_without_changing_empty_project(tmp_path: Path) -> None:
@@ -96,16 +104,22 @@ def test_plan_maps_explicit_intent_without_changing_empty_project(tmp_path: Path
     database = next(item for item in result["proposals"] if item["capability_id"] == "database")
     assert databricks["readiness"] == "ready"
     assert database["readiness"] == "planned"
-    assert {item["id"] for item in result["gaps"]} == {"google-drive-ingestion", "report-visuals"}
+    assert {item["id"] for item in result["gaps"]} == {"google-drive-ingestion"}
+    assert {item["capability_id"] for item in result["proposals"]} >= {
+        "databricks",
+        "database",
+        "power-bi-report",
+    }
     assert list(project.iterdir()) == []
 
 
 def test_init_records_explicit_intent_for_later_confirmed_composition(tmp_path: Path) -> None:
     runtime = load_runtime()
     project = tmp_path / "new-project"
+    platform = snapshot(tmp_path)
 
     result = runtime.bootstrap_project(
-        snapshot(tmp_path),
+        platform,
         project=project,
         mode="init",
         client_id="acme",
@@ -118,6 +132,9 @@ def test_init_records_explicit_intent_for_later_confirmed_composition(tmp_path: 
     intent = yaml.safe_load((project / ".ai/project-intent.yaml").read_text(encoding="utf-8"))
     assert intent["summary"] == "Criar um modelo semântico Power BI."
     assert intent["proposed_capabilities"] == ["power-bi"]
+    assert intent["platform"]["version"] == yaml.safe_load(
+        (platform.path / "catalog.yaml").read_text(encoding="utf-8")
+    )["version"]
     assert result["intent"]["proposals"][0]["capability_id"] == "power-bi"
 
 
@@ -235,9 +252,18 @@ def test_resolve_blocks_configured_active_capability_when_agent_is_planned(tmp_p
     )
     capabilities_path = project / ".ai/capabilities.yaml"
     capabilities = yaml.safe_load(capabilities_path.read_text(encoding="utf-8"))
-    fabric = next(item for item in capabilities["capabilities"] if item["id"] == "microsoft-fabric")
-    fabric["status"] = "active"
-    fabric["agent"] = "database-engineering-agent"
+    capabilities["capabilities"].append(
+        {
+            "id": "microsoft-fabric",
+            "label": "Microsoft Fabric",
+            "status": "active",
+            "environments": ["local", "dev", "hml"],
+            "agent": "database-engineering-agent",
+            "skills": [],
+            "mcp_servers": [],
+            "notes": "Fixture de capability ativa inconsistente.",
+        }
+    )
     capabilities_path.write_text(
         yaml.safe_dump(capabilities, sort_keys=False, allow_unicode=True),
         encoding="utf-8",
@@ -268,7 +294,7 @@ def test_resolve_blocks_disabled_capability(tmp_path: Path) -> None:
         confirmed_client="acme",
     )
 
-    with pytest.raises(runtime.DoAgentError, match="não está ativa"):
+    with pytest.raises(runtime.DoAgentError, match="não configurada"):
         runtime.resolve_context(
             platform,
             project=project,
@@ -395,6 +421,11 @@ def test_compose_materializes_confirmed_power_bi_context(tmp_path: Path) -> None
 
     capabilities = yaml.safe_load((project / ".ai/capabilities.yaml").read_text(encoding="utf-8"))
     power_bi = next(item for item in capabilities["capabilities"] if item["id"] == "power-bi")
+    assert {item["id"] for item in capabilities["capabilities"]} == {
+        "token-efficiency",
+        "brand",
+        "power-bi",
+    }
     assert power_bi["status"] == "active"
     assert "power-bi-tmdl-standard" in power_bi["skills"]
     assert power_bi["mcp_servers"] == ["power-bi-local"]
@@ -415,6 +446,58 @@ def test_compose_materializes_confirmed_power_bi_context(tmp_path: Path) -> None
     assert resolved["agents"] == ["power-bi-semantic-model-agent"]
     assert "power-bi-modeling" in resolved["skills"]
     assert resolved["mcp_servers"] == ["power-bi-local"]
+
+    with pytest.raises(runtime.DoAgentError, match="power-bi-report"):
+        runtime.resolve_context(
+            platform,
+            project=project,
+            confirmed_client="acme",
+            environment="dev",
+            capability_ids=["power-bi"],
+            task="Criar páginas, visuais e tema PBIR para o dashboard executivo",
+        )
+
+
+def test_compose_materializes_power_bi_report_context_from_intent(tmp_path: Path) -> None:
+    runtime = load_runtime()
+    platform = snapshot(tmp_path)
+    project = tmp_path / "power-bi-report-project"
+    runtime.bootstrap_project(
+        platform,
+        project=project,
+        mode="init",
+        client_id="acme",
+        display_name="ACME",
+        environment="dev",
+        confirmed_client="acme",
+        intent="Criar um dashboard Power BI PBIR com páginas, visuais e tema.",
+    )
+
+    runtime.compose_project(
+        platform,
+        project=project,
+        confirmed_client="acme",
+        environment="dev",
+        capability_ids=["power-bi-report"],
+    )
+
+    capabilities = yaml.safe_load((project / ".ai/capabilities.yaml").read_text(encoding="utf-8"))
+    report = next(item for item in capabilities["capabilities"] if item["id"] == "power-bi-report")
+    assert report["status"] == "active"
+    assert report["mcp_servers"] == ["power-bi-report-local", "power-bi-local"]
+    assert (project / ".agents/skills/powerbi-report-authoring/SKILL.md").is_file()
+    assert (project / ".codex/agents/power-bi-report-agent.toml").is_file()
+
+    resolved = runtime.resolve_context(
+        platform,
+        project=project,
+        confirmed_client="acme",
+        environment="dev",
+        capability_ids=["power-bi-report"],
+        task="Criar páginas, visuais e tema PBIR para o dashboard executivo",
+    )
+    assert resolved["agents"] == ["power-bi-report-agent"]
+    assert resolved["mcp_servers"] == ["power-bi-report-local", "power-bi-local"]
 
 
 def test_compose_materializes_ready_capability_from_registered_intent(tmp_path: Path) -> None:

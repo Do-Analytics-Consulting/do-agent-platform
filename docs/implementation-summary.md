@@ -2,9 +2,9 @@
 
 ## Resultado
 
-- Versão: `0.2.1`.
-- Agentes: 32.
-- Skills: 207.
+- Versão: `0.3.0`.
+- Agentes: 33.
+- Skills: 256.
 - MCPs conceituais: 9.
 - Logos oficiais: 6 SVGs íntegros e versionados em `do-brand`.
 - Acesso direto de agentes a PROD: zero.
@@ -31,7 +31,15 @@ do-agent-platform
 │   └── pull_request_template.md
 ├── .specs
 │   └── features
-│       └── active-analytics-capabilities
+│       ├── active-analytics-capabilities
+│       │   ├── design.md
+│       │   ├── spec.md
+│       │   └── tasks.md
+│       ├── official-domain-sources
+│       │   ├── design.md
+│       │   ├── spec.md
+│       │   └── tasks.md
+│       └── scope-bound-capabilities
 │           ├── design.md
 │           ├── spec.md
 │           └── tasks.md
@@ -127,14 +135,6 @@ do-agent-platform
 │   │   │   ├── README.md
 │   │   │   └── workflow.md
 │   │   ├── data-quality-agent
-│   │   │   ├── evaluations
-│   │   │   ├── handoffs.yaml
-│   │   │   ├── instructions.md
-│   │   │   ├── manifest.yaml
-│   │   │   ├── README.md
-│   │   │   └── workflow.md
-│   │   ├── database-engineering-agent
-│   │   │   ├── evaluations
 ```
 
 ## Agentes
@@ -145,7 +145,7 @@ do-agent-platform
 
 ### client-delivery
 
-`power-bi-semantic-model-agent`, `fabric-data-engineering-agent`, `databricks-data-engineering-agent`, `database-engineering-agent`, `power-automate-agent`, `data-quality-agent`, `data-architecture-agent`, `analytics-documentation-agent`
+`power-bi-semantic-model-agent`, `power-bi-report-agent`, `fabric-data-engineering-agent`, `databricks-data-engineering-agent`, `database-engineering-agent`, `power-automate-agent`, `data-quality-agent`, `data-architecture-agent`, `analytics-documentation-agent`
 
 ### internal-operations
 
@@ -199,7 +199,7 @@ do-agent-platform
 
 ### databricks
 
-`databricks-core`, `databricks-jobs`, `databricks-pipelines`, `databricks-unity-catalog`, `databricks-dbsql`, `databricks-dabs`, `databricks-execution-compute`, `databricks-docs`, `databricks-python-sdk`
+`databricks-core`, `databricks-jobs`, `databricks-pipelines`, `databricks-unity-catalog`, `databricks-dbsql`, `databricks-dabs`, `databricks-execution-compute`, `databricks-docs`, `databricks-python-sdk`, `databricks-agent-bricks`, `databricks-ai-functions`, `databricks-aibi-dashboards`, `databricks-app-design`, `databricks-apps`, `databricks-apps-python`, `databricks-data-discovery`, `databricks-genie-agents`, `databricks-iceberg`, `databricks-lakebase`, `databricks-lakeflow-connect`, `databricks-metric-views`, `databricks-ml-training`, `databricks-mlflow-evaluation`, `databricks-model-serving`, `databricks-serverless-migration`, `databricks-setup-local`, `databricks-spark-structured-streaming`, `databricks-synthetic-data-gen`, `databricks-unstructured-pdf-generation`, `databricks-vector-search`, `databricks-zerobus-ingest`
 
 ### flask
 
@@ -215,7 +215,7 @@ do-agent-platform
 
 ### microsoft-fabric
 
-`fabric-architecture`, `fabric-naming`, `fabric-lakehouse`, `fabric-warehouse`, `fabric-notebooks`, `fabric-pipelines`, `fabric-copy-job`, `fabric-dataflow-gen2`, `fabric-medallion`, `fabric-onelake`, `fabric-security`, `fabric-capacity`, `fabric-cicd`, `validate-fabric-project`, `document-fabric-project`
+`fabric-architecture`, `fabric-naming`, `fabric-lakehouse`, `fabric-warehouse`, `fabric-notebooks`, `fabric-pipelines`, `fabric-copy-job`, `fabric-dataflow-gen2`, `fabric-medallion`, `fabric-onelake`, `fabric-security`, `fabric-capacity`, `fabric-cicd`, `validate-fabric-project`, `document-fabric-project`, `activator-cli`, `azmon-mirroredcatalogs-operations-cli`, `databricks-migration`, `dataflows-cli`, `deployment-pipelines-authoring-cli`, `e2e-fabric-cost-estimation`, `e2e-medallion-architecture`, `eventhouse-cli`, `eventschemaset-cli`, `eventstream-cli`, `fabriciq`, `fabriciq-ontology-cli`, `git-integration-operations-cli`, `hdinsight-migration`, `onelake-catalog-govern-cli`, `pipeline-migration`, `search-consumption-cli`, `spark-cli`, `sqldb-cli`, `sqldw-cli`, `synapse-migration`, `variable-library-cli`
 
 ### power-automate
 
@@ -223,7 +223,7 @@ do-agent-platform
 
 ### power-bi
 
-`power-bi-architecture`, `power-bi-modeling`, `power-bi-naming`, `power-bi-dax-standard`, `power-bi-tmdl-standard`, `inspect-semantic-model`, `design-star-schema`, `create-calendar-tmdl`, `create-relationships`, `create-dax-measures`, `create-time-intelligence`, `organize-measures`, `validate-semantic-model`, `optimize-semantic-model`, `document-semantic-model`
+`power-bi-architecture`, `power-bi-modeling`, `power-bi-naming`, `power-bi-dax-standard`, `power-bi-tmdl-standard`, `inspect-semantic-model`, `design-star-schema`, `create-calendar-tmdl`, `create-relationships`, `create-dax-measures`, `create-time-intelligence`, `organize-measures`, `validate-semantic-model`, `optimize-semantic-model`, `document-semantic-model`, `powerbi-report-authoring`, `powerbi-report-design`, `powerbi-report-management`, `powerbi-report-planning`, `semantic-model-authoring`
 
 ### python
 
@@ -266,9 +266,9 @@ do-agent-platform
 
 ## Evidências executadas
 
-- `validate_all.py`: 32 agentes, 207 skills e 9 MCPs válidos.
-- `pytest`: 42 funções de teste versionadas; casos parametrizados são expandidos pelo runner.
-- `run_evaluations.py`: 1.205 casos básicos aprovados.
+- `validate_all.py`: 33 agentes, 256 skills e 9 MCPs válidos.
+- `pytest`: 45 funções de teste versionadas; casos parametrizados são expandidos pelo runner.
+- `run_evaluations.py`: 1.455 casos básicos aprovados.
 - `ruff check .`: aprovado.
 - `mypy`: aprovado.
 - `scan_secrets.py`: nenhum segredo de alta confiança.

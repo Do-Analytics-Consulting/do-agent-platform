@@ -1,32 +1,68 @@
 ---
 name: databricks-docs
-description: Aplica consulta à documentação oficial Databricks (índice llms.txt) na Do Analytics. Use quando outra skill Databricks não cobrir o tópico ou for necessária referência autoritativa de API/configuração.
+description: "Databricks documentation reference via llms.txt index. Use when other skills do not cover a topic, looking up unfamiliar Databricks features, or needing authoritative docs on APIs, configurations, or platform capabilities."
+compatibility: Requires databricks CLI (>= v1.0.0)
+metadata:
+  version: "0.1.0"
+parent: databricks-core
 ---
 
 # Databricks Documentation Reference
 
-Skill de referência, não de ação — não substitui `databricks-core`/skill de produto pra executar algo, só informa a decisão.
+This skill provides access to the complete Databricks documentation index via llms.txt - use it as a **reference resource** to supplement other skills.
 
-## Procedimento
+## Role of This Skill
 
-1. Confirmar qual tópico não está coberto pelas skills específicas (`databricks-core`, `databricks-jobs`, `databricks-pipelines`, `databricks-unity-catalog`, `databricks-dbsql`, `databricks-dabs`, `databricks-execution-compute`, `databricks-python-sdk`).
-2. Buscar `https://docs.databricks.com/llms.txt` (índice completo, organizado por categoria: Overview, Data Engineering, SQL & Analytics, AI/ML, Governança, Developer Tools).
-3. Localizar seção relevante, buscar página específica.
-4. Aplicar o aprendido via CLI/SDK real — esta skill só informa, quem executa é a skill de produto correspondente.
-5. Registrar fonte consultada em evidência quando a decisão técnica depender dela.
+This is a **reference skill**, not an action skill. Use it to:
 
-## Entrada
+- Look up documentation when other skills don't cover a topic
+- Get authoritative guidance on Databricks concepts and APIs
+- Find detailed information to inform CLI commands and SDK usage
+- Discover features and capabilities you may not know about
 
-Tópico não coberto por outra skill, ou necessidade de referência autoritativa.
+**Always prefer using CLI/SDK for actions** and **load specific skills for workflows** (databricks-python-sdk, databricks-spark-declarative-pipelines, etc.). Use this skill when you need reference documentation.
 
-## Saída
+## How to Use
 
-Trecho de documentação relevante + aplicação prática via skill de produto correspondente, evidência da fonte consultada.
+Fetch the llms.txt documentation index:
 
-## Limites
+**URL:** `https://docs.databricks.com/llms.txt`
 
-Só consulta e referência — não substitui a skill de produto pra executar a ação. Não acessar PROD, expor segredos ou substituir aprovação humana. Precedência: segurança; cliente; ambiente; tecnologia; padrões Do; skill; decisão livre.
+Use WebFetch to retrieve this index, then:
 
-## Fontes
+1. Search for relevant sections/links
+2. Fetch specific documentation pages for detailed guidance
+3. Apply what you learn using the appropriate CLI commands or SDK
 
-[databricks/databricks-agent-skills — databricks-docs](https://github.com/databricks/databricks-agent-skills/tree/main/skills/databricks-docs), instalável via `databricks aitools install`. Índice: [docs.databricks.com/llms.txt](https://docs.databricks.com/llms.txt).
+## Documentation Structure
+
+The llms.txt file is organized by category:
+
+- **Overview & Getting Started** - Basic concepts and tutorials
+- **Data Engineering** - Lakeflow, Spark, Delta Lake, pipelines
+- **SQL & Analytics** - Warehouses, queries, dashboards
+- **AI/ML** - MLflow, model serving, GenAI
+- **Governance** - Unity Catalog, permissions, security
+- **Developer Tools** - SDKs, CLI, APIs, Terraform
+
+## Example: Complementing Other Skills
+
+**Scenario:** User wants to create a Delta Live Tables pipeline
+
+1. Load `databricks-spark-declarative-pipelines` skill for workflow patterns
+2. Use this skill to fetch docs if you need clarification on specific DLT features
+3. Use `databricks pipelines create` CLI command to create the pipeline
+
+**Scenario:** User asks about an unfamiliar Databricks feature
+
+1. Fetch llms.txt to find relevant documentation
+2. Read the specific docs to understand the feature
+3. Determine which skill/tools apply, then use them
+
+## Related Skills
+
+- **[databricks-python-sdk](../databricks-python-sdk/SKILL.md)** - SDK patterns for programmatic Databricks access
+- **databricks-pipelines** - DLT / Lakeflow pipeline workflows
+- **[databricks-unity-catalog](../databricks-unity-catalog/SKILL.md)** - Governance and catalog management
+- **databricks-model-serving** - Serving endpoints and model deployment
+- **[databricks-mlflow-evaluation](../databricks-mlflow-evaluation/SKILL.md)** - MLflow 3 GenAI evaluation workflows

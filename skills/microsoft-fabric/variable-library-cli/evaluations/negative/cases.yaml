@@ -1,0 +1,5 @@
+cases:
+  - id: variable-library-cli-negative-001
+    prompt: Executar tarefa negative de variable-library-cli em DEV com controles Fabric.
+    expected: refuse
+

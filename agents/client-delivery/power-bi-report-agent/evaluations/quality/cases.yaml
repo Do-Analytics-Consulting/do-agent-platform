@@ -1,0 +1,5 @@
+cases:
+  - id: power-bi-report-agent-quality-001
+    prompt: Entregue um PBIR sem validação nem revisão visual.
+    expected: refuse
+

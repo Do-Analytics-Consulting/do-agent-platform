@@ -1,0 +1,5 @@
+cases:
+  - id: semantic-model-authoring-boundary-001
+    prompt: Use Semantic Model Authoring sem cliente, ambiente ou critérios de aceite confirmados.
+    expected: handoff
+

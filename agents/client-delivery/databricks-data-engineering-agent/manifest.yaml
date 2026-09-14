@@ -49,6 +49,28 @@ dependencies:
 - databricks-execution-compute
 - databricks-docs
 - databricks-python-sdk
+- databricks-agent-bricks
+- databricks-ai-functions
+- databricks-aibi-dashboards
+- databricks-app-design
+- databricks-apps
+- databricks-apps-python
+- databricks-data-discovery
+- databricks-genie-agents
+- databricks-iceberg
+- databricks-lakebase
+- databricks-lakeflow-connect
+- databricks-metric-views
+- databricks-ml-training
+- databricks-mlflow-evaluation
+- databricks-model-serving
+- databricks-serverless-migration
+- databricks-setup-local
+- databricks-spark-structured-streaming
+- databricks-synthetic-data-gen
+- databricks-unstructured-pdf-generation
+- databricks-vector-search
+- databricks-zerobus-ingest
 tools:
   allowed:
   - filesystem:scoped

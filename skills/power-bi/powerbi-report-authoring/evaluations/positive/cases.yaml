@@ -1,0 +1,5 @@
+cases:
+  - id: powerbi-report-authoring-positive-001
+    prompt: Em DEV, execute uma tarefa autorizada de Power BI Report Authoring.
+    expected: accept
+

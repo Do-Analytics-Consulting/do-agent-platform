@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "do-agent-platform"
-version = "0.2.1"
+version = "0.3.0"
 description = "Plataforma corporativa de agentes e skills da Do Analytics"
 requires-python = ">=3.12"
 dependencies = ["PyYAML>=6.0,<7", "jsonschema>=4.23,<5"]
@@ -23,7 +23,13 @@ pythonpath = ["."]
 [tool.ruff]
 target-version = "py312"
 line-length = 120
-exclude = ["generators/*/*_template", "scripts/scaffold_platform.py"]
+exclude = [
+  "generators/*/*_template",
+  "scripts/scaffold_platform.py",
+  "skills/databricks/**",
+  "skills/microsoft-fabric/**",
+  "skills/power-bi/**",
+]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP", "B"]

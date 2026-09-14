@@ -40,8 +40,8 @@ def test_plugin_release_metadata_is_coherent() -> None:
 
 def test_inventory_counts_and_statuses() -> None:
     data = catalog()
-    assert len(data["agents"]) == 32
-    assert len(data["skills"]) == 207
+    assert len(data["agents"]) == 33
+    assert len(data["skills"]) == 256
     assert {item["status"] for item in data["agents"]} <= {
         "active",
         "experimental",
@@ -49,6 +49,7 @@ def test_inventory_counts_and_statuses() -> None:
     }
     active_ids = {
         "power-bi-semantic-model-agent",
+        "power-bi-report-agent",
         "fabric-data-engineering-agent",
         "databricks-data-engineering-agent",
         "python-application-agent",
@@ -63,6 +64,51 @@ def test_inventory_counts_and_statuses() -> None:
     assert {item["status"] for item in requested_skills} == {"active"}
     spec_driven = next(item for item in data["skills"] if item["id"] == "do-spec-driven")
     assert spec_driven["status"] == "active"
+
+
+def test_vendored_domain_sources_preserve_provenance_and_license() -> None:
+    databricks = list((ROOT / "skills/databricks").glob("*/SKILL.md"))
+    assert len(databricks) == 31
+    for skill in databricks:
+        target = skill.parent
+        assert "databricks/databricks-agent-skills" in (target / "UPSTREAM.md").read_text(encoding="utf-8")
+        assert (target / "LICENSE").is_file()
+        assert (target / "NOTICE").is_file()
+
+    fabric_upstream = {
+        "activator-cli", "azmon-mirroredcatalogs-operations-cli", "databricks-migration",
+        "dataflows-cli", "deployment-pipelines-authoring-cli", "e2e-fabric-cost-estimation",
+        "e2e-medallion-architecture", "eventhouse-cli", "eventschemaset-cli", "eventstream-cli",
+        "fabriciq", "fabriciq-ontology-cli", "git-integration-operations-cli", "hdinsight-migration",
+        "onelake-catalog-govern-cli", "pipeline-migration", "search-consumption-cli", "spark-cli",
+        "sqldb-cli", "sqldw-cli", "synapse-migration", "variable-library-cli",
+    }
+    assert len(fabric_upstream) == 22
+    for identifier in fabric_upstream:
+        target = ROOT / "skills/microsoft-fabric" / identifier
+        assert "microsoft/skills-for-fabric" in (target / "UPSTREAM.md").read_text(encoding="utf-8")
+        assert (target / "LICENSE").is_file()
+
+    power_bi_upstream = {
+        "semantic-model-authoring", "powerbi-report-authoring", "powerbi-report-design",
+        "powerbi-report-management", "powerbi-report-planning",
+    }
+    for identifier in power_bi_upstream:
+        target = ROOT / "skills/power-bi" / identifier
+        assert "microsoft/skills-for-fabric" in (target / "UPSTREAM.md").read_text(encoding="utf-8")
+        assert (target / "LICENSE").is_file()
+
+
+def test_python_skills_reference_normative_sources() -> None:
+    references = {
+        "python-packaging/references/packaging-checklist.md": "packaging.python.org",
+        "python-testing/references/testing-patterns.md": "docs.pytest.org",
+        "python-typing/references/typing-boundaries.md": "docs.python.org",
+        "python-code-quality/references/quality-gates.md": "docs.astral.sh/ruff",
+        "python-security/references/secure-coding-checklist.md": "docs.python.org",
+    }
+    for relative_path, expected_source in references.items():
+        assert expected_source in (ROOT / "skills/python" / relative_path).read_text(encoding="utf-8")
 
 
 def test_every_component_has_five_evaluation_categories() -> None:
@@ -124,8 +170,8 @@ def test_production_is_human_gated() -> None:
 
 def test_report_is_consistent() -> None:
     report = build_report()
-    assert report["agents"]["total"] == 32
-    assert report["skills"]["total"] == 207
+    assert report["agents"]["total"] == 33
+    assert report["skills"]["total"] == 256
     assert report["production_access"]["agents_with_direct_access"] == 0
 
 

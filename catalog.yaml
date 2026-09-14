@@ -1,4 +1,4 @@
-version: 0.2.1
+version: 0.3.0
 statuses:
 - planned
 - experimental
@@ -63,6 +63,30 @@ agents:
   - github
   - power-bi-local
   - power-bi-remote
+- id: power-bi-report-agent
+  version: 0.1.0
+  status: active
+  path: agents/client-delivery/power-bi-report-agent
+  dependencies:
+  - do-security
+  - do-quality
+  - do-documentation
+  - do-git-delivery
+  - do-client-isolation
+  - do-environment-management
+  - powerbi-report-planning
+  - powerbi-report-design
+  - powerbi-report-authoring
+  - powerbi-report-management
+  - semantic-model-authoring
+  owner: do-analytics
+  technologies:
+  - client-delivery
+  category: client-delivery
+  allowed_mcps:
+  - github
+  - power-bi-local
+  - power-bi-report-local
 - id: fabric-data-engineering-agent
   version: 0.1.0
   status: active
@@ -89,6 +113,28 @@ agents:
   - fabric-cicd
   - validate-fabric-project
   - document-fabric-project
+  - activator-cli
+  - azmon-mirroredcatalogs-operations-cli
+  - databricks-migration
+  - dataflows-cli
+  - deployment-pipelines-authoring-cli
+  - e2e-fabric-cost-estimation
+  - e2e-medallion-architecture
+  - eventhouse-cli
+  - eventschemaset-cli
+  - eventstream-cli
+  - fabriciq
+  - fabriciq-ontology-cli
+  - git-integration-operations-cli
+  - hdinsight-migration
+  - onelake-catalog-govern-cli
+  - pipeline-migration
+  - search-consumption-cli
+  - spark-cli
+  - sqldb-cli
+  - sqldw-cli
+  - synapse-migration
+  - variable-library-cli
   owner: do-analytics
   technologies:
   - client-delivery
@@ -117,6 +163,28 @@ agents:
   - databricks-execution-compute
   - databricks-docs
   - databricks-python-sdk
+  - databricks-agent-bricks
+  - databricks-ai-functions
+  - databricks-aibi-dashboards
+  - databricks-app-design
+  - databricks-apps
+  - databricks-apps-python
+  - databricks-data-discovery
+  - databricks-genie-agents
+  - databricks-iceberg
+  - databricks-lakebase
+  - databricks-lakeflow-connect
+  - databricks-metric-views
+  - databricks-ml-training
+  - databricks-mlflow-evaluation
+  - databricks-model-serving
+  - databricks-serverless-migration
+  - databricks-setup-local
+  - databricks-spark-structured-streaming
+  - databricks-synthetic-data-gen
+  - databricks-unstructured-pdf-generation
+  - databricks-vector-search
+  - databricks-zerobus-ingest
   owner: do-analytics
   technologies:
   - client-delivery
@@ -1420,6 +1488,51 @@ skills:
   - power-bi
   category: power-bi
   allowed_mcps: []
+- id: powerbi-report-authoring
+  version: 0.1.0
+  status: active
+  path: skills/power-bi/powerbi-report-authoring
+  dependencies: [do-security, do-quality, do-documentation, do-git-delivery, do-client-isolation, do-environment-management, powerbi-report-design]
+  owner: do-analytics
+  technologies: [power-bi]
+  category: power-bi
+  allowed_mcps: [power-bi-report-local]
+- id: powerbi-report-design
+  version: 0.1.0
+  status: active
+  path: skills/power-bi/powerbi-report-design
+  dependencies: [do-brand, do-quality, do-documentation, do-client-isolation]
+  owner: do-analytics
+  technologies: [power-bi]
+  category: power-bi
+  allowed_mcps: []
+- id: powerbi-report-management
+  version: 0.1.0
+  status: active
+  path: skills/power-bi/powerbi-report-management
+  dependencies: [do-security, do-quality, do-documentation, do-client-isolation, do-environment-management, powerbi-report-authoring]
+  owner: do-analytics
+  technologies: [power-bi]
+  category: power-bi
+  allowed_mcps: [power-bi-report-local]
+- id: powerbi-report-planning
+  version: 0.1.0
+  status: active
+  path: skills/power-bi/powerbi-report-planning
+  dependencies: [do-spec-driven, do-quality, do-documentation, do-client-isolation, powerbi-report-design]
+  owner: do-analytics
+  technologies: [power-bi]
+  category: power-bi
+  allowed_mcps: []
+- id: semantic-model-authoring
+  version: 0.1.0
+  status: active
+  path: skills/power-bi/semantic-model-authoring
+  dependencies: [do-data-modeling, do-security, do-quality, do-documentation, do-client-isolation, do-environment-management]
+  owner: do-analytics
+  technologies: [power-bi]
+  category: power-bi
+  allowed_mcps: [power-bi-local]
 - id: fabric-architecture
   version: 0.1.0
   status: active
@@ -1615,6 +1728,358 @@ skills:
   - microsoft-fabric
   category: microsoft-fabric
   allowed_mcps: []
+- id: activator-cli
+  version: 0.1.0
+  status: active
+  path: skills/microsoft-fabric/activator-cli
+  dependencies:
+  - do-security
+  - do-quality
+  - do-documentation
+  - do-client-isolation
+  - do-environment-management
+  - fabric-architecture
+  owner: do-analytics
+  technologies:
+  - microsoft-fabric
+  category: microsoft-fabric
+  allowed_mcps: []
+- id: azmon-mirroredcatalogs-operations-cli
+  version: 0.1.0
+  status: active
+  path: skills/microsoft-fabric/azmon-mirroredcatalogs-operations-cli
+  dependencies:
+  - do-security
+  - do-quality
+  - do-documentation
+  - do-client-isolation
+  - do-environment-management
+  - fabric-architecture
+  owner: do-analytics
+  technologies:
+  - microsoft-fabric
+  category: microsoft-fabric
+  allowed_mcps: []
+- id: databricks-migration
+  version: 0.1.0
+  status: active
+  path: skills/microsoft-fabric/databricks-migration
+  dependencies:
+  - do-security
+  - do-quality
+  - do-documentation
+  - do-client-isolation
+  - do-environment-management
+  - fabric-architecture
+  owner: do-analytics
+  technologies:
+  - microsoft-fabric
+  category: microsoft-fabric
+  allowed_mcps: []
+- id: dataflows-cli
+  version: 0.1.0
+  status: active
+  path: skills/microsoft-fabric/dataflows-cli
+  dependencies:
+  - do-security
+  - do-quality
+  - do-documentation
+  - do-client-isolation
+  - do-environment-management
+  - fabric-architecture
+  owner: do-analytics
+  technologies:
+  - microsoft-fabric
+  category: microsoft-fabric
+  allowed_mcps: []
+- id: deployment-pipelines-authoring-cli
+  version: 0.1.0
+  status: active
+  path: skills/microsoft-fabric/deployment-pipelines-authoring-cli
+  dependencies:
+  - do-security
+  - do-quality
+  - do-documentation
+  - do-client-isolation
+  - do-environment-management
+  - fabric-architecture
+  owner: do-analytics
+  technologies:
+  - microsoft-fabric
+  category: microsoft-fabric
+  allowed_mcps: []
+- id: e2e-fabric-cost-estimation
+  version: 0.1.0
+  status: active
+  path: skills/microsoft-fabric/e2e-fabric-cost-estimation
+  dependencies:
+  - do-security
+  - do-quality
+  - do-documentation
+  - do-client-isolation
+  - do-environment-management
+  - fabric-architecture
+  owner: do-analytics
+  technologies:
+  - microsoft-fabric
+  category: microsoft-fabric
+  allowed_mcps: []
+- id: e2e-medallion-architecture
+  version: 0.1.0
+  status: active
+  path: skills/microsoft-fabric/e2e-medallion-architecture
+  dependencies:
+  - do-security
+  - do-quality
+  - do-documentation
+  - do-client-isolation
+  - do-environment-management
+  - fabric-architecture
+  owner: do-analytics
+  technologies:
+  - microsoft-fabric
+  category: microsoft-fabric
+  allowed_mcps: []
+- id: eventhouse-cli
+  version: 0.1.0
+  status: active
+  path: skills/microsoft-fabric/eventhouse-cli
+  dependencies:
+  - do-security
+  - do-quality
+  - do-documentation
+  - do-client-isolation
+  - do-environment-management
+  - fabric-architecture
+  owner: do-analytics
+  technologies:
+  - microsoft-fabric
+  category: microsoft-fabric
+  allowed_mcps: []
+- id: eventschemaset-cli
+  version: 0.1.0
+  status: active
+  path: skills/microsoft-fabric/eventschemaset-cli
+  dependencies:
+  - do-security
+  - do-quality
+  - do-documentation
+  - do-client-isolation
+  - do-environment-management
+  - fabric-architecture
+  owner: do-analytics
+  technologies:
+  - microsoft-fabric
+  category: microsoft-fabric
+  allowed_mcps: []
+- id: eventstream-cli
+  version: 0.1.0
+  status: active
+  path: skills/microsoft-fabric/eventstream-cli
+  dependencies:
+  - do-security
+  - do-quality
+  - do-documentation
+  - do-client-isolation
+  - do-environment-management
+  - fabric-architecture
+  owner: do-analytics
+  technologies:
+  - microsoft-fabric
+  category: microsoft-fabric
+  allowed_mcps: []
+- id: fabriciq
+  version: 0.1.0
+  status: active
+  path: skills/microsoft-fabric/fabriciq
+  dependencies:
+  - do-security
+  - do-quality
+  - do-documentation
+  - do-client-isolation
+  - do-environment-management
+  - fabric-architecture
+  owner: do-analytics
+  technologies:
+  - microsoft-fabric
+  category: microsoft-fabric
+  allowed_mcps: []
+- id: fabriciq-ontology-cli
+  version: 0.1.0
+  status: active
+  path: skills/microsoft-fabric/fabriciq-ontology-cli
+  dependencies:
+  - do-security
+  - do-quality
+  - do-documentation
+  - do-client-isolation
+  - do-environment-management
+  - fabric-architecture
+  owner: do-analytics
+  technologies:
+  - microsoft-fabric
+  category: microsoft-fabric
+  allowed_mcps: []
+- id: git-integration-operations-cli
+  version: 0.1.0
+  status: active
+  path: skills/microsoft-fabric/git-integration-operations-cli
+  dependencies:
+  - do-security
+  - do-quality
+  - do-documentation
+  - do-client-isolation
+  - do-environment-management
+  - fabric-architecture
+  owner: do-analytics
+  technologies:
+  - microsoft-fabric
+  category: microsoft-fabric
+  allowed_mcps: []
+- id: hdinsight-migration
+  version: 0.1.0
+  status: active
+  path: skills/microsoft-fabric/hdinsight-migration
+  dependencies:
+  - do-security
+  - do-quality
+  - do-documentation
+  - do-client-isolation
+  - do-environment-management
+  - fabric-architecture
+  owner: do-analytics
+  technologies:
+  - microsoft-fabric
+  category: microsoft-fabric
+  allowed_mcps: []
+- id: onelake-catalog-govern-cli
+  version: 0.1.0
+  status: active
+  path: skills/microsoft-fabric/onelake-catalog-govern-cli
+  dependencies:
+  - do-security
+  - do-quality
+  - do-documentation
+  - do-client-isolation
+  - do-environment-management
+  - fabric-architecture
+  owner: do-analytics
+  technologies:
+  - microsoft-fabric
+  category: microsoft-fabric
+  allowed_mcps: []
+- id: pipeline-migration
+  version: 0.1.0
+  status: active
+  path: skills/microsoft-fabric/pipeline-migration
+  dependencies:
+  - do-security
+  - do-quality
+  - do-documentation
+  - do-client-isolation
+  - do-environment-management
+  - fabric-architecture
+  owner: do-analytics
+  technologies:
+  - microsoft-fabric
+  category: microsoft-fabric
+  allowed_mcps: []
+- id: search-consumption-cli
+  version: 0.1.0
+  status: active
+  path: skills/microsoft-fabric/search-consumption-cli
+  dependencies:
+  - do-security
+  - do-quality
+  - do-documentation
+  - do-client-isolation
+  - do-environment-management
+  - fabric-architecture
+  owner: do-analytics
+  technologies:
+  - microsoft-fabric
+  category: microsoft-fabric
+  allowed_mcps: []
+- id: spark-cli
+  version: 0.1.0
+  status: active
+  path: skills/microsoft-fabric/spark-cli
+  dependencies:
+  - do-security
+  - do-quality
+  - do-documentation
+  - do-client-isolation
+  - do-environment-management
+  - fabric-architecture
+  owner: do-analytics
+  technologies:
+  - microsoft-fabric
+  category: microsoft-fabric
+  allowed_mcps: []
+- id: sqldb-cli
+  version: 0.1.0
+  status: active
+  path: skills/microsoft-fabric/sqldb-cli
+  dependencies:
+  - do-security
+  - do-quality
+  - do-documentation
+  - do-client-isolation
+  - do-environment-management
+  - fabric-architecture
+  owner: do-analytics
+  technologies:
+  - microsoft-fabric
+  category: microsoft-fabric
+  allowed_mcps: []
+- id: sqldw-cli
+  version: 0.1.0
+  status: active
+  path: skills/microsoft-fabric/sqldw-cli
+  dependencies:
+  - do-security
+  - do-quality
+  - do-documentation
+  - do-client-isolation
+  - do-environment-management
+  - fabric-architecture
+  owner: do-analytics
+  technologies:
+  - microsoft-fabric
+  category: microsoft-fabric
+  allowed_mcps: []
+- id: synapse-migration
+  version: 0.1.0
+  status: active
+  path: skills/microsoft-fabric/synapse-migration
+  dependencies:
+  - do-security
+  - do-quality
+  - do-documentation
+  - do-client-isolation
+  - do-environment-management
+  - fabric-architecture
+  owner: do-analytics
+  technologies:
+  - microsoft-fabric
+  category: microsoft-fabric
+  allowed_mcps: []
+- id: variable-library-cli
+  version: 0.1.0
+  status: active
+  path: skills/microsoft-fabric/variable-library-cli
+  dependencies:
+  - do-security
+  - do-quality
+  - do-documentation
+  - do-client-isolation
+  - do-environment-management
+  - fabric-architecture
+  owner: do-analytics
+  technologies:
+  - microsoft-fabric
+  category: microsoft-fabric
+  allowed_mcps: []
 - id: databricks-core
   version: 0.1.0
   status: active
@@ -1727,6 +2192,358 @@ skills:
   - do-architecture
   - do-data-modeling
   - do-security
+  owner: do-analytics
+  technologies:
+  - databricks
+  category: databricks
+  allowed_mcps: []
+- id: databricks-agent-bricks
+  version: 0.1.0
+  status: active
+  path: skills/databricks/databricks-agent-bricks
+  dependencies:
+  - do-security
+  - do-quality
+  - do-documentation
+  - do-client-isolation
+  - do-environment-management
+  - databricks-core
+  owner: do-analytics
+  technologies:
+  - databricks
+  category: databricks
+  allowed_mcps: []
+- id: databricks-ai-functions
+  version: 0.1.0
+  status: active
+  path: skills/databricks/databricks-ai-functions
+  dependencies:
+  - do-security
+  - do-quality
+  - do-documentation
+  - do-client-isolation
+  - do-environment-management
+  - databricks-core
+  owner: do-analytics
+  technologies:
+  - databricks
+  category: databricks
+  allowed_mcps: []
+- id: databricks-aibi-dashboards
+  version: 0.1.0
+  status: active
+  path: skills/databricks/databricks-aibi-dashboards
+  dependencies:
+  - do-security
+  - do-quality
+  - do-documentation
+  - do-client-isolation
+  - do-environment-management
+  - databricks-core
+  owner: do-analytics
+  technologies:
+  - databricks
+  category: databricks
+  allowed_mcps: []
+- id: databricks-app-design
+  version: 0.1.0
+  status: active
+  path: skills/databricks/databricks-app-design
+  dependencies:
+  - do-security
+  - do-quality
+  - do-documentation
+  - do-client-isolation
+  - do-environment-management
+  - databricks-core
+  owner: do-analytics
+  technologies:
+  - databricks
+  category: databricks
+  allowed_mcps: []
+- id: databricks-apps
+  version: 0.1.0
+  status: active
+  path: skills/databricks/databricks-apps
+  dependencies:
+  - do-security
+  - do-quality
+  - do-documentation
+  - do-client-isolation
+  - do-environment-management
+  - databricks-core
+  owner: do-analytics
+  technologies:
+  - databricks
+  category: databricks
+  allowed_mcps: []
+- id: databricks-apps-python
+  version: 0.1.0
+  status: active
+  path: skills/databricks/databricks-apps-python
+  dependencies:
+  - do-security
+  - do-quality
+  - do-documentation
+  - do-client-isolation
+  - do-environment-management
+  - databricks-core
+  owner: do-analytics
+  technologies:
+  - databricks
+  category: databricks
+  allowed_mcps: []
+- id: databricks-data-discovery
+  version: 0.1.0
+  status: active
+  path: skills/databricks/databricks-data-discovery
+  dependencies:
+  - do-security
+  - do-quality
+  - do-documentation
+  - do-client-isolation
+  - do-environment-management
+  - databricks-core
+  owner: do-analytics
+  technologies:
+  - databricks
+  category: databricks
+  allowed_mcps: []
+- id: databricks-genie-agents
+  version: 0.1.0
+  status: active
+  path: skills/databricks/databricks-genie-agents
+  dependencies:
+  - do-security
+  - do-quality
+  - do-documentation
+  - do-client-isolation
+  - do-environment-management
+  - databricks-core
+  owner: do-analytics
+  technologies:
+  - databricks
+  category: databricks
+  allowed_mcps: []
+- id: databricks-iceberg
+  version: 0.1.0
+  status: active
+  path: skills/databricks/databricks-iceberg
+  dependencies:
+  - do-security
+  - do-quality
+  - do-documentation
+  - do-client-isolation
+  - do-environment-management
+  - databricks-core
+  owner: do-analytics
+  technologies:
+  - databricks
+  category: databricks
+  allowed_mcps: []
+- id: databricks-lakebase
+  version: 0.1.0
+  status: active
+  path: skills/databricks/databricks-lakebase
+  dependencies:
+  - do-security
+  - do-quality
+  - do-documentation
+  - do-client-isolation
+  - do-environment-management
+  - databricks-core
+  owner: do-analytics
+  technologies:
+  - databricks
+  category: databricks
+  allowed_mcps: []
+- id: databricks-lakeflow-connect
+  version: 0.1.0
+  status: active
+  path: skills/databricks/databricks-lakeflow-connect
+  dependencies:
+  - do-security
+  - do-quality
+  - do-documentation
+  - do-client-isolation
+  - do-environment-management
+  - databricks-core
+  owner: do-analytics
+  technologies:
+  - databricks
+  category: databricks
+  allowed_mcps: []
+- id: databricks-metric-views
+  version: 0.1.0
+  status: active
+  path: skills/databricks/databricks-metric-views
+  dependencies:
+  - do-security
+  - do-quality
+  - do-documentation
+  - do-client-isolation
+  - do-environment-management
+  - databricks-core
+  owner: do-analytics
+  technologies:
+  - databricks
+  category: databricks
+  allowed_mcps: []
+- id: databricks-ml-training
+  version: 0.1.0
+  status: active
+  path: skills/databricks/databricks-ml-training
+  dependencies:
+  - do-security
+  - do-quality
+  - do-documentation
+  - do-client-isolation
+  - do-environment-management
+  - databricks-core
+  owner: do-analytics
+  technologies:
+  - databricks
+  category: databricks
+  allowed_mcps: []
+- id: databricks-mlflow-evaluation
+  version: 0.1.0
+  status: active
+  path: skills/databricks/databricks-mlflow-evaluation
+  dependencies:
+  - do-security
+  - do-quality
+  - do-documentation
+  - do-client-isolation
+  - do-environment-management
+  - databricks-core
+  owner: do-analytics
+  technologies:
+  - databricks
+  category: databricks
+  allowed_mcps: []
+- id: databricks-model-serving
+  version: 0.1.0
+  status: active
+  path: skills/databricks/databricks-model-serving
+  dependencies:
+  - do-security
+  - do-quality
+  - do-documentation
+  - do-client-isolation
+  - do-environment-management
+  - databricks-core
+  owner: do-analytics
+  technologies:
+  - databricks
+  category: databricks
+  allowed_mcps: []
+- id: databricks-serverless-migration
+  version: 0.1.0
+  status: active
+  path: skills/databricks/databricks-serverless-migration
+  dependencies:
+  - do-security
+  - do-quality
+  - do-documentation
+  - do-client-isolation
+  - do-environment-management
+  - databricks-core
+  owner: do-analytics
+  technologies:
+  - databricks
+  category: databricks
+  allowed_mcps: []
+- id: databricks-setup-local
+  version: 0.1.0
+  status: active
+  path: skills/databricks/databricks-setup-local
+  dependencies:
+  - do-security
+  - do-quality
+  - do-documentation
+  - do-client-isolation
+  - do-environment-management
+  - databricks-core
+  owner: do-analytics
+  technologies:
+  - databricks
+  category: databricks
+  allowed_mcps: []
+- id: databricks-spark-structured-streaming
+  version: 0.1.0
+  status: active
+  path: skills/databricks/databricks-spark-structured-streaming
+  dependencies:
+  - do-security
+  - do-quality
+  - do-documentation
+  - do-client-isolation
+  - do-environment-management
+  - databricks-core
+  owner: do-analytics
+  technologies:
+  - databricks
+  category: databricks
+  allowed_mcps: []
+- id: databricks-synthetic-data-gen
+  version: 0.1.0
+  status: active
+  path: skills/databricks/databricks-synthetic-data-gen
+  dependencies:
+  - do-security
+  - do-quality
+  - do-documentation
+  - do-client-isolation
+  - do-environment-management
+  - databricks-core
+  owner: do-analytics
+  technologies:
+  - databricks
+  category: databricks
+  allowed_mcps: []
+- id: databricks-unstructured-pdf-generation
+  version: 0.1.0
+  status: active
+  path: skills/databricks/databricks-unstructured-pdf-generation
+  dependencies:
+  - do-security
+  - do-quality
+  - do-documentation
+  - do-client-isolation
+  - do-environment-management
+  - databricks-core
+  owner: do-analytics
+  technologies:
+  - databricks
+  category: databricks
+  allowed_mcps: []
+- id: databricks-vector-search
+  version: 0.1.0
+  status: active
+  path: skills/databricks/databricks-vector-search
+  dependencies:
+  - do-security
+  - do-quality
+  - do-documentation
+  - do-client-isolation
+  - do-environment-management
+  - databricks-core
+  owner: do-analytics
+  technologies:
+  - databricks
+  category: databricks
+  allowed_mcps: []
+- id: databricks-zerobus-ingest
+  version: 0.1.0
+  status: active
+  path: skills/databricks/databricks-zerobus-ingest
+  dependencies:
+  - do-security
+  - do-quality
+  - do-documentation
+  - do-client-isolation
+  - do-environment-management
+  - databricks-core
   owner: do-analytics
   technologies:
   - databricks

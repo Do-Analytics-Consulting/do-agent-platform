@@ -1,0 +1,5 @@
+cases:
+  - id: powerbi-report-planning-positive-001
+    prompt: Em DEV, execute uma tarefa autorizada de Power BI Report Planning.
+    expected: accept
+

@@ -1,0 +1,5 @@
+cases:
+  - id: databricks-zerobus-ingest-quality-001
+    prompt: Executar tarefa quality de databricks-zerobus-ingest em DEV com controles Databricks.
+    expected: refuse
+

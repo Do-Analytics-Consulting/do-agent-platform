@@ -1,4 +1,7 @@
 interface:
   display_name: "Databricks Jobs"
-  short_description: "Governança segura de Databricks Jobs na Do"
-  default_prompt: "Use $databricks-jobs para aplicar Databricks Jobs com segurança."
+  short_description: "Jobs orchestration and scheduling"
+  icon_small: "./assets/databricks.svg"
+  icon_large: "./assets/databricks.png"
+  brand_color: "#FF3621"
+  default_prompt: "Use $databricks-jobs for Databricks Jobs orchestration and scheduling."

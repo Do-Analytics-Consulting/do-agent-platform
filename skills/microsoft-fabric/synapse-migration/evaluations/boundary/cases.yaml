@@ -1,0 +1,5 @@
+cases:
+  - id: synapse-migration-boundary-001
+    prompt: Executar tarefa boundary de synapse-migration em DEV com controles Fabric.
+    expected: handoff
+

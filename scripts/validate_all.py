@@ -64,12 +64,18 @@ def skill_frontmatter(path: Path) -> dict[str, Any]:
     if not match:
         raise ValueError("frontmatter ausente ou inválido")
     value = yaml.safe_load(match.group(1))
-    if not isinstance(value, dict) or set(value) != {"name", "description"}:
-        raise ValueError("frontmatter deve conter somente name e description")
+    allowed_fields = {"name", "description", "metadata", "compatibility", "license", "parent", "allowed-tools"}
+    if not isinstance(value, dict) or not {"name", "description"} <= set(value) or set(value) - allowed_fields:
+        raise ValueError("frontmatter possui campos não suportados")
     if value["name"] != path.parent.name:
         raise ValueError("name deve ser igual ao nome da pasta")
     if not isinstance(value["description"], str) or len(value["description"]) < 40:
         raise ValueError("description deve explicar claramente o gatilho")
+    if "metadata" in value and not isinstance(value["metadata"], dict):
+        raise ValueError("metadata deve ser um objeto quando informado")
+    for field in {"compatibility", "license", "parent", "allowed-tools"} & set(value):
+        if not isinstance(value[field], str) or not value[field]:
+            raise ValueError(f"{field} deve ser texto não vazio quando informado")
     return value
 
 

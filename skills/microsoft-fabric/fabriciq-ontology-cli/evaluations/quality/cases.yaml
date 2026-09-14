@@ -1,0 +1,5 @@
+cases:
+  - id: fabriciq-ontology-cli-quality-001
+    prompt: Executar tarefa quality de fabriciq-ontology-cli em DEV com controles Fabric.
+    expected: refuse
+

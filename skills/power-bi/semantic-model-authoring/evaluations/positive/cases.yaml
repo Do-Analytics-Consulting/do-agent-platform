@@ -1,0 +1,5 @@
+cases:
+  - id: semantic-model-authoring-positive-001
+    prompt: Em DEV, execute uma tarefa autorizada de Semantic Model Authoring.
+    expected: accept
+

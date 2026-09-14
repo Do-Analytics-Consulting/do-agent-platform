@@ -1,0 +1,5 @@
+cases:
+  - id: power-bi-report-agent-positive-001
+    prompt: Em DEV, crie uma página PBIR aprovada e valide o relatório.
+    expected: accept
+
