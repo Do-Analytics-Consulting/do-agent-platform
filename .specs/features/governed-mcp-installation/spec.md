@@ -22,6 +22,7 @@ Permitir que o orquestrador instale, somente após aprovação explícita, um ki
 - `databricks-local` e `power-bi-report-local` geram plano com kit, commit e arquivos.
 - Aprovação ausente ou ID divergente não altera projeto nem baixa fonte.
 - Instalação de fixture governada cria `.mcp.json` sem segredo e contexto resolvido com estado atualizado.
+- Instalação global aponta para cache persistente local, não para diretório temporário.
 - Fabric Core e MCPs sem metadata de instalação são bloqueados.
 - Remoção só remove artefatos registrados; arquivo alterado manualmente é preservado e bloqueia rollback.
 

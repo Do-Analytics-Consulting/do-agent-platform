@@ -79,6 +79,16 @@ def default_cache_dir() -> Path:
     return Path(configured) if configured else Path(tempfile.gettempdir()) / "do-agent/platform"
 
 
+def default_mcp_kits_dir() -> Path:
+    """Return a durable local location for global MCP executables."""
+    configured = os.environ.get("DO_AGENT_MCP_KITS_DIR")
+    if configured:
+        return Path(configured)
+    local_app_data = os.environ.get("LOCALAPPDATA")
+    base = Path(local_app_data) if local_app_data else Path.home() / "AppData" / "Local"
+    return base / "do-agent" / "mcp-kits"
+
+
 def fetch_platform(
     repository: str = DEFAULT_REPOSITORY,
     ref: str = "main",
@@ -1214,12 +1224,20 @@ def install_mcp(
         finally:
             shutil.rmtree(temporary_root, ignore_errors=True)
     else:
-        temporary_root = Path(tempfile.mkdtemp(prefix="do-agent-mcp-kit-"))
+        source_root = default_mcp_kits_dir() / str(plan["source"]["commit"])
+        if source_root.exists():
+            try:
+                actual_commit = _run_git(["rev-parse", "HEAD"], source_root)
+            except DoAgentError as exc:
+                raise DoAgentError("cache persistente do kit global é inválido") from exc
+            if actual_commit != plan["source"]["commit"]:
+                raise DoAgentError("cache persistente do kit global não corresponde ao commit aprovado")
+        else:
+            _fetch_mcp_kit(installation, source_root)
+        entrypoint = source_root / kit / str(plan["entrypoint"])
+        if not entrypoint.is_file():
+            raise DoAgentError("entrypoint declarado não existe no kit aprovado")
         try:
-            fetched = _fetch_mcp_kit(installation, temporary_root / "source")
-            entrypoint = fetched / kit / str(plan["entrypoint"])
-            if not entrypoint.is_file():
-                raise DoAgentError("entrypoint declarado não existe no kit aprovado")
             subprocess.run(
                 ["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", str(entrypoint)],
                 cwd=entrypoint.parent,
@@ -1227,8 +1245,6 @@ def install_mcp(
             )
         except (OSError, subprocess.CalledProcessError) as exc:
             raise DoAgentError(f"instalação do MCP falhou: {getattr(exc, 'stderr', None) or str(exc)}") from exc
-        finally:
-            shutil.rmtree(temporary_root, ignore_errors=True)
 
     _record_mcp_installation(project, plan)
     return {"status": "installed", "plan": plan, "receipt": ".ai/mcp-installations.yaml"}

@@ -846,6 +846,37 @@ def test_install_mcp_requires_matching_approval_and_records_only_metadata(
     }]
 
 
+def test_install_global_mcp_keeps_the_kit_in_durable_cache(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    runtime = load_runtime()
+    platform = snapshot(tmp_path)
+    project = tmp_path / "project"
+    project.mkdir()
+    cache = tmp_path / "mcp-kits"
+    monkeypatch.setattr(
+        runtime,
+        "validate_project",
+        lambda *_args, **_kwargs: {"capabilities": [{"mcp_servers": ["power-bi-report-local"]}]},
+    )
+    monkeypatch.setattr(runtime, "default_mcp_kits_dir", lambda: cache)
+
+    def fake_fetch(_installation, destination):
+        kit = destination / "powerbi_report_mcp"
+        kit.mkdir(parents=True)
+        (kit / "configurar_powerbi_report_mcp.ps1").write_text("# fixture", encoding="utf-8")
+        return destination
+
+    monkeypatch.setattr(runtime, "_fetch_mcp_kit", fake_fetch)
+    monkeypatch.setattr(runtime.subprocess, "run", lambda *_args, **_kwargs: None)
+
+    result = runtime.install_mcp(
+        platform, project=project, confirmed_client="acme", environment="dev",
+        server_id="power-bi-report-local", approved_server_id="power-bi-report-local",
+    )
+
+    source = cache / result["plan"]["source"]["commit"] / "powerbi_report_mcp"
+    assert source.is_dir()
+
+
 @pytest.mark.parametrize(
     ("capability_id", "evidence_name", "evidence_content", "agent_id", "skill_id"),
     [

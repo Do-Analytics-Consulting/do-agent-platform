@@ -4,7 +4,7 @@
 
 ## Fluxo
 
-`resolve` informa `mcp_details`; orquestrador mostra plano; usuário aprova ID; `install-mcp` busca ref fixa, verifica procedimento, aplica configuração local e registra manifesto de instalação. `uninstall-mcp` usa manifesto e hashes para rollback seguro.
+`resolve` informa `mcp_details`; orquestrador mostra plano; usuário aprova ID; `install-mcp` busca ref fixa, verifica procedimento, aplica configuração local e registra manifesto de instalação. Kits globais ficam em cache persistente local para que a configuração MCP não aponte para diretório temporário. `uninstall-mcp` usa manifesto e hashes para rollback seguro.
 
 ## Componentes
 
