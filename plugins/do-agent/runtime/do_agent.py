@@ -28,6 +28,7 @@ import yaml
 
 DEFAULT_REPOSITORY = "https://github.com/Do-Analytics-Consulting/do-agent-platform.git"
 ENVIRONMENTS = {"local", "dev", "hml", "prod"}
+INVALID_OWNER_VALUES = {"", "replace-me", "client-project"}
 READY_STATUSES = {"active", "experimental"}
 DISCOVERY_RULE_KINDS = {
     "directory_names",
@@ -855,6 +856,7 @@ def bootstrap_project(
     display_name: str,
     environment: str,
     confirmed_client: str,
+    owner: str = "platform-owner",
     intent: str | None = None,
 ) -> dict[str, Any]:
     """Create .ai from the selected platform without overwriting project files."""
@@ -862,6 +864,9 @@ def bootstrap_project(
         raise DoAgentError(f"modo inválido: {mode}")
     if not client_id.strip() or not display_name.strip():
         raise DoAgentError("cliente e nome de exibição são obrigatórios")
+    owner = owner.strip()
+    if owner.lower() in INVALID_OWNER_VALUES:
+        raise DoAgentError("owner explícito e válido é obrigatório")
     if confirmed_client.strip() != client_id.strip():
         raise DoAgentError("cliente confirmado diverge do cliente informado")
     environment = environment.lower().strip()
@@ -896,6 +901,7 @@ def bootstrap_project(
         project_config.update(
             client_id=client_id.strip(),
             display_name=display_name.strip(),
+            owner=owner,
             environment=environment,
         )
         _write_yaml(temporary_ai / "project.yaml", project_config)
@@ -1090,6 +1096,7 @@ def build_parser() -> argparse.ArgumentParser:
         current.add_argument("--project", type=Path, required=True)
         current.add_argument("--client-id", required=True)
         current.add_argument("--display-name", required=True)
+        current.add_argument("--owner", required=True)
         current.add_argument("--environment", required=True)
         current.add_argument("--confirm-client", required=True)
         current.add_argument("--intent")
@@ -1138,6 +1145,7 @@ def main(argv: list[str] | None = None) -> int:
                 mode=args.command,
                 client_id=args.client_id,
                 display_name=args.display_name,
+                owner=args.owner,
                 environment=args.environment,
                 confirmed_client=args.confirm_client,
                 intent=args.intent,

@@ -60,6 +60,7 @@ def test_init_creates_governed_project_from_platform_snapshot(tmp_path: Path) ->
     platform_config = yaml.safe_load((project / ".ai/agent-platform.yaml").read_text(encoding="utf-8"))
     assert project_config["client_id"] == "acme"
     assert project_config["display_name"] == "ACME"
+    assert project_config["owner"] == "platform-owner"
     assert project_config["environment"] == "dev"
     assert platform_config["repository"].startswith("https://github.com/")
     assert platform_config["ref"] == "main"
@@ -88,6 +89,23 @@ def test_init_creates_governed_project_from_platform_snapshot(tmp_path: Path) ->
         "python-application-agent",
     ]:
         assert not (project / ".codex/agents" / f"{agent_id}.toml").exists()
+
+
+@pytest.mark.parametrize("owner", ["", "replace-me", "client-project"])
+def test_bootstrap_rejects_invalid_owner(tmp_path: Path, owner: str) -> None:
+    runtime = load_runtime()
+
+    with pytest.raises(runtime.DoAgentError, match="owner explícito e válido"):
+        runtime.bootstrap_project(
+            snapshot(tmp_path),
+            project=tmp_path / "new-project",
+            mode="init",
+            client_id="acme",
+            display_name="ACME",
+            environment="dev",
+            confirmed_client="acme",
+            owner=owner,
+        )
 
 
 def test_plan_maps_explicit_intent_without_changing_empty_project(tmp_path: Path) -> None:

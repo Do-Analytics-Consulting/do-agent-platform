@@ -16,7 +16,7 @@
    - Atualizar contrato gerado e skill de bootstrap para exigir consulta à orientação antes de propor instalação, login ou ausência.
    - **Feito quando:** um agente recebe uma instrução verificável para usar os detalhes resolvidos.
 
-4. **T4 — Exigir e validar owner**
+4. **T4 — Exigir e validar owner — concluída**
    - Adicionar `owner` aos caminhos `init` e `adopt`.
    - Rejeitar placeholders no bootstrap e no preflight.
    - **Feito quando:** nenhum novo `.ai/project.yaml` é gerado com `replace-me`.
