@@ -41,4 +41,6 @@ do_agent.py resolve   # produz agentes, skills e MCPs permitidos
 
 O bootstrap já materializa as capabilities configuradas como `active` no template e suas dependências transitivas. Tecnologias de cliente não selecionadas são omitidas do projeto; após descoberta ou intenção registrada e confirmação explícita, `compose` registra e ativa somente as capabilities escolhidas.
 
+Os comandos `init` e `adopt` exigem `--owner`. A saída de `resolve` também inclui `mcp_details`, com prontidão e orientação sanitizada de cada MCP; consulte-a antes de pedir instalação, configuração ou autenticação. O runtime não instala MCPs, grava credenciais, inicia OAuth nem testa conectividade remota.
+
 Os sinais de tecnologia e termos de intenção são dados versionados em `adapters/project-discovery.yaml`. Em projeto novo, o runtime primeiro mapeia o objetivo declarado para capabilities candidatas e lacunas conhecidas; em projeto existente, também usa evidências dos artefatos. Agentes ou dependências `planned` são apresentados, mas nunca ativados como se estivessem prontos.

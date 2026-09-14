@@ -1,6 +1,6 @@
 # Prontidão de MCPs e owner obrigatório — tarefas
 
-**Status:** In progress
+**Status:** Done
 
 1. **T1 — Especificar catálogo MCP — concluída**
    - Adicionar schema e metadados de preparação para todos os MCPs `active`.
@@ -21,8 +21,15 @@
    - Rejeitar placeholders no bootstrap e no preflight.
    - **Feito quando:** nenhum novo `.ai/project.yaml` é gerado com `replace-me`.
 
-5. **T5 — Documentar e testar**
+5. **T5 — Documentar e testar — concluída**
    - Atualizar documentação e READMEs afetados.
    - Criar testes de aliases, estados de prontidão, redaction e owner válido/inválido.
    - Executar testes do runtime, validações da plataforma e scan de segredos.
    - **Feito quando:** todos os gates passam e a evidência é registrada.
+
+## Evidência
+
+- `python scripts/validate_all.py`: aprovado.
+- `pytest tests/test_platform.py tests/test_client_preflight.py -q`: aprovado.
+- `pytest tests/test_do_agent_runtime.py -q`: aprovado.
+- `git diff --check`: aprovado.

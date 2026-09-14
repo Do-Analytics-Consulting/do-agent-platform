@@ -12,6 +12,12 @@ A descoberta não contém lógica exclusiva de Power BI. O motor interpreta os p
 
 Ainda não fazem parte deste corte: execução automática de subagentes, provisionamento de credenciais, configuração automática de MCPs, escrita em produção, atualização silenciosa e instalação automática de ferramentas externas.
 
+## Prontidão de MCP e owner
+
+O `resolve` preserva `mcp_servers` e acrescenta `mcp_details`: estado, aliases declarados e orientação governada sem tokens, valores de variáveis, URLs privadas ou perfis autenticados. Antes de solicitar instalação, configuração ou login, agentes devem consultar esses detalhes e `.ai/resolved-context.yaml`. O runtime apenas inspeciona nomes de servidores configurados; não instala software, inicia OAuth nem testa conectividade.
+
+Os comandos `init` e `adopt` exigem `--owner`. O owner é persistido em `.ai/project.yaml`; valores ausentes ou placeholders são bloqueados pelo bootstrap e pelo preflight.
+
 ## Fluxo
 
 1. Instalar o marketplace e o plugin a partir de uma referência do GitHub.
