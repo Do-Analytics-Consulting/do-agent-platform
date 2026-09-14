@@ -781,6 +781,71 @@ def test_mcp_readiness_marks_unreadable_configuration_unverified(tmp_path: Path,
     assert detail["state"] == "configured-unverified"
 
 
+def test_install_mcp_returns_a_scoped_plan_without_approval(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    runtime = load_runtime()
+    platform = snapshot(tmp_path)
+    project = tmp_path / "project"
+    project.mkdir()
+    monkeypatch.setattr(
+        runtime,
+        "validate_project",
+        lambda *_args, **_kwargs: {"capabilities": [{"mcp_servers": ["power-bi-report-local"]}]},
+    )
+
+    result = runtime.install_mcp(
+        platform, project=project, confirmed_client="acme", environment="dev", server_id="power-bi-report-local"
+    )
+
+    assert result["status"] == "approval-required"
+    assert result["plan"]["scope"] == "global"
+    assert result["plan"]["source"]["commit"] == "9fd8d9bf088f805b60aa9414d8cecbf23daf8893"
+
+
+def test_install_mcp_requires_matching_approval_and_records_only_metadata(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    runtime = load_runtime()
+    platform = snapshot(tmp_path)
+    project = tmp_path / "project"
+    project.mkdir()
+    monkeypatch.setattr(
+        runtime,
+        "validate_project",
+        lambda *_args, **_kwargs: {"capabilities": [{"mcp_servers": ["databricks-local"]}]},
+    )
+    with pytest.raises(runtime.DoAgentError, match="repetir exatamente"):
+        runtime.install_mcp(
+            platform, project=project, confirmed_client="acme", environment="dev",
+            server_id="databricks-local", approved_server_id="fabric-local",
+        )
+
+    def fake_fetch(_installation, destination):
+        kit = destination / "databricks-mcp"
+        kit.mkdir(parents=True)
+        (kit / "configurar_databricks.ps1").write_text("# fixture", encoding="utf-8")
+        return destination
+
+    calls: list[list[str]] = []
+    monkeypatch.setattr(runtime, "_fetch_mcp_kit", fake_fetch)
+    monkeypatch.setattr(runtime.subprocess, "run", lambda command, **_kwargs: calls.append(command))
+
+    result = runtime.install_mcp(
+        platform, project=project, confirmed_client="acme", environment="dev",
+        server_id="databricks-local", approved_server_id="databricks-local",
+    )
+
+    receipt = yaml.safe_load((project / ".ai/mcp-installations.yaml").read_text(encoding="utf-8"))
+    assert result["status"] == "installed"
+    assert result["plan"]["scope"] == "project"
+    assert calls[0][0] == "powershell"
+    assert receipt["installations"] == [{
+        "server": "databricks-local", "kit": "databricks-mcp", "scope": "project",
+        "repository": "https://github.com/Do-Analytics-Consulting/mcp-kits.git",
+        "commit": "9fd8d9bf088f805b60aa9414d8cecbf23daf8893",
+        "entrypoint": "configurar_databricks.ps1",
+    }]
+
+
 @pytest.mark.parametrize(
     ("capability_id", "evidence_name", "evidence_content", "agent_id", "skill_id"),
     [

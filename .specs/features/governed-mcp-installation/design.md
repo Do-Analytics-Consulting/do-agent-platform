@@ -1,6 +1,6 @@
 # Instalação governada de kits MCP — design
 
-**Status:** Blocked — depende de contrato no `mcp-kits`
+**Status:** In progress
 
 ## Fluxo
 
@@ -13,11 +13,11 @@
 - `.ai/mcp-installations.yaml`: servidor, commit, artefatos e hashes; nenhum segredo.
 - testes de runtime: aprovação, allowlist, falha atômica, redaction e rollback.
 
-## Contrato mínimo a publicar no mcp-kits
+## Escopo e efeitos
 
-Cada kit instalável deve trazer um manifesto, por exemplo `do-agent.install.yaml`, com entrypoint não interativo, artefatos exatos e hashes esperados. O entrypoint deve operar apenas abaixo da raiz do projeto, receber a pasta de destino explicitamente e não pode abrir login, instalar software de sistema, alterar configuração global nem baixar dependências ou repositórios não fixados.
+O catálogo declara o escopo de cada script: `global` para Power BI/Fabric e `project` para Databricks. O runtime baixa o commit fixo do kit, mostra o plano e só então, com `--approve-install` correspondente, invoca o `.ps1` declarado. Dependências, autenticação e efeitos transitivos pertencem ao kit; o runtime não recebe ou persiste credenciais.
 
-Sem esse contrato, o runtime não executará scripts `.ps1` existentes: eles são documentação para instalação humana, não uma API segura para o orquestrador.
+Não há `uninstall-mcp` nesta entrega: kits globais alteram configurações compartilhadas e não publicam procedimento reversível.
 
 ## Limites
 
