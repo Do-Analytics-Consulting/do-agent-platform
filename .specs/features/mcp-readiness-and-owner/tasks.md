@@ -12,7 +12,7 @@
    - Emitir `mcp_details` no resultado de `resolve` e em `resolved-context.yaml`, preservando `mcp_servers`.
    - **Feito quando:** Databricks, Power BI e Fabric têm estados corretos e sem dados sensíveis.
 
-3. **T3 — Integrar orientação ao agente**
+3. **T3 — Integrar orientação ao agente — concluída**
    - Atualizar contrato gerado e skill de bootstrap para exigir consulta à orientação antes de propor instalação, login ou ausência.
    - **Feito quando:** um agente recebe uma instrução verificável para usar os detalhes resolvidos.
 

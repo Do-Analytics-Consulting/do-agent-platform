@@ -579,6 +579,7 @@ def test_agent_toml_materializes_full_contract_from_instructions_workflow_handof
     assert "## Contrato operacional" in contract_text
     assert "human_approval_required: true" in contract_text
     assert "production_access: false" in contract_text
+    assert "consulte .ai/resolved-context.yaml antes de alegar ausência de MCP" in contract_text
     for required_input in manifest["required_inputs"]:
         assert required_input in contract_text
     for owned_path in manifest["owns_paths"]:

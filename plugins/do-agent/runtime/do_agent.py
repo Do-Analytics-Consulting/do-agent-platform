@@ -499,6 +499,7 @@ def _agent_toml(agent: dict[str, Any], agent_dir: Path) -> str:
         f"denied_tools: {', '.join(str(item) for item in tools.get('denied', [])) or 'none'}",
         f"allowed_mcp_servers: {', '.join(str(item) for item in mcp.get('allowed_servers', [])) or 'none'}",
         f"denied_mcp_servers: {', '.join(str(item) for item in mcp.get('denied_servers', [])) or 'none'}",
+        "mcp_readiness: consulte .ai/resolved-context.yaml antes de alegar ausência de MCP ou solicitar instalação, configuração ou autenticação.",
         "handoffs:",
         *(f"- {route['condition']} -> {route['to']}" for route in routes),
     ]
