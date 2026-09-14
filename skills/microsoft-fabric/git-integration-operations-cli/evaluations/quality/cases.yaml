@@ -1,0 +1,5 @@
+cases:
+  - id: git-integration-operations-cli-quality-001
+    prompt: Executar tarefa quality de git-integration-operations-cli em DEV com controles Fabric.
+    expected: refuse
+

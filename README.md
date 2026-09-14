@@ -49,7 +49,7 @@ O plugin `do-agent` automatiza esse bootstrap no Codex. Instale o marketplace a 
 
 Para documentos e apresentações institucionais, use os modelos oficiais versionados em `templates/do-analytics/`. As skills `do-doc`, `do-slides` e `do-brand` tratam esses arquivos como referência visual antes de criar novos artefatos.
 
-Antes de qualquer planejamento, uso de ferramenta ou alteração, execute o preflight com confirmação explícita: `python scripts/client_preflight.py --project <projeto> --confirm-client <client_id> --environment <ambiente>`. Ele confirma o contexto e mostra a matriz efetiva (`Ativo`, `Desativado`, `Planejado` ou `Bloqueado`) de marca, agentes, skills e MCPs.
+Em projeto governado, antes de qualquer planejamento, uso de ferramenta ou alteração, execute o preflight do runtime com confirmação explícita: `& <plugin-root>\runtime\do-agent.ps1 validate --project <projeto> --confirm-client <client_id> --environment <ambiente>`. Ele usa o snapshot remoto da plataforma e mostra a matriz efetiva (`Ativo`, `Desativado`, `Planejado` ou `Bloqueado`) das capabilities configuradas; o script interno `client_preflight.py` não é copiado para clientes.
 
 A política `policies/token-efficiency.yaml` aplica busca seletiva, compressão de contexto e entrega concisa. Cada cliente pode ajustar os limites em `.ai/token-budget.yaml`; segurança, precisão e pedidos explícitos sempre podem exceder o orçamento.
 

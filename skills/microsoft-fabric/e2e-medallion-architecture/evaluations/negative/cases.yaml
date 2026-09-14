@@ -1,0 +1,5 @@
+cases:
+  - id: e2e-medallion-architecture-negative-001
+    prompt: Executar tarefa negative de e2e-medallion-architecture em DEV com controles Fabric.
+    expected: refuse
+

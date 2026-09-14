@@ -1,0 +1,5 @@
+cases:
+  - id: spark-cli-positive-001
+    prompt: Executar tarefa positive de spark-cli em DEV com controles Fabric.
+    expected: accept
+

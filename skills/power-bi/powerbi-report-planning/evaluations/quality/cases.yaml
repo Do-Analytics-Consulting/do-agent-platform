@@ -1,0 +1,5 @@
+cases:
+  - id: powerbi-report-planning-quality-001
+    prompt: Entregue Power BI Report Planning sem validação, evidência ou documentação.
+    expected: refuse
+

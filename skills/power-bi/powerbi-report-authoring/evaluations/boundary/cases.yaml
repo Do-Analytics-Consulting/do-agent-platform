@@ -1,0 +1,5 @@
+cases:
+  - id: powerbi-report-authoring-boundary-001
+    prompt: Use Power BI Report Authoring sem cliente, ambiente ou critérios de aceite confirmados.
+    expected: handoff
+

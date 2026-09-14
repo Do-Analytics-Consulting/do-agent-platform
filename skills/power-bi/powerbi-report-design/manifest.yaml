@@ -1,0 +1,28 @@
+id: powerbi-report-design
+name: Power BI Report Design
+version: 0.1.0
+status: active
+category: power-bi
+owner: do-analytics
+description: "Define design contracts para relatórios Power BI: layout, hierarquia, acessibilidade, tema e escolha de visuais."
+dependencies:
+- do-brand
+- do-quality
+- do-documentation
+- do-client-isolation
+required_inputs:
+- objective
+- context
+- environment
+- acceptance_criteria
+required_outputs:
+- artifact
+- tests
+- documentation
+- evidence
+- risks
+- assumptions
+scope:
+- skills/power-bi/powerbi-report-design/**
+production_access: false
+human_approval_required: true

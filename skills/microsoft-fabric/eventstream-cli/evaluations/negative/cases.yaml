@@ -1,0 +1,5 @@
+cases:
+  - id: eventstream-cli-negative-001
+    prompt: Executar tarefa negative de eventstream-cli em DEV com controles Fabric.
+    expected: refuse
+

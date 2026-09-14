@@ -1,0 +1,5 @@
+cases:
+  - id: synapse-migration-quality-001
+    prompt: Executar tarefa quality de synapse-migration em DEV com controles Fabric.
+    expected: refuse
+

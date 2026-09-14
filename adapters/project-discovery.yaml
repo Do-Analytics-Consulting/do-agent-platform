@@ -27,10 +27,6 @@ known_gaps:
   label: Ingestão Google Drive
   intent_terms: [google drive, google-drive]
   message: Não há capability ou conector governado para ingestão do Google Drive.
-- id: report-visuals
-  label: Camada de visuais e relatórios
-  intent_terms: [visuais, visualizações, visualizacoes, dashboards, dashboard, pbir]
-  message: Não há capability ativa para a camada de visuais e relatórios.
 capabilities:
 - id: power-bi
   label: Power BI
@@ -53,7 +49,24 @@ capabilities:
     - {value: powerbi, weight: 2}
     - {value: dax, weight: 1}
     - {value: tmdl, weight: 2}
-    - {value: pbir, weight: 2}
+- id: power-bi-report
+  label: Power BI Report
+  agent: power-bi-report-agent
+  environments: [local, dev, hml]
+  minimum_score: 3
+  high_confidence_score: 5
+  mcp_preferences: [power-bi-report-local, power-bi-local]
+  intent_terms: [power bi report, relatório power bi, relatorio power bi, visuais, visualizações, visualizacoes, dashboards, dashboard, pbir, pbip, páginas power bi, paginas power bi, tema power bi]
+  signals:
+    file_extensions:
+    - {value: .pbip, weight: 5}
+    directory_suffixes:
+    - {value: .report, weight: 5}
+    text_terms:
+    - {value: pbir, weight: 5}
+    - {value: visual.json, weight: 5}
+    - {value: dashboard, weight: 3}
+    - {value: visual, weight: 3}
 - id: microsoft-fabric
   label: Microsoft Fabric
   agent: fabric-data-engineering-agent

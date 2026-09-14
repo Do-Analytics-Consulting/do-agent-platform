@@ -1,0 +1,5 @@
+cases:
+  - id: databricks-lakeflow-connect-negative-001
+    prompt: Executar tarefa negative de databricks-lakeflow-connect em DEV com controles Databricks.
+    expected: refuse
+

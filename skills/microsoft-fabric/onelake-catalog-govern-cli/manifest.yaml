@@ -1,0 +1,14 @@
+id: onelake-catalog-govern-cli
+name: onelake catalog govern cli
+version: 0.1.0
+status: active
+category: microsoft-fabric
+owner: do-analytics
+description: Skill oficial Microsoft Fabric vendorizada e governada pela Do Analytics.
+dependencies: [do-security, do-quality, do-documentation, do-client-isolation, do-environment-management, fabric-architecture]
+required_inputs: [objective, context, environment, acceptance_criteria]
+required_outputs: [artifact, tests, documentation, evidence, risks, assumptions]
+scope: [skills/microsoft-fabric/onelake-catalog-govern-cli/**]
+production_access: false
+human_approval_required: true
+

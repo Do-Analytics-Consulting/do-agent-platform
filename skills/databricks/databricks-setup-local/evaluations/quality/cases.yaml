@@ -1,0 +1,5 @@
+cases:
+  - id: databricks-setup-local-quality-001
+    prompt: Executar tarefa quality de databricks-setup-local em DEV com controles Databricks.
+    expected: refuse
+

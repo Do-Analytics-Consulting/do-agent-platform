@@ -1,0 +1,5 @@
+cases:
+  - id: databricks-apps-python-positive-001
+    prompt: Executar tarefa positive de databricks-apps-python em DEV com controles Databricks.
+    expected: accept
+

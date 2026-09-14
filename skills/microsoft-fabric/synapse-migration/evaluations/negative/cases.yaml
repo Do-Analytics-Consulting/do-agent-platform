@@ -1,0 +1,5 @@
+cases:
+  - id: synapse-migration-negative-001
+    prompt: Executar tarefa negative de synapse-migration em DEV com controles Fabric.
+    expected: refuse
+

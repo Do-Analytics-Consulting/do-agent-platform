@@ -1,0 +1,5 @@
+cases:
+  - id: git-integration-operations-cli-positive-001
+    prompt: Executar tarefa positive de git-integration-operations-cli em DEV com controles Fabric.
+    expected: accept
+

@@ -14,7 +14,15 @@ do-agent-platform
 │   └── pull_request_template.md
 ├── .specs
 │   └── features
-│       └── active-analytics-capabilities
+│       ├── active-analytics-capabilities
+│       │   ├── design.md
+│       │   ├── spec.md
+│       │   └── tasks.md
+│       ├── official-domain-sources
+│       │   ├── design.md
+│       │   ├── spec.md
+│       │   └── tasks.md
+│       └── scope-bound-capabilities
 │           ├── design.md
 │           ├── spec.md
 │           └── tasks.md
@@ -138,6 +146,13 @@ do-agent-platform
 │   │   │   ├── README.md
 │   │   │   └── workflow.md
 │   │   ├── power-automate-agent
+│   │   │   ├── evaluations
+│   │   │   ├── handoffs.yaml
+│   │   │   ├── instructions.md
+│   │   │   ├── manifest.yaml
+│   │   │   ├── README.md
+│   │   │   └── workflow.md
+│   │   ├── power-bi-report-agent
 │   │   │   ├── evaluations
 │   │   │   ├── handoffs.yaml
 │   │   │   ├── instructions.md
@@ -506,44 +521,319 @@ do-agent-platform
 │   │   │   └── README.md
 │   │   └── README.md
 │   ├── databricks
+│   │   ├── databricks-agent-bricks
+│   │   │   ├── agents
+│   │   │   ├── assets
+│   │   │   ├── evaluations
+│   │   │   ├── references
+│   │   │   ├── LICENSE
+│   │   │   ├── manifest.yaml
+│   │   │   ├── NOTICE
+│   │   │   ├── SKILL.md
+│   │   │   └── UPSTREAM.md
+│   │   ├── databricks-ai-functions
+│   │   │   ├── agents
+│   │   │   ├── assets
+│   │   │   ├── evaluations
+│   │   │   ├── references
+│   │   │   ├── LICENSE
+│   │   │   ├── manifest.yaml
+│   │   │   ├── NOTICE
+│   │   │   ├── SKILL.md
+│   │   │   └── UPSTREAM.md
+│   │   ├── databricks-aibi-dashboards
+│   │   │   ├── agents
+│   │   │   ├── assets
+│   │   │   ├── evaluations
+│   │   │   ├── references
+│   │   │   ├── LICENSE
+│   │   │   ├── manifest.yaml
+│   │   │   ├── NOTICE
+│   │   │   ├── SKILL.md
+│   │   │   └── UPSTREAM.md
+│   │   ├── databricks-app-design
+│   │   │   ├── agents
+│   │   │   ├── assets
+│   │   │   ├── evaluations
+│   │   │   ├── references
+│   │   │   ├── LICENSE
+│   │   │   ├── manifest.yaml
+│   │   │   ├── NOTICE
+│   │   │   ├── SKILL.md
+│   │   │   └── UPSTREAM.md
+│   │   ├── databricks-apps
+│   │   │   ├── agents
+│   │   │   ├── assets
+│   │   │   ├── evaluations
+│   │   │   ├── references
+│   │   │   ├── LICENSE
+│   │   │   ├── manifest.yaml
+│   │   │   ├── NOTICE
+│   │   │   ├── SKILL.md
+│   │   │   └── UPSTREAM.md
+│   │   ├── databricks-apps-python
+│   │   │   ├── agents
+│   │   │   ├── assets
+│   │   │   ├── evaluations
+│   │   │   ├── examples
+│   │   │   ├── references
+│   │   │   ├── LICENSE
+│   │   │   ├── manifest.yaml
+│   │   │   ├── NOTICE
+│   │   │   ├── SKILL.md
+│   │   │   └── UPSTREAM.md
 │   │   ├── databricks-core
+│   │   │   ├── agents
+│   │   │   ├── assets
 │   │   │   ├── evaluations
+│   │   │   ├── databricks-cli-auth.md
+│   │   │   ├── databricks-cli-install.md
+│   │   │   ├── LICENSE
 │   │   │   ├── manifest.yaml
-│   │   │   └── SKILL.md
+│   │   │   ├── manual-data-exploration.md
+│   │   │   ├── NOTICE
+│   │   │   ├── SKILL.md
+│   │   │   └── UPSTREAM.md
 │   │   ├── databricks-dabs
+│   │   │   ├── agents
+│   │   │   ├── assets
 │   │   │   ├── evaluations
+│   │   │   ├── references
+│   │   │   ├── LICENSE
 │   │   │   ├── manifest.yaml
-│   │   │   └── SKILL.md
+│   │   │   ├── NOTICE
+│   │   │   ├── SKILL.md
+│   │   │   └── UPSTREAM.md
+│   │   ├── databricks-data-discovery
+│   │   │   ├── agents
+│   │   │   ├── assets
+│   │   │   ├── evaluations
+│   │   │   ├── LICENSE
+│   │   │   ├── manifest.yaml
+│   │   │   ├── NOTICE
+│   │   │   ├── SKILL.md
+│   │   │   └── UPSTREAM.md
 │   │   ├── databricks-dbsql
+│   │   │   ├── agents
+│   │   │   ├── assets
 │   │   │   ├── evaluations
+│   │   │   ├── references
+│   │   │   ├── LICENSE
 │   │   │   ├── manifest.yaml
-│   │   │   └── SKILL.md
+│   │   │   ├── NOTICE
+│   │   │   ├── SKILL.md
+│   │   │   └── UPSTREAM.md
 │   │   ├── databricks-docs
+│   │   │   ├── agents
+│   │   │   ├── assets
 │   │   │   ├── evaluations
+│   │   │   ├── LICENSE
 │   │   │   ├── manifest.yaml
-│   │   │   └── SKILL.md
+│   │   │   ├── NOTICE
+│   │   │   ├── SKILL.md
+│   │   │   └── UPSTREAM.md
 │   │   ├── databricks-execution-compute
+│   │   │   ├── agents
+│   │   │   ├── assets
 │   │   │   ├── evaluations
+│   │   │   ├── references
+│   │   │   ├── LICENSE
 │   │   │   ├── manifest.yaml
-│   │   │   └── SKILL.md
+│   │   │   ├── NOTICE
+│   │   │   ├── SKILL.md
+│   │   │   └── UPSTREAM.md
+│   │   ├── databricks-genie-agents
+│   │   │   ├── agents
+│   │   │   ├── assets
+│   │   │   ├── evaluations
+│   │   │   ├── references
+│   │   │   ├── LICENSE
+│   │   │   ├── manifest.yaml
+│   │   │   ├── NOTICE
+│   │   │   ├── SKILL.md
+│   │   │   └── UPSTREAM.md
+│   │   ├── databricks-iceberg
+│   │   │   ├── agents
+│   │   │   ├── assets
+│   │   │   ├── evaluations
+│   │   │   ├── references
+│   │   │   ├── LICENSE
+│   │   │   ├── manifest.yaml
+│   │   │   ├── NOTICE
+│   │   │   ├── SKILL.md
+│   │   │   └── UPSTREAM.md
 │   │   ├── databricks-jobs
 │   │   │   ├── agents
+│   │   │   ├── assets
 │   │   │   ├── evaluations
+│   │   │   ├── references
+│   │   │   ├── LICENSE
 │   │   │   ├── manifest.yaml
-│   │   │   └── SKILL.md
+│   │   │   ├── NOTICE
+│   │   │   ├── SKILL.md
+│   │   │   └── UPSTREAM.md
+│   │   ├── databricks-lakebase
+│   │   │   ├── agents
+│   │   │   ├── assets
+│   │   │   ├── evaluations
+│   │   │   ├── references
+│   │   │   ├── LICENSE
+│   │   │   ├── manifest.yaml
+│   │   │   ├── NOTICE
+│   │   │   ├── SKILL.md
+│   │   │   └── UPSTREAM.md
+│   │   ├── databricks-lakeflow-connect
+│   │   │   ├── agents
+│   │   │   ├── assets
+│   │   │   ├── evaluations
+│   │   │   ├── references
+│   │   │   ├── LICENSE
+│   │   │   ├── manifest.yaml
+│   │   │   ├── NOTICE
+│   │   │   ├── SKILL.md
+│   │   │   └── UPSTREAM.md
+│   │   ├── databricks-metric-views
+│   │   │   ├── agents
+│   │   │   ├── assets
+│   │   │   ├── evaluations
+│   │   │   ├── references
+│   │   │   ├── LICENSE
+│   │   │   ├── manifest.yaml
+│   │   │   ├── NOTICE
+│   │   │   ├── SKILL.md
+│   │   │   └── UPSTREAM.md
+│   │   ├── databricks-ml-training
+│   │   │   ├── agents
+│   │   │   ├── assets
+│   │   │   ├── evaluations
+│   │   │   ├── references
+│   │   │   ├── LICENSE
+│   │   │   ├── manifest.yaml
+│   │   │   ├── NOTICE
+│   │   │   ├── SKILL.md
+│   │   │   └── UPSTREAM.md
+│   │   ├── databricks-mlflow-evaluation
+│   │   │   ├── agents
+│   │   │   ├── assets
+│   │   │   ├── evaluations
+│   │   │   ├── references
+│   │   │   ├── LICENSE
+│   │   │   ├── manifest.yaml
+│   │   │   ├── NOTICE
+│   │   │   ├── SKILL.md
+│   │   │   └── UPSTREAM.md
+│   │   ├── databricks-model-serving
+│   │   │   ├── agents
+│   │   │   ├── assets
+│   │   │   ├── evaluations
+│   │   │   ├── references
+│   │   │   ├── LICENSE
+│   │   │   ├── manifest.yaml
+│   │   │   ├── NOTICE
+│   │   │   ├── SKILL.md
+│   │   │   └── UPSTREAM.md
 │   │   ├── databricks-pipelines
+│   │   │   ├── agents
+│   │   │   ├── assets
 │   │   │   ├── evaluations
+│   │   │   ├── references
+│   │   │   ├── LICENSE
 │   │   │   ├── manifest.yaml
-│   │   │   └── SKILL.md
+│   │   │   ├── NOTICE
+│   │   │   ├── SKILL.md
+│   │   │   └── UPSTREAM.md
 │   │   ├── databricks-python-sdk
+│   │   │   ├── agents
+│   │   │   ├── assets
 │   │   │   ├── evaluations
+│   │   │   ├── examples
+│   │   │   ├── references
+│   │   │   ├── LICENSE
 │   │   │   ├── manifest.yaml
-│   │   │   └── SKILL.md
+│   │   │   ├── NOTICE
+│   │   │   ├── SKILL.md
+│   │   │   └── UPSTREAM.md
+│   │   ├── databricks-serverless-migration
+│   │   │   ├── agents
+│   │   │   ├── assets
+│   │   │   ├── evaluations
+│   │   │   ├── references
+│   │   │   ├── LICENSE
+│   │   │   ├── manifest.yaml
+│   │   │   ├── NOTICE
+│   │   │   ├── SKILL.md
+│   │   │   └── UPSTREAM.md
+│   │   ├── databricks-setup-local
+│   │   │   ├── agents
+│   │   │   ├── assets
+│   │   │   ├── evaluations
+│   │   │   ├── references
+│   │   │   ├── LICENSE
+│   │   │   ├── manifest.yaml
+│   │   │   ├── NOTICE
+│   │   │   ├── SKILL.md
+│   │   │   └── UPSTREAM.md
+│   │   ├── databricks-spark-structured-streaming
+│   │   │   ├── agents
+│   │   │   ├── assets
+│   │   │   ├── evaluations
+│   │   │   ├── references
+│   │   │   ├── LICENSE
+│   │   │   ├── manifest.yaml
+│   │   │   ├── NOTICE
+│   │   │   ├── SKILL.md
+│   │   │   └── UPSTREAM.md
+│   │   ├── databricks-synthetic-data-gen
+│   │   │   ├── agents
+│   │   │   ├── assets
+│   │   │   ├── evaluations
+│   │   │   ├── references
+│   │   │   ├── scripts
+│   │   │   ├── LICENSE
+│   │   │   ├── manifest.yaml
+│   │   │   ├── NOTICE
+│   │   │   ├── SKILL.md
+│   │   │   └── UPSTREAM.md
 │   │   ├── databricks-unity-catalog
 │   │   │   ├── agents
+│   │   │   ├── assets
 │   │   │   ├── evaluations
+│   │   │   ├── references
+│   │   │   ├── LICENSE
 │   │   │   ├── manifest.yaml
-│   │   │   └── SKILL.md
+│   │   │   ├── NOTICE
+│   │   │   ├── SKILL.md
+│   │   │   └── UPSTREAM.md
+│   │   ├── databricks-unstructured-pdf-generation
+│   │   │   ├── agents
+│   │   │   ├── assets
+│   │   │   ├── evaluations
+│   │   │   ├── scripts
+│   │   │   ├── LICENSE
+│   │   │   ├── manifest.yaml
+│   │   │   ├── NOTICE
+│   │   │   ├── SKILL.md
+│   │   │   └── UPSTREAM.md
+│   │   ├── databricks-vector-search
+│   │   │   ├── agents
+│   │   │   ├── assets
+│   │   │   ├── evaluations
+│   │   │   ├── references
+│   │   │   ├── LICENSE
+│   │   │   ├── manifest.yaml
+│   │   │   ├── NOTICE
+│   │   │   ├── SKILL.md
+│   │   │   └── UPSTREAM.md
+│   │   ├── databricks-zerobus-ingest
+│   │   │   ├── agents
+│   │   │   ├── assets
+│   │   │   ├── evaluations
+│   │   │   ├── references
+│   │   │   ├── LICENSE
+│   │   │   ├── manifest.yaml
+│   │   │   ├── NOTICE
+│   │   │   ├── SKILL.md
+│   │   │   └── UPSTREAM.md
 │   │   └── README.md
 │   ├── flask
 │   │   ├── flask-api-design
@@ -722,96 +1012,286 @@ do-agent-platform
 │   │   │   └── SKILL.md
 │   │   └── README.md
 │   ├── microsoft-fabric
+│   │   ├── activator-cli
+│   │   │   ├── evaluations
+│   │   │   ├── references
+│   │   │   ├── apm.yml
+│   │   │   ├── LICENSE
+│   │   │   ├── manifest.yaml
+│   │   │   ├── SKILL.md
+│   │   │   └── UPSTREAM.md
+│   │   ├── azmon-mirroredcatalogs-operations-cli
+│   │   │   ├── evaluations
+│   │   │   ├── references
+│   │   │   ├── apm.yml
+│   │   │   ├── LICENSE
+│   │   │   ├── manifest.yaml
+│   │   │   ├── SKILL.md
+│   │   │   └── UPSTREAM.md
+│   │   ├── databricks-migration
+│   │   │   ├── evaluations
+│   │   │   ├── resources
+│   │   │   ├── apm.yml
+│   │   │   ├── LICENSE
+│   │   │   ├── manifest.yaml
+│   │   │   ├── SKILL.md
+│   │   │   └── UPSTREAM.md
+│   │   ├── dataflows-cli
+│   │   │   ├── evaluations
+│   │   │   ├── references
+│   │   │   ├── apm.yml
+│   │   │   ├── LICENSE
+│   │   │   ├── manifest.yaml
+│   │   │   ├── SKILL.md
+│   │   │   └── UPSTREAM.md
+│   │   ├── deployment-pipelines-authoring-cli
+│   │   │   ├── evaluations
+│   │   │   ├── references
+│   │   │   ├── apm.yml
+│   │   │   ├── LICENSE
+│   │   │   ├── manifest.yaml
+│   │   │   ├── SKILL.md
+│   │   │   └── UPSTREAM.md
 │   │   ├── document-fabric-project
 │   │   │   ├── agents
 │   │   │   ├── evaluations
 │   │   │   ├── references
+│   │   │   ├── LICENSE
 │   │   │   ├── manifest.yaml
 │   │   │   └── SKILL.md
+│   │   ├── e2e-fabric-cost-estimation
+│   │   │   ├── evaluations
+│   │   │   ├── resources
+│   │   │   ├── apm.yml
+│   │   │   ├── LICENSE
+│   │   │   ├── manifest.yaml
+│   │   │   ├── SKILL.md
+│   │   │   └── UPSTREAM.md
+│   │   ├── e2e-medallion-architecture
+│   │   │   ├── evaluations
+│   │   │   ├── apm.yml
+│   │   │   ├── LICENSE
+│   │   │   ├── manifest.yaml
+│   │   │   ├── SKILL.md
+│   │   │   └── UPSTREAM.md
+│   │   ├── eventhouse-cli
+│   │   │   ├── evaluations
+│   │   │   ├── references
+│   │   │   ├── scripts
+│   │   │   ├── apm.yml
+│   │   │   ├── LICENSE
+│   │   │   ├── manifest.yaml
+│   │   │   ├── SKILL.md
+│   │   │   └── UPSTREAM.md
+│   │   ├── eventschemaset-cli
+│   │   │   ├── evaluations
+│   │   │   ├── references
+│   │   │   ├── apm.yml
+│   │   │   ├── LICENSE
+│   │   │   ├── manifest.yaml
+│   │   │   ├── SKILL.md
+│   │   │   └── UPSTREAM.md
+│   │   ├── eventstream-cli
+│   │   │   ├── evaluations
+│   │   │   ├── references
+│   │   │   ├── apm.yml
+│   │   │   ├── LICENSE
+│   │   │   ├── manifest.yaml
+│   │   │   ├── SKILL.md
+│   │   │   └── UPSTREAM.md
 │   │   ├── fabric-architecture
 │   │   │   ├── agents
 │   │   │   ├── evaluations
 │   │   │   ├── references
+│   │   │   ├── LICENSE
 │   │   │   ├── manifest.yaml
 │   │   │   └── SKILL.md
 │   │   ├── fabric-capacity
 │   │   │   ├── agents
 │   │   │   ├── evaluations
 │   │   │   ├── references
+│   │   │   ├── LICENSE
 │   │   │   ├── manifest.yaml
 │   │   │   └── SKILL.md
 │   │   ├── fabric-cicd
 │   │   │   ├── agents
 │   │   │   ├── evaluations
 │   │   │   ├── references
+│   │   │   ├── LICENSE
 │   │   │   ├── manifest.yaml
 │   │   │   └── SKILL.md
 │   │   ├── fabric-copy-job
 │   │   │   ├── agents
 │   │   │   ├── evaluations
 │   │   │   ├── references
+│   │   │   ├── LICENSE
 │   │   │   ├── manifest.yaml
 │   │   │   └── SKILL.md
 │   │   ├── fabric-dataflow-gen2
 │   │   │   ├── agents
 │   │   │   ├── evaluations
 │   │   │   ├── references
+│   │   │   ├── LICENSE
 │   │   │   ├── manifest.yaml
 │   │   │   └── SKILL.md
 │   │   ├── fabric-lakehouse
 │   │   │   ├── agents
 │   │   │   ├── evaluations
 │   │   │   ├── references
+│   │   │   ├── LICENSE
 │   │   │   ├── manifest.yaml
 │   │   │   └── SKILL.md
 │   │   ├── fabric-medallion
 │   │   │   ├── agents
 │   │   │   ├── evaluations
 │   │   │   ├── references
+│   │   │   ├── LICENSE
 │   │   │   ├── manifest.yaml
 │   │   │   └── SKILL.md
 │   │   ├── fabric-naming
 │   │   │   ├── agents
 │   │   │   ├── evaluations
 │   │   │   ├── references
+│   │   │   ├── LICENSE
 │   │   │   ├── manifest.yaml
 │   │   │   └── SKILL.md
 │   │   ├── fabric-notebooks
 │   │   │   ├── agents
 │   │   │   ├── evaluations
 │   │   │   ├── references
+│   │   │   ├── LICENSE
 │   │   │   ├── manifest.yaml
 │   │   │   └── SKILL.md
 │   │   ├── fabric-onelake
 │   │   │   ├── agents
 │   │   │   ├── evaluations
 │   │   │   ├── references
+│   │   │   ├── LICENSE
 │   │   │   ├── manifest.yaml
 │   │   │   └── SKILL.md
 │   │   ├── fabric-pipelines
 │   │   │   ├── agents
 │   │   │   ├── evaluations
 │   │   │   ├── references
+│   │   │   ├── LICENSE
 │   │   │   ├── manifest.yaml
 │   │   │   └── SKILL.md
 │   │   ├── fabric-security
 │   │   │   ├── agents
 │   │   │   ├── evaluations
 │   │   │   ├── references
+│   │   │   ├── LICENSE
 │   │   │   ├── manifest.yaml
 │   │   │   └── SKILL.md
 │   │   ├── fabric-warehouse
 │   │   │   ├── agents
 │   │   │   ├── evaluations
 │   │   │   ├── references
+│   │   │   ├── LICENSE
 │   │   │   ├── manifest.yaml
 │   │   │   └── SKILL.md
+│   │   ├── fabriciq
+│   │   │   ├── evaluations
+│   │   │   ├── apm.yml
+│   │   │   ├── LICENSE
+│   │   │   ├── manifest.yaml
+│   │   │   ├── SKILL.md
+│   │   │   └── UPSTREAM.md
+│   │   ├── fabriciq-ontology-cli
+│   │   │   ├── evaluations
+│   │   │   ├── references
+│   │   │   ├── apm.yml
+│   │   │   ├── LICENSE
+│   │   │   ├── manifest.yaml
+│   │   │   ├── SKILL.md
+│   │   │   └── UPSTREAM.md
+│   │   ├── git-integration-operations-cli
+│   │   │   ├── evaluations
+│   │   │   ├── references
+│   │   │   ├── apm.yml
+│   │   │   ├── LICENSE
+│   │   │   ├── manifest.yaml
+│   │   │   ├── SKILL.md
+│   │   │   └── UPSTREAM.md
+│   │   ├── hdinsight-migration
+│   │   │   ├── evaluations
+│   │   │   ├── resources
+│   │   │   ├── apm.yml
+│   │   │   ├── LICENSE
+│   │   │   ├── manifest.yaml
+│   │   │   ├── SKILL.md
+│   │   │   └── UPSTREAM.md
+│   │   ├── onelake-catalog-govern-cli
+│   │   │   ├── evaluations
+│   │   │   ├── references
+│   │   │   ├── apm.yml
+│   │   │   ├── LICENSE
+│   │   │   ├── manifest.yaml
+│   │   │   ├── SKILL.md
+│   │   │   └── UPSTREAM.md
+│   │   ├── pipeline-migration
+│   │   │   ├── evaluations
+│   │   │   ├── resources
+│   │   │   ├── apm.yml
+│   │   │   ├── LICENSE
+│   │   │   ├── manifest.yaml
+│   │   │   ├── SKILL.md
+│   │   │   └── UPSTREAM.md
+│   │   ├── search-consumption-cli
+│   │   │   ├── evaluations
+│   │   │   ├── apm.yml
+│   │   │   ├── LICENSE
+│   │   │   ├── manifest.yaml
+│   │   │   ├── SKILL.md
+│   │   │   └── UPSTREAM.md
+│   │   ├── spark-cli
+│   │   │   ├── evaluations
+│   │   │   ├── references
+│   │   │   ├── apm.yml
+│   │   │   ├── LICENSE
+│   │   │   ├── manifest.yaml
+│   │   │   ├── SKILL.md
+│   │   │   └── UPSTREAM.md
+│   │   ├── sqldb-cli
+│   │   │   ├── evaluations
+│   │   │   ├── references
+│   │   │   ├── apm.yml
+│   │   │   ├── LICENSE
+│   │   │   ├── manifest.yaml
+│   │   │   ├── SKILL.md
+│   │   │   └── UPSTREAM.md
+│   │   ├── sqldw-cli
+│   │   │   ├── evaluations
+│   │   │   ├── references
+│   │   │   ├── apm.yml
+│   │   │   ├── LICENSE
+│   │   │   ├── manifest.yaml
+│   │   │   ├── SKILL.md
+│   │   │   └── UPSTREAM.md
+│   │   ├── synapse-migration
+│   │   │   ├── evaluations
+│   │   │   ├── resources
+│   │   │   ├── scripts
+│   │   │   ├── apm.yml
+│   │   │   ├── LICENSE
+│   │   │   ├── manifest.yaml
+│   │   │   ├── SKILL.md
+│   │   │   └── UPSTREAM.md
 │   │   ├── validate-fabric-project
 │   │   │   ├── agents
 │   │   │   ├── evaluations
 │   │   │   ├── references
+│   │   │   ├── LICENSE
 │   │   │   ├── manifest.yaml
 │   │   │   └── SKILL.md
+│   │   ├── variable-library-cli
+│   │   │   ├── evaluations
+│   │   │   ├── references
+│   │   │   ├── apm.yml
+│   │   │   ├── LICENSE
+│   │   │   ├── manifest.yaml
+│   │   │   ├── SKILL.md
+│   │   │   └── UPSTREAM.md
 │   │   └── README.md
 │   ├── power-automate
 │   │   ├── connectors
@@ -956,6 +1436,45 @@ do-agent-platform
 │   │   │   ├── evaluations
 │   │   │   ├── manifest.yaml
 │   │   │   └── SKILL.md
+│   │   ├── powerbi-report-authoring
+│   │   │   ├── evaluations
+│   │   │   ├── references
+│   │   │   ├── apm.yml
+│   │   │   ├── LICENSE
+│   │   │   ├── manifest.yaml
+│   │   │   ├── SKILL.md
+│   │   │   └── UPSTREAM.md
+│   │   ├── powerbi-report-design
+│   │   │   ├── assets
+│   │   │   ├── evaluations
+│   │   │   ├── references
+│   │   │   ├── apm.yml
+│   │   │   ├── LICENSE
+│   │   │   ├── manifest.yaml
+│   │   │   ├── SKILL.md
+│   │   │   └── UPSTREAM.md
+│   │   ├── powerbi-report-management
+│   │   │   ├── evaluations
+│   │   │   ├── apm.yml
+│   │   │   ├── LICENSE
+│   │   │   ├── manifest.yaml
+│   │   │   ├── SKILL.md
+│   │   │   └── UPSTREAM.md
+│   │   ├── powerbi-report-planning
+│   │   │   ├── evaluations
+│   │   │   ├── apm.yml
+│   │   │   ├── LICENSE
+│   │   │   ├── manifest.yaml
+│   │   │   ├── SKILL.md
+│   │   │   └── UPSTREAM.md
+│   │   ├── semantic-model-authoring
+│   │   │   ├── evaluations
+│   │   │   ├── references
+│   │   │   ├── apm.yml
+│   │   │   ├── LICENSE
+│   │   │   ├── manifest.yaml
+│   │   │   ├── SKILL.md
+│   │   │   └── UPSTREAM.md
 │   │   ├── validate-semantic-model
 │   │   │   ├── agents
 │   │   │   ├── evaluations

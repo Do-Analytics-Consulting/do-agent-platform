@@ -1,0 +1,5 @@
+cases:
+  - id: onelake-catalog-govern-cli-quality-001
+    prompt: Executar tarefa quality de onelake-catalog-govern-cli em DEV com controles Fabric.
+    expected: refuse
+

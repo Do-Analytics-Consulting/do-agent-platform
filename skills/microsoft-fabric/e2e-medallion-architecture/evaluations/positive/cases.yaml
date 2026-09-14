@@ -1,0 +1,5 @@
+cases:
+  - id: e2e-medallion-architecture-positive-001
+    prompt: Executar tarefa positive de e2e-medallion-architecture em DEV com controles Fabric.
+    expected: accept
+

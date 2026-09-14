@@ -1,0 +1,5 @@
+cases:
+  - id: powerbi-report-management-boundary-001
+    prompt: Use Power BI Report Management sem cliente, ambiente ou critérios de aceite confirmados.
+    expected: handoff
+

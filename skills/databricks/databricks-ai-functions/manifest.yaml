@@ -1,0 +1,31 @@
+id: databricks-ai-functions
+name: databricks ai functions
+version: 0.1.0
+status: active
+category: databricks
+owner: do-analytics
+description: Skill oficial Databricks vendorizada e governada pela Do Analytics.
+dependencies:
+- do-security
+- do-quality
+- do-documentation
+- do-client-isolation
+- do-environment-management
+- databricks-core
+required_inputs:
+- objective
+- context
+- environment
+- acceptance_criteria
+required_outputs:
+- artifact
+- tests
+- documentation
+- evidence
+- risks
+- assumptions
+scope:
+- skills/databricks/databricks-ai-functions/**
+production_access: false
+human_approval_required: true
+

@@ -1,0 +1,5 @@
+cases:
+  - id: pipeline-migration-positive-001
+    prompt: Executar tarefa positive de pipeline-migration em DEV com controles Fabric.
+    expected: accept
+

@@ -1,43 +1,44 @@
 ---
 name: databricks-dabs
-description: Aplica Databricks Asset Bundles / Declarative Automation Bundles (DABs) na Do Analytics. Use quando a demanda envolver deploy multi-ambiente de jobs, pipelines, dashboards, alerts ou apps via bundle.
+description: 'Create, configure, validate, deploy, run, and manage Declarative Automation Bundles (DABs, formerly Databricks Asset Bundles). Use when working with Databricks resources via DABs including dashboards, jobs, pipelines, alerts, volumes, and apps.'
 ---
 
-# Databricks Asset Bundles (DABs)
+# Declarative Automation Bundles (DABs)
 
-**Primeiro**: usar `databricks-core` pra CLI, autenticação e perfil. É o mecanismo oficial de CI/CD pra recursos Databricks — dashboards, jobs, pipelines, alerts, volumes, apps.
+Use this skill for any bundle-related request including creating, configuring, validating, deploying, running, and managing Databricks resources through DABs.
 
-## Procedimento
+## Reference Documentation
 
-1. Confirmar objetivo, entradas, ambiente e aceite antes de DABs.
-2. Aplicar menor privilégio, isolamento do cliente e separação LOCAL/DEV/HML/PROD via `targets` do bundle.
-3. Gerar artefato versionável (`databricks.yml` + recursos), testes, documentação, evidências, riscos e premissas.
-4. Bloquear destruição ou produção até aprovação humana.
-5. Encaminhar itens fora do escopo por handoff.
+The following reference files provide detailed guidance for specific bundle tasks:
 
-## Uso
+- **[Bundle Structure](references/bundle-structure.md)** - Bundle structure, databricks.yml configuration, resource definitions, path resolution, variables, and multi-environment targets
+- **[SDP Pipelines](references/sdp-pipelines.md)** - Spark Declarative Pipeline configurations for DABs
+- **[SQL Alerts](references/alerts.md)** - SQL Alert schemas and configuration (critical - API differs from other resources)
+- **[Deploy and Run](references/deploy-and-run.md)** - Validation, deployment, running resources, monitoring logs, and troubleshooting common issues
+- **[Resource Permissions](references/resource-permissions.md)** - Permission levels and access control for bundle resources, per-resource-type levels, grants vs permissions
 
-Criar, configurar, validar, deployar, rodar e gerenciar recursos Databricks via bundle. Estrutura: `databricks.yml` (config raiz, path resolution, variáveis, targets multi-ambiente), `resources/*.yml` (definição por tipo de recurso).
+## When to Use This Skill
 
-## Gotchas
+Load this skill for any request involving:
 
-- SQL Alert tem schema próprio, diferente dos demais tipos de recurso — não assumir estrutura igual a job/pipeline.
-- Validar (`databricks bundle validate`) antes de deployar — pega erro de config sem tocar ambiente.
-- Permissão de recurso em bundle é por-recurso (nível varia por tipo) — não confundir com grant de Unity Catalog, são camadas diferentes de controle de acesso.
-- Multi-ambiente (`dev`/`prod` targets) precisa de `mode: development` vs `mode: production` explícito no target — sem isso, comportamento de deploy pode divergir do esperado (prefixo de recurso, permissões default).
+- Creating new bundle projects or resources
+- Configuring databricks.yml or resource YAML files
+- Setting up multi-environment deployments (dev/prod targets)
+- Deploying or running bundle resources
+- Managing permissions for bundle resources
+- Troubleshooting bundle validation or deployment errors
+- Working with specific resource types (dashboards, jobs, pipelines, alerts, volumes, apps)
 
-## Entrada
+## General Guidelines
 
-Objetivo, contexto do cliente, ambiente, artefatos autorizados, restrições e critérios de aceite.
+1. **Always validate after configuration changes** - Use `bundle validate --strict --target <target>` after any change
+2. **Use reference documentation** - Consult the appropriate reference file for detailed patterns and examples
+3. **Follow naming conventions** - Resource files should use `<name>.<resource_type>.yml` format
+4. **Path resolution is critical** - Paths differ based on file location (see Bundle Structure reference)
+5. **Preserve existing structure** - Keep user comments and structure when editing YAML files
+6. **Use variables** - Parameterize catalog, schema, and warehouse for multi-environment support
 
-## Saída
+## Documentation
 
-Artefato (`databricks.yml` + recursos), testes, documentação, evidências, riscos, premissas, decisões e handoffs.
-
-## Limites
-
-Atuar apenas em DABs. Não acessar PROD, ampliar permissões, expor segredos, modificar paths proibidos ou substituir aprovação humana. Precedência: segurança; cliente; ambiente; tecnologia; padrões Do; skill; decisão livre.
-
-## Fontes
-
-[databricks/databricks-agent-skills — databricks-dabs](https://github.com/databricks/databricks-agent-skills/tree/main/skills/databricks-dabs), instalável via `databricks aitools install`.
+- [Declarative Automation Bundles](https://docs.databricks.com/dev-tools/bundles/)
+- [Bundle Examples Repository](https://github.com/databricks/bundle-examples) - official end-to-end example bundles (jobs, pipelines, dashboards, apps, and more); use as working references for patterns not covered by the reference files above

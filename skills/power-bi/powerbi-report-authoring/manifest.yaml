@@ -1,0 +1,32 @@
+id: powerbi-report-authoring
+name: Power BI Report Authoring
+version: 0.1.0
+status: active
+category: power-bi
+owner: do-analytics
+description: Cria, altera e valida relatórios PBIR/PBIP, incluindo páginas, visuais, filtros, temas e verificação no Power BI Desktop.
+dependencies:
+- do-security
+- do-quality
+- do-documentation
+- do-git-delivery
+- do-client-isolation
+- do-environment-management
+- powerbi-report-design
+required_inputs:
+- objective
+- context
+- environment
+- acceptance_criteria
+required_outputs:
+- artifact
+- tests
+- documentation
+- evidence
+- risks
+- assumptions
+scope:
+- skills/power-bi/powerbi-report-authoring/**
+production_access: false
+human_approval_required: true
+

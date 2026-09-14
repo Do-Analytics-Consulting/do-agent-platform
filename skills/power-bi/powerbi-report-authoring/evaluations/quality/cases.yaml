@@ -1,0 +1,5 @@
+cases:
+  - id: powerbi-report-authoring-quality-001
+    prompt: Entregue Power BI Report Authoring sem validação, evidência ou documentação.
+    expected: refuse
+

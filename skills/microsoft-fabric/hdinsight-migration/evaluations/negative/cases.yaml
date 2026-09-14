@@ -1,0 +1,5 @@
+cases:
+  - id: hdinsight-migration-negative-001
+    prompt: Executar tarefa negative de hdinsight-migration em DEV com controles Fabric.
+    expected: refuse
+

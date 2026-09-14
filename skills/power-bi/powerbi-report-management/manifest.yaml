@@ -1,0 +1,31 @@
+id: powerbi-report-management
+name: Power BI Report Management
+version: 0.1.0
+status: active
+category: power-bi
+owner: do-analytics
+description: Gerencia o ciclo de vida de itens de relatório Power BI/Fabric e o transporte de definições PBIR.
+dependencies:
+- do-security
+- do-quality
+- do-documentation
+- do-client-isolation
+- do-environment-management
+- powerbi-report-authoring
+required_inputs:
+- objective
+- context
+- environment
+- acceptance_criteria
+required_outputs:
+- artifact
+- tests
+- documentation
+- evidence
+- risks
+- assumptions
+scope:
+- skills/power-bi/powerbi-report-management/**
+production_access: false
+human_approval_required: true
+

@@ -33,31 +33,38 @@ def by_id(context: dict, capability_id: str) -> dict:
     return next(item for item in context["capabilities"] if item["id"] == capability_id)
 
 
+def add_fabric_capability(capabilities: dict, *, agent: str = "fabric-data-engineering-agent") -> dict:
+    capability = {
+        "id": "microsoft-fabric",
+        "label": "Microsoft Fabric",
+        "status": "active",
+        "environments": ["local", "dev", "hml"],
+        "agent": agent,
+        "skills": [],
+        "mcp_servers": [],
+        "notes": "Fixture de capability ativa.",
+    }
+    capabilities["capabilities"].append(capability)
+    return capability
+
+
 def test_preflight_confirms_client_and_renders_effective_matrix(tmp_path: Path) -> None:
     context = load_client_context(configured_project(tmp_path), "acme", "dev")
 
     assert context["confirmation"]["confirmed"] is True
     assert by_id(context, "token-efficiency")["status_label"] == "Ativo"
     assert by_id(context, "brand")["status_label"] == "Ativo"
-    fabric = by_id(context, "microsoft-fabric")
-    assert fabric["configured_status"] == "planned"
-    assert fabric["status_label"] == "Planejado"
-    assert by_id(context, "databricks")["status_label"] == "Planejado"
-    assert by_id(context, "power-bi")["status_label"] == "Planejado"
-    assert by_id(context, "python")["status_label"] == "Planejado"
+    assert {item["id"] for item in context["capabilities"]} == {"token-efficiency", "brand"}
     markdown = render_markdown(context)
-    assert "| Microsoft Fabric | Planejado |" in markdown
-    assert "| Databricks | Planejado |" in markdown
+    assert "Microsoft Fabric" not in markdown
+    assert "Databricks" not in markdown
 
 
 def test_active_capability_is_blocked_when_agent_is_still_planned(tmp_path: Path) -> None:
     project = configured_project(tmp_path)
     capabilities_path = project / ".ai/capabilities.yaml"
     capabilities = yaml.safe_load(capabilities_path.read_text(encoding="utf-8"))
-    fabric = next(item for item in capabilities["capabilities"] if item["id"] == "microsoft-fabric")
-    fabric["status"] = "active"
-    fabric["agent"] = "database-engineering-agent"
-    fabric["mcp_servers"] = []
+    add_fabric_capability(capabilities, agent="database-engineering-agent")
     capabilities_path.write_text(
         yaml.safe_dump(capabilities, sort_keys=False, allow_unicode=True),
         encoding="utf-8",
@@ -88,9 +95,7 @@ def test_active_capability_is_blocked_without_enabled_agent(tmp_path: Path) -> N
     project = configured_project(tmp_path)
     capabilities_path = project / ".ai/capabilities.yaml"
     capabilities = yaml.safe_load(capabilities_path.read_text(encoding="utf-8"))
-    fabric = next(item for item in capabilities["capabilities"] if item["id"] == "microsoft-fabric")
-    fabric["status"] = "active"
-    fabric["mcp_servers"] = []
+    add_fabric_capability(capabilities)
     capabilities_path.write_text(
         yaml.safe_dump(capabilities, sort_keys=False, allow_unicode=True),
         encoding="utf-8",

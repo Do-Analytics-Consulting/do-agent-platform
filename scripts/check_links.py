@@ -9,12 +9,27 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 LINK = re.compile(r"\[[^\]]+\]\((?!https?://|mailto:|#)([^)]+)\)")
+VENDORED_ROOTS = {
+    Path("skills/databricks"),
+    Path("skills/microsoft-fabric"),
+    Path("skills/power-bi"),
+}
+
+
+def is_vendored(document: Path) -> bool:
+    relative = document.relative_to(ROOT)
+    return any(relative.is_relative_to(root) for root in VENDORED_ROOTS)
 
 
 def main() -> int:
     errors: list[str] = []
     for document in ROOT.rglob("*.md"):
         if any(part in {".git", ".venv"} for part in document.parts):
+            continue
+        # Upstream snapshots intentionally retain source-repository links. They
+        # are not platform-authored links and their canonical target is recorded
+        # in each skill's UPSTREAM.md.
+        if is_vendored(document):
             continue
         for raw in LINK.findall(document.read_text(encoding="utf-8")):
             target = raw.split("#", 1)[0].strip().strip("<>")

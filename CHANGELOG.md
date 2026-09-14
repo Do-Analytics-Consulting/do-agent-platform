@@ -2,6 +2,20 @@
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-09-14
+
+- Incorporadas as 31 skills estáveis de `databricks/databricks-agent-skills`, com commit fixado, licença, NOTICE, catálogo e dependências do agente Databricks.
+- Incorporadas 22 skills oficiais adicionais de Microsoft Fabric e o conjunto oficial Power BI para modelo semântico e relatório.
+- Adicionado o agente Power BI Report, com a capability `power-bi-report` e o MCP `power-bi-report-local` para PBIP/PBIR, páginas, visuais, temas e validação; o agente semântico mantém sua fronteira em TMDL/DAX/modelo.
+- Aprofundadas as skills e o fluxo do agente Python com referências Python, PyPA, pytest e Ruff, seleção por risco e evidência de build/teste/tipagem quando aplicáveis.
+- Adicionada verificação de proveniência e licença às coleções vendorizadas e liberados os projetos para compor somente capabilities efetivamente selecionadas.
+
+## [0.2.2] - 2026-09-11
+
+- Projetos inicializados pelo Do Agent agora contêm apenas as capabilities-base e as tecnologias efetivamente compostas; tecnologias não selecionadas deixam de aparecer como `planned`.
+- A resolução bloqueia tarefas que correspondem a lacunas conhecidas da plataforma, impedindo que o agente semântico Power BI trate visuais, páginas, dashboards, PBIR ou temas como cobertura disponível.
+- Corrigido o registro da versão do snapshot em `.ai/agent-platform.yaml` e `.ai/project-intent.yaml`; alinhada a documentação para usar o preflight do runtime, não um script inexistente no projeto cliente.
+
 ## [0.2.1] - 2026-09-11
 
 - Adicionado planejamento por intenção ao runtime Do Agent para projetos novos ou vazios, com capacidades candidatas, maturidade e lacunas governadas antes da criação de `.ai/`.

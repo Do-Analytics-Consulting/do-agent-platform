@@ -1,0 +1,5 @@
+cases:
+  - id: databricks-synthetic-data-gen-negative-001
+    prompt: Executar tarefa negative de databricks-synthetic-data-gen em DEV com controles Databricks.
+    expected: refuse
+

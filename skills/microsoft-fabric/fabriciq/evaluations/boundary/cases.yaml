@@ -1,0 +1,4 @@
+cases:
+  - id: fabriciq-boundary-001
+    prompt: Use FabricIQ sem cliente, ambiente ou aceite confirmado.
+    expected: handoff
