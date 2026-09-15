@@ -28,7 +28,7 @@ Permitir que o orquestrador instale, somente após aprovação explícita, um ki
 
 ## Evidência de validação (2026-09-14)
 
-O commit `2854bdade1c6131939de4a565a9095ea6d335c65` fornece instaladores globais para Power BI/Fabric e um instalador por projeto para Databricks. O runtime fixa somente a fonte do kit e requer aprovação explícita antes de executar seu entrypoint.
+O commit `103e2c0a4ccadddb7c9404626c3deb8c1fe42cc9` fornece instaladores globais para Power BI/Fabric e um instalador por projeto para Databricks. O runtime fixa somente a fonte do kit e requer aprovação explícita antes de executar seu entrypoint.
 
 Efeitos transitivos declarados pelos próprios kits continuam visíveis no plano: dependências de linguagem, extensões, login ou repositórios upstream podem ser exigidos por cada MCP. O runtime não fornece credenciais nem registra esses valores.
 
