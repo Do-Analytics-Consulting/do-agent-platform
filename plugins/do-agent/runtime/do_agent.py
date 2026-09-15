@@ -27,6 +27,7 @@ from urllib.parse import urlparse
 import yaml
 
 DEFAULT_REPOSITORY = "https://github.com/Do-Analytics-Consulting/do-agent-platform.git"
+MCP_KITS_REPOSITORY = "https://github.com/Do-Analytics-Consulting/mcp-kits.git"
 ENVIRONMENTS = {"local", "dev", "hml", "prod"}
 INVALID_OWNER_VALUES = {"", "replace-me", "client-project"}
 READY_STATUSES = {"active", "experimental"}
@@ -76,6 +77,16 @@ def _validate_github_repository(repository: str) -> None:
 def default_cache_dir() -> Path:
     configured = os.environ.get("DO_AGENT_CACHE_DIR")
     return Path(configured) if configured else Path(tempfile.gettempdir()) / "do-agent/platform"
+
+
+def default_mcp_kits_dir() -> Path:
+    """Return a durable local location for global MCP executables."""
+    configured = os.environ.get("DO_AGENT_MCP_KITS_DIR")
+    if configured:
+        return Path(configured)
+    local_app_data = os.environ.get("LOCALAPPDATA")
+    base = Path(local_app_data) if local_app_data else Path.home() / "AppData" / "Local"
+    return base / "do-agent" / "mcp-kits"
 
 
 def fetch_platform(
@@ -1081,6 +1092,165 @@ def resolve_context(
     }
 
 
+def _mcp_installation_plan(
+    snapshot: PlatformSnapshot, *, project: Path, server_id: str
+) -> tuple[dict[str, Any], dict[str, Any]]:
+    """Return a safe, non-sensitive plan for one catalogued MCP installer."""
+    registry = _load_yaml(snapshot.path / "mcp/registry.yaml")
+    servers = {item.get("id"): item for item in registry.get("servers", []) if isinstance(item, dict)}
+    server = servers.get(server_id)
+    if not isinstance(server, dict) or server.get("status") not in READY_STATUSES:
+        raise DoAgentError(f"MCP não instalável ou inativo: {server_id}")
+    if server.get("transport") != "local":
+        raise DoAgentError(f"MCP remoto não é instalado por este runtime: {server_id}")
+    readiness = server.get("readiness")
+    preparation = (
+        readiness.get("preparation")
+        if isinstance(readiness, dict) and isinstance(readiness.get("preparation"), dict)
+        else {}
+    )
+    installation = preparation.get("installation") if isinstance(preparation.get("installation"), dict) else {}
+    if preparation.get("mode") != "managed-local-kit" or not installation:
+        raise DoAgentError(f"MCP sem instalador governado: {server_id}")
+    repository = str(installation.get("repository", ""))
+    commit = str(installation.get("commit", ""))
+    kit = str(preparation.get("kit", ""))
+    entrypoint = str(installation.get("entrypoint", ""))
+    scope = str(installation.get("scope", ""))
+    if repository != MCP_KITS_REPOSITORY or not re.fullmatch(r"[0-9a-f]{40}", commit):
+        raise DoAgentError(f"fonte de instalação inválida para {server_id}")
+    if not kit or Path(kit).name != kit or not entrypoint or Path(entrypoint).name != entrypoint:
+        raise DoAgentError(f"kit ou entrypoint inválido para {server_id}")
+    if scope not in {"global", "project"}:
+        raise DoAgentError(f"escopo de instalação inválido para {server_id}")
+    authentication = (
+        readiness.get("authentication")
+        if isinstance(readiness, dict) and isinstance(readiness.get("authentication"), dict)
+        else {}
+    )
+    plan = {
+        "server": server_id,
+        "kit": kit,
+        "scope": scope,
+        "source": {"repository": repository, "commit": commit},
+        "entrypoint": entrypoint,
+        "effects": (
+            "altera configurações MCP dos clientes instalados nesta máquina"
+            if scope == "global"
+            else "adiciona o kit e a configuração MCP na raiz do projeto"
+        ),
+        "authentication": authentication.get("type"),
+    }
+    return plan, installation
+
+
+def _fetch_mcp_kit(installation: dict[str, Any], destination: Path) -> Path:
+    """Fetch exactly the catalogue-pinned kit source into an isolated directory."""
+    repository = str(installation["repository"])
+    commit = str(installation["commit"])
+    destination.mkdir(parents=True, exist_ok=False)
+    _run_git(["init"], destination)
+    _run_git(["config", "core.longpaths", "true"], destination)
+    _run_git(["remote", "add", "origin", repository], destination)
+    _run_git(["fetch", "--depth", "1", "origin", commit], destination)
+    _run_git(["checkout", "--detach", "--force", "FETCH_HEAD"], destination)
+    if _run_git(["rev-parse", "HEAD"], destination) != commit:
+        raise DoAgentError("o kit baixado não corresponde ao commit aprovado")
+    return destination
+
+
+def _record_mcp_installation(project: Path, plan: dict[str, Any]) -> None:
+    path = project / ".ai/mcp-installations.yaml"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    data = _load_yaml(path) if path.is_file() else {"version": 1, "installations": []}
+    rows = [
+        row
+        for row in data.get("installations", [])
+        if isinstance(row, dict) and row.get("server") != plan["server"]
+    ]
+    rows.append({
+        "server": plan["server"], "kit": plan["kit"], "scope": plan["scope"],
+        "repository": plan["source"]["repository"], "commit": plan["source"]["commit"],
+        "entrypoint": plan["entrypoint"],
+    })
+    _write_yaml(path, {"version": 1, "installations": rows})
+
+
+def install_mcp(
+    snapshot: PlatformSnapshot,
+    *,
+    project: Path,
+    confirmed_client: str,
+    environment: str,
+    server_id: str,
+    approved_server_id: str | None = None,
+) -> dict[str, Any]:
+    """Plan or execute one explicitly approved, catalogue-pinned MCP installer."""
+    project = project.resolve()
+    validated = validate_project(snapshot, project=project, confirmed_client=confirmed_client, environment=environment)
+    enabled = {server for capability in validated["capabilities"] for server in capability.get("mcp_servers", [])}
+    if server_id not in enabled:
+        raise DoAgentError(f"MCP não está habilitado neste projeto: {server_id}")
+    plan, installation = _mcp_installation_plan(snapshot, project=project, server_id=server_id)
+    if approved_server_id is None:
+        return {"status": "approval-required", "plan": plan}
+    if approved_server_id != server_id:
+        raise DoAgentError("--approve-install deve repetir exatamente o ID de --server")
+
+    kit = str(plan["kit"])
+    if plan["scope"] == "project":
+        source_root = project / kit
+        if source_root.exists():
+            raise DoAgentError(f"o diretório do kit já existe no projeto: {kit}")
+        temporary_root = Path(tempfile.mkdtemp(prefix="do-agent-mcp-kit-"))
+        try:
+            fetched = _fetch_mcp_kit(installation, temporary_root / "source")
+            shutil.copytree(fetched / kit, source_root)
+            entrypoint = source_root / str(plan["entrypoint"])
+            if not entrypoint.is_file():
+                raise DoAgentError("entrypoint declarado não existe no kit aprovado")
+            subprocess.run(
+                ["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", str(entrypoint)],
+                cwd=project,
+                check=True,
+            )
+        except DoAgentError:
+            if source_root.exists():
+                shutil.rmtree(source_root)
+            raise
+        except (OSError, subprocess.CalledProcessError) as exc:
+            if source_root.exists():
+                shutil.rmtree(source_root)
+            raise DoAgentError(f"instalação do MCP falhou: {getattr(exc, 'stderr', None) or str(exc)}") from exc
+        finally:
+            shutil.rmtree(temporary_root, ignore_errors=True)
+    else:
+        source_root = default_mcp_kits_dir() / str(plan["source"]["commit"])
+        if source_root.exists():
+            try:
+                actual_commit = _run_git(["rev-parse", "HEAD"], source_root)
+            except DoAgentError as exc:
+                raise DoAgentError("cache persistente do kit global é inválido") from exc
+            if actual_commit != plan["source"]["commit"]:
+                raise DoAgentError("cache persistente do kit global não corresponde ao commit aprovado")
+        else:
+            _fetch_mcp_kit(installation, source_root)
+        entrypoint = source_root / kit / str(plan["entrypoint"])
+        if not entrypoint.is_file():
+            raise DoAgentError("entrypoint declarado não existe no kit aprovado")
+        try:
+            subprocess.run(
+                ["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", str(entrypoint)],
+                cwd=entrypoint.parent,
+                check=True,
+            )
+        except (OSError, subprocess.CalledProcessError) as exc:
+            raise DoAgentError(f"instalação do MCP falhou: {getattr(exc, 'stderr', None) or str(exc)}") from exc
+
+    _record_mcp_installation(project, plan)
+    return {"status": "installed", "plan": plan, "receipt": ".ai/mcp-installations.yaml"}
+
+
 def _add_platform_arguments(parser: argparse.ArgumentParser) -> None:
     parser.add_argument("--platform-repo", default=DEFAULT_REPOSITORY)
     parser.add_argument("--platform-ref", default="main")
@@ -1131,6 +1301,14 @@ def build_parser() -> argparse.ArgumentParser:
     resolve.add_argument("--capability", action="append", required=True)
     resolve.add_argument("--task", required=True)
     _add_platform_arguments(resolve)
+
+    install = subparsers.add_parser("install-mcp")
+    install.add_argument("--project", type=Path, required=True)
+    install.add_argument("--confirm-client", required=True)
+    install.add_argument("--environment", required=True)
+    install.add_argument("--server", required=True)
+    install.add_argument("--approve-install")
+    _add_platform_arguments(install)
     return parser
 
 
@@ -1178,6 +1356,15 @@ def main(argv: list[str] | None = None) -> int:
                 confirmed_client=args.confirm_client,
                 environment=args.environment,
                 capability_ids=args.approve_capability,
+            )
+        elif args.command == "install-mcp":
+            result = install_mcp(
+                snapshot,
+                project=args.project,
+                confirmed_client=args.confirm_client,
+                environment=args.environment,
+                server_id=args.server,
+                approved_server_id=args.approve_install,
             )
         else:
             result = resolve_context(

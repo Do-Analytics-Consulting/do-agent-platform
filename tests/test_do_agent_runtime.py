@@ -781,6 +781,120 @@ def test_mcp_readiness_marks_unreadable_configuration_unverified(tmp_path: Path,
     assert detail["state"] == "configured-unverified"
 
 
+def test_install_mcp_returns_a_scoped_plan_without_approval(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    runtime = load_runtime()
+    platform = snapshot(tmp_path)
+    project = tmp_path / "project"
+    project.mkdir()
+    monkeypatch.setattr(
+        runtime,
+        "validate_project",
+        lambda *_args, **_kwargs: {"capabilities": [{"mcp_servers": ["power-bi-report-local"]}]},
+    )
+
+    result = runtime.install_mcp(
+        platform, project=project, confirmed_client="acme", environment="dev", server_id="power-bi-report-local"
+    )
+
+    assert result["status"] == "approval-required"
+    assert result["plan"]["scope"] == "global"
+    assert result["plan"]["source"]["commit"] == "2854bdade1c6131939de4a565a9095ea6d335c65"
+
+
+def test_install_mcp_requires_matching_approval_and_records_only_metadata(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    runtime = load_runtime()
+    platform = snapshot(tmp_path)
+    project = tmp_path / "project"
+    project.mkdir()
+    monkeypatch.setattr(
+        runtime,
+        "validate_project",
+        lambda *_args, **_kwargs: {"capabilities": [{"mcp_servers": ["databricks-local"]}]},
+    )
+    with pytest.raises(runtime.DoAgentError, match="repetir exatamente"):
+        runtime.install_mcp(
+            platform, project=project, confirmed_client="acme", environment="dev",
+            server_id="databricks-local", approved_server_id="fabric-local",
+        )
+
+    def fake_fetch(_installation, destination):
+        kit = destination / "databricks-mcp"
+        kit.mkdir(parents=True)
+        (kit / "configurar_databricks.ps1").write_text("# fixture", encoding="utf-8")
+        return destination
+
+    calls: list[list[str]] = []
+    monkeypatch.setattr(runtime, "_fetch_mcp_kit", fake_fetch)
+    monkeypatch.setattr(runtime.subprocess, "run", lambda command, **_kwargs: calls.append(command))
+
+    result = runtime.install_mcp(
+        platform, project=project, confirmed_client="acme", environment="dev",
+        server_id="databricks-local", approved_server_id="databricks-local",
+    )
+
+    receipt = yaml.safe_load((project / ".ai/mcp-installations.yaml").read_text(encoding="utf-8"))
+    assert result["status"] == "installed"
+    assert result["plan"]["scope"] == "project"
+    assert calls[0][0] == "powershell"
+    assert receipt["installations"] == [{
+        "server": "databricks-local", "kit": "databricks-mcp", "scope": "project",
+        "repository": "https://github.com/Do-Analytics-Consulting/mcp-kits.git",
+        "commit": "2854bdade1c6131939de4a565a9095ea6d335c65",
+        "entrypoint": "configurar_databricks.ps1",
+    }]
+
+
+def test_install_global_mcp_keeps_the_kit_in_durable_cache(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    runtime = load_runtime()
+    platform = snapshot(tmp_path)
+    project = tmp_path / "project"
+    project.mkdir()
+    cache = tmp_path / "mcp-kits"
+    monkeypatch.setattr(
+        runtime,
+        "validate_project",
+        lambda *_args, **_kwargs: {"capabilities": [{"mcp_servers": ["power-bi-report-local"]}]},
+    )
+    monkeypatch.setattr(runtime, "default_mcp_kits_dir", lambda: cache)
+
+    def fake_fetch(_installation, destination):
+        kit = destination / "powerbi_report_mcp"
+        kit.mkdir(parents=True)
+        (kit / "configurar_powerbi_report_mcp.ps1").write_text("# fixture", encoding="utf-8")
+        return destination
+
+    monkeypatch.setattr(runtime, "_fetch_mcp_kit", fake_fetch)
+    monkeypatch.setattr(runtime.subprocess, "run", lambda *_args, **_kwargs: None)
+
+    result = runtime.install_mcp(
+        platform, project=project, confirmed_client="acme", environment="dev",
+        server_id="power-bi-report-local", approved_server_id="power-bi-report-local",
+    )
+
+    source = cache / result["plan"]["source"]["commit"] / "powerbi_report_mcp"
+    assert source.is_dir()
+
+
+def test_fetch_mcp_kit_enables_windows_long_paths(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    runtime = load_runtime()
+    calls: list[list[str]] = []
+
+    def fake_run_git(arguments, _cwd):
+        calls.append(arguments)
+        return "2854bdade1c6131939de4a565a9095ea6d335c65" if arguments[:2] == ["rev-parse", "HEAD"] else ""
+
+    monkeypatch.setattr(runtime, "_run_git", fake_run_git)
+    destination = tmp_path / "kit"
+    runtime._fetch_mcp_kit({
+        "repository": runtime.MCP_KITS_REPOSITORY,
+        "commit": "2854bdade1c6131939de4a565a9095ea6d335c65",
+    }, destination)
+
+    assert ["config", "core.longpaths", "true"] in calls
+
+
 @pytest.mark.parametrize(
     ("capability_id", "evidence_name", "evidence_content", "agent_id", "skill_id"),
     [

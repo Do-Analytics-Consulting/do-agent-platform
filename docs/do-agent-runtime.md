@@ -14,7 +14,9 @@ Ainda não fazem parte deste corte: execução automática de subagentes, provis
 
 ## Prontidão de MCP e owner
 
-O `resolve` preserva `mcp_servers` e acrescenta `mcp_details`: estado, aliases declarados e orientação governada sem tokens, valores de variáveis, URLs privadas ou perfis autenticados. Antes de solicitar instalação, configuração ou login, agentes devem consultar esses detalhes e `.ai/resolved-context.yaml`. O runtime apenas inspeciona nomes de servidores configurados; não instala software, inicia OAuth nem testa conectividade.
+O `resolve` preserva `mcp_servers` e acrescenta `mcp_details`: estado, aliases declarados e orientação governada sem tokens, valores de variáveis, URLs privadas ou perfis autenticados. Antes de solicitar instalação, configuração ou login, agentes devem consultar esses detalhes e `.ai/resolved-context.yaml`.
+
+`install-mcp --server <id>` produz um plano sem alterar a máquina. A execução exige `--approve-install <id>` com o mesmo ID: o runtime baixa o commit fixado no catálogo e invoca somente o entrypoint do kit. O plano declara `global` (configuração dos clientes MCP desta máquina) ou `project` (kit/configuração no repositório). Dependências e autenticação exigidas pelo kit são efeitos explícitos do MCP; o runtime não recebe, exibe ou persiste credenciais. MCPs remotos não são instalados por este comando.
 
 Os comandos `init` e `adopt` exigem `--owner`. O owner é persistido em `.ai/project.yaml`; valores ausentes ou placeholders são bloqueados pelo bootstrap e pelo preflight.
 

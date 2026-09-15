@@ -12,6 +12,11 @@ servers:
     preparation:
       mode: managed-local-kit
       kit: powerbi_modeling_mcp
+      installation:
+        repository: https://github.com/Do-Analytics-Consulting/mcp-kits.git
+        commit: 2854bdade1c6131939de4a565a9095ea6d335c65
+        entrypoint: configurar_powerbi_modeling.ps1
+        scope: global
       documentation: mcp/servers/power-bi/README.md
       project_configuration: .mcp.json
       required_environment_variables:
@@ -31,6 +36,11 @@ servers:
     preparation:
       mode: managed-local-kit
       kit: powerbi_report_mcp
+      installation:
+        repository: https://github.com/Do-Analytics-Consulting/mcp-kits.git
+        commit: 2854bdade1c6131939de4a565a9095ea6d335c65
+        entrypoint: configurar_powerbi_report_mcp.ps1
+        scope: global
       documentation: mcp/servers/power-bi/README.md
       project_configuration: .mcp.json
       required_environment_variables:
@@ -57,6 +67,11 @@ servers:
     preparation:
       mode: managed-local-kit
       kit: fabric_local_mcp
+      installation:
+        repository: https://github.com/Do-Analytics-Consulting/mcp-kits.git
+        commit: 2854bdade1c6131939de4a565a9095ea6d335c65
+        entrypoint: configurar_fabric_local.ps1
+        scope: global
       documentation: mcp/servers/microsoft-fabric/README.md
       project_configuration: .mcp.json
       required_environment_variables:
@@ -101,6 +116,11 @@ servers:
     preparation:
       mode: managed-local-kit
       kit: databricks-mcp
+      installation:
+        repository: https://github.com/Do-Analytics-Consulting/mcp-kits.git
+        commit: 2854bdade1c6131939de4a565a9095ea6d335c65
+        entrypoint: configurar_databricks.ps1
+        scope: project
       documentation: mcp/servers/databricks/README.md
       project_configuration: .mcp.json
       required_environment_variables:
