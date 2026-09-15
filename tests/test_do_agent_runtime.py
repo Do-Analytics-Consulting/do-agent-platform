@@ -827,6 +827,7 @@ def test_install_mcp_requires_matching_approval_and_records_only_metadata(
 
     calls: list[list[str]] = []
     monkeypatch.setattr(runtime, "_fetch_mcp_kit", fake_fetch)
+    monkeypatch.setattr(runtime.shutil, "which", lambda command: "pwsh" if command == "pwsh" else None)
     monkeypatch.setattr(runtime.subprocess, "run", lambda command, **_kwargs: calls.append(command))
 
     result = runtime.install_mcp(
@@ -837,7 +838,7 @@ def test_install_mcp_requires_matching_approval_and_records_only_metadata(
     receipt = yaml.safe_load((project / ".ai/mcp-installations.yaml").read_text(encoding="utf-8"))
     assert result["status"] == "installed"
     assert result["plan"]["scope"] == "project"
-    assert calls[0][0] == "powershell"
+    assert calls[0][0] == "pwsh"
     assert receipt["installations"] == [{
         "server": "databricks-local", "kit": "databricks-mcp", "scope": "project",
         "repository": "https://github.com/Do-Analytics-Consulting/mcp-kits.git",
@@ -875,6 +876,13 @@ def test_install_global_mcp_keeps_the_kit_in_durable_cache(tmp_path: Path, monke
 
     source = cache / result["plan"]["source"]["commit"] / "powerbi_report_mcp"
     assert source.is_dir()
+
+
+def test_powershell_command_falls_back_when_pwsh_is_unavailable(monkeypatch: pytest.MonkeyPatch) -> None:
+    runtime = load_runtime()
+    monkeypatch.setattr(runtime.shutil, "which", lambda _command: None)
+
+    assert runtime._powershell_command() == "powershell"
 
 
 def test_fetch_mcp_kit_enables_windows_long_paths(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
