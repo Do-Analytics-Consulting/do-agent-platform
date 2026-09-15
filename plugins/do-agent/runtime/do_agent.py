@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # /// script
 # requires-python = ">=3.12"
-# dependencies = ["PyYAML>=6.0,<7", "jsonschema>=4.23,<5"]
+# dependencies = ["PyYAML>=6.0,<7"]
 # ///
 """Bootstrap and resolve governed client projects from a GitHub platform snapshot."""
 
@@ -1176,6 +1176,21 @@ def _record_mcp_installation(project: Path, plan: dict[str, Any]) -> None:
     _write_yaml(path, {"version": 1, "installations": rows})
 
 
+def _refresh_resolved_mcp_details(snapshot: PlatformSnapshot, project: Path) -> list[dict[str, Any]] | None:
+    """Refresh MCP readiness from effective configuration, never from a receipt."""
+    path = project / ".ai/resolved-context.yaml"
+    if not path.is_file():
+        return None
+    context = _load_yaml(path)
+    server_ids = context.get("mcp_servers", [])
+    if not isinstance(server_ids, list) or not all(isinstance(item, str) for item in server_ids):
+        raise DoAgentError(f"contexto MCP inválido: {path}")
+    details = _mcp_details(snapshot, project, server_ids)
+    context["mcp_details"] = details
+    _write_yaml(path, context)
+    return details
+
+
 def _powershell_command() -> str:
     """Prefer PowerShell 7 for UTF-8 installers, retaining Windows fallback."""
     return shutil.which("pwsh") or "powershell"
@@ -1203,6 +1218,9 @@ def install_mcp(
         raise DoAgentError("--approve-install deve repetir exatamente o ID de --server")
 
     kit = str(plan["kit"])
+    installer_args: list[str] = []
+    if server_id == "databricks-local":
+        installer_args = ["-DatabricksProfile", f"{confirmed_client}-{environment.lower()}"]
     if plan["scope"] == "project":
         source_root = project / kit
         if source_root.exists():
@@ -1215,7 +1233,10 @@ def install_mcp(
             if not entrypoint.is_file():
                 raise DoAgentError("entrypoint declarado não existe no kit aprovado")
             subprocess.run(
-                [_powershell_command(), "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", str(entrypoint)],
+                [
+                    _powershell_command(), "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", str(entrypoint),
+                    *installer_args,
+                ],
                 cwd=project,
                 check=True,
             )
@@ -1245,7 +1266,10 @@ def install_mcp(
             raise DoAgentError("entrypoint declarado não existe no kit aprovado")
         try:
             subprocess.run(
-                [_powershell_command(), "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", str(entrypoint)],
+                [
+                    _powershell_command(), "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", str(entrypoint),
+                    *installer_args,
+                ],
                 cwd=entrypoint.parent,
                 check=True,
             )
@@ -1253,7 +1277,10 @@ def install_mcp(
             raise DoAgentError(f"instalação do MCP falhou: {getattr(exc, 'stderr', None) or str(exc)}") from exc
 
     _record_mcp_installation(project, plan)
-    return {"status": "installed", "plan": plan, "receipt": ".ai/mcp-installations.yaml"}
+    result = {"status": "installed", "plan": plan, "receipt": ".ai/mcp-installations.yaml"}
+    if details := _refresh_resolved_mcp_details(snapshot, project):
+        result["mcp_details"] = details
+    return result
 
 
 def _add_platform_arguments(parser: argparse.ArgumentParser) -> None:

@@ -22,6 +22,14 @@ def load_runtime():
     return module
 
 
+def test_launcher_uses_cached_runtime_dependencies_only() -> None:
+    launcher = (ROOT / "plugins/do-agent/runtime/do-agent.ps1").read_text(encoding="utf-8")
+    assert "--offline" in launcher
+    assert '$args[0] -eq "setup"' in launcher
+    assert "PyYAML>=6.0,<7" in launcher
+    assert "jsonschema" not in launcher
+
+
 def snapshot(tmp_path: Path):
     runtime = load_runtime()
     platform = tmp_path / "platform"
@@ -798,7 +806,7 @@ def test_install_mcp_returns_a_scoped_plan_without_approval(tmp_path: Path, monk
 
     assert result["status"] == "approval-required"
     assert result["plan"]["scope"] == "global"
-    assert result["plan"]["source"]["commit"] == "103e2c0a4ccadddb7c9404626c3deb8c1fe42cc9"
+    assert result["plan"]["source"]["commit"] == "9a843faed9716014608f8463877bdebd62d0aa9c"
 
 
 def test_install_mcp_requires_matching_approval_and_records_only_metadata(
@@ -839,12 +847,55 @@ def test_install_mcp_requires_matching_approval_and_records_only_metadata(
     assert result["status"] == "installed"
     assert result["plan"]["scope"] == "project"
     assert calls[0][0] == "pwsh"
+    assert calls[0][-2:] == ["-DatabricksProfile", "acme-dev"]
     assert receipt["installations"] == [{
         "server": "databricks-local", "kit": "databricks-mcp", "scope": "project",
         "repository": "https://github.com/Do-Analytics-Consulting/mcp-kits.git",
-        "commit": "103e2c0a4ccadddb7c9404626c3deb8c1fe42cc9",
+        "commit": "9a843faed9716014608f8463877bdebd62d0aa9c",
         "entrypoint": "configurar_databricks.ps1",
     }]
+
+
+def test_install_mcp_refreshes_resolved_mcp_details(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    runtime = load_runtime()
+    platform = snapshot(tmp_path)
+    project = tmp_path / "project"
+    (project / ".ai").mkdir(parents=True)
+    runtime._write_yaml(project / ".ai/resolved-context.yaml", {
+        "version": 1,
+        "mcp_servers": ["databricks-local"],
+        "mcp_details": [{"id": "databricks-local", "state": "needs-install"}],
+    })
+    monkeypatch.setattr(
+        runtime,
+        "validate_project",
+        lambda *_args, **_kwargs: {"capabilities": [{"mcp_servers": ["databricks-local"]}]},
+    )
+
+    def fake_fetch(_installation, destination):
+        kit = destination / "databricks-mcp"
+        kit.mkdir(parents=True)
+        (kit / "configurar_databricks.ps1").write_text("# fixture", encoding="utf-8")
+        return destination
+
+    refreshed = [{"id": "databricks-local", "state": "configured-unverified"}]
+    monkeypatch.setattr(runtime, "_fetch_mcp_kit", fake_fetch)
+    monkeypatch.setattr(runtime, "_mcp_details", lambda *_args: refreshed)
+    monkeypatch.setattr(runtime.shutil, "which", lambda _command: "pwsh")
+    monkeypatch.setattr(runtime.subprocess, "run", lambda *_args, **_kwargs: None)
+
+    result = runtime.install_mcp(
+        platform,
+        project=project,
+        confirmed_client="acme",
+        environment="dev",
+        server_id="databricks-local",
+        approved_server_id="databricks-local",
+    )
+
+    assert result["mcp_details"] == refreshed
+    context = runtime._load_yaml(project / ".ai/resolved-context.yaml")
+    assert context["mcp_details"] == refreshed
 
 
 def test_install_global_mcp_keeps_the_kit_in_durable_cache(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
@@ -891,13 +942,13 @@ def test_fetch_mcp_kit_enables_windows_long_paths(tmp_path: Path, monkeypatch: p
 
     def fake_run_git(arguments, _cwd):
         calls.append(arguments)
-        return "103e2c0a4ccadddb7c9404626c3deb8c1fe42cc9" if arguments[:2] == ["rev-parse", "HEAD"] else ""
+        return "9a843faed9716014608f8463877bdebd62d0aa9c" if arguments[:2] == ["rev-parse", "HEAD"] else ""
 
     monkeypatch.setattr(runtime, "_run_git", fake_run_git)
     destination = tmp_path / "kit"
     runtime._fetch_mcp_kit({
         "repository": runtime.MCP_KITS_REPOSITORY,
-        "commit": "103e2c0a4ccadddb7c9404626c3deb8c1fe42cc9",
+        "commit": "9a843faed9716014608f8463877bdebd62d0aa9c",
     }, destination)
 
     assert ["config", "core.longpaths", "true"] in calls
