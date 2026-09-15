@@ -798,7 +798,7 @@ def test_install_mcp_returns_a_scoped_plan_without_approval(tmp_path: Path, monk
 
     assert result["status"] == "approval-required"
     assert result["plan"]["scope"] == "global"
-    assert result["plan"]["source"]["commit"] == "9fd8d9bf088f805b60aa9414d8cecbf23daf8893"
+    assert result["plan"]["source"]["commit"] == "2854bdade1c6131939de4a565a9095ea6d335c65"
 
 
 def test_install_mcp_requires_matching_approval_and_records_only_metadata(
@@ -841,7 +841,7 @@ def test_install_mcp_requires_matching_approval_and_records_only_metadata(
     assert receipt["installations"] == [{
         "server": "databricks-local", "kit": "databricks-mcp", "scope": "project",
         "repository": "https://github.com/Do-Analytics-Consulting/mcp-kits.git",
-        "commit": "9fd8d9bf088f805b60aa9414d8cecbf23daf8893",
+        "commit": "2854bdade1c6131939de4a565a9095ea6d335c65",
         "entrypoint": "configurar_databricks.ps1",
     }]
 
