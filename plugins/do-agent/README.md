@@ -17,9 +17,9 @@ Consulte o [guia de instalação e onboarding](../../docs/do-agent-installation.
 
 - conta GitHub corporativa membro da organização `Do-Analytics-Consulting`, com ao menos leitura no repositório privado `do-agent-platform` e SSO autorizado quando exigido;
 - transporte Git da máquina autenticado com essa mesma conta para a instalação e atualização do marketplace;
-- `uv` e o cache local de `PyYAML`; o runtime não baixa dependências durante o uso.
+- `uv` e o cache local de `PyYAML` e `jsonschema`; o runtime não baixa dependências durante o uso.
 
-O script declara Python 3.12 e executa o runtime em modo offline. Em uma máquina nova, prepare uma vez o cache de `PyYAML`, com autorização de rede explícita:
+O script declara Python 3.12 e executa o runtime em modo offline. Em uma máquina nova, prepare uma vez o cache de `PyYAML` e `jsonschema`, com autorização de rede explícita:
 
 ```powershell
 & <plugin-root>\runtime\do-agent.ps1 setup

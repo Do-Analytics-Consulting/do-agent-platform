@@ -7,7 +7,7 @@ description: Descobre, inicializa, adota, compõe ou valida projetos governados 
 
 Use o runtime incluído neste plugin para obter a plataforma do GitHub e aplicar sua governança no projeto atual. O lançador está em `../../runtime/do-agent.ps1`, relativo a este arquivo.
 
-Antes de chamar o lançador, verifique se `uv` está disponível. Se não estiver, explique que ele é uma dependência local do runtime e peça autorização para o Codex instalá-lo; nunca instale software silenciosamente. Em máquina nova, execute `runtime/do-agent.ps1 setup` somente após obter autorização explícita para preparar o cache local de PyYAML. Retome o bootstrap somente depois de confirmar a instalação/preparação.
+Antes de chamar o lançador, verifique se `uv` está disponível. Se não estiver, explique que ele é uma dependência local do runtime e peça autorização para o Codex instalá-lo; nunca instale software silenciosamente. Em máquina nova, execute `runtime/do-agent.ps1 setup` somente após obter autorização explícita para preparar o cache local de PyYAML e jsonschema. Retome o bootstrap somente depois de confirmar a instalação/preparação.
 
 ## Projeto novo ou existente
 

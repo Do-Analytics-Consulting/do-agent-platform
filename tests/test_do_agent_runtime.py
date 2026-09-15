@@ -22,12 +22,12 @@ def load_runtime():
     return module
 
 
-def test_launcher_uses_cached_runtime_dependencies_only() -> None:
+def test_launcher_uses_all_cached_platform_dependencies_only() -> None:
     launcher = (ROOT / "plugins/do-agent/runtime/do-agent.ps1").read_text(encoding="utf-8")
     assert "--offline" in launcher
     assert '$args[0] -eq "setup"' in launcher
     assert "PyYAML>=6.0,<7" in launcher
-    assert "jsonschema" not in launcher
+    assert "jsonschema>=4.23,<5" in launcher
 
 
 def snapshot(tmp_path: Path):

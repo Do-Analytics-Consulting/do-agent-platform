@@ -11,7 +11,7 @@ Este guia padroniza a instalação do plugin `do-agent` em uma máquina Windows 
 - SSO da organização autorizado, quando exigido;
 - transporte Git local autenticado com a mesma conta;
 - plugin GitHub do Codex instalado e conectado para operações de repositório, issues e PRs.
-- `uv`; em uma máquina nova, o agente deve pedir autorização explícita para executar uma vez `runtime/do-agent.ps1 setup`, que prepara o cache local de `PyYAML`. O runtime opera offline e não tenta acessar PyPI ao iniciar um projeto.
+- `uv`; em uma máquina nova, o agente deve pedir autorização explícita para executar uma vez `runtime/do-agent.ps1 setup`, que prepara o cache local de `PyYAML` e `jsonschema`. O runtime opera offline e não tenta acessar PyPI ao iniciar um projeto.
 
 A conexão do plugin GitHub e a autenticação do Git local são independentes. O plugin GitHub não fornece automaticamente credenciais ao comando usado para instalar o marketplace privado.
 
