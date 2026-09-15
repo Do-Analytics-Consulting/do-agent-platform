@@ -798,7 +798,7 @@ def test_install_mcp_returns_a_scoped_plan_without_approval(tmp_path: Path, monk
 
     assert result["status"] == "approval-required"
     assert result["plan"]["scope"] == "global"
-    assert result["plan"]["source"]["commit"] == "2854bdade1c6131939de4a565a9095ea6d335c65"
+    assert result["plan"]["source"]["commit"] == "103e2c0a4ccadddb7c9404626c3deb8c1fe42cc9"
 
 
 def test_install_mcp_requires_matching_approval_and_records_only_metadata(
@@ -842,7 +842,7 @@ def test_install_mcp_requires_matching_approval_and_records_only_metadata(
     assert receipt["installations"] == [{
         "server": "databricks-local", "kit": "databricks-mcp", "scope": "project",
         "repository": "https://github.com/Do-Analytics-Consulting/mcp-kits.git",
-        "commit": "2854bdade1c6131939de4a565a9095ea6d335c65",
+        "commit": "103e2c0a4ccadddb7c9404626c3deb8c1fe42cc9",
         "entrypoint": "configurar_databricks.ps1",
     }]
 
@@ -891,13 +891,13 @@ def test_fetch_mcp_kit_enables_windows_long_paths(tmp_path: Path, monkeypatch: p
 
     def fake_run_git(arguments, _cwd):
         calls.append(arguments)
-        return "2854bdade1c6131939de4a565a9095ea6d335c65" if arguments[:2] == ["rev-parse", "HEAD"] else ""
+        return "103e2c0a4ccadddb7c9404626c3deb8c1fe42cc9" if arguments[:2] == ["rev-parse", "HEAD"] else ""
 
     monkeypatch.setattr(runtime, "_run_git", fake_run_git)
     destination = tmp_path / "kit"
     runtime._fetch_mcp_kit({
         "repository": runtime.MCP_KITS_REPOSITORY,
-        "commit": "2854bdade1c6131939de4a565a9095ea6d335c65",
+        "commit": "103e2c0a4ccadddb7c9404626c3deb8c1fe42cc9",
     }, destination)
 
     assert ["config", "core.longpaths", "true"] in calls
