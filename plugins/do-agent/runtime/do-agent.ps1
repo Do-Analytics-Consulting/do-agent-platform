@@ -24,8 +24,8 @@ if (-not $pythonPath) {
 
 $scriptPath = Join-Path $PSScriptRoot "do_agent.py"
 if ($args.Count -eq 1 -and $args[0] -eq "setup") {
-    & $uv.Source run --no-project --python $pythonPath --with "PyYAML>=6.0,<7" python -c "import yaml"
+    & $uv.Source run --no-project --python $pythonPath --with "PyYAML>=6.0,<7" --with "jsonschema>=4.23,<5" python -c "import yaml, jsonschema"
     exit $LASTEXITCODE
 }
-& $uv.Source run --offline --no-project --python $pythonPath --with "PyYAML>=6.0,<7" python $scriptPath @args
+& $uv.Source run --offline --no-project --python $pythonPath --with "PyYAML>=6.0,<7" --with "jsonschema>=4.23,<5" python $scriptPath @args
 exit $LASTEXITCODE
