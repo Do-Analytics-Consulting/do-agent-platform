@@ -1176,6 +1176,11 @@ def _record_mcp_installation(project: Path, plan: dict[str, Any]) -> None:
     _write_yaml(path, {"version": 1, "installations": rows})
 
 
+def _powershell_command() -> str:
+    """Prefer PowerShell 7 for UTF-8 installers, retaining Windows fallback."""
+    return shutil.which("pwsh") or "powershell"
+
+
 def install_mcp(
     snapshot: PlatformSnapshot,
     *,
@@ -1210,7 +1215,7 @@ def install_mcp(
             if not entrypoint.is_file():
                 raise DoAgentError("entrypoint declarado não existe no kit aprovado")
             subprocess.run(
-                ["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", str(entrypoint)],
+                [_powershell_command(), "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", str(entrypoint)],
                 cwd=project,
                 check=True,
             )
@@ -1240,7 +1245,7 @@ def install_mcp(
             raise DoAgentError("entrypoint declarado não existe no kit aprovado")
         try:
             subprocess.run(
-                ["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", str(entrypoint)],
+                [_powershell_command(), "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", str(entrypoint)],
                 cwd=entrypoint.parent,
                 check=True,
             )
