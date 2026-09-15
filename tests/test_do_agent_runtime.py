@@ -877,6 +877,24 @@ def test_install_global_mcp_keeps_the_kit_in_durable_cache(tmp_path: Path, monke
     assert source.is_dir()
 
 
+def test_fetch_mcp_kit_enables_windows_long_paths(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    runtime = load_runtime()
+    calls: list[list[str]] = []
+
+    def fake_run_git(arguments, _cwd):
+        calls.append(arguments)
+        return "2854bdade1c6131939de4a565a9095ea6d335c65" if arguments[:2] == ["rev-parse", "HEAD"] else ""
+
+    monkeypatch.setattr(runtime, "_run_git", fake_run_git)
+    destination = tmp_path / "kit"
+    runtime._fetch_mcp_kit({
+        "repository": runtime.MCP_KITS_REPOSITORY,
+        "commit": "2854bdade1c6131939de4a565a9095ea6d335c65",
+    }, destination)
+
+    assert ["config", "core.longpaths", "true"] in calls
+
+
 @pytest.mark.parametrize(
     ("capability_id", "evidence_name", "evidence_content", "agent_id", "skill_id"),
     [

@@ -1150,6 +1150,7 @@ def _fetch_mcp_kit(installation: dict[str, Any], destination: Path) -> Path:
     commit = str(installation["commit"])
     destination.mkdir(parents=True, exist_ok=False)
     _run_git(["init"], destination)
+    _run_git(["config", "core.longpaths", "true"], destination)
     _run_git(["remote", "add", "origin", repository], destination)
     _run_git(["fetch", "--depth", "1", "origin", commit], destination)
     _run_git(["checkout", "--detach", "--force", "FETCH_HEAD"], destination)
