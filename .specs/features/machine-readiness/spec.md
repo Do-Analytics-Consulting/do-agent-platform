@@ -17,7 +17,8 @@ explicar a ausência e retomar o fluxo.
 
 - **MR-01 — Diagnóstico sem mutação.** Um preflight executável antes do
   runtime Python deve verificar no Windows: Python utilizável pelo Do Agent,
-  `uv`, Git, Node.js 18+ e `npx`.
+  `uv`, Git, Node.js 18+ e `npx`. A resolução do Python deve seguir o launcher:
+  `DO_AGENT_PYTHON`, runtime empacotado pelo Codex e, por último, `PATH`.
 - **MR-02 — Resultado estruturado.** O preflight deve retornar, em formato
   legível e estruturado, o estado `ready`, `missing`, `unsupported-version`
   ou `unverified` por dependência, a versão encontrada e o motivo de uso.
@@ -33,8 +34,10 @@ explicar a ausência e retomar o fluxo.
   aprovação genérica para software arbitrário.
 - **MR-06 — Allowlist Windows.** A primeira versão usa apenas uma allowlist
   de pacotes `winget` versionada: `Python.Python.3.12`, `Astral.uv`,
-  `Git.Git` e `OpenJS.NodeJS.LTS`. Sem `winget`, o resultado deve orientar o
-  usuário, sem usar downloads ou scripts remotos alternativos.
+  `Git.Git` e `OpenJS.NodeJS.LTS`. O estado de `winget` só integra o plano
+  quando uma dependência instalável está pendente. Sem `winget` nesse caso,
+  o resultado deve orientar o usuário, sem usar downloads ou scripts remotos
+  alternativos.
 - **MR-07 — Verificação e retomada.** Após uma instalação aprovada, o
   preflight deve revalidar a versão. O agente só pode retomar `setup` ou
   `install-mcp` se as dependências necessárias estiverem `ready`.
@@ -51,7 +54,9 @@ explicar a ausência e retomar o fluxo.
 ## Critérios de aceite
 
 - Em máquina com todas as dependências, o diagnóstico não escreve arquivos,
-  não acessa rede e informa `ready`.
+  não acessa rede, informa `ready` e não bloqueia pela ausência de `winget`.
+- Python 3.12+ empacotado pelo runtime do Codex é aceito mesmo quando o comando
+  `python` não está no `PATH`.
 - Sem Node.js, uma solicitação para instalar Fabric ou Power BI apresenta o
   pacote `OpenJS.NodeJS.LTS` e não executa `winget` sem aprovação.
 - Com aprovação para Node.js, o instalador executa somente o pacote permitido,
