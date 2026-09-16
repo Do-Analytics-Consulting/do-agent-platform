@@ -33,10 +33,12 @@ runtime/machine-readiness.ps1
 ### Preflight PowerShell
 
 `machine-readiness.ps1` recebe um modo de verificação e uma lista opcional de
-dependências. Ele usa `Get-Command`, executa somente consultas de versão e
-emite JSON consumível pelo agente. O modo de instalação aceita somente IDs
-internos (`python312`, `uv`, `git`, `nodejs`) e valida a relação com a
-allowlist antes de chamar `winget`.
+dependências. Para Python, ele reutiliza a precedência do launcher
+(`DO_AGENT_PYTHON`, runtime do Codex e `PATH`); para os demais comandos, usa
+`Get-Command`. O check executa somente consultas de versão e inclui `winget`
+na saída apenas quando uma dependência instalável está pendente. O modo de
+instalação aceita somente IDs internos (`python`, `uv`, `git`, `nodejs`) e
+valida a relação com a allowlist antes de chamar `winget`.
 
 ### Launcher
 

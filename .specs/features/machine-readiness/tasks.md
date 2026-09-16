@@ -58,3 +58,15 @@
 - **Fazer:** Atualizar cachebuster, validar o plugin, abrir PR e reinstalar
   após merge.
 - **Pronto quando:** uma nova tarefa carrega a skill e o runtime atualizados.
+
+## T7 — Corrigir falsos bloqueios do preflight
+
+- **Requisitos:** MR-01, MR-06, MR-10
+- **Onde:** preflight PowerShell, testes e documentação da feature.
+- **Fazer:** reconhecer o Python efetivamente selecionado pelo launcher e
+  consultar `winget` somente quando houver dependência instalável pendente.
+- **Pronto quando:** máquina com Python do Codex e sem `winget` pode prosseguir
+  se os demais requisitos estiverem prontos; uma instalação continua bloqueada
+  sem `winget`.
+- **Testes:** Pester e execução real de `readiness check`.
+- **Status:** concluído.

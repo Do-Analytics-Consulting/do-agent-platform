@@ -23,6 +23,18 @@ $script:ReadinessCatalog = @(
 function Get-ReadinessCommand {
     param([Parameter(Mandatory)][string]$Name)
 
+    if ($Name -eq "python") {
+        if ($env:DO_AGENT_PYTHON) {
+            return [pscustomobject]@{ Source = $env:DO_AGENT_PYTHON }
+        }
+        if ($env:USERPROFILE) {
+            $codexPython = Join-Path $env:USERPROFILE ".cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe"
+            if (Test-Path -LiteralPath $codexPython -PathType Leaf) {
+                return [pscustomobject]@{ Source = $codexPython }
+            }
+        }
+    }
+
     Get-Command $Name -ErrorAction SilentlyContinue | Select-Object -First 1
 }
 
@@ -104,7 +116,7 @@ function Get-ReadinessItem {
 function Get-MachineReadiness {
     param([string[]]$RequestedDependency)
 
-    $definitions = $script:ReadinessCatalog
+    $definitions = $script:ReadinessCatalog | Where-Object Id -ne "winget"
     if ($RequestedDependency) {
         $unknown = $RequestedDependency | Where-Object { $_ -notin $script:ReadinessCatalog.Id }
         if ($unknown) {
@@ -113,10 +125,18 @@ function Get-MachineReadiness {
         $definitions = $script:ReadinessCatalog | Where-Object { $_.Id -in $RequestedDependency }
     }
 
+    $dependencies = @($definitions | ForEach-Object { Get-ReadinessItem -Definition $_ })
+    $installableIds = @($definitions | Where-Object WingetId | ForEach-Object Id)
+    $needsWinget = $dependencies | Where-Object { $_.state -ne "ready" -and $_.id -in $installableIds }
+    if ("winget" -notin $definitions.Id -and $needsWinget) {
+        $wingetDefinition = $script:ReadinessCatalog | Where-Object Id -eq "winget"
+        $dependencies += Get-ReadinessItem -Definition $wingetDefinition
+    }
+
     [pscustomobject]@{
         mode = "check"
         platform = if ($env:OS -eq "Windows_NT" -or $IsWindows) { "windows" } else { "unsupported" }
-        dependencies = @($definitions | ForEach-Object { Get-ReadinessItem -Definition $_ })
+        dependencies = $dependencies
     }
 }
 

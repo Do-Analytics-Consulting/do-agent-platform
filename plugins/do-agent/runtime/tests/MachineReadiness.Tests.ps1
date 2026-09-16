@@ -15,6 +15,66 @@ Describe "Machine Readiness" {
         Assert-MockCalled Get-ReadinessCommand -ParameterFilter { $Name -eq "winget" } -Times 0
     }
 
+    It "uses the Codex embedded Python when python is not on PATH" {
+        $originalUserProfile = $env:USERPROFILE
+        try {
+            $env:USERPROFILE = $TestDrive
+            $runtimePython = Join-Path $TestDrive ".cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe"
+            New-Item -ItemType File -Path $runtimePython -Force | Out-Null
+            Mock Get-ReadinessVersion { [version]"3.12.14" }
+
+            $result = Get-MachineReadiness -RequestedDependency python
+
+            $result.dependencies[0].state | Should Be "ready"
+            $result.dependencies[0].version | Should Be "3.12.14"
+        } finally {
+            $env:USERPROFILE = $originalUserProfile
+        }
+    }
+
+    It "preserves a DO_AGENT_PYTHON command override" {
+        $originalOverride = $env:DO_AGENT_PYTHON
+        try {
+            $env:DO_AGENT_PYTHON = "custom-python"
+
+            (Get-ReadinessCommand -Name python).Source | Should Be "custom-python"
+        } finally {
+            $env:DO_AGENT_PYTHON = $originalOverride
+        }
+    }
+
+    It "does not fall back when DO_AGENT_PYTHON is invalid" {
+        $originalOverride = $env:DO_AGENT_PYTHON
+        try {
+            $env:DO_AGENT_PYTHON = "missing-custom-python"
+            Mock Get-ReadinessVersion { $null }
+
+            $result = Get-MachineReadiness -RequestedDependency python
+
+            $result.dependencies[0].state | Should Be "unverified"
+        } finally {
+            $env:DO_AGENT_PYTHON = $originalOverride
+        }
+    }
+
+    It "omits winget when no installation is needed" {
+        Mock Get-ReadinessCommand { [pscustomobject]@{ Source = "node" } } -ParameterFilter { $Name -eq "node" }
+        Mock Get-ReadinessVersion { [version]"20.0.0" }
+
+        $result = Get-MachineReadiness -RequestedDependency nodejs
+
+        ($result.dependencies.id -contains "winget") | Should Be $false
+    }
+
+    It "includes winget when an installable dependency is missing" {
+        Mock Get-ReadinessCommand { $null } -ParameterFilter { $Name -eq "node" }
+
+        $result = Get-MachineReadiness -RequestedDependency nodejs
+
+        ($result.dependencies.id -contains "nodejs") | Should Be $true
+        ($result.dependencies.id -contains "winget") | Should Be $true
+    }
+
     It "reports an unsupported Node version" {
         Mock Get-ReadinessCommand { [pscustomobject]@{ Source = "node" } } -ParameterFilter { $Name -eq "node" }
         Mock Get-ReadinessVersion { [version]"16.20.0" }
