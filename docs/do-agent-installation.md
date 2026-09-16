@@ -11,7 +11,8 @@ Este guia padroniza a instalação do plugin `do-agent` em uma máquina Windows 
 - SSO da organização autorizado, quando exigido;
 - transporte Git local autenticado com a mesma conta;
 - plugin GitHub do Codex instalado e conectado para operações de repositório, issues e PRs.
-- `uv`; em uma máquina nova, o agente deve pedir autorização explícita para executar uma vez `runtime/do-agent.ps1 setup`, que prepara o cache local de `PyYAML` e `jsonschema`. O runtime opera offline e não tenta acessar PyPI ao iniciar um projeto.
+- em Windows, Machine Readiness verifica Python, `uv`, Git, Node.js 18+ e `npx` antes de `setup` ou de instalar MCPs. A verificação não escreve arquivos, instala software ou acessa rede.
+- em uma máquina nova, o agente deve pedir autorização explícita para executar uma vez `runtime/do-agent.ps1 setup`, que prepara o cache local de `PyYAML` e `jsonschema`. O runtime opera offline e não tenta acessar PyPI ao iniciar um projeto.
 
 A conexão do plugin GitHub e a autenticação do Git local são independentes. O plugin GitHub não fornece automaticamente credenciais ao comando usado para instalar o marketplace privado.
 
@@ -36,6 +37,14 @@ codex plugin add do-agent@do-analytics
 ```
 
 Após a instalação, abra uma nova tarefa no Codex para carregar as skills do plugin.
+
+## Preparação da máquina
+
+Antes de preparar o runtime ou instalar um MCP, o agente executa `runtime/do-agent.ps1 readiness check`. Caso encontre uma pendência, ele mostra o plano antes de alterar a máquina: dependência, identificador interno, pacote `winget` permitido, motivo e MCPs afetados.
+
+Cada runtime-base exige aprovação explícita e granular. Uma aprovação para `nodejs` não aprova `python`, `uv` ou `git`. Depois de uma instalação aprovada, o agente roda o check novamente e só retoma `setup` ou o kit MCP quando os requisitos estiverem `ready`.
+
+O primeiro escopo é Windows + `winget`. Se `winget` não estiver disponível, o agente orienta a instalação manual e não usa downloads por URL, `curl`, scripts remotos ou instalações silenciosas. Machine Readiness não instala Power BI Desktop, extensões de IDE ou Databricks CLI; não executa login/OAuth, não configura perfis, não grava segredos e não altera PATH manualmente. Autenticação de Databricks, Fabric e outros serviços continua uma etapa manual separada.
 
 ## Projeto novo
 

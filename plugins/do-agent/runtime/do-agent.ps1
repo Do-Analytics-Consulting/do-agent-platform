@@ -1,5 +1,15 @@
 $ErrorActionPreference = "Stop"
 
+$readinessScript = Join-Path $PSScriptRoot "machine-readiness.ps1"
+if ($args.Count -gt 0 -and $args[0] -eq "readiness") {
+    $readinessArgs = @()
+    if ($args.Count -gt 1) {
+        $readinessArgs = $args[1..($args.Count - 1)]
+    }
+    & $readinessScript @readinessArgs
+    exit $LASTEXITCODE
+}
+
 $uv = Get-Command uv -ErrorAction SilentlyContinue
 if (-not $uv) {
     throw "do-agent requer uv disponível no PATH"

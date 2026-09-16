@@ -30,6 +30,13 @@ def test_launcher_uses_all_cached_platform_dependencies_only() -> None:
     assert "jsonschema>=4.23,<5" in launcher
 
 
+def test_launcher_routes_readiness_before_requiring_uv() -> None:
+    launcher = (ROOT / "plugins/do-agent/runtime/do-agent.ps1").read_text(encoding="utf-8")
+    assert 'Join-Path $PSScriptRoot "machine-readiness.ps1"' in launcher
+    assert '$args[0] -eq "readiness"' in launcher
+    assert launcher.index('$args[0] -eq "readiness"') < launcher.index("Get-Command uv")
+
+
 def snapshot(tmp_path: Path):
     runtime = load_runtime()
     platform = tmp_path / "platform"
@@ -738,8 +745,55 @@ def test_resolve_includes_redacted_mcp_readiness_details(tmp_path: Path, monkeyp
     assert detail["id"] == "power-bi-local"
     assert detail["state"] == "ready"
     assert detail["aliases"] == ["powerbi-modeling-mcp"]
+    assert detail["machine_requirements"] == [
+        {
+            "id": "nodejs",
+            "minimum_version": "18",
+            "reason": "Necessário para executar o servidor local Power BI Modeling via npx.",
+        },
+        {
+            "id": "npx",
+            "reason": "Necessário para preparar e executar o servidor local Power BI Modeling.",
+        },
+    ]
     assert detail["preparation"]["required_environment_variables"] == ["POWER_BI_LOCAL_COMMAND"]
     rendered = yaml.safe_dump(resolved, sort_keys=False)
+    assert "private-command" not in rendered
+    assert "secret" not in rendered
+
+
+def test_mcp_details_expose_only_safe_declared_machine_requirements(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    runtime = load_runtime()
+    platform = snapshot(tmp_path)
+    project = tmp_path / "project"
+    project.mkdir()
+    registry_path = platform.path / "mcp/registry.yaml"
+    registry = runtime._load_yaml(registry_path)
+    server = next(item for item in registry["servers"] if item["id"] == "power-bi-local")
+    server["readiness"]["machine_requirements"].append({
+        "id": "nodejs",
+        "minimum_version": "18",
+        "reason": "Safe reason",
+        "command": "private-command",
+        "token": "secret",
+    })
+    runtime._write_yaml(registry_path, registry)
+    monkeypatch.setattr(
+        runtime,
+        "_mcp_configuration_inventory",
+        lambda _project: ({"project": set(), "global": set()}, False),
+    )
+
+    detail = runtime._mcp_details(platform, project, ["power-bi-local"])[0]
+
+    assert detail["machine_requirements"][-1] == {
+        "id": "nodejs",
+        "minimum_version": "18",
+        "reason": "Safe reason",
+    }
+    rendered = yaml.safe_dump(detail, sort_keys=False)
     assert "private-command" not in rendered
     assert "secret" not in rendered
 

@@ -199,6 +199,15 @@ def _mcp_details(snapshot: PlatformSnapshot, project: Path, server_ids: list[str
         preparation = readiness.get("preparation") if isinstance(readiness.get("preparation"), dict) else {}
         authentication = readiness.get("authentication") if isinstance(readiness.get("authentication"), dict) else {}
         aliases = [str(item) for item in readiness.get("aliases", []) if isinstance(item, str)]
+        machine_requirements = []
+        for requirement in readiness.get("machine_requirements", []):
+            if not isinstance(requirement, dict) or not isinstance(requirement.get("id"), str):
+                continue
+            detail = {"id": requirement["id"]}
+            for key in ("minimum_version", "reason"):
+                if isinstance(requirement.get(key), str):
+                    detail[key] = requirement[key]
+            machine_requirements.append(detail)
         configured = bool(({server_id, *aliases}) & configured_names)
         required_variables = [str(item) for item in preparation.get("required_environment_variables", []) if isinstance(item, str)]
         variables_present = all(bool(os.environ.get(name)) for name in required_variables)
@@ -221,6 +230,7 @@ def _mcp_details(snapshot: PlatformSnapshot, project: Path, server_ids: list[str
             "state": state,
             "transport": server.get("transport"),
             "aliases": aliases,
+            "machine_requirements": machine_requirements,
             "preparation": {key: preparation[key] for key in ("mode", "kit", "documentation", "project_configuration", "required_environment_variables") if key in preparation},
             "authentication": {key: authentication[key] for key in ("type", "oauth_required") if key in authentication},
         })

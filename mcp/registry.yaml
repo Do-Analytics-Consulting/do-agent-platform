@@ -9,6 +9,12 @@ servers:
   readiness:
     aliases:
     - powerbi-modeling-mcp
+    machine_requirements:
+    - id: nodejs
+      minimum_version: '18'
+      reason: Necessário para executar o servidor local Power BI Modeling via npx.
+    - id: npx
+      reason: Necessário para preparar e executar o servidor local Power BI Modeling.
     preparation:
       mode: managed-local-kit
       kit: powerbi_modeling_mcp
@@ -33,6 +39,12 @@ servers:
     endpoint_or_command_env: POWER_BI_REPORT_LOCAL_COMMAND
   readiness:
     aliases: []
+    machine_requirements:
+    - id: nodejs
+      minimum_version: '18'
+      reason: Necessário para preparar e executar o servidor local Power BI Report via npx.
+    - id: npx
+      reason: Necessário para preparar e executar o servidor local Power BI Report.
     preparation:
       mode: managed-local-kit
       kit: powerbi_report_mcp
@@ -64,6 +76,12 @@ servers:
     endpoint_or_command_env: FABRIC_LOCAL_COMMAND
   readiness:
     aliases: []
+    machine_requirements:
+    - id: nodejs
+      minimum_version: '18'
+      reason: Necessário para preparar e executar o servidor local Fabric via npx.
+    - id: npx
+      reason: Necessário para preparar e executar o servidor local Fabric.
     preparation:
       mode: managed-local-kit
       kit: fabric_local_mcp
@@ -113,6 +131,13 @@ servers:
   readiness:
     aliases:
     - databricks-mcp
+    machine_requirements:
+    - id: python
+      reason: Necessário para executar o servidor MCP local do Databricks.
+    - id: git
+      reason: Necessário para obter a versão fixada do AI Dev Kit do Databricks.
+    - id: uv
+      reason: Necessário para preparar o ambiente Python isolado do servidor Databricks.
     preparation:
       mode: managed-local-kit
       kit: databricks-mcp
