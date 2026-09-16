@@ -7,7 +7,15 @@ description: Descobre, inicializa, adota, compõe ou valida projetos governados 
 
 Use o runtime incluído neste plugin para obter a plataforma do GitHub e aplicar sua governança no projeto atual. O lançador está em `../../runtime/do-agent.ps1`, relativo a este arquivo.
 
-Antes de chamar o lançador, verifique se `uv` está disponível. Se não estiver, explique que ele é uma dependência local do runtime e peça autorização para o Codex instalá-lo; nunca instale software silenciosamente. Em máquina nova, execute `runtime/do-agent.ps1 setup` somente após obter autorização explícita para preparar o cache local de PyYAML e jsonschema. Retome o bootstrap somente depois de confirmar a instalação/preparação.
+## Machine Readiness
+
+Antes de executar `setup` ou qualquer `install-mcp`, rode `runtime/do-agent.ps1 readiness check`. O preflight é somente leitura e verifica os runtimes de máquina necessários antes de depender de Python ou `uv`.
+
+- Se tudo estiver `ready`, prossiga normalmente. Em máquina nova, execute `runtime/do-agent.ps1 setup` somente após autorização explícita para preparar o cache local de PyYAML e jsonschema.
+- Se houver pendências, apresente antes o plano exato: identificador interno da dependência, pacote `winget` permitido, motivo e MCPs afetados. Peça aprovação explícita e granular para cada identificador; uma aprovação para `nodejs`, por exemplo, não autoriza `python`, `uv` ou `git`.
+- Só depois da aprovação exata execute a instalação assistida pelo `readiness install`, rode novamente `readiness check` e retome `setup` ou `install-mcp` somente quando os requisitos relevantes estiverem `ready`.
+- O escopo é Windows + `winget`. Sem `winget`, explique a pendência e oriente a instalação manual; não use URLs arbitrárias, `curl`, scripts remotos, npm global ou instalação silenciosa como fallback.
+- Nunca instale Power BI Desktop, extensões de IDE, Databricks CLI ou outro software fora da allowlist. Nunca faça login, OAuth, configure perfis, grave credenciais, segredos ou altere PATH manualmente.
 
 ## Projeto novo ou existente
 
@@ -44,6 +52,7 @@ Antes de planejar, usar ferramentas ou editar:
 3. Execute `validate` com o cliente e ambiente confirmados.
 4. Execute `resolve`, passando cada capability selecionada com `--capability`.
 5. Consulte `mcp_details` no resultado de `resolve` e em `.ai/resolved-context.yaml` antes de alegar ausência de MCP ou solicitar instalação, configuração ou autenticação. Use somente os agentes, skills e MCPs retornados; os detalhes são orientação, não autorização para instalar, fazer login ou gravar credenciais.
+6. Antes de cada `install-mcp`, execute `readiness check` e avalie somente os requisitos de máquina declarados para aquele MCP. Se algo faltar, siga o plano e a aprovação granular de Machine Readiness; não inicie o kit enquanto a revalidação não estiver `ready`.
 
 ```powershell
 & <plugin-root>\runtime\do-agent.ps1 resolve --project <projeto> --confirm-client <cliente> --environment dev --capability <id> --task "<tarefa>"

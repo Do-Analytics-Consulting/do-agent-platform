@@ -94,6 +94,25 @@ def test_active_mcps_declare_non_sensitive_readiness_metadata() -> None:
         "DATABRICKS_LOCAL_COMMAND",
         "DATABRICKS_LOCAL_PROFILE",
     ]
+    assert by_id["power-bi-local"]["readiness"]["machine_requirements"] == [
+        {
+            "id": "nodejs",
+            "minimum_version": "18",
+            "reason": "Necessário para executar o servidor local Power BI Modeling via npx.",
+        },
+        {
+            "id": "npx",
+            "reason": "Necessário para preparar e executar o servidor local Power BI Modeling.",
+        },
+    ]
+    for server_id in ("power-bi-report-local", "fabric-local"):
+        assert [item["id"] for item in by_id[server_id]["readiness"]["machine_requirements"]] == ["nodejs", "npx"]
+        assert by_id[server_id]["readiness"]["machine_requirements"][0]["minimum_version"] == "18"
+    assert [item["id"] for item in by_id["databricks-local"]["readiness"]["machine_requirements"]] == [
+        "python",
+        "git",
+        "uv",
+    ]
     fabric_core = by_id["fabric-core"]
     assert fabric_core["transport"] == "remote"
     assert fabric_core["readiness"]["preparation"]["mode"] == "remote-oauth"

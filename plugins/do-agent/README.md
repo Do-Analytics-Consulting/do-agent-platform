@@ -17,13 +17,17 @@ Consulte o [guia de instalação e onboarding](../../docs/do-agent-installation.
 
 - conta GitHub corporativa membro da organização `Do-Analytics-Consulting`, com ao menos leitura no repositório privado `do-agent-platform` e SSO autorizado quando exigido;
 - transporte Git da máquina autenticado com essa mesma conta para a instalação e atualização do marketplace;
-- `uv` e o cache local de `PyYAML` e `jsonschema`; o runtime não baixa dependências durante o uso.
+- em Windows, o preflight Machine Readiness verifica Python, `uv`, Git, Node.js 18+ e `npx` antes de preparar o runtime ou instalar MCPs. Ele não altera a máquina durante a verificação.
 
 O script declara Python 3.12 e executa o runtime em modo offline. Em uma máquina nova, prepare uma vez o cache de `PyYAML` e `jsonschema`, com autorização de rede explícita:
 
 ```powershell
 & <plugin-root>\runtime\do-agent.ps1 setup
 ```
+
+Antes de `setup` ou de instalar um MCP, o agente executa `runtime/do-agent.ps1 readiness check`. Se uma dependência estiver ausente ou em versão incompatível, ele apresenta o identificador, o pacote `winget` da allowlist, o motivo e os MCPs afetados. A instalação requer aprovação explícita por dependência e sempre é seguida de uma nova verificação. O escopo inicial é Windows + `winget`; sem `winget`, há orientação manual, sem download alternativo ou instalação silenciosa.
+
+Machine Readiness não instala Power BI Desktop, extensões de IDE ou Databricks CLI, não faz login/OAuth, não grava segredos e não altera o PATH. Autenticação e perfis de serviços continuam etapas manuais e independentes.
 
 Se o cache não estiver preparado, os demais comandos falham antes de criar ou alterar arquivos.
 
@@ -47,6 +51,6 @@ do_agent.py resolve   # produz agentes, skills e MCPs permitidos
 
 O bootstrap já materializa as capabilities configuradas como `active` no template e suas dependências transitivas. Tecnologias de cliente não selecionadas são omitidas do projeto; após descoberta ou intenção registrada e confirmação explícita, `compose` registra e ativa somente as capabilities escolhidas.
 
-Os comandos `init` e `adopt` exigem `--owner`. A saída de `resolve` também inclui `mcp_details`, com prontidão e orientação sanitizada de cada MCP; consulte-a antes de pedir instalação, configuração ou autenticação. O runtime instala somente kits MCP locais explicitamente aprovados e pinados no catálogo; não grava credenciais, inicia OAuth nem testa conectividade remota.
+Os comandos `init` e `adopt` exigem `--owner`. A saída de `resolve` também inclui `mcp_details`, com prontidão, requisitos de máquina e orientação sanitizada de cada MCP; consulte-a antes de pedir instalação, configuração ou autenticação. Antes de `install-mcp`, o agente executa o preflight para os requisitos declarados e somente instala runtimes-base aprovados individualmente. O runtime instala somente kits MCP locais explicitamente aprovados e pinados no catálogo; não grava credenciais, inicia OAuth nem testa conectividade remota.
 
 Os sinais de tecnologia e termos de intenção são dados versionados em `adapters/project-discovery.yaml`. Em projeto novo, o runtime primeiro mapeia o objetivo declarado para capabilities candidatas e lacunas conhecidas; em projeto existente, também usa evidências dos artefatos. Agentes ou dependências `planned` são apresentados, mas nunca ativados como se estivessem prontos.
