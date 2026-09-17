@@ -1,7 +1,6 @@
 from __future__ import annotations
 
 import importlib.util
-import json
 import shutil
 import tomllib
 from pathlib import Path
@@ -725,11 +724,14 @@ def test_resolve_includes_redacted_mcp_readiness_details(tmp_path: Path, monkeyp
         environment="dev",
         capability_ids=["power-bi"],
     )
-    (project / ".mcp.json").write_text(
-        json.dumps({"mcpServers": {"powerbi-modeling-mcp": {"command": "private-command", "env": {"TOKEN": "secret"}}}}),
+    codex_home = tmp_path / "codex-home"
+    monkeypatch.setattr(runtime.Path, "home", lambda: codex_home)
+    (codex_home / ".codex").mkdir(parents=True)
+    (codex_home / ".codex" / "config.toml").write_text(
+        '[mcp_servers.powerbi-modeling-mcp]\ncommand = "private-command"\n'
+        '[mcp_servers.powerbi-modeling-mcp.env]\nTOKEN = "secret"\n',
         encoding="utf-8",
     )
-    monkeypatch.setenv("POWER_BI_LOCAL_COMMAND", "private-command")
 
     resolved = runtime.resolve_context(
         platform,
@@ -756,7 +758,7 @@ def test_resolve_includes_redacted_mcp_readiness_details(tmp_path: Path, monkeyp
             "reason": "Necessário para preparar e executar o servidor local Power BI Modeling.",
         },
     ]
-    assert detail["preparation"]["required_environment_variables"] == ["POWER_BI_LOCAL_COMMAND"]
+    assert detail["preparation"]["required_environment_variables"] == []
     rendered = yaml.safe_dump(resolved, sort_keys=False)
     assert "private-command" not in rendered
     assert "secret" not in rendered
@@ -783,7 +785,7 @@ def test_mcp_details_expose_only_safe_declared_machine_requirements(
     monkeypatch.setattr(
         runtime,
         "_mcp_configuration_inventory",
-        lambda _project: ({"project": set(), "global": set()}, False),
+        lambda _project: ({"project": {}, "global": {}}, False),
     )
 
     detail = runtime._mcp_details(platform, project, ["power-bi-local"])[0]
@@ -809,7 +811,7 @@ def test_mcp_readiness_accepts_only_declared_aliases_and_handles_remote_oauth(
     monkeypatch.setattr(
         runtime,
         "_mcp_configuration_inventory",
-        lambda _project: ({"project": {"powerbi-modeling-mcp-typo"}, "global": set()}, False),
+        lambda _project: ({"project": {"powerbi-modeling-mcp-typo": set()}, "global": {}}, False),
     )
     typo_detail = runtime._mcp_details(platform, project, ["power-bi-local"])[0]
     assert typo_detail["state"] == "needs-install"
@@ -817,7 +819,7 @@ def test_mcp_readiness_accepts_only_declared_aliases_and_handles_remote_oauth(
     monkeypatch.setattr(
         runtime,
         "_mcp_configuration_inventory",
-        lambda _project: ({"project": {"fabric-core"}, "global": set()}, False),
+        lambda _project: ({"project": {}, "global": {"fabric-core": set()}}, False),
     )
     monkeypatch.setenv("FABRIC_CORE_MCP_URL", "https://private.example.test/mcp")
     fabric_detail = runtime._mcp_details(platform, project, ["fabric-core"])[0]
@@ -836,11 +838,46 @@ def test_mcp_readiness_marks_unreadable_configuration_unverified(tmp_path: Path,
     monkeypatch.setattr(
         runtime,
         "_mcp_configuration_inventory",
-        lambda _project: ({"project": set(), "global": set()}, True),
+        lambda _project: ({"project": {}, "global": {}}, True),
     )
 
     detail = runtime._mcp_details(platform, project, ["databricks-local"])[0]
     assert detail["state"] == "configured-unverified"
+
+
+def test_mcp_readiness_uses_real_installer_configuration_by_scope(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    runtime = load_runtime()
+    platform = snapshot(tmp_path)
+    project = tmp_path / "project"
+    project.mkdir()
+    (project / ".codex").mkdir()
+    (project / ".codex" / "config.toml").write_text(
+        '[mcp_servers.databricks]\ncommand = "uv"\nargs = ["run", "server.py"]\n'
+        '[mcp_servers.databricks.env]\nDATABRICKS_CONFIG_PROFILE = "acme-dev"\n',
+        encoding="utf-8",
+    )
+    codex_home = tmp_path / "codex-home"
+    monkeypatch.setattr(runtime.Path, "home", lambda: codex_home)
+    (codex_home / ".codex").mkdir(parents=True)
+    (codex_home / ".codex" / "config.toml").write_text(
+        '[mcp_servers.fabric-local]\ncommand = "npx"\n'
+        '[mcp_servers.powerbi-modeling-mcp]\ncommand = "npx"\n'
+        '[mcp_servers.powerbi-report]\ncommand = "npx"\n',
+        encoding="utf-8",
+    )
+
+    details = runtime._mcp_details(platform, project, [
+        "databricks-local", "fabric-local", "power-bi-local", "power-bi-report-local",
+    ])
+
+    assert {detail["id"]: detail["state"] for detail in details} == {
+        "databricks-local": "configured-unverified",
+        "fabric-local": "ready",
+        "power-bi-local": "ready",
+        "power-bi-report-local": "ready",
+    }
 
 
 def test_install_mcp_returns_a_scoped_plan_without_approval(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:

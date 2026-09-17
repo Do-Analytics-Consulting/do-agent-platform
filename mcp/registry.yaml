@@ -24,9 +24,8 @@ servers:
         entrypoint: configurar_powerbi_modeling.ps1
         scope: global
       documentation: mcp/servers/power-bi/README.md
-      project_configuration: .mcp.json
-      required_environment_variables:
-      - POWER_BI_LOCAL_COMMAND
+      project_configuration: ~/.codex/config.toml
+      required_environment_variables: []
     authentication:
       type: local-client
       oauth_required: false
@@ -38,7 +37,8 @@ servers:
   configuration:
     endpoint_or_command_env: POWER_BI_REPORT_LOCAL_COMMAND
   readiness:
-    aliases: []
+    aliases:
+    - powerbi-report
     machine_requirements:
     - id: nodejs
       minimum_version: '18'
@@ -54,9 +54,8 @@ servers:
         entrypoint: configurar_powerbi_report_mcp.ps1
         scope: global
       documentation: mcp/servers/power-bi/README.md
-      project_configuration: .mcp.json
-      required_environment_variables:
-      - POWER_BI_REPORT_LOCAL_COMMAND
+      project_configuration: ~/.codex/config.toml
+      required_environment_variables: []
     authentication:
       type: local-client
       oauth_required: false
@@ -75,7 +74,8 @@ servers:
   configuration:
     endpoint_or_command_env: FABRIC_LOCAL_COMMAND
   readiness:
-    aliases: []
+    aliases:
+    - fabric-local
     machine_requirements:
     - id: nodejs
       minimum_version: '18'
@@ -91,9 +91,8 @@ servers:
         entrypoint: configurar_fabric_local.ps1
         scope: global
       documentation: mcp/servers/microsoft-fabric/README.md
-      project_configuration: .mcp.json
-      required_environment_variables:
-      - FABRIC_LOCAL_COMMAND
+      project_configuration: ~/.codex/config.toml
+      required_environment_variables: []
     authentication:
       type: local-client
       oauth_required: false
@@ -130,7 +129,7 @@ servers:
     endpoint_or_command_env: DATABRICKS_LOCAL_COMMAND
   readiness:
     aliases:
-    - databricks-mcp
+    - databricks
     machine_requirements:
     - id: python
       reason: Necessário para executar o servidor MCP local do Databricks.
@@ -147,10 +146,8 @@ servers:
         entrypoint: configurar_databricks.ps1
         scope: project
       documentation: mcp/servers/databricks/README.md
-      project_configuration: .mcp.json
-      required_environment_variables:
-      - DATABRICKS_LOCAL_COMMAND
-      - DATABRICKS_LOCAL_PROFILE
+      project_configuration: .codex/config.toml
+      required_environment_variables: []
     authentication:
       type: local-profile
       oauth_required: false

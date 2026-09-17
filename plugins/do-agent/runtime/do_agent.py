@@ -133,8 +133,8 @@ def _write_yaml(path: Path, value: dict[str, Any]) -> None:
     )
 
 
-def _mcp_configuration_names(path: Path) -> tuple[set[str], bool]:
-    """Return declared MCP names without retaining configuration values."""
+def _mcp_configuration_entries(path: Path) -> tuple[dict[str, set[str]], bool]:
+    """Return declared MCP names and environment-variable names only."""
     try:
         content = path.read_text(encoding="utf-8")
         if path.suffix.lower() == ".json":
@@ -144,19 +144,23 @@ def _mcp_configuration_names(path: Path) -> tuple[set[str], bool]:
             data = tomllib.loads(content)
             sections = [data.get("mcp_servers", {})]
         else:
-            return set(), True
+            return {}, True
     except (OSError, UnicodeDecodeError, ValueError, tomllib.TOMLDecodeError):
-        return set(), True
+        return {}, True
 
-    names: set[str] = set()
+    entries: dict[str, set[str]] = {}
     for section in sections:
         if isinstance(section, dict):
-            names.update(str(name) for name in section if isinstance(name, str))
-    return names, False
+            for name, value in section.items():
+                if not isinstance(name, str):
+                    continue
+                env = value.get("env", {}) if isinstance(value, dict) else {}
+                entries[name] = {key for key in env if isinstance(key, str)} if isinstance(env, dict) else set()
+    return entries, False
 
 
-def _mcp_configuration_inventory(project: Path) -> tuple[dict[str, set[str]], bool]:
-    """Inspect only configured server names in known project and Codex files."""
+def _mcp_configuration_inventory(project: Path) -> tuple[dict[str, dict[str, set[str]]], bool]:
+    """Inspect only configured server and environment-variable names by scope."""
     locations: dict[str, list[Path]] = {
         "project": [project / ".mcp.json", project / ".codex" / "config.toml"],
         "global": [Path.home() / ".codex" / "config.toml"],
@@ -165,7 +169,7 @@ def _mcp_configuration_inventory(project: Path) -> tuple[dict[str, set[str]], bo
     if app_data:
         locations["global"].append(Path(app_data) / "Codex" / "config.toml")
 
-    inventory = {scope: set() for scope in locations}
+    inventory: dict[str, dict[str, set[str]]] = {scope: {} for scope in locations}
     unreadable = False
     seen: set[Path] = set()
     for scope, paths in locations.items():
@@ -174,8 +178,8 @@ def _mcp_configuration_inventory(project: Path) -> tuple[dict[str, set[str]], bo
             if resolved in seen or not path.is_file():
                 continue
             seen.add(resolved)
-            names, failed = _mcp_configuration_names(path)
-            inventory[scope].update(names)
+            entries, failed = _mcp_configuration_entries(path)
+            inventory[scope].update(entries)
             unreadable = unreadable or failed
     return inventory, unreadable
 
@@ -185,7 +189,6 @@ def _mcp_details(snapshot: PlatformSnapshot, project: Path, server_ids: list[str
     registry = _load_yaml(snapshot.path / "mcp/registry.yaml")
     servers = {item.get("id"): item for item in registry.get("servers", []) if isinstance(item, dict)}
     inventory, unreadable_configuration = _mcp_configuration_inventory(project)
-    configured_names = inventory["project"] | inventory["global"]
     details: list[dict[str, Any]] = []
 
     for server_id in server_ids:
@@ -208,13 +211,22 @@ def _mcp_details(snapshot: PlatformSnapshot, project: Path, server_ids: list[str
                 if isinstance(requirement.get(key), str):
                     detail[key] = requirement[key]
             machine_requirements.append(detail)
-        configured = bool(({server_id, *aliases}) & configured_names)
-        required_variables = [str(item) for item in preparation.get("required_environment_variables", []) if isinstance(item, str)]
-        variables_present = all(bool(os.environ.get(name)) for name in required_variables)
+        installation = preparation.get("installation") if isinstance(preparation.get("installation"), dict) else {}
+        scope = installation.get("scope")
+        configured_entries = (
+            inventory.get(scope, {})
+            if scope in {"project", "global"}
+            else {**inventory["project"], **inventory["global"]}
+        )
+        configured_alias = next((name for name in [server_id, *aliases] if name in configured_entries), None)
+        configured = configured_alias is not None
+        configured_env = configured_entries.get(configured_alias, set()) if configured_alias else set()
 
         if configured and authentication.get("oauth_required"):
             state = "needs-auth"
-        elif configured and variables_present:
+        elif configured and authentication.get("type") == "local-profile":
+            state = "configured-unverified" if "DATABRICKS_CONFIG_PROFILE" in configured_env else "needs-configuration"
+        elif configured and server.get("transport") == "local":
             state = "ready"
         elif configured:
             state = "needs-configuration"
@@ -231,7 +243,11 @@ def _mcp_details(snapshot: PlatformSnapshot, project: Path, server_ids: list[str
             "transport": server.get("transport"),
             "aliases": aliases,
             "machine_requirements": machine_requirements,
-            "preparation": {key: preparation[key] for key in ("mode", "kit", "documentation", "project_configuration", "required_environment_variables") if key in preparation},
+            "preparation": {
+                key: preparation[key]
+                for key in ("mode", "kit", "documentation", "project_configuration", "required_environment_variables")
+                if key in preparation
+            },
             "authentication": {key: authentication[key] for key in ("type", "oauth_required") if key in authentication},
         })
     return details
