@@ -83,6 +83,9 @@ def test_active_mcps_declare_non_sensitive_readiness_metadata() -> None:
 
     by_id = {server["id"]: server for server in active_servers}
     assert by_id["power-bi-local"]["readiness"]["aliases"] == ["powerbi-modeling-mcp"]
+    assert by_id["power-bi-report-local"]["readiness"]["aliases"] == ["powerbi-report"]
+    assert by_id["fabric-local"]["readiness"]["aliases"] == ["fabric-local"]
+    assert by_id["databricks-local"]["readiness"]["aliases"] == ["databricks"]
     for server_id in ("power-bi-local", "power-bi-report-local", "fabric-local", "databricks-local"):
         installation = by_id[server_id]["readiness"]["preparation"]["installation"]
         assert installation["repository"] == "https://github.com/Do-Analytics-Consulting/mcp-kits.git"
@@ -90,10 +93,7 @@ def test_active_mcps_declare_non_sensitive_readiness_metadata() -> None:
         assert installation["entrypoint"].endswith(".ps1")
         assert installation["scope"] in {"global", "project"}
     assert by_id["databricks-local"]["readiness"]["preparation"]["installation"]["scope"] == "project"
-    assert by_id["databricks-local"]["readiness"]["preparation"]["required_environment_variables"] == [
-        "DATABRICKS_LOCAL_COMMAND",
-        "DATABRICKS_LOCAL_PROFILE",
-    ]
+    assert by_id["databricks-local"]["readiness"]["preparation"]["project_configuration"] == ".codex/config.toml"
     assert by_id["power-bi-local"]["readiness"]["machine_requirements"] == [
         {
             "id": "nodejs",
