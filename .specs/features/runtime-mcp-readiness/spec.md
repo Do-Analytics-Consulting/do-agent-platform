@@ -12,6 +12,9 @@ ao estado instalado.
 - O `setup` pré-aquece todas as dependências usadas pelo runtime e pelas
   validações da plataforma (`PyYAML` e `jsonschema`); comandos normais as usam
   apenas em modo offline.
+- O runtime declara essas dependências nos metadados PEP 723 do próprio script.
+  `setup` e os comandos normais usam a mesma invocação `uv run --script`, de
+  modo que um cache novo preparado por `setup` permita a execução offline.
 - Após `install-mcp` bem-sucedido, `resolved-context.yaml` recalcula somente
   `mcp_details` a partir da configuração efetiva, sem inferir estado pelo recibo.
 - `databricks-local` recebe o perfil `<client_id>-<environment>` no instalador.
