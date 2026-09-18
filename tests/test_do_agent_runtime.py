@@ -23,10 +23,11 @@ def load_runtime():
 
 def test_launcher_uses_all_cached_platform_dependencies_only() -> None:
     launcher = (ROOT / "plugins/do-agent/runtime/do-agent.ps1").read_text(encoding="utf-8")
+    runtime = RUNTIME_PATH.read_text(encoding="utf-8")
     assert "--offline" in launcher
+    assert "--script" in launcher
     assert '$args[0] -eq "setup"' in launcher
-    assert "PyYAML>=6.0,<7" in launcher
-    assert "jsonschema>=4.23,<5" in launcher
+    assert 'dependencies = ["PyYAML>=6.0,<7", "jsonschema>=4.23,<5"]' in runtime
 
 
 def test_launcher_routes_readiness_before_requiring_uv() -> None:
