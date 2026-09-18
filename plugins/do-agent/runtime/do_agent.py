@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # /// script
 # requires-python = ">=3.12"
-# dependencies = ["PyYAML>=6.0,<7"]
+# dependencies = ["PyYAML>=6.0,<7", "jsonschema>=4.23,<5"]
 # ///
 """Bootstrap and resolve governed client projects from a GitHub platform snapshot."""
 
