@@ -393,6 +393,19 @@ def test_discover_does_not_propose_power_bi_without_evidence(tmp_path: Path) -> 
     assert result["proposals"] == []
 
 
+def test_discover_ignores_uv_cache(tmp_path: Path) -> None:
+    runtime = load_runtime()
+    project = tmp_path / "cache-only-project"
+    cache = project / ".uv-cache"
+    cache.mkdir(parents=True)
+    (cache / "report.pbix").write_bytes(b"fake-pbix")
+    (cache / "metadata.py").write_text("Databricks Unity Catalog with Power BI DAX and pytest.", encoding="utf-8")
+
+    result = runtime.discover_project(snapshot(tmp_path), project)
+
+    assert result["proposals"] == []
+
+
 def test_discover_uses_generic_profiles_and_reports_platform_readiness(tmp_path: Path) -> None:
     runtime = load_runtime()
     platform = snapshot(tmp_path)
