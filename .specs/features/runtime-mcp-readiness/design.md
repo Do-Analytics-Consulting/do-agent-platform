@@ -1,6 +1,6 @@
 # Runtime MCP readiness — design
 
-**Status:** In progress
+**Status:** Done
 
 ## Decisões
 

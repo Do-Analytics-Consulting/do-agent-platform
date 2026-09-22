@@ -1,5 +1,7 @@
 # Runtime MCP readiness
 
+**Status:** Done
+
 ## Objetivo
 
 Tornar o bootstrap determinístico em rede restrita e manter o contexto MCP fiel
