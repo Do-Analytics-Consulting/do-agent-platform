@@ -1,5 +1,7 @@
 # Design — Machine Readiness
 
+**Status:** Done
+
 ## Decisões
 
 - A primeira entrega atende somente Windows e usa `winget` como único canal

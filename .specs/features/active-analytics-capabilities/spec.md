@@ -1,6 +1,6 @@
 # Capabilities analíticas ativas
 
-**Status:** Approved
+**Status:** Done
 
 ## Objetivo
 

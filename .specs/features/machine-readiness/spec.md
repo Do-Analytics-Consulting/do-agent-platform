@@ -1,5 +1,7 @@
 # Machine Readiness
 
+**Status:** Done
+
 ## Objetivo
 
 Preparar uma máquina Windows nova para executar o Do Agent e seus MCPs locais

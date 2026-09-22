@@ -1,7 +1,7 @@
 # Capabilities vinculadas ao escopo do projeto — design
 
 **Spec:** `.specs/features/scope-bound-capabilities/spec.md`
-**Status:** Approved
+**Status:** Done
 
 ## Decisões
 

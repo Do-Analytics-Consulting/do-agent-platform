@@ -1,5 +1,7 @@
 # MCP Client Targeting Specification
 
+**Status:** In progress
+
 ## Problem
 
 Managed MCP kits update every supported client configuration in one run. A malformed or unavailable non-Codex client can block a Codex installation.

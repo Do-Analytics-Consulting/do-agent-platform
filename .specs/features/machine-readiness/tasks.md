@@ -1,5 +1,7 @@
 # Tasks — Machine Readiness
 
+**Status:** Done
+
 ## T1 — Criar o preflight Windows
 
 - **Requisitos:** MR-01, MR-02, MR-06, MR-08, MR-09
