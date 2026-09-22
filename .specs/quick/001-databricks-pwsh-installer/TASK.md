@@ -1,7 +1,7 @@
 # Quick Task 001: Run MCP installers with PowerShell 7
 
 **Date:** 2026-09-15
-**Status:** In Progress
+**Status:** Done
 
 ## Description
 
@@ -14,5 +14,5 @@ Prefer PowerShell 7 for managed MCP installers so the pinned Databricks installe
 
 ## Verification
 
-- [ ] Focused runtime tests pass.
-- [ ] Databricks installation completes in the temporary project.
+- [x] Focused runtime tests pass.
+- [x] Databricks installation completes in the temporary project.

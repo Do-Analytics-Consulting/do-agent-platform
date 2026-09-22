@@ -1,6 +1,6 @@
 # Fontes oficiais para skills de domínio — especificação
 
-**Status:** In progress
+**Status:** Done
 
 ## Objetivo
 

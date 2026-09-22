@@ -1,6 +1,6 @@
 # Prontidão de MCPs e owner obrigatório
 
-**Status:** Proposed
+**Status:** Done
 
 ## Objetivo
 

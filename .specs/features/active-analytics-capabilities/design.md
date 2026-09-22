@@ -1,7 +1,7 @@
 # Capabilities analíticas ativas — design
 
 **Spec:** `.specs/features/active-analytics-capabilities/spec.md`
-**Status:** Approved
+**Status:** Done
 
 ## Arquitetura
 

@@ -1,6 +1,6 @@
 # Capabilities vinculadas ao escopo do projeto
 
-**Status:** Approved
+**Status:** Done
 
 ## Objetivo
 

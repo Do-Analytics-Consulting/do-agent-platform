@@ -1,7 +1,7 @@
 # Prontidão de MCPs e owner obrigatório — design
 
 **Spec:** `.specs/features/mcp-readiness-and-owner/spec.md`
-**Status:** Proposed
+**Status:** Done
 
 ## Decisões
 
