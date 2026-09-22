@@ -29,4 +29,3 @@ discovery / init / compose / validate / resolve
   runtime.
 - Kits MCP são invocados somente após aprovação explícita e a configuração
   efetiva determina o estado de prontidão.
-

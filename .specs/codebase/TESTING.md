@@ -32,4 +32,3 @@
 Os testes são paralelizáveis quando executados pelo pytest porque usam
 diretórios temporários; os testes que observam configuração global a substituem
 por fixtures locais.
-

@@ -22,4 +22,3 @@
 - Configuração e catálogo: YAML, JSON, TOML e JSON Schema.
 - Integração de plataforma: GitHub via Git HTTPS; MCPs locais e remotos são
   declarados, nunca autenticados pelo runtime.
-

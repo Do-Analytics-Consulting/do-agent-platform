@@ -19,4 +19,3 @@
 Antes de alterar o status para `Done`, registrar para os quatro kits: comando
 executado, commit do kit, saída sanitizada de `codex mcp list` e estado de
 `resolve` conforme a matriz da spec.
-

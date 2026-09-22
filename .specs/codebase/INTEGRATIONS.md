@@ -22,4 +22,3 @@ são automatizados.
 **Uso:** instalar MCP local após aprovação humana.
 **Implementação:** o registry fixa fonte e commit; o runtime invoca somente o
 entrypoint declarado e registra recibo sem segredos.
-

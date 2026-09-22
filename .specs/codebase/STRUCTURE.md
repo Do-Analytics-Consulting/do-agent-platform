@@ -23,4 +23,3 @@ do-agent-platform/
   `tests/test_do_agent_runtime.py`.
 - Política: `policies/` e contratos associados; exige revisão de ownership.
 - Evidência e planejamento: `.specs/`.
-

@@ -22,4 +22,3 @@
 - PROD permanece sem escrita por agentes; mudanças usam branch e PR.
 - Documentação descreve estado real (`active`, `planned`, `blocked`) em vez de
   inferir disponibilidade.
-

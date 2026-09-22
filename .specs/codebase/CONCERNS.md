@@ -30,4 +30,3 @@ versioná-los por acidente.
 **Impacto:** decisões locais podem não acompanhar o PR.
 **Ação:** copiar evidências duráveis para `validation.md` da feature antes de
 marcá-la como concluída.
-
