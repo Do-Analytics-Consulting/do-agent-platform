@@ -1,6 +1,6 @@
 # Roadmap
 
-**Marco atual:** Prontidão MCP ponta a ponta
+**Marco atual:** MCP Client Targeting
 **Status:** IN PROGRESS
 
 ---
@@ -16,7 +16,7 @@ dado de cliente.
 identificados corretamente no `resolved-context.yaml`; autenticação remota
 permanece explícita e separada.
 
-### Runtime MCP readiness — IN PROGRESS
+### Runtime MCP readiness — COMPLETE
 
 - Alinhar aliases, escopos e evidências do catálogo às saídas reais dos kits
   Databricks, Fabric Local, Power BI Modeling e Power BI Report.
@@ -24,12 +24,28 @@ permanece explícita e separada.
   não realizaram autenticação.
 - Cobrir o contrato com fixtures das configurações efetivamente emitidas,
   evitando mocks da decisão de prontidão.
-- Executar uma UAT limpa e controlada em projeto vazio, incluindo lista do
-  Codex, inicialização `stdio` e `resolve`.
+- UAT sanitizada confirmou os quatro processos `stdio`, os registros efetivos
+  e o estado resolvido do Databricks.
 
-**Critério de conclusão:** a matriz de compatibilidade em
-`features/runtime-mcp-readiness/spec.md` passa integralmente. Um recibo de
-instalação, isoladamente, não fecha o marco.
+**Concluído:** a matriz de compatibilidade em
+`features/runtime-mcp-readiness/spec.md` passou; a evidência está em
+`features/runtime-mcp-readiness/validation.md`.
+
+---
+
+## MCP Client Targeting
+
+**Objetivo:** instalar por padrão somente o registro Codex, preservando o
+modo amplo como opção explícita.
+
+### MCP Client Targeting — IN PROGRESS
+
+- Validar o modo amplo explícito nos kits pinados.
+- Executar a UAT Codex-only nos quatro instaladores, incluindo um cliente
+  não-Codex indisponível.
+
+**Critério de conclusão:** os requisitos em
+`features/mcp-client-targeting/spec.md` passam integralmente.
 
 ---
 
