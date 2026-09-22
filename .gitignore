@@ -20,4 +20,7 @@ build/
 secrets/
 platform-report.json
 STATE.md
+.specs/
+/mcp-kits/
+/.mcp-kits-client-targeting/
 .claude/
