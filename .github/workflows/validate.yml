@@ -18,9 +18,12 @@ jobs:
           cache: pip
       - run: pip install -e ".[dev]"
       - run: python scripts/validate_all.py
-      - run: python scripts/validate_paths.py --base "${{ github.event.pull_request.base.sha || 'HEAD~1' }}"
+      - if: github.event_name == 'pull_request'
+        run: python scripts/validate_paths.py --base "${{ github.event.pull_request.base.sha }}" --branch "${{ github.head_ref }}" --require-changelog
         env:
           AGENT_ID: "${{ vars.RESPONSIBLE_AGENT }}"
+      - if: github.event_name == 'push'
+        run: python scripts/validate_paths.py --base HEAD~1 --branch "${{ github.ref_name }}"
       - run: python scripts/run_evaluations.py
       - run: python scripts/check_links.py
       - run: python scripts/scan_secrets.py

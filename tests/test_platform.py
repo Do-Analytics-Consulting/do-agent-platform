@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import sys
 from pathlib import Path
 from typing import Any
 from xml.etree import ElementTree
@@ -10,7 +11,8 @@ import yaml
 
 from scripts.generate_report import build_report
 from scripts.validate_all import find_cycles, validate
-from scripts.validate_paths import actor_from_branch, is_allowed
+from scripts.validate_paths import actor_from_branch, is_allowed, resolve_actor
+from scripts.validate_paths import main as validate_paths
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -194,6 +196,28 @@ def test_path_policy_is_deny_by_default() -> None:
     assert actor_from_branch("agent/example/topic") == "example"
     assert actor_from_branch("human/alice/topic") == "platform-maintainer"
     assert actor_from_branch("codex/platform-maintainer/topic") == "platform-maintainer"
+    assert actor_from_branch("codex/platform-maintainer") is None
+    assert actor_from_branch("codex/platform-maintainer/topic/extra") is None
+    assert actor_from_branch("codex//topic") is None
+
+
+def test_branch_actor_must_match_declared_actor() -> None:
+    assert resolve_actor("agent/example/topic", "example") == "example"
+    assert resolve_actor("human/gidalves/topic", "platform-maintainer") == "platform-maintainer"
+    assert resolve_actor("codex/platform-maintainer/topic", "other") is None
+
+
+def test_pull_request_requires_changelog(monkeypatch: Any) -> None:
+    monkeypatch.setenv("CHANGED_FILES", "README.md")
+    monkeypatch.setattr(
+        sys,
+        "argv",
+        ["validate_paths.py", "--branch", "human/gidalves/topic", "--require-changelog"],
+    )
+    assert validate_paths() == 1
+
+    monkeypatch.setenv("CHANGED_FILES", "README.md\nCHANGELOG.md")
+    assert validate_paths() == 0
 
 
 def test_power_bi_semantic_boundary() -> None:

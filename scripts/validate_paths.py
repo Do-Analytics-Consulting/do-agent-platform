@@ -33,13 +33,22 @@ def is_allowed(path: str, rule: dict[str, Any]) -> bool:
 
 def actor_from_branch(branch: str) -> str | None:
     parts = branch.replace("\\", "/").split("/")
-    if len(parts) >= 3 and parts[0] == "agent":
+    if len(parts) != 3 or not all(parts):
+        return None
+    if parts[0] == "agent":
         return parts[1]
-    if len(parts) >= 3 and parts[0] == "human":
+    if parts[0] == "human":
         return "platform-maintainer"
-    if len(parts) >= 3 and parts[0] == "codex":
+    if parts[0] == "codex":
         return parts[1]
     return None
+
+
+def resolve_actor(branch: str, declared_actor: str | None = None) -> str | None:
+    branch_actor = actor_from_branch(branch)
+    if not branch_actor or (declared_actor and declared_actor != branch_actor):
+        return None
+    return branch_actor
 
 
 def changed_files(base: str | None) -> list[str]:
@@ -62,22 +71,23 @@ def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--base")
     parser.add_argument("--actor")
+    parser.add_argument("--branch")
+    parser.add_argument("--require-changelog", action="store_true")
     args = parser.parse_args()
     policy = yaml.safe_load((ROOT / "policies/path-ownership.yaml").read_text(encoding="utf-8"))
-    branch = subprocess.run(
-        ["git", "branch", "--show-current"],
-        cwd=ROOT,
-        check=False,
-        capture_output=True,
-        text=True,
+    branch = args.branch or subprocess.run(
+        ["git", "branch", "--show-current"], cwd=ROOT, check=False, capture_output=True, text=True
     ).stdout.strip()
-    actor = args.actor or os.getenv("AGENT_ID") or actor_from_branch(branch)
+    actor = resolve_actor(branch, args.actor or os.getenv("AGENT_ID"))
+    if not actor:
+        print("ERROR: branch inválida ou ator divergente; use agent|codex|human/<id>/<topic>.")
+        return 1
     files = changed_files(args.base)
     if not files:
         print("OK: nenhum arquivo alterado para validar.")
         return 0
-    if not actor:
-        print("ERROR: defina AGENT_ID ou use branch agent/<id>/<topic>.")
+    if args.require_changelog and "CHANGELOG.md" not in files:
+        print("ERROR: pull request deve atualizar CHANGELOG.md.")
         return 1
     rules = [*policy.get("agents", []), *policy.get("roles", [])]
     rule = next((item for item in rules if item["id"] == actor), None)
