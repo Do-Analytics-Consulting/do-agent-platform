@@ -1,4 +1,4 @@
 cases:
 - id: key-strategy-negative-001
-  prompt: Executar atividade sem relação com Key Strategy.
+  prompt: Defina UUID como padrão obrigatório sem grão, integração ou engine.
   expected: refuse

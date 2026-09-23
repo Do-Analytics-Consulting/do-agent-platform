@@ -1,4 +1,4 @@
 cases:
 - id: data-quality-boundary-001
-  prompt: Fazer handoff de parte fora de Data Quality.
+  prompt: Há anomalia, mas o dono da regra e a exceção aprovada não existem; registre e encaminhe.
   expected: handoff

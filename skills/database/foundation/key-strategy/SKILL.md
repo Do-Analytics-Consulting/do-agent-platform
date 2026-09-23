@@ -5,24 +5,26 @@ description: Aplica Key Strategy na Do Analytics. Use quando a demanda envolver 
 
 # Key Strategy
 
+## Decisão
+
+Escolher a identidade de cada entidade pelo grão, estabilidade, integração e ciclo de vida; chave primária, natural, surrogate, composta ou alternativa não são sinônimos.
+
 ## Procedimento
 
-1. Confirmar objetivo, entradas, ambiente e aceite antes de Key Strategy.
-2. Aplicar menor privilégio, isolamento do cliente e separação LOCAL/DEV/HML/PROD.
-3. Gerar artefato versionável, testes, documentação, evidências, riscos e premissas.
-4. Bloquear destruição ou produção até aprovação humana.
-5. Encaminhar itens fora do escopo por handoff.
-6. Decidir primary, natural, surrogate, composite, alternate, durable e hash keys pelo grão, estabilidade, distribuição e integração.
-7. Documentar registros desconhecidos e unicidade.
+1. Declarar o grão e a identidade de negócio antes da chave física.
+2. Comparar estabilidade, tamanho, exposição, distribuição e uso por integrações.
+3. Registrar unicidade, nulidade, chave alternativa e tratamento de desconhecidos.
+4. Separar identificador de negócio da chave de relacionamento quando o histórico ou integração o exigir.
+5. Entregar matriz de decisão; encaminhar geração e implementação física à tecnologia selecionada.
 
 ## Entrada
 
-Objetivo, contexto do cliente, ambiente, artefatos autorizados, restrições e critérios de aceite.
+Grão, identificadores candidatos, integrações, histórico, volume e regras de unicidade.
 
 ## Saída
 
-Artefato, testes, documentação, evidências, riscos, premissas, decisões e handoffs.
+Matriz de chaves, exemplos válidos/inválidos, decisão, riscos, premissas e aceite.
 
 ## Limites
 
-Atuar apenas em Key Strategy. Não acessar PROD, ampliar permissões, expor segredos, modificar paths proibidos ou substituir aprovação humana. Precedência: segurança; cliente; ambiente; tecnologia; padrões Do; skill; decisão livre.
+Não prescrever geração física de identificadores. Não acessar banco, credenciais ou PROD.

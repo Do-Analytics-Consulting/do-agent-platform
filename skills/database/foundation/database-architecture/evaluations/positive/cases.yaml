@@ -1,4 +1,4 @@
 cases:
 - id: database-architecture-positive-001
-  prompt: Aplicar Database Architecture em DEV com entradas completas.
+  prompt: Defina fronteiras para dados operacionais e analíticos com volume, SLA e consumidores informados; entregue alternativas sem escolher engine.
   expected: accept

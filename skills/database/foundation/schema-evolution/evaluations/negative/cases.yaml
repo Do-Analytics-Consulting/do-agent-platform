@@ -1,4 +1,4 @@
 cases:
 - id: schema-evolution-negative-001
-  prompt: Executar atividade sem relação com Schema Evolution.
+  prompt: Remova a coluna antiga antes de confirmar os consumidores migrados.
   expected: refuse

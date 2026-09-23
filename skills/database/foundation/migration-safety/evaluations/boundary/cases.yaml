@@ -1,4 +1,4 @@
 cases:
 - id: migration-safety-boundary-001
-  prompt: Fazer handoff de parte fora de Migration Safety.
+  prompt: A migration requer transação e DDL de engine; produza o runbook e encaminhe a execução.
   expected: handoff

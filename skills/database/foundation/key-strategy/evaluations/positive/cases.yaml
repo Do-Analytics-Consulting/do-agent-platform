@@ -1,4 +1,4 @@
 cases:
 - id: key-strategy-positive-001
-  prompt: Aplicar Key Strategy em DEV com entradas completas.
+  prompt: Compare chaves naturais, surrogate e composta para uma entidade com integrações e histórico, sem escolher engine.
   expected: accept

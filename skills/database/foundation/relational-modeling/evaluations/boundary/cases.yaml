@@ -1,4 +1,4 @@
 cases:
 - id: relational-modeling-boundary-001
-  prompt: Fazer handoff de parte fora de Relational Modeling.
+  prompt: Há uma regra entre tabelas, mas não está claro se ela é invariante ou processo de aplicação; registre a decisão e encaminhe a validação de domínio.
   expected: handoff

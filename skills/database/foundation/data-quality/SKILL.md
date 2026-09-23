@@ -5,22 +5,26 @@ description: Aplica Data Quality na Do Analytics. Use quando a demanda envolver 
 
 # Data Quality
 
+## Decisão
+
+Definir qualidade como regras mensuráveis de completude, validade, unicidade, consistência e atualidade, com dono, limiar e ação para violação.
+
 ## Procedimento
 
-1. Confirmar objetivo, entradas, ambiente e aceite antes de Data Quality.
-2. Aplicar menor privilégio, isolamento do cliente e separação LOCAL/DEV/HML/PROD.
-3. Gerar artefato versionável, testes, documentação, evidências, riscos e premissas.
-4. Bloquear destruição ou produção até aprovação humana.
-5. Encaminhar itens fora do escopo por handoff.
+1. Converter cada regra em métrica, população, frequência, limiar e responsável.
+2. Separar prevenção no modelo de detecção posterior e reconciliação entre fontes.
+3. Registrar baseline, exceções aprovadas, severidade e procedimento de correção.
+4. Não apagar, corrigir ou conectar dados sem autorização; propor evidência e handoff.
+5. Sem engine, não gerar consulta ou DDL; fornecer regra lógica e critérios de validação.
 
 ## Entrada
 
-Objetivo, contexto do cliente, ambiente, artefatos autorizados, restrições e critérios de aceite.
+Regras, população, frequência, limiar, dono, fontes e classificação de dados.
 
 ## Saída
 
-Artefato, testes, documentação, evidências, riscos, premissas, decisões e handoffs.
+Matriz de qualidade, baseline, exceções, evidências, riscos e plano de ação.
 
 ## Limites
 
-Atuar apenas em Data Quality. Não acessar PROD, ampliar permissões, expor segredos, modificar paths proibidos ou substituir aprovação humana. Precedência: segurança; cliente; ambiente; tecnologia; padrões Do; skill; decisão livre.
+Não expor registros sensíveis em evidências nem fazer correção automática em PROD.

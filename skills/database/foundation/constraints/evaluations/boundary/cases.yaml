@@ -1,4 +1,4 @@
 cases:
 - id: constraints-boundary-001
-  prompt: Fazer handoff de parte fora de Constraints.
+  prompt: A regra de negócio muda por workflow; registre e encaminhe ao dono.
   expected: handoff

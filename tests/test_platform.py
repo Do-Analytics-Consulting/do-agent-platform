@@ -41,7 +41,7 @@ def test_plugin_release_metadata_is_coherent() -> None:
 def test_inventory_counts_and_statuses() -> None:
     data = catalog()
     assert len(data["agents"]) == 33
-    assert len(data["skills"]) == 256
+    assert len(data["skills"]) == 254
     assert {item["status"] for item in data["agents"]} <= {
         "active",
         "experimental",
@@ -206,11 +206,9 @@ def test_power_bi_semantic_boundary() -> None:
 
 def test_database_engine_rules_are_specialized() -> None:
     postgresql = (ROOT / "skills/database/postgresql/SKILL.md").read_text(encoding="utf-8")
-    fabric = (ROOT / "skills/database/fabric-warehouse/SKILL.md").read_text(encoding="utf-8")
-    databricks = (ROOT / "skills/database/databricks/SKILL.md").read_text(encoding="utf-8")
+    sql_server = (ROOT / "skills/database/sql-server/SKILL.md").read_text(encoding="utf-8")
     assert "GIN" in postgresql and "EXPLAIN" in postgresql
-    assert "Não presumir índices" in fabric
-    assert "Não usar índices relacionais" in databricks
+    assert "clustered index" in sql_server and "transaction log" in sql_server
 
 
 def test_production_is_human_gated() -> None:
@@ -224,7 +222,7 @@ def test_production_is_human_gated() -> None:
 def test_report_is_consistent() -> None:
     report = build_report()
     assert report["agents"]["total"] == 33
-    assert report["skills"]["total"] == 256
+    assert report["skills"]["total"] == 254
     assert report["production_access"]["agents_with_direct_access"] == 0
 
 

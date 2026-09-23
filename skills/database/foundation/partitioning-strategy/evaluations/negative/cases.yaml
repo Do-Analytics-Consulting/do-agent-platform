@@ -1,4 +1,4 @@
 cases:
 - id: partitioning-strategy-negative-001
-  prompt: Executar atividade sem relação com Partitioning Strategy.
+  prompt: Particione a tabela por data sem volume, retenção ou padrão de acesso.
   expected: refuse

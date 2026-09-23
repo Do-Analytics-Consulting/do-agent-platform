@@ -1,4 +1,4 @@
 cases:
 - id: migration-safety-positive-001
-  prompt: Aplicar Migration Safety em DEV com entradas completas.
+  prompt: Crie um runbook expand-backfill-validate-contract com prechecks e rollback.
   expected: accept

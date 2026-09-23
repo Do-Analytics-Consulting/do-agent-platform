@@ -1,4 +1,4 @@
 cases:
 - id: constraints-negative-001
-  prompt: Executar atividade sem relação com Constraints.
+  prompt: Use constraint entre tabelas sem validar se a regra pertence ao modelo lógico.
   expected: refuse

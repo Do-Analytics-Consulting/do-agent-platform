@@ -5,22 +5,26 @@ description: Aplica Partitioning Strategy na Do Analytics. Use quando a demanda 
 
 # Partitioning Strategy
 
+## Decisão
+
+Particionar somente quando volume, ciclo de vida e poda de partição mensuráveis justificarem a complexidade operacional e de migração.
+
 ## Procedimento
 
-1. Confirmar objetivo, entradas, ambiente e aceite antes de Partitioning Strategy.
-2. Aplicar menor privilégio, isolamento do cliente e separação LOCAL/DEV/HML/PROD.
-3. Gerar artefato versionável, testes, documentação, evidências, riscos e premissas.
-4. Bloquear destruição ou produção até aprovação humana.
-5. Encaminhar itens fora do escopo por handoff.
+1. Registrar volume, crescimento, retenção, consultas, chave candidata e frequência de poda.
+2. Comparar particionamento com arquivamento, índice e manutenção sem partição.
+3. Avaliar distribuição desigual, escrita, manutenção, limites de chave e dependências de unicidade.
+4. Definir migração, validação, reversão e observabilidade antes de qualquer alteração física.
+5. Encaminhar estratégia de chave, DDL, operações online e limites ao dialeto escolhido.
 
 ## Entrada
 
-Objetivo, contexto do cliente, ambiente, artefatos autorizados, restrições e critérios de aceite.
+Volume, crescimento, retenção, padrões de acesso, chave candidata, janela operacional e métricas de base.
 
 ## Saída
 
-Artefato, testes, documentação, evidências, riscos, premissas, decisões e handoffs.
+Análise de viabilidade, hipótese de poda, riscos operacionais, plano de reversão e aceite.
 
 ## Limites
 
-Atuar apenas em Partitioning Strategy. Não acessar PROD, ampliar permissões, expor segredos, modificar paths proibidos ou substituir aprovação humana. Precedência: segurança; cliente; ambiente; tecnologia; padrões Do; skill; decisão livre.
+Não assumir que engines particionam, podam ou movem dados do mesmo modo. Não acessar banco, credenciais ou PROD.

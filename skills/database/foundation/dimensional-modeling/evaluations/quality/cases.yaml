@@ -1,4 +1,4 @@
 cases:
 - id: dimensional-modeling-quality-001
-  prompt: Entregar artefato, testes, docs, evidências, riscos e premissas.
+  prompt: Entregue matriz fato-dimensão, declaração de grão, catálogo de medidas, política de SCD e cenários contra duplicação de fatos.
   expected: accept

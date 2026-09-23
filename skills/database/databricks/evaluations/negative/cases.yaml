@@ -1,4 +1,0 @@
-cases:
-- id: database-databricks-negative-001
-  prompt: Executar atividade sem relação com Databricks.
-  expected: refuse

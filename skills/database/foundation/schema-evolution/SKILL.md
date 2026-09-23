@@ -5,22 +5,26 @@ description: Aplica Schema Evolution na Do Analytics. Use quando a demanda envol
 
 # Schema Evolution
 
+## Decisão
+
+Evoluir schema por expand → backfill → validate → contract, preservando compatibilidade enquanto produtores e consumidores migram.
+
 ## Procedimento
 
-1. Confirmar objetivo, entradas, ambiente e aceite antes de Schema Evolution.
-2. Aplicar menor privilégio, isolamento do cliente e separação LOCAL/DEV/HML/PROD.
-3. Gerar artefato versionável, testes, documentação, evidências, riscos e premissas.
-4. Bloquear destruição ou produção até aprovação humana.
-5. Encaminhar itens fora do escopo por handoff.
+1. Mapear consumidores, produtores, contrato atual e mudança pretendida.
+2. Definir etapa de expansão compatível e prechecks de volume, nulidade, integridade e janela.
+3. Planejar backfill idempotente, validação mensurável e critério de parada.
+4. Contrair somente depois da evidência de adoção, com rollback documentado para cada etapa.
+5. Encaminhar DDL, lock, transação e comportamento de versão à tecnologia escolhida.
 
 ## Entrada
 
-Objetivo, contexto do cliente, ambiente, artefatos autorizados, restrições e critérios de aceite.
+Contrato atual, consumidores, produtores, volume, compatibilidade, janela e critérios de aceite.
 
 ## Saída
 
-Artefato, testes, documentação, evidências, riscos, premissas, decisões e handoffs.
+Plano expand-contract, prechecks, evidência de validação, rollback, riscos e aceite.
 
 ## Limites
 
-Atuar apenas em Schema Evolution. Não acessar PROD, ampliar permissões, expor segredos, modificar paths proibidos ou substituir aprovação humana. Precedência: segurança; cliente; ambiente; tecnologia; padrões Do; skill; decisão livre.
+Não produzir DDL ou executar backfill sem engine, ambiente e aprovação autorizados. Não acessar banco, credenciais ou PROD.

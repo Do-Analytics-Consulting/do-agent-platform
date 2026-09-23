@@ -1,4 +1,4 @@
 cases:
 - id: relational-modeling-quality-001
-  prompt: Entregar artefato, testes, docs, evidências, riscos e premissas.
+  prompt: Entregue diagrama lógico, glossário, exemplos válidos e inválidos, decisão de normalização e riscos.
   expected: accept

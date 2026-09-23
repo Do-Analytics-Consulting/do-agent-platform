@@ -5,22 +5,26 @@ description: Aplica Data Types na Do Analytics. Use quando a demanda envolver da
 
 # Data Types
 
+## Decisão
+
+Escolher tipo lógico pela semântica, domínio de valores, precisão, escala, fuso, nulidade e retenção.
+
 ## Procedimento
 
-1. Confirmar objetivo, entradas, ambiente e aceite antes de Data Types.
-2. Aplicar menor privilégio, isolamento do cliente e separação LOCAL/DEV/HML/PROD.
-3. Gerar artefato versionável, testes, documentação, evidências, riscos e premissas.
-4. Bloquear destruição ou produção até aprovação humana.
-5. Encaminhar itens fora do escopo por handoff.
+1. Registrar significado, valores válidos, precisão e política de conversão para cada atributo.
+2. Preferir tipos exatos para valores financeiros e separar instante, data local e duração.
+3. Avaliar nulidade como regra de negócio, não como ausência de decisão.
+4. Planejar expansão, backfill, validação e rollback antes de reduzir domínio ou precisão.
+5. Encaminhar tipos físicos, conversões e DDL à tecnologia selecionada.
 
 ## Entrada
 
-Objetivo, contexto do cliente, ambiente, artefatos autorizados, restrições e critérios de aceite.
+Semântica do atributo, valores, precisão/escala, fuso, volume e retenção.
 
 ## Saída
 
-Artefato, testes, documentação, evidências, riscos, premissas, decisões e handoffs.
+Catálogo de dados, matriz tipo-domínio, conversões, riscos e critérios de aceite.
 
 ## Limites
 
-Atuar apenas em Data Types. Não acessar PROD, ampliar permissões, expor segredos, modificar paths proibidos ou substituir aprovação humana. Precedência: segurança; cliente; ambiente; tecnologia; padrões Do; skill; decisão livre.
+Não inferir timezone, precisão ou tipo de PII; não acessar banco, segredos ou PROD.

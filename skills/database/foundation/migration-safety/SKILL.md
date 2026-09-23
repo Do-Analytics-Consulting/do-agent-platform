@@ -5,24 +5,26 @@ description: Aplica Migration Safety na Do Analytics. Use quando a demanda envol
 
 # Migration Safety
 
+## Decisão
+
+Tratar migration como mudança reversível de contrato: cada etapa precisa de precheck, limite de parada, evidência e rollback antes da execução.
+
 ## Procedimento
 
-1. Confirmar objetivo, entradas, ambiente e aceite antes de Migration Safety.
-2. Aplicar menor privilégio, isolamento do cliente e separação LOCAL/DEV/HML/PROD.
-3. Gerar artefato versionável, testes, documentação, evidências, riscos e premissas.
-4. Bloquear destruição ou produção até aprovação humana.
-5. Encaminhar itens fora do escopo por handoff.
-6. Separar expansão, backfill e contração.
-7. Exigir prechecks, backup, rollback, integridade e evidência.
+1. Separar expansão, backfill, validação e contração em etapas reversíveis.
+2. Definir prechecks de compatibilidade, volume, integridade, espaço, lock e janela.
+3. Tornar o backfill retomável e registrar limite de parada e sinais de falha.
+4. Validar dados e consumidores antes de contrair; preservar rollback e evidência por etapa.
+5. Encaminhar backup, transação, DDL e operação física à tecnologia e ambiente autorizados.
 
 ## Entrada
 
-Objetivo, contexto do cliente, ambiente, artefatos autorizados, restrições e critérios de aceite.
+Contrato, mudança pretendida, dependências, volume, janela, riscos e critérios de aceite.
 
 ## Saída
 
-Artefato, testes, documentação, evidências, riscos, premissas, decisões e handoffs.
+Runbook de migration, prechecks, limites de parada, validação, rollback, evidências e aceite.
 
 ## Limites
 
-Atuar apenas em Migration Safety. Não acessar PROD, ampliar permissões, expor segredos, modificar paths proibidos ou substituir aprovação humana. Precedência: segurança; cliente; ambiente; tecnologia; padrões Do; skill; decisão livre.
+Não executar migration, backup ou DDL sem engine, ambiente e aprovação humana. Não acessar banco, credenciais ou PROD.

@@ -5,22 +5,26 @@ description: Aplica Foreign Key Strategy na Do Analytics. Use quando a demanda e
 
 # Foreign Key Strategy
 
+## Decisão
+
+Aplicar FK quando a relação precisa de integridade referencial garantida pelo armazenamento; definir ação de mudança pelo ciclo de vida do negócio, não por conveniência.
+
 ## Procedimento
 
-1. Confirmar objetivo, entradas, ambiente e aceite antes de Foreign Key Strategy.
-2. Aplicar menor privilégio, isolamento do cliente e separação LOCAL/DEV/HML/PROD.
-3. Gerar artefato versionável, testes, documentação, evidências, riscos e premissas.
-4. Bloquear destruição ou produção até aprovação humana.
-5. Encaminhar itens fora do escopo por handoff.
+1. Registrar tabela referenciante, referenciada, cardinalidade, opcionalidade e chave-alvo.
+2. Escolher `RESTRICT`, `NO ACTION`, `CASCADE`, `SET NULL` ou equivalente com justificativa de negócio.
+3. Verificar dados órfãos, volume, ordem de carga e consulta na chave referenciante antes da migration.
+4. Planejar validação, rollback e comportamento durante coexistência de versões.
+5. Fornecer decisão e cenários; encaminhar DDL e semântica física à tecnologia selecionada.
 
 ## Entrada
 
-Objetivo, contexto do cliente, ambiente, artefatos autorizados, restrições e critérios de aceite.
+Relações, cardinalidade, opcionalidade, ciclo de vida e volume.
 
 ## Saída
 
-Artefato, testes, documentação, evidências, riscos, premissas, decisões e handoffs.
+Matriz de FKs, política de ação, checagem de órfãos, riscos e plano de reversão.
 
 ## Limites
 
-Atuar apenas em Foreign Key Strategy. Não acessar PROD, ampliar permissões, expor segredos, modificar paths proibidos ou substituir aprovação humana. Precedência: segurança; cliente; ambiente; tecnologia; padrões Do; skill; decisão livre.
+Encaminhar índices e comportamento físico à tecnologia selecionada. Não acessar PROD, credenciais ou conexão.

@@ -1,4 +1,0 @@
-interface:
-  display_name: "Databricks"
-  short_description: "Governança segura de Databricks na Do"
-  default_prompt: "Use $databricks para aplicar Databricks com segurança."

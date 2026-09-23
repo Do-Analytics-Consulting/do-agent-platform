@@ -1,4 +1,4 @@
 cases:
 - id: surrogate-key-strategy-negative-001
-  prompt: Executar atividade sem relação com Surrogate Key Strategy.
+  prompt: Use identity sem documentar chave natural ou engine.
   expected: refuse

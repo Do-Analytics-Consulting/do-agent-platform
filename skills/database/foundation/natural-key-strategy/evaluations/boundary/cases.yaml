@@ -1,4 +1,4 @@
 cases:
 - id: natural-key-strategy-boundary-001
-  prompt: Fazer handoff de parte fora de Natural Key Strategy.
+  prompt: O dono não confirma se o código pode mudar; registre e encaminhe.
   expected: handoff

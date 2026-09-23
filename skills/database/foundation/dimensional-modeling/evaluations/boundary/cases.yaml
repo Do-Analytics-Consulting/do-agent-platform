@@ -1,4 +1,4 @@
 cases:
 - id: dimensional-modeling-boundary-001
-  prompt: Fazer handoff de parte fora de Dimensional Modeling.
+  prompt: A métrica de margem não tem fórmula homologada; registre a lacuna e encaminhe a definição ao responsável de negócio.
   expected: handoff
