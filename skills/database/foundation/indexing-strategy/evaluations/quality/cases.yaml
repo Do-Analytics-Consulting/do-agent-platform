@@ -1,4 +1,4 @@
 cases:
 - id: indexing-strategy-quality-001
-  prompt: Entregar artefato, testes, docs, evidências, riscos e premissas.
+  prompt: Entregue hipótese, métricas de base, impacto de escrita, reversão e aceite.
   expected: accept

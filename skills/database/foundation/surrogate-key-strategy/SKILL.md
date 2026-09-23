@@ -5,22 +5,26 @@ description: Aplica Surrogate Key Strategy na Do Analytics. Use quando a demanda
 
 # Surrogate Key Strategy
 
+## Decisão
+
+Usar surrogate key quando a identidade técnica precisa sobreviver à mudança da chave natural, integrar fontes ou versionar histórico; ela não substitui a regra de unicidade do negócio.
+
 ## Procedimento
 
-1. Confirmar objetivo, entradas, ambiente e aceite antes de Surrogate Key Strategy.
-2. Aplicar menor privilégio, isolamento do cliente e separação LOCAL/DEV/HML/PROD.
-3. Gerar artefato versionável, testes, documentação, evidências, riscos e premissas.
-4. Bloquear destruição ou produção até aprovação humana.
-5. Encaminhar itens fora do escopo por handoff.
+1. Documentar o identificador de negócio e a constraint que o protege.
+2. Justificar a surrogate por histórico, integração, tamanho de chave ou desacoplamento.
+3. Definir mapeamento e recuperação de colisão; encaminhar geração e importação físicas à tecnologia selecionada.
+4. Planejar a migração com coexistência entre chaves, backfill e rollback.
+5. Não prescrever mecanismo físico ou sintaxe.
 
 ## Entrada
 
-Objetivo, contexto do cliente, ambiente, artefatos autorizados, restrições e critérios de aceite.
+Identificador de negócio, histórico, fontes, volume e estratégia de carga.
 
 ## Saída
 
-Artefato, testes, documentação, evidências, riscos, premissas, decisões e handoffs.
+Decisão, mapeamento chave natural-surrogate, risco de colisão e plano de migração.
 
 ## Limites
 
-Atuar apenas em Surrogate Key Strategy. Não acessar PROD, ampliar permissões, expor segredos, modificar paths proibidos ou substituir aprovação humana. Precedência: segurança; cliente; ambiente; tecnologia; padrões Do; skill; decisão livre.
+Não expor identificadores sensíveis nem executar migração, conexão ou escrita em PROD.

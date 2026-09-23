@@ -1267,32 +1267,6 @@ skills:
   - database
   category: database
   allowed_mcps: []
-- id: database-fabric-warehouse
-  version: 0.1.0
-  status: planned
-  path: skills/database/fabric-warehouse
-  dependencies:
-  - do-data-modeling
-  - do-naming
-  - do-quality
-  owner: do-analytics
-  technologies:
-  - database
-  category: database
-  allowed_mcps: []
-- id: database-databricks
-  version: 0.1.0
-  status: planned
-  path: skills/database/databricks
-  dependencies:
-  - do-data-modeling
-  - do-naming
-  - do-quality
-  owner: do-analytics
-  technologies:
-  - database
-  category: database
-  allowed_mcps: []
 - id: power-bi-architecture
   version: 0.1.0
   status: active

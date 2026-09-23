@@ -1,4 +1,4 @@
 cases:
 - id: constraints-positive-001
-  prompt: Aplicar Constraints em DEV com entradas completas.
+  prompt: Modele regras de nulidade, faixa e unicidade sem escolher engine.
   expected: accept

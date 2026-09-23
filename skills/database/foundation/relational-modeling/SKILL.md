@@ -1,26 +1,37 @@
 ---
 name: relational-modeling
-description: Aplica Relational Modeling na Do Analytics. Use quando a demanda envolver relational modeling, sua revisão ou evidências.
+description: Modela entidades, relações e invariantes relacionais de forma portável.
 ---
 
 # Relational Modeling
 
+## Decisão
+
+Modelar entidades, atributos e relações a partir do domínio, explicitando grão, cardinalidade, opcionalidade e invariantes antes de discutir tabelas ou sintaxe.
+
+## Entradas
+
+- glossário de negócio, eventos, identificadores e regras invariantes;
+- casos de uso de leitura/escrita e requisitos de auditoria/retenção;
+- volume e concorrência, quando definidos.
+
 ## Procedimento
 
-1. Confirmar objetivo, entradas, ambiente e aceite antes de Relational Modeling.
-2. Aplicar menor privilégio, isolamento do cliente e separação LOCAL/DEV/HML/PROD.
-3. Gerar artefato versionável, testes, documentação, evidências, riscos e premissas.
-4. Bloquear destruição ou produção até aprovação humana.
-5. Encaminhar itens fora do escopo por handoff.
+1. Definir o grão de cada entidade e o significado de cada atributo.
+2. Registrar cardinalidade, opcionalidade e ciclo de vida de cada relação.
+3. Usar chaves e constraints para invariantes que pertencem aos dados; delegar detalhes de chave, FK e índices às skills especializadas.
+4. Normalizar para eliminar dependências de atualização; desnormalizar apenas com consulta crítica, medida de base e plano de consistência documentados.
+5. Entregar modelo lógico; encaminhar implementação física à tecnologia selecionada.
 
-## Entrada
+## Evidências e aceite
 
-Objetivo, contexto do cliente, ambiente, artefatos autorizados, restrições e critérios de aceite.
+- diagrama lógico, glossário e matriz entidade–regra de negócio;
+- exemplos válidos, inválidos e transições de estado;
+- decisão de normalização com impacto esperado e risco residual;
+- aceite quando cada relação tem dono, cardinalidade e regra de exclusão claros.
 
-## Saída
+## Riscos e limites
 
-Artefato, testes, documentação, evidências, riscos, premissas, decisões e handoffs.
-
-## Limites
-
-Atuar apenas em Relational Modeling. Não acessar PROD, ampliar permissões, expor segredos, modificar paths proibidos ou substituir aprovação humana. Precedência: segurança; cliente; ambiente; tecnologia; padrões Do; skill; decisão livre.
+- não usar constraint para invariantes entre linhas/tabelas sem validar a tecnologia selecionada;
+- encaminhar semântica física de unicidade, nulidade e ações referenciais à skill tecnológica;
+- não acessar banco, credenciais ou PROD.

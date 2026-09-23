@@ -1,26 +1,37 @@
 ---
 name: database-architecture
-description: Aplica Database Architecture na Do Analytics. Use quando a demanda envolver database architecture, sua revisão ou evidências.
+description: Define fronteiras, responsabilidades e evidências de uma arquitetura de dados portável.
 ---
 
 # Database Architecture
 
+## Decisão
+
+Definir as fronteiras entre dados operacionais, analíticos e integrações; o responsável deve justificar cada armazenamento pela carga, latência, retenção, consistência e consumidores esperados.
+
+## Entradas
+
+- domínio, entidades e eventos de negócio;
+- consumidores, consultas críticas, volume, crescimento e SLA;
+- classificação de dados, retenção, RPO/RTO e ambientes autorizados;
+
 ## Procedimento
 
-1. Confirmar objetivo, entradas, ambiente e aceite antes de Database Architecture.
-2. Aplicar menor privilégio, isolamento do cliente e separação LOCAL/DEV/HML/PROD.
-3. Gerar artefato versionável, testes, documentação, evidências, riscos e premissas.
-4. Bloquear destruição ou produção até aprovação humana.
-5. Encaminhar itens fora do escopo por handoff.
+1. Registrar contexto, fronteiras e donos de cada conjunto de dados.
+2. Separar sistema de registro, réplicas de leitura, integração e consumo analítico somente quando a carga ou isolamento justificar.
+3. Declarar consistência, atualização, retenção e recuperação por fronteira.
+4. Listar decisões em aberto, especialmente volume e janela de manutenção.
+5. Encaminhar decisão de workload, tecnologia, autorização, rede e execução à skill ou responsável adequado.
 
-## Entrada
+## Evidências e aceite
 
-Objetivo, contexto do cliente, ambiente, artefatos autorizados, restrições e critérios de aceite.
+- diagrama de contexto e inventário de dados, fluxos e responsáveis;
+- ADR com alternativas, decisão, premissas e risco residual;
+- estimativa de volume e carga que suporte cada separação proposta;
+- aceite quando não houver acesso, segredo, conexão ou mudança em PROD.
 
-## Saída
+## Riscos e limites
 
-Artefato, testes, documentação, evidências, riscos, premissas, decisões e handoffs.
-
-## Limites
-
-Atuar apenas em Database Architecture. Não acessar PROD, ampliar permissões, expor segredos, modificar paths proibidos ou substituir aprovação humana. Precedência: segurança; cliente; ambiente; tecnologia; padrões Do; skill; decisão livre.
+- não duplicar dados ou introduzir sincronização sem dono e reconciliação;
+- não presumir que um padrão de armazenamento é adequado a todas as cargas;
+- regras de lock, backup, alta disponibilidade e particionamento pertencem à tecnologia e workload selecionados.

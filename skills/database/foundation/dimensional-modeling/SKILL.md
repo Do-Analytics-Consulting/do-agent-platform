@@ -1,28 +1,37 @@
 ---
 name: dimensional-modeling
-description: Aplica Dimensional Modeling na Do Analytics. Use quando a demanda envolver dimensional modeling, sua revisão ou evidências.
+description: Define grão, fatos, dimensões e histórico para consumo analítico.
 ---
 
 # Dimensional Modeling
 
+## Decisão
+
+Projetar cada processo de negócio para análise, definindo o grão da fato antes de escolher dimensões, medidas ou estratégia de histórico.
+
+## Entradas
+
+- processo de negócio, perguntas analíticas e métricas homologadas;
+- eventos de origem, frequência de carga, atraso aceitável e retenção;
+- regras de histórico e entidades conformadas.
+
 ## Procedimento
 
-1. Confirmar objetivo, entradas, ambiente e aceite antes de Dimensional Modeling.
-2. Aplicar menor privilégio, isolamento do cliente e separação LOCAL/DEV/HML/PROD.
-3. Gerar artefato versionável, testes, documentação, evidências, riscos e premissas.
-4. Bloquear destruição ou produção até aprovação humana.
-5. Encaminhar itens fora do escopo por handoff.
-6. Usar SK em dimensões quando integração, histórico ou SCD exigirem.
-7. Definir SCD 1/2, desconhecidos, conformidade e testes de integridade.
+1. Declarar o grão de cada fato em uma frase e recusar métricas de grãos incompatíveis na mesma tabela.
+2. Separar fatos, dimensões, atributos descritivos, medidas e dimensões degeneradas; documentar aditividade por medida.
+3. Definir dimensões conformadas, membro desconhecido e tratamento de chegada tardia antes de carga.
+4. Escolher SCD 1, 2 ou outro tratamento com base na pergunta analítica e na necessidade de auditoria; não usar surrogate key sem essa justificativa.
+5. Produzir modelo lógico e critérios de carga; encaminhar implementação ao workload e tecnologia adequados.
 
-## Entrada
+## Evidências e aceite
 
-Objetivo, contexto do cliente, ambiente, artefatos autorizados, restrições e critérios de aceite.
+- matriz processo–fato–dimensão e declaração de grão;
+- catálogo de medidas com fórmula, aditividade e fonte;
+- política de SCD, desconhecidos e dados tardios;
+- cenários que provem que agregações não duplicam fatos.
 
-## Saída
+## Riscos e limites
 
-Artefato, testes, documentação, evidências, riscos, premissas, decisões e handoffs.
-
-## Limites
-
-Atuar apenas em Dimensional Modeling. Não acessar PROD, ampliar permissões, expor segredos, modificar paths proibidos ou substituir aprovação humana. Precedência: segurança; cliente; ambiente; tecnologia; padrões Do; skill; decisão livre.
+- não misturar grãos nem tratar dimensão lenta como fato sem decisão explícita;
+- PK, índices, tipos temporais e particionamento pertencem às skills de workload e tecnologia;
+- não executar carga, conectar fontes ou publicar em PROD.

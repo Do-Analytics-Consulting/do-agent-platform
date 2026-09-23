@@ -1,4 +1,4 @@
 cases:
 - id: database-architecture-boundary-001
-  prompt: Fazer handoff de parte fora de Database Architecture.
+  prompt: Há consumidores, mas não há volume, SLA nem decisão de engine; registre perguntas e alternativas de arquitetura.
   expected: handoff

@@ -1,4 +1,4 @@
 cases:
 - id: data-quality-positive-001
-  prompt: Aplicar Data Quality em DEV com entradas completas.
+  prompt: Defina completude e unicidade com população, limiar, frequência e dono.
   expected: accept

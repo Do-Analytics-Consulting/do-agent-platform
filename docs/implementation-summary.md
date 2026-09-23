@@ -187,7 +187,7 @@ do-agent-platform
 
 ### database
 
-`database-postgresql`, `database-sql-server`, `database-fabric-warehouse`, `database-databricks`
+`database-postgresql`, `database-sql-server`
 
 ### database/foundation
 

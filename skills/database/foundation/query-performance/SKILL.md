@@ -5,22 +5,26 @@ description: Aplica Query Performance na Do Analytics. Use quando a demanda envo
 
 # Query Performance
 
+## Decisão
+
+Investigar desempenho pela consulta, dados e plano observados; não atribuir lentidão a índice, schema ou engine sem uma medida de base.
+
 ## Procedimento
 
-1. Confirmar objetivo, entradas, ambiente e aceite antes de Query Performance.
-2. Aplicar menor privilégio, isolamento do cliente e separação LOCAL/DEV/HML/PROD.
-3. Gerar artefato versionável, testes, documentação, evidências, riscos e premissas.
-4. Bloquear destruição ou produção até aprovação humana.
-5. Encaminhar itens fora do escopo por handoff.
+1. Registrar consulta, parâmetros representativos, volume, concorrência e SLO afetado.
+2. Capturar métricas de base e plano de execução na tecnologia autorizada.
+3. Isolar hipótese de cardinalidade, acesso, join, agregação, transferência ou bloqueio.
+4. Comparar a alternativa em ambiente seguro e medir latência, recursos e regressão de escrita.
+5. Registrar critério de parada, rollback e handoff para ajuste físico específico de engine.
 
 ## Entrada
 
-Objetivo, contexto do cliente, ambiente, artefatos autorizados, restrições e critérios de aceite.
+Consulta, parâmetros, plano, métricas de base, volume, concorrência e SLO.
 
 ## Saída
 
-Artefato, testes, documentação, evidências, riscos, premissas, decisões e handoffs.
+Diagnóstico, hipótese, comparação medida, riscos, reversão e aceite.
 
 ## Limites
 
-Atuar apenas em Query Performance. Não acessar PROD, ampliar permissões, expor segredos, modificar paths proibidos ou substituir aprovação humana. Precedência: segurança; cliente; ambiente; tecnologia; padrões Do; skill; decisão livre.
+Não gerar comandos de plano nem alteração física sem engine e ambiente autorizados. Não acessar banco, credenciais ou PROD.

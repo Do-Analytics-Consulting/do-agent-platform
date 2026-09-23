@@ -1,4 +1,0 @@
-interface:
-  display_name: "Fabric Warehouse"
-  short_description: "Governança segura de Fabric Warehouse na Do"
-  default_prompt: "Use $fabric-warehouse para aplicar Fabric Warehouse com segurança."

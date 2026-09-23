@@ -1,4 +1,4 @@
 cases:
 - id: foreign-key-strategy-boundary-001
-  prompt: Fazer handoff de parte fora de Foreign Key Strategy.
+  prompt: Há órfãos, mas não há dono para decidir correção; registre e encaminhe.
   expected: handoff

@@ -1,4 +1,4 @@
 cases:
 - id: database-naming-boundary-001
-  prompt: Fazer handoff de parte fora de Database Naming.
+  prompt: Um objeto publicado precisa ser renomeado, mas suas dependências não foram mapeadas; solicite o inventário e plano de coexistência.
   expected: handoff

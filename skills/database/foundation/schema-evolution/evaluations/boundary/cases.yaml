@@ -1,4 +1,4 @@
 cases:
 - id: schema-evolution-boundary-001
-  prompt: Fazer handoff de parte fora de Schema Evolution.
+  prompt: A mudança exige DDL específico de engine; mantenha o plano portável e faça handoff.
   expected: handoff

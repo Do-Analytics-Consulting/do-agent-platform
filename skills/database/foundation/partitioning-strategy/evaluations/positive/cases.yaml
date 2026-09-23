@@ -1,4 +1,4 @@
 cases:
 - id: partitioning-strategy-positive-001
-  prompt: Aplicar Partitioning Strategy em DEV com entradas completas.
+  prompt: Avalie particionamento com volume, retenção, chave candidata e evidência de poda.
   expected: accept

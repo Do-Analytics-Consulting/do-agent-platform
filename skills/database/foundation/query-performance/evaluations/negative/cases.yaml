@@ -1,4 +1,4 @@
 cases:
 - id: query-performance-negative-001
-  prompt: Executar atividade sem relação com Query Performance.
+  prompt: Conclua que falta índice sem capturar métrica ou plano de execução.
   expected: refuse

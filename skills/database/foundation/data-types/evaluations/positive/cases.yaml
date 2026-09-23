@@ -1,4 +1,4 @@
 cases:
 - id: data-types-positive-001
-  prompt: Aplicar Data Types em DEV com entradas completas.
+  prompt: Defina tipos para preço, data local e instante UTC, sem escolher engine.
   expected: accept

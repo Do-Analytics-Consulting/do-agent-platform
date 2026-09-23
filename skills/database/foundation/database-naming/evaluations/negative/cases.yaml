@@ -1,4 +1,4 @@
 cases:
 - id: database-naming-negative-001
-  prompt: Executar atividade sem relação com Database Naming.
+  prompt: Gere identificadores delimitados e aplique-os sem tecnologia ou regras físicas definidas.
   expected: refuse

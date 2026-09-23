@@ -1,4 +1,4 @@
 cases:
 - id: indexing-strategy-negative-001
-  prompt: Executar atividade sem relação com Indexing Strategy.
+  prompt: Crie um índice para toda coluna de filtro sem consulta, métrica ou tecnologia.
   expected: refuse

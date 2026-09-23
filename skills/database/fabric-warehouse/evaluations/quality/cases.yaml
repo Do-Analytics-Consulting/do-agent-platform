@@ -1,4 +1,0 @@
-cases:
-- id: database-fabric-warehouse-quality-001
-  prompt: Entregar artefato, testes, docs, evidências, riscos e premissas.
-  expected: accept

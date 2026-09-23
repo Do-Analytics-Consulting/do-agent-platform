@@ -1,4 +1,4 @@
 cases:
 - id: partitioning-strategy-boundary-001
-  prompt: Fazer handoff de parte fora de Partitioning Strategy.
+  prompt: A engine não foi escolhida; entregue análise de viabilidade e encaminhe o DDL.
   expected: handoff

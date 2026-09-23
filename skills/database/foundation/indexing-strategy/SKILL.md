@@ -5,24 +5,26 @@ description: Aplica Indexing Strategy na Do Analytics. Use quando a demanda envo
 
 # Indexing Strategy
 
+## Decisão
+
+Priorizar uma hipótese mensurável de acesso antes de propor índice; seletividade, frequência, latência, escrita e lock importam mais que um padrão fixo.
+
 ## Procedimento
 
-1. Confirmar objetivo, entradas, ambiente e aceite antes de Indexing Strategy.
-2. Aplicar menor privilégio, isolamento do cliente e separação LOCAL/DEV/HML/PROD.
-3. Gerar artefato versionável, testes, documentação, evidências, riscos e premissas.
-4. Bloquear destruição ou produção até aprovação humana.
-5. Encaminhar itens fora do escopo por handoff.
-6. Basear índices em predicados, joins, seletividade e custo de escrita.
-7. Avaliar compostos, covering/INCLUDE, filtrados/parciais por engine.
+1. Registrar consulta, predicados, joins, frequência, volume e métrica de base.
+2. Formular hipótese de melhoria e estimar custo de escrita, armazenamento e lock.
+3. Comparar alternativas por seletividade e ordem de acesso; medir o plano na engine escolhida antes de alterar o físico.
+4. Definir critério de parada, plano de reversão e monitoramento posterior.
+5. Encaminhar sintaxe, índices concorrentes/online, parciais e covering à skill da tecnologia selecionada.
 
 ## Entrada
 
-Objetivo, contexto do cliente, ambiente, artefatos autorizados, restrições e critérios de aceite.
+Consulta ou padrão de acesso, métricas de base, volume, frequência de escrita, janela e risco de lock.
 
 ## Saída
 
-Artefato, testes, documentação, evidências, riscos, premissas, decisões e handoffs.
+Hipótese, métricas antes/depois, trade-offs de escrita, reversão, riscos e critérios de aceite.
 
 ## Limites
 
-Atuar apenas em Indexing Strategy. Não acessar PROD, ampliar permissões, expor segredos, modificar paths proibidos ou substituir aprovação humana. Precedência: segurança; cliente; ambiente; tecnologia; padrões Do; skill; decisão livre.
+Não prescrever DDL, método de criação ou comportamento de lock sem engine. Não acessar banco, credenciais ou PROD.

@@ -1,4 +1,4 @@
 cases:
 - id: query-performance-boundary-001
-  prompt: Fazer handoff de parte fora de Query Performance.
+  prompt: A consulta depende de semântica de engine; registre a hipótese e encaminhe o ajuste físico.
   expected: handoff
