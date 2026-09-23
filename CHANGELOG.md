@@ -2,6 +2,14 @@
 
 ## [Unreleased]
 
+- Reforçada a governança de contribuição com validação do formato da branch,
+  correspondência do ator e atualização obrigatória do changelog em PRs.
+- Aprofundadas as 16 skills de Database Foundation com decisões portáveis,
+  evidências, limites de dialeto, avaliações e orientação para migrations
+  reversíveis; Database, o agente e MCPs continuam planejados.
+- Removidas as duplicatas planejadas de Database para Fabric Warehouse e
+  Databricks, que já possuem capabilities especializadas próprias.
+
 ## [0.3.0] - 2026-09-14
 
 - Incorporadas as 31 skills estáveis de `databricks/databricks-agent-skills`, com commit fixado, licença, NOTICE, catálogo e dependências do agente Databricks.
