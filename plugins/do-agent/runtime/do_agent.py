@@ -150,12 +150,13 @@ def _mcp_configuration_entries(path: Path) -> tuple[dict[str, set[str]], bool]:
 
     entries: dict[str, set[str]] = {}
     for section in sections:
-        if isinstance(section, dict):
-            for name, value in section.items():
-                if not isinstance(name, str):
-                    continue
-                env = value.get("env", {}) if isinstance(value, dict) else {}
-                entries[name] = {key for key in env if isinstance(key, str)} if isinstance(env, dict) else set()
+        if not isinstance(section, dict):
+            continue
+        for name, value in section.items():
+            if not isinstance(name, str):
+                continue
+            env = value.get("env", {}) if isinstance(value, dict) else {}
+            entries[name] = {key for key in env if isinstance(key, str)} if isinstance(env, dict) else set()
     return entries, False
 
 
@@ -184,6 +185,20 @@ def _mcp_configuration_inventory(project: Path) -> tuple[dict[str, dict[str, set
     return inventory, unreadable
 
 
+def _declared_machine_requirements(readiness: dict[str, Any]) -> list[dict[str, str]]:
+    """Expose only allowlisted, non-sensitive machine requirement fields."""
+    details: list[dict[str, str]] = []
+    for requirement in readiness.get("machine_requirements", []):
+        if not isinstance(requirement, dict) or not isinstance(requirement.get("id"), str):
+            continue
+        detail = {"id": requirement["id"]}
+        for key in ("minimum_version", "reason"):
+            if isinstance(requirement.get(key), str):
+                detail[key] = requirement[key]
+        details.append(detail)
+    return details
+
+
 def _mcp_details(snapshot: PlatformSnapshot, project: Path, server_ids: list[str]) -> list[dict[str, Any]]:
     """Describe readiness from catalog data and non-sensitive local evidence."""
     registry = _load_yaml(snapshot.path / "mcp/registry.yaml")
@@ -202,15 +217,7 @@ def _mcp_details(snapshot: PlatformSnapshot, project: Path, server_ids: list[str
         preparation = readiness.get("preparation") if isinstance(readiness.get("preparation"), dict) else {}
         authentication = readiness.get("authentication") if isinstance(readiness.get("authentication"), dict) else {}
         aliases = [str(item) for item in readiness.get("aliases", []) if isinstance(item, str)]
-        machine_requirements = []
-        for requirement in readiness.get("machine_requirements", []):
-            if not isinstance(requirement, dict) or not isinstance(requirement.get("id"), str):
-                continue
-            detail = {"id": requirement["id"]}
-            for key in ("minimum_version", "reason"):
-                if isinstance(requirement.get(key), str):
-                    detail[key] = requirement[key]
-            machine_requirements.append(detail)
+        machine_requirements = _declared_machine_requirements(readiness)
         installation = preparation.get("installation") if isinstance(preparation.get("installation"), dict) else {}
         scope = installation.get("scope")
         configured_entries = (

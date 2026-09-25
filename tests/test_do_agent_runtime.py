@@ -778,6 +778,26 @@ def test_resolve_includes_redacted_mcp_readiness_details(tmp_path: Path, monkeyp
     assert "secret" not in rendered
 
 
+def test_mcp_configuration_entries_keep_names_only_and_report_unreadable(tmp_path: Path) -> None:
+    runtime = load_runtime()
+    json_path = tmp_path / ".mcp.json"
+    json_path.write_text(
+        '{"mcpServers": {"first": {"env": {"TOKEN": "secret"}}}, '
+        '"mcp_servers": {"second": {"env": {"PROFILE": "private"}}, "empty": null}}',
+        encoding="utf-8",
+    )
+    assert runtime._mcp_configuration_entries(json_path) == (
+        {"first": {"TOKEN"}, "second": {"PROFILE"}, "empty": set()}, False,
+    )
+
+    toml_path = tmp_path / "config.toml"
+    toml_path.write_text('[mcp_servers.third.env]\nTOKEN = "secret"\n', encoding="utf-8")
+    assert runtime._mcp_configuration_entries(toml_path) == ({"third": {"TOKEN"}}, False)
+
+    json_path.write_text("{invalid", encoding="utf-8")
+    assert runtime._mcp_configuration_entries(json_path) == ({}, True)
+
+
 def test_mcp_details_expose_only_safe_declared_machine_requirements(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
