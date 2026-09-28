@@ -2,6 +2,7 @@
 
 ## [Unreleased]
 
+- Ajustada a leitura de configurações MCP no runtime do Do Agent, preservando apenas nomes de variáveis e campos seguros dos requisitos de máquina.
 - Reforçada a governança de contribuição com validação do formato da branch,
   correspondência do ator e atualização obrigatória do changelog em PRs.
 - Aprofundadas as 16 skills de Database Foundation com decisões portáveis,
