@@ -1,4 +1,4 @@
 cases:
 - id: migration-safety-quality-001
-  prompt: Entregue prechecks, sinais de falha, validação, rollback e evidências por etapa.
+  prompt: O backfill parou após parte dos pedidos e a próxima etapa descarta status_legado. Diferencie retomada idempotente, reversão enquanto ambos os campos existem e recuperação testada após descarte; defina quando bloquear a contração.
   expected: accept

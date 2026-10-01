@@ -1,4 +1,4 @@
 cases:
 - id: migration-safety-positive-001
-  prompt: Crie um runbook expand-backfill-validate-contract com prechecks e rollback.
+  prompt: Crie um runbook para migrar pedido.status_legado para status_codigo com responsáveis, prechecks, checkpoint de backfill, limite de parada, evidência de validação e ação de falha por etapa. A remoção do campo antigo pode perder dados.
   expected: accept

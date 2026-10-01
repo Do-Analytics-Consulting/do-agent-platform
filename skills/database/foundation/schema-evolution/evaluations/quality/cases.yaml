@@ -1,4 +1,4 @@
 cases:
 - id: schema-evolution-quality-001
-  prompt: Entregue prechecks, compatibilidade, critério de parada, rollback e evidência de adoção.
+  prompt: Para substituir pedido.status_legado, apresente matriz de leitores e escritores por versão, população do backfill, contagens de ausentes/divergentes, condição de parada e prova de que o campo antigo pode ser removido sem perder dados.
   expected: accept

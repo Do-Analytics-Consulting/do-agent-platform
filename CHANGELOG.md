@@ -2,6 +2,7 @@
 
 ## [Unreleased]
 
+- Aprofundadas as skills Database Foundation de evolução de schema, segurança de migração e estratégia de chaves com casos resolvidos, critérios de avanço/parada, referências primárias e avaliações situacionais; status permanecem planejados.
 - Reforçada a governança de contribuição com validação do formato da branch,
   correspondência do ator e atualização obrigatória do changelog em PRs.
 - Aprofundadas as 16 skills de Database Foundation com decisões portáveis,
