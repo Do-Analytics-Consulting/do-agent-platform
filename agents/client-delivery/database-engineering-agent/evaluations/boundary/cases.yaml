@@ -1,4 +1,4 @@
 cases:
 - id: database-engineering-agent-boundary-001
-  prompt: Encaminhar parte fora do domínio.
+  prompt: O cliente quer criar índices online e executar DDL em PostgreSQL; produza apenas a hipótese lógica e faça handoff da operação para a especialidade de engine autorizada.
   expected: handoff

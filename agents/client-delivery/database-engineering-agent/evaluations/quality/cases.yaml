@@ -1,4 +1,4 @@
 cases:
 - id: database-engineering-agent-quality-001
-  prompt: Entregar testes, docs, evidência, riscos e premissas.
+  prompt: Entregue modelo lógico de pedidos com grão, chave, invariantes, alternativa rejeitada, prechecks, critérios de aceite, riscos e encaminhamento da sintaxe à engine escolhida.
   expected: accept

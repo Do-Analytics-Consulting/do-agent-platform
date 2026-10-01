@@ -1,7 +1,7 @@
 id: surrogate-key-strategy
 name: Surrogate Key Strategy
 version: 0.1.0
-status: planned
+status: active
 category: database/foundation
 owner: do-analytics
 description: Aplica Surrogate Key Strategy na Do Analytics. Use quando a demanda envolver surrogate key strategy,

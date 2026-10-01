@@ -1,4 +1,4 @@
 cases:
 - id: indexing-strategy-quality-001
-  prompt: Entregue hipótese, métricas de base, impacto de escrita, reversão e aceite.
+  prompt: Para busca de pedidos por cliente_id e criado_em, compare plano e p95 sem/com índice candidato, custo de escrita e armazenamento; rejeite o índice se não houver ganho medido ou a regressão exceder o limite aceito.
   expected: accept

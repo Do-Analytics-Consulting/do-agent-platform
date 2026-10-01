@@ -2,13 +2,14 @@
 
 ## [Unreleased]
 
-- Aprofundadas as skills Database Foundation de evolução de schema, segurança de migração e estratégia de chaves com casos resolvidos, critérios de avanço/parada, referências primárias e avaliações situacionais; status permanecem planejados.
+- Promovidos Database Foundation e seu agente para uso ativo, com 16 skills compostas por confirmação explícita; aprofundadas as decisões de integridade, identidade e desempenho, suas avaliações e a matriz de prontidão. Workloads, PostgreSQL e SQL Server seguem planejados.
+- Aprofundadas as skills Database Foundation de evolução de schema, segurança de migração e estratégia de chaves com casos resolvidos, critérios de avanço/parada, referências primárias e avaliações situacionais; naquele corte, os status ainda eram planejados.
 - Ajustada a leitura de configurações MCP no runtime do Do Agent, preservando apenas nomes de variáveis e campos seguros dos requisitos de máquina.
 - Reforçada a governança de contribuição com validação do formato da branch,
   correspondência do ator e atualização obrigatória do changelog em PRs.
 - Aprofundadas as 16 skills de Database Foundation com decisões portáveis,
   evidências, limites de dialeto, avaliações e orientação para migrations
-  reversíveis; Database, o agente e MCPs continuam planejados.
+  reversíveis; naquele corte, Database, o agente e MCPs ainda eram planejados.
 - Removidas as duplicatas planejadas de Database para Fabric Warehouse e
   Databricks, que já possuem capabilities especializadas próprias.
 

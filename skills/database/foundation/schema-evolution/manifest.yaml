@@ -1,7 +1,7 @@
 id: schema-evolution
 name: Schema Evolution
 version: 0.1.0
-status: planned
+status: active
 category: database/foundation
 owner: do-analytics
 description: Aplica Schema Evolution na Do Analytics. Use quando a demanda envolver schema evolution, sua revisão

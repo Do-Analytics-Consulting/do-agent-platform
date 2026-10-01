@@ -1,7 +1,7 @@
 id: foreign-key-strategy
 name: Foreign Key Strategy
 version: 0.1.0
-status: planned
+status: active
 category: database/foundation
 owner: do-analytics
 description: Aplica Foreign Key Strategy na Do Analytics. Use quando a demanda envolver foreign key strategy, sua

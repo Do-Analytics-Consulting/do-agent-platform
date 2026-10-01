@@ -1,4 +1,4 @@
 cases:
 - id: foreign-key-strategy-quality-001
-  prompt: Entregue matriz de FKs, ação referencial, checagem de órfãos e rollback.
+  prompt: Pedidos devem permanecer auditáveis quando um cliente sai. Decida a ação referencial de pedido.cliente_id, explique por que CASCADE pode violar o requisito, cheque órfãos e nulidade e bloqueie a validação se houver violações.
   expected: accept

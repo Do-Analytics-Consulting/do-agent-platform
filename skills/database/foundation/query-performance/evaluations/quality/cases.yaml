@@ -1,4 +1,4 @@
 cases:
 - id: query-performance-quality-001
-  prompt: Entregue diagnóstico, métricas comparadas, riscos, reversão e aceite.
+  prompt: Busca de pedidos por cliente e período excede o SLO. Compare parâmetros comuns e raros, p50/p95, estimativas e linhas reais do plano, leituras e bloqueio; proponha uma hipótese falsificável antes de sugerir índice.
   expected: accept

@@ -1,4 +1,4 @@
 cases:
 - id: data-quality-quality-001
-  prompt: Entregue matriz de qualidade, baseline, exceções, evidências e plano de ação.
+  prompt: Meça cliente_id válido nos pedidos confirmados das últimas 24 horas. Declare numerador, denominador, fuso, baseline, limiar aprovado, exceções para atrasos e ação quando a regra falhar sem expor dados pessoais.
   expected: accept

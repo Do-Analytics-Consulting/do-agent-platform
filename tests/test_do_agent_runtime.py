@@ -161,7 +161,7 @@ def test_plan_maps_explicit_intent_without_changing_empty_project(tmp_path: Path
     databricks = next(item for item in result["proposals"] if item["capability_id"] == "databricks")
     database = next(item for item in result["proposals"] if item["capability_id"] == "database")
     assert databricks["readiness"] == "ready"
-    assert database["readiness"] == "planned"
+    assert database["readiness"] == "ready"
     assert {item["id"] for item in result["gaps"]} == {"google-drive-ingestion"}
     assert {item["capability_id"] for item in result["proposals"]} >= {
         "databricks",
@@ -316,7 +316,7 @@ def test_resolve_blocks_configured_active_capability_when_agent_is_planned(tmp_p
             "label": "Microsoft Fabric",
             "status": "active",
             "environments": ["local", "dev", "hml"],
-            "agent": "database-engineering-agent",
+            "agent": "power-automate-agent",
             "skills": [],
             "mcp_servers": [],
             "notes": "Fixture de capability ativa inconsistente.",
@@ -421,7 +421,7 @@ def test_discover_uses_generic_profiles_and_reports_platform_readiness(tmp_path:
     assert proposal["blockers"] == []
 
 
-def test_discover_reports_blockers_for_capability_with_planned_agent(tmp_path: Path) -> None:
+def test_discover_reports_database_foundation_ready(tmp_path: Path) -> None:
     runtime = load_runtime()
     platform = snapshot(tmp_path)
     project = tmp_path / "database-project"
@@ -431,11 +431,11 @@ def test_discover_reports_blockers_for_capability_with_planned_agent(tmp_path: P
     result = runtime.discover_project(platform, project)
 
     proposal = next(item for item in result["proposals"] if item["capability_id"] == "database")
-    assert proposal["readiness"] == "planned"
-    assert "database-engineering-agent" in proposal["blockers"][0]
+    assert proposal["readiness"] == "ready"
+    assert proposal["blockers"] == []
 
 
-def test_compose_blocks_detected_but_planned_capability_without_mutation(tmp_path: Path) -> None:
+def test_compose_materializes_all_database_foundation_skills(tmp_path: Path) -> None:
     runtime = load_runtime()
     platform = snapshot(tmp_path)
     project = tmp_path / "database-project"
@@ -450,20 +450,33 @@ def test_compose_blocks_detected_but_planned_capability_without_mutation(tmp_pat
         environment="dev",
         confirmed_client="acme",
     )
-    original = (project / ".ai/capabilities.yaml").read_text(encoding="utf-8")
+    result = runtime.compose_project(
+        platform,
+        project=project,
+        confirmed_client="acme",
+        environment="dev",
+        capability_ids=["database"],
+    )
+    foundation = {path.name for path in (ROOT / "skills/database/foundation").iterdir() if path.is_dir()}
+    workloads = {path.name for path in (ROOT / "skills/database/workload").iterdir() if path.is_dir()}
+    assert len(foundation) == 16
+    assert foundation <= set(result["resolved"]["skills"])
+    assert not workloads.intersection(result["resolved"]["skills"])
+    assert all((project / ".agents/skills" / skill_id / "SKILL.md").is_file() for skill_id in foundation)
+    assert (project / ".codex/agents/database-engineering-agent.toml").is_file()
+    assert not (project / ".agents/skills/database-postgresql").exists()
+    assert not (project / ".agents/skills/database-sql-server").exists()
+    assert result["new_task_required"] is True
 
-    with pytest.raises(runtime.DoAgentError, match="detectada, mas ainda planned"):
-        runtime.compose_project(
-            platform,
-            project=project,
-            confirmed_client="acme",
-            environment="dev",
-            capability_ids=["database"],
-        )
-
-    assert (project / ".ai/capabilities.yaml").read_text(encoding="utf-8") == original
-    assert not (project / ".agents/skills/database-architecture").exists()
-    assert not (project / ".codex/agents/database-engineering-agent.toml").exists()
+    resolved = runtime.resolve_context(
+        platform,
+        project=project,
+        confirmed_client="acme",
+        environment="dev",
+        capability_ids=["database"],
+        task="Modelagem de dados para pedidos",
+    )
+    assert foundation <= set(resolved["skills"])
 
 
 def test_compose_materializes_confirmed_power_bi_context(tmp_path: Path) -> None:
@@ -864,7 +877,9 @@ def test_mcp_readiness_accepts_only_declared_aliases_and_handles_remote_oauth(
     assert "private.example.test" not in yaml.safe_dump(fabric_detail)
 
 
-def test_mcp_readiness_marks_unreadable_configuration_unverified(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+def test_mcp_readiness_marks_unreadable_configuration_unverified(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
     runtime = load_runtime()
     platform = snapshot(tmp_path)
     project = tmp_path / "project"

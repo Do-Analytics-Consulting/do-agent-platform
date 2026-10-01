@@ -1,6 +1,6 @@
 ---
 name: natural-key-strategy
-description: Aplica Natural Key Strategy na Do Analytics. Use quando a demanda envolver natural key strategy, sua revisão ou evidências.
+description: Verifica se um identificador de negócio é estável, único e seguro para servir de chave.
 ---
 
 # Natural Key Strategy
@@ -17,6 +17,10 @@ Usar chave natural somente se o identificador de negócio for único, estável, 
 4. Planejar compatibilidade e rollback antes de mudar valor ou formato publicado.
 5. Encaminhar unicidade física, collation e DDL à tecnologia selecionada.
 
+## Exemplo de decisão
+
+`contrato.numero` é único apenas dentro de uma organização. O candidato natural é `(organizacao_id, numero)`, nunca `numero` isolado. Antes de adotá-lo como PK, verificar duplicatas, nulos, reutilização após cancelamento e mudanças por renumeração; comparar o custo de propagar essas mudanças às FKs. Se qualquer regra não for garantida durante o ciclo de vida, manter o par como identificador de negócio com controle de unicidade apropriado e escolher outra chave de relacionamento.
+
 ## Entrada
 
 Identificadores candidatos, fonte, estabilidade, classificação, relações e requisitos de integração.
@@ -28,3 +32,7 @@ Matriz de estabilidade, decisão de uso, evidências de unicidade e riscos de mu
 ## Limites
 
 Não usar CPF, e-mail ou outro dado sensível como chave por conveniência. Não acessar PROD, credenciais ou conexões.
+
+## Referências
+
+- [PostgreSQL Constraints](https://www.postgresql.org/docs/current/ddl-constraints.html) e [SQL Server Primary and Foreign Key Constraints](https://learn.microsoft.com/en-us/sql/relational-databases/tables/primary-and-foreign-key-constraints): uma chave composta exige unicidade do conjunto, com semântica física validada por engine.
