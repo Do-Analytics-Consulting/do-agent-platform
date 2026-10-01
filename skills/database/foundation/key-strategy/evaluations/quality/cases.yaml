@@ -1,4 +1,4 @@
 cases:
 - id: key-strategy-quality-001
-  prompt: Entregue matriz de chaves, evidências de unicidade, riscos e aceite.
+  prompt: Para clientes de dois CRMs, entregue matriz de candidatos com escopo da unicidade, estabilidade, nulidade, colisões, regra de mapeamento e exemplos válidos/inválidos. Justifique a chave de relacionamento e a regra de negócio mantida.
   expected: accept

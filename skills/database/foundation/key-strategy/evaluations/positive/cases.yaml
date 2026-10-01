@@ -1,4 +1,4 @@
 cases:
 - id: key-strategy-positive-001
-  prompt: Compare chaves naturais, surrogate e composta para uma entidade com integrações e histórico, sem escolher engine.
+  prompt: Dois CRMs fornecem cliente_id_externo; o valor 42 aparece em ambos e pode ser renumerado. Compare chave simples, composta e interna para o grão cliente consolidado, preservando o mapeamento externo sem escolher engine.
   expected: accept

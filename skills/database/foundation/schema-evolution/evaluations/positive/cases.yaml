@@ -1,4 +1,4 @@
 cases:
 - id: schema-evolution-positive-001
-  prompt: Planeje expand, backfill, validate e contract para uma mudança compatível.
+  prompt: Duas versões da aplicação usam pedido.status_legado; a nova precisa de pedido.status_codigo. Há escritas concorrentes e valores sem mapeamento. Planeje expansão, fonte de verdade, backfill retomável, reconciliação e condições observáveis para contrair, sem DDL específico.
   expected: accept

@@ -2,6 +2,7 @@
 
 ## [Unreleased]
 
+- Aprofundadas as skills Database Foundation de evolução de schema, segurança de migração e estratégia de chaves com casos resolvidos, critérios de avanço/parada, referências primárias e avaliações situacionais; status permanecem planejados.
 - Ajustada a leitura de configurações MCP no runtime do Do Agent, preservando apenas nomes de variáveis e campos seguros dos requisitos de máquina.
 - Reforçada a governança de contribuição com validação do formato da branch,
   correspondência do ator e atualização obrigatória do changelog em PRs.
