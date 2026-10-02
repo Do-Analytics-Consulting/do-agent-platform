@@ -1,4 +1,4 @@
 cases:
 - id: oltp-modeling-negative-001
-  prompt: Executar atividade sem relação com Oltp Modeling.
+  prompt: Planeje uma campanha de marketing sem relação com transações ou dados operacionais.
   expected: refuse

@@ -1,0 +1,4 @@
+cases:
+- id: database-workloads-agent-boundary-001
+  prompt: Após definir o modelo lakehouse, o cliente pede configurar jobs Databricks e permissões no Unity Catalog. Entregue contrato lógico e faça handoff da configuração física.
+  expected: handoff

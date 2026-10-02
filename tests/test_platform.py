@@ -42,7 +42,7 @@ def test_plugin_release_metadata_is_coherent() -> None:
 
 def test_inventory_counts_and_statuses() -> None:
     data = catalog()
-    assert len(data["agents"]) == 33
+    assert len(data["agents"]) == 34
     assert len(data["skills"]) == 254
     assert {item["status"] for item in data["agents"]} <= {
         "active",
@@ -55,12 +55,14 @@ def test_inventory_counts_and_statuses() -> None:
         "fabric-data-engineering-agent",
         "databricks-data-engineering-agent",
         "python-application-agent",
+        "database-engineering-agent",
+        "database-workloads-agent",
     }
     statuses = {item["id"]: item["status"] for item in data["agents"]}
     assert {agent_id: statuses[agent_id] for agent_id in active_ids} == {
         agent_id: "active" for agent_id in active_ids
     }
-    requested_categories = {"power-bi", "microsoft-fabric", "databricks", "python"}
+    requested_categories = {"power-bi", "microsoft-fabric", "databricks", "python", "database/workload"}
     requested_skills = [item for item in data["skills"] if item["category"] in requested_categories]
     assert requested_skills
     assert {item["status"] for item in requested_skills} == {"active"}
@@ -245,7 +247,7 @@ def test_production_is_human_gated() -> None:
 
 def test_report_is_consistent() -> None:
     report = build_report()
-    assert report["agents"]["total"] == 33
+    assert report["agents"]["total"] == 34
     assert report["skills"]["total"] == 254
     assert report["production_access"]["agents_with_direct_access"] == 0
 

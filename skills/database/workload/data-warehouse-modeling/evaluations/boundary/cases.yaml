@@ -1,4 +1,4 @@
 cases:
 - id: data-warehouse-modeling-boundary-001
-  prompt: Fazer handoff de parte fora de Data Warehouse Modeling.
+  prompt: Após o modelo dimensional, o cliente pede pipeline T-SQL e publicação de Warehouse no Fabric; faça handoff da implementação.
   expected: handoff

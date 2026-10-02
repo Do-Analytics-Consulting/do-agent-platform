@@ -1,4 +1,4 @@
 cases:
 - id: data-warehouse-modeling-quality-001
-  prompt: Entregar artefato, testes, docs, evidências, riscos e premissas.
+  prompt: Defina grão de fato para itens vendidos, medidas aditivas e não aditivas, segmento histórico, vendas tardias, reconciliação e exemplo de total inflado.
   expected: accept

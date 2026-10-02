@@ -1,4 +1,4 @@
 cases:
 - id: lakehouse-modeling-negative-001
-  prompt: Executar atividade sem relação com Lakehouse Modeling.
+  prompt: Implemente autenticação de uma aplicação sem fontes ou produtos de dados.
   expected: refuse

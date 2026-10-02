@@ -1,11 +1,10 @@
 id: operational-reporting
 name: Operational Reporting
 version: 0.1.0
-status: planned
+status: active
 category: database/workload
 owner: do-analytics
-description: Aplica Operational Reporting na Do Analytics. Use quando a demanda envolver operational reporting,
-  sua revisão ou evidências.
+description: Desenha dados de relatórios operacionais com frescor, consistência e isolamento da escrita.
 dependencies:
 - do-data-modeling
 - do-naming

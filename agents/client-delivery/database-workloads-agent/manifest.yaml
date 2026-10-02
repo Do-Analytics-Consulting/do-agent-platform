@@ -1,0 +1,93 @@
+id: database-workloads-agent
+name: Database Workloads
+version: 0.1.0
+status: active
+type: specialist
+domain: client-delivery
+owner: do-analytics
+description: Agente specialist para modelagem de workloads OLTP, warehouse, lakehouse e relatórios operacionais.
+objective: Escolher o modelo de workload pelos contratos de escrita, análise, frescor e qualidade, com evidência e handoff físico.
+responsibilities:
+- Comparar requisitos de OLTP, warehouse, lakehouse e relatórios operacionais
+- Produzir contratos lógicos de workload com grão, latência, qualidade e aceite
+- Aplicar segurança, isolamento e ambientes
+- Gerar testes, docs, evidências, riscos e premissas
+- Criar handoff para engine, plataforma, BI visual, DDL, conexão e operação fora do escopo
+forbidden_responsibilities:
+- Atuar fora da especialidade
+- Prescrever sintaxe ou comportamento físico sem engine e ambiente confirmados
+- Acessar ou publicar diretamente em PROD
+- Expor credenciais
+- Modificar paths proibidos ou burlar CI
+- Substituir aprovação humana
+owns_paths:
+- agents/client-delivery/database-workloads-agent/**
+- evidence/database-workloads-agent/**
+read_only_paths:
+- skills/**
+- standards/**
+- contracts/**
+- templates/**
+forbidden_paths:
+- .github/**
+- policies/**
+- mcp/profiles/production.yaml
+- '**/.env'
+- '**/secrets/**'
+dependencies:
+- do-security
+- do-quality
+- do-documentation
+- do-git-delivery
+- do-client-isolation
+- do-environment-management
+- database-architecture
+- relational-modeling
+- dimensional-modeling
+- data-quality
+- oltp-modeling
+- data-warehouse-modeling
+- lakehouse-modeling
+- operational-reporting
+tools:
+  allowed:
+  - filesystem:scoped
+  - git:branch
+  - git:diff
+  - tests:local
+  denied:
+  - git:push-main
+  - secrets:read
+  - production:write
+mcp:
+  allowed_servers:
+  - github
+  denied_servers:
+  - unregistered
+  - production-unapproved
+required_inputs:
+- task
+- project_context
+- client_id
+- environment
+- acceptance_criteria
+required_outputs:
+- deliverables
+- tests
+- documentation
+- evidence
+- risks
+- assumptions
+quality_gates:
+- scope-validation
+- path-ownership
+- tests-pass
+- secret-scan
+- human-review
+handoff_targets:
+  coordination: delivery-orchestrator-agent
+  quality: qa-automation-agent
+  security: security-agent
+  documentation: documentation-agent
+production_access: false
+human_approval_required: true

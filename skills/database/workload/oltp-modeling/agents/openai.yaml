@@ -1,4 +1,4 @@
 interface:
-  display_name: "Oltp Modeling"
-  short_description: "Governança segura de Oltp Modeling na Do"
-  default_prompt: "Use $oltp-modeling para aplicar Oltp Modeling com segurança."
+  display_name: "OLTP Modeling"
+  short_description: "Modelagem de transações e invariantes OLTP"
+  default_prompt: "Use $oltp-modeling para definir limites transacionais, concorrência e aceite de um fluxo operacional."

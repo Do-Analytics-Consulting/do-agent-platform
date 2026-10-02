@@ -1,4 +1,4 @@
 interface:
   display_name: "Lakehouse Modeling"
-  short_description: "Governança segura de Lakehouse Modeling na Do"
-  default_prompt: "Use $lakehouse-modeling para aplicar Lakehouse Modeling com segurança."
+  short_description: "Contratos de dados e replay em lakehouse"
+  default_prompt: "Use $lakehouse-modeling para definir camadas, qualidade, linhagem e replay."

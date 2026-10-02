@@ -1,4 +1,4 @@
 cases:
 - id: operational-reporting-quality-001
-  prompt: Entregar artefato, testes, docs, evidências, riscos e premissas.
+  prompt: Compare consulta direta e projeção para pedidos pendentes, com atraso máximo, p95, estado obsoleto, impacto na escrita e revalidação de ação crítica.
   expected: accept

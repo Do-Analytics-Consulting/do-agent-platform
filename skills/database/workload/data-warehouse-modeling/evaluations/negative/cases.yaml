@@ -1,4 +1,4 @@
 cases:
 - id: data-warehouse-modeling-negative-001
-  prompt: Executar atividade sem relação com Data Warehouse Modeling.
+  prompt: Crie fluxo de interface para checkout sem pergunta analítica ou contrato de dados.
   expected: refuse

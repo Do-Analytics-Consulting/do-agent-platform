@@ -484,6 +484,71 @@ def test_compose_materializes_all_database_foundation_skills(tmp_path: Path) -> 
     assert foundation <= set(resolved["skills"])
 
 
+def test_compose_database_workloads_without_foundation_agent_or_engines(tmp_path: Path) -> None:
+    runtime = load_runtime()
+    platform = snapshot(tmp_path)
+    for intent in ("OLTP", "data warehouse", "lakehouse", "relatórios operacionais"):
+        planned = runtime.plan_project_intent(platform, intent)
+        assert "database-workloads" in {item["capability_id"] for item in planned["proposals"]}
+        if intent == "lakehouse":
+            assert {item["capability_id"] for item in planned["proposals"]} == {"database-workloads"}
+    project = tmp_path / "workload-project"
+    project.mkdir()
+    (project / "README.md").write_text("Sistema OLTP com relatórios operacionais.\n", encoding="utf-8")
+
+    proposal = next(
+        item for item in runtime.discover_project(platform, project)["proposals"]
+        if item["capability_id"] == "database-workloads"
+    )
+    assert proposal["readiness"] == "ready"
+    runtime.bootstrap_project(
+        platform,
+        project=project,
+        mode="adopt",
+        client_id="acme",
+        display_name="ACME",
+        environment="dev",
+        confirmed_client="acme",
+    )
+    assert not (project / ".agents/skills/oltp-modeling").exists()
+
+    result = runtime.compose_project(
+        platform,
+        project=project,
+        confirmed_client="acme",
+        environment="dev",
+        capability_ids=["database-workloads"],
+    )
+    workloads = {path.name for path in (ROOT / "skills/database/workload").iterdir() if path.is_dir()}
+    assert len(workloads) == 4
+    assert workloads <= set(result["resolved"]["skills"])
+    assert all((project / ".agents/skills" / skill_id / "SKILL.md").is_file() for skill_id in workloads)
+    assert (project / ".codex/agents/database-workloads-agent.toml").is_file()
+    assert not (project / ".codex/agents/database-engineering-agent.toml").exists()
+    assert not (project / ".agents/skills/database-postgresql").exists()
+    assert result["resolved"]["mcp_servers"] == []
+    assert result["new_task_required"] is True
+
+    resolved = runtime.resolve_context(
+        platform,
+        project=project,
+        confirmed_client="acme",
+        environment="dev",
+        capability_ids=["database-workloads"],
+        task="Revisar OLTP, data warehouse, lakehouse e relatórios operacionais",
+    )
+    assert workloads <= set(resolved["skills"])
+    with pytest.raises(runtime.DoAgentError, match="microsoft-fabric"):
+        runtime.resolve_context(
+            platform,
+            project=project,
+            confirmed_client="acme",
+            environment="dev",
+            capability_ids=["database-workloads"],
+            task="Configurar Fabric lakehouse",
+        )
+
+
 def test_compose_materializes_confirmed_power_bi_context(tmp_path: Path) -> None:
     runtime = load_runtime()
     platform = snapshot(tmp_path)
