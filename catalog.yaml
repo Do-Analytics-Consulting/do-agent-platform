@@ -195,7 +195,7 @@ agents:
   - databricks
 - id: database-engineering-agent
   version: 0.1.0
-  status: planned
+  status: active
   path: agents/client-delivery/database-engineering-agent
   dependencies:
   - do-security
@@ -205,8 +205,20 @@ agents:
   - do-client-isolation
   - do-environment-management
   - database-architecture
+  - relational-modeling
+  - dimensional-modeling
   - key-strategy
+  - surrogate-key-strategy
+  - natural-key-strategy
+  - foreign-key-strategy
+  - data-types
+  - constraints
   - indexing-strategy
+  - partitioning-strategy
+  - schema-evolution
+  - database-naming
+  - query-performance
+  - data-quality
   - migration-safety
   owner: do-analytics
   technologies:
@@ -983,7 +995,7 @@ skills:
   allowed_mcps: []
 - id: database-architecture
   version: 0.1.0
-  status: planned
+  status: active
   path: skills/database/foundation/database-architecture
   dependencies:
   - do-data-modeling
@@ -996,7 +1008,7 @@ skills:
   allowed_mcps: []
 - id: relational-modeling
   version: 0.1.0
-  status: planned
+  status: active
   path: skills/database/foundation/relational-modeling
   dependencies:
   - do-data-modeling
@@ -1009,7 +1021,7 @@ skills:
   allowed_mcps: []
 - id: dimensional-modeling
   version: 0.1.0
-  status: planned
+  status: active
   path: skills/database/foundation/dimensional-modeling
   dependencies:
   - do-data-modeling
@@ -1022,7 +1034,7 @@ skills:
   allowed_mcps: []
 - id: key-strategy
   version: 0.1.0
-  status: planned
+  status: active
   path: skills/database/foundation/key-strategy
   dependencies:
   - do-data-modeling
@@ -1035,7 +1047,7 @@ skills:
   allowed_mcps: []
 - id: surrogate-key-strategy
   version: 0.1.0
-  status: planned
+  status: active
   path: skills/database/foundation/surrogate-key-strategy
   dependencies:
   - do-data-modeling
@@ -1048,7 +1060,7 @@ skills:
   allowed_mcps: []
 - id: natural-key-strategy
   version: 0.1.0
-  status: planned
+  status: active
   path: skills/database/foundation/natural-key-strategy
   dependencies:
   - do-data-modeling
@@ -1061,7 +1073,7 @@ skills:
   allowed_mcps: []
 - id: foreign-key-strategy
   version: 0.1.0
-  status: planned
+  status: active
   path: skills/database/foundation/foreign-key-strategy
   dependencies:
   - do-data-modeling
@@ -1074,7 +1086,7 @@ skills:
   allowed_mcps: []
 - id: data-types
   version: 0.1.0
-  status: planned
+  status: active
   path: skills/database/foundation/data-types
   dependencies:
   - do-data-modeling
@@ -1087,7 +1099,7 @@ skills:
   allowed_mcps: []
 - id: constraints
   version: 0.1.0
-  status: planned
+  status: active
   path: skills/database/foundation/constraints
   dependencies:
   - do-data-modeling
@@ -1100,7 +1112,7 @@ skills:
   allowed_mcps: []
 - id: indexing-strategy
   version: 0.1.0
-  status: planned
+  status: active
   path: skills/database/foundation/indexing-strategy
   dependencies:
   - do-data-modeling
@@ -1113,7 +1125,7 @@ skills:
   allowed_mcps: []
 - id: partitioning-strategy
   version: 0.1.0
-  status: planned
+  status: active
   path: skills/database/foundation/partitioning-strategy
   dependencies:
   - do-data-modeling
@@ -1126,7 +1138,7 @@ skills:
   allowed_mcps: []
 - id: schema-evolution
   version: 0.1.0
-  status: planned
+  status: active
   path: skills/database/foundation/schema-evolution
   dependencies:
   - do-data-modeling
@@ -1139,7 +1151,7 @@ skills:
   allowed_mcps: []
 - id: database-naming
   version: 0.1.0
-  status: planned
+  status: active
   path: skills/database/foundation/database-naming
   dependencies:
   - do-data-modeling
@@ -1152,7 +1164,7 @@ skills:
   allowed_mcps: []
 - id: query-performance
   version: 0.1.0
-  status: planned
+  status: active
   path: skills/database/foundation/query-performance
   dependencies:
   - do-data-modeling
@@ -1165,7 +1177,7 @@ skills:
   allowed_mcps: []
 - id: data-quality
   version: 0.1.0
-  status: planned
+  status: active
   path: skills/database/foundation/data-quality
   dependencies:
   - do-data-modeling
@@ -1178,7 +1190,7 @@ skills:
   allowed_mcps: []
 - id: migration-safety
   version: 0.1.0
-  status: planned
+  status: active
   path: skills/database/foundation/migration-safety
   dependencies:
   - do-data-modeling

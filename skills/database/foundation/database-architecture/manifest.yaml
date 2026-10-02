@@ -1,7 +1,7 @@
 id: database-architecture
 name: Database Architecture
 version: 0.1.0
-status: planned
+status: active
 category: database/foundation
 owner: do-analytics
 description: Aplica Database Architecture na Do Analytics. Use quando a demanda envolver database architecture,

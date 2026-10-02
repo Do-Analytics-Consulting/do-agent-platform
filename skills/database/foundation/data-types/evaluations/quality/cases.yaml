@@ -1,4 +1,4 @@
 cases:
 - id: data-types-quality-001
-  prompt: Entregue catálogo, matriz tipo-domínio, conversões, riscos e aceite.
+  prompt: Defina tipos lógicos distintos para pedido.valor_total, pago_em e data_faturamento. Registre moeda, precisão, fuso e valores legados que perderiam informação numa conversão; bloqueie a redução de precisão sem aceite do dono.
   expected: accept

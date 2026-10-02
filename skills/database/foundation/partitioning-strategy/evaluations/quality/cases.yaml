@@ -1,4 +1,4 @@
 cases:
 - id: partitioning-strategy-quality-001
-  prompt: Entregue hipótese de poda, riscos de manutenção, reversão e critérios de aceite.
+  prompt: Eventos crescem por mês e têm retenção de 24 meses, mas as consultas críticas nem sempre filtram data. Compare particionamento com arquivamento/índices, evidência de poda, unicidade e custo de manutenção antes de recomendar.
   expected: accept

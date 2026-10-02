@@ -1,4 +1,4 @@
 cases:
 - id: natural-key-strategy-quality-001
-  prompt: Entregue matriz de estabilidade, classificação e risco de alteração.
+  prompt: contrato.numero repete entre organizações e pode ser reutilizado após cancelamento. Avalie (organizacao_id, numero) com evidências de duplicatas, nulidade, reutilização e impacto nas FKs; escolha outra chave se não for estável.
   expected: accept

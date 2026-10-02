@@ -1,4 +1,4 @@
 cases:
 - id: constraints-quality-001
-  prompt: Entregue matriz regra-constraint, precheck, risco e aceite.
+  prompt: Pedido.numero é único por cliente, mas há números repetidos entre clientes e dados nulos legados. Defina escopo da unicidade, prechecks de duplicata/nulidade, condição que bloqueia a validação e handoff da semântica física da engine.
   expected: accept

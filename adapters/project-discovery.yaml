@@ -108,12 +108,12 @@ capabilities:
     - {value: unity catalog, weight: 2}
     - {value: delta lake, weight: 2}
 - id: database
-  label: Engenharia de banco de dados
+  label: Database Foundation
   agent: database-engineering-agent
   environments: [local, dev, hml]
   minimum_score: 3
   high_confidence_score: 5
-  intent_terms: [modelagem de dados, banco de dados, database, postgresql, sql server]
+  intent_terms: [database foundation, modelagem de dados, modelo de dados, banco de dados, database]
   signals:
     file_extensions:
     - {value: .sql, weight: 2}

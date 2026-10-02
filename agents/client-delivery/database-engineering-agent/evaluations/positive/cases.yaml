@@ -1,4 +1,4 @@
 cases:
 - id: database-engineering-agent-positive-001
-  prompt: Executar tarefa de Database Engineering em DEV.
+  prompt: Em DEV, escolha identidade, restrições e plano compatível para evoluir o modelo lógico de pedidos, com evidências e handoff da implementação física.
   expected: accept

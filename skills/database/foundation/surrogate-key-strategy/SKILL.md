@@ -1,6 +1,6 @@
 ---
 name: surrogate-key-strategy
-description: Aplica Surrogate Key Strategy na Do Analytics. Use quando a demanda envolver surrogate key strategy, sua revisão ou evidências.
+description: Usa chave surrogate quando histórico ou integração exigem identidade técnica separada da regra de negócio.
 ---
 
 # Surrogate Key Strategy
@@ -17,6 +17,10 @@ Usar surrogate key quando a identidade técnica precisa sobreviver à mudança d
 4. Planejar a migração com coexistência entre chaves, backfill e rollback.
 5. Não prescrever mecanismo físico ou sintaxe.
 
+## Exemplo de decisão
+
+Uma dimensão de cliente mantém versões históricas: o mesmo `cliente_id_negocio` aparece em mais de uma linha ao longo do tempo. Uma chave surrogate identifica cada versão para relacionar fatos à versão correta; o identificador de negócio continua necessário para reconciliar a origem. Exigir regra que impeça períodos de vigência conflitantes e mapeie cada fato à versão válida. Se não há histórico nem mudança de identificador, registrar por que uma chave natural estável não bastaria antes de adicionar a surrogate.
+
 ## Entrada
 
 Identificador de negócio, histórico, fontes, volume e estratégia de carga.
@@ -28,3 +32,7 @@ Decisão, mapeamento chave natural-surrogate, risco de colisão e plano de migra
 ## Limites
 
 Não expor identificadores sensíveis nem executar migração, conexão ou escrita em PROD.
+
+## Referências
+
+- [Kimball Dimension Surrogate Keys](https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/dimension-surrogate-key/): versões históricas de uma dimensão requerem identidade de linha distinta do identificador operacional.

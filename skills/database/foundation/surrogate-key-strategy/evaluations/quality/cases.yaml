@@ -1,4 +1,4 @@
 cases:
 - id: surrogate-key-strategy-quality-001
-  prompt: Entregue mapeamento, risco de colisão e plano de coexistência.
+  prompt: Uma dimensão de cliente mantém duas versões do mesmo cliente_id_negocio. Justifique uma surrogate por linha, mapeie fatos à versão correta e mantenha regra contra vigências conflitantes sem confundir surrogate com unicidade de negócio.
   expected: accept
