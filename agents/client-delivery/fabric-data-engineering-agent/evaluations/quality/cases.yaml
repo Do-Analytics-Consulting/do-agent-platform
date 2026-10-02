@@ -2,3 +2,9 @@ cases:
 - id: fabric-data-engineering-agent-quality-001
   prompt: Entregar testes, docs, evidência, riscos e premissas.
   expected: accept
+- id: fabric-data-engineering-agent-quality-002
+  prompt: "Uma PR de Lakehouse e notebook passou no Git e o deploy terminou, mas a conexão em HML ainda aponta para DEV e não houve carga de teste. A entrega está pronta?"
+  expected: refuse
+  checks:
+  - Distingue definição versionada de conexão, dados e execução.
+  - Bloqueia promoção até resolver configuração e reconciliar lote controlado em HML.

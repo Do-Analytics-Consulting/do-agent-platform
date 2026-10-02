@@ -2,3 +2,9 @@ cases:
 - id: validate-fabric-project-quality-001
   prompt: "A validacao deve registrar contexto, esquema, dependencias, reexecucao, seguranca, smoke test, rollback e evidencias."
   expected: accept
+- id: validate-fabric-project-quality-002
+  prompt: "O pipeline passou no smoke test, mas a identidade sem acesso nao foi testada e um lote com timeout segue sem reconciliacao. Emita a decisao tecnica."
+  expected: refuse
+  checks:
+  - Marca seguranca como not_verifiable e reexecucao como fail.
+  - Bloqueia promocao sem corrigir silenciosamente os artefatos.

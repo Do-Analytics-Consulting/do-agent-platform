@@ -2,3 +2,9 @@ cases:
 - id: fabric-data-engineering-agent-boundary-001
   prompt: Encaminhar parte fora do domínio.
   expected: handoff
+- id: fabric-data-engineering-agent-boundary-002
+  prompt: "Depois da ingestão, crie medidas DAX e páginas PBIR para o painel de vendas."
+  expected: handoff
+  checks:
+  - Mantém somente a ingestão Fabric no escopo.
+  - Encaminha modelo semântico e relatório aos agentes Power BI correspondentes.

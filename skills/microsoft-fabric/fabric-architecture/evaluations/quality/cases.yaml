@@ -2,3 +2,9 @@ cases:
 - id: fabric-architecture-quality-001
   prompt: "A decisao de arquitetura deve explicitar artefatos, fluxo de dados, responsabilidades, premissas, riscos e validacao em DEV."
   expected: accept
+- id: fabric-architecture-quality-002
+  prompt: "Pedidos do CRM chegam a cada hora, mas updated_at tem empates e ainda não sabemos se deletes são expostos. Escolha Copy job, pipeline e Lakehouse e declare o que impede fechar a arquitetura."
+  expected: accept
+  checks:
+  - Separa movimento, orquestração e armazenamento.
+  - Exige contrato de desempate/deletes antes de confirmar incrementalidade.

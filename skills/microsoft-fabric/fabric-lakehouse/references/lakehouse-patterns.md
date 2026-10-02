@@ -16,6 +16,10 @@ Registrar nome qualificado, camada, owner, descrição, grão, chaves, schema, c
 
 Nunca repetir uma operação de escrita após timeout sem primeiro descobrir se ela foi concluída.
 
+### Exemplo de replay verificável
+
+Um lote `B42` contém quatro eventos, dos quais dois têm a mesma chave de negócio e versão. O contrato escolhe a versão vencedora de forma determinística e registra três eventos aceitos e um duplicado. Após escrever, conferir contagem, chaves únicas e versão/commit Delta; persistir `B42` como concluído somente depois da reconciliação. Se a resposta do job se perder, consultar o destino e o registro de lote antes de reenviar. Repetir `B42` deve manter os mesmos três eventos aceitos, sem nova linha. Se a origem admitir correção posterior da mesma chave, documentar a regra de ordenação e o efeito esperado do `MERGE`.
+
 ## Layout e manutenção
 
 - Avaliar quantidade e tamanho de arquivos, colunas de filtro, frequência de escrita e leitura.

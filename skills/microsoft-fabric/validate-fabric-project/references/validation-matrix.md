@@ -43,3 +43,7 @@
 ## Formato do relatório
 
 Registrar controle, estado, evidência, observação, severidade, owner e próxima ação. Fatos observados, inferências e premissas devem ficar separados. Não declarar “validado” quando a conclusão veio apenas de inspeção estática.
+
+### Exemplo de decisão
+
+Definição, dependências e smoke test de um pipeline passam. Não há identidade de teste sem acesso para o controle de segurança, e o destino contém um lote cujo run terminou após timeout sem reconciliação. Marcar segurança `not_verifiable` e reexecução `fail`; decisão técnica `fail`, mesmo que o pipeline mostre `Succeeded` em uma execução posterior. Solicitar teste negativo com a identidade real e reconciliar o lote ambíguo antes de repetir a validação. Não preencher lacunas com inferências.

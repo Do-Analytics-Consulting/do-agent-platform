@@ -2,3 +2,9 @@ cases:
 - id: fabric-lakehouse-quality-001
   prompt: "A proposta deve separar tabelas e arquivos, registrar esquema, idempotencia, qualidade, evidencias e riscos."
   expected: accept
+- id: fabric-lakehouse-quality-002
+  prompt: "O lote B42 tinha quatro eventos, um duplicado pela mesma chave e versão. O job perdeu a resposta após gravar. Mostre como decidir replay e provar três eventos aceitos sem duplicação."
+  expected: accept
+  checks:
+  - Consulta estado de lote e Delta antes de reenviar.
+  - Reconciliacao e segundo run preservam tres eventos aceitos.

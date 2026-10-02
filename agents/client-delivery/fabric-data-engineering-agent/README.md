@@ -1,5 +1,5 @@
 # Fabric Data Engineering
 
-Agente specialist responsável por fabric data engineering em client-delivery.
+Agente especialista em engenharia de dados Microsoft Fabric. Seleciona a skill conforme a tarefa, valida dados e entrega evidências; encaminha modelo semântico, relatório e demandas fora do domínio.
 
-Status `planned`; tipo `specialist`. Entradas e saídas estão no manifesto. O agente usa branch, ownership e handoff.
+Status `active`; tipo `specialist`. Contrato e dependências estão em `manifest.yaml`; escolha e limites estão em `instructions.md` e `workflow.md`.

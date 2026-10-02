@@ -4,6 +4,8 @@
 
 Antes de planejar, registrar para cada tipo: suporte a Git, deployment pipeline e API/automação autorizada; formato da definição; dependências; propriedades não versionadas; regras de binding; necessidade de ação manual. Consultar documentação atual — a matriz muda com o produto.
 
+Para Lakehouse, conferir a matriz atual de [Git e deployment pipelines](https://learn.microsoft.com/en-us/fabric/data-engineering/lakehouse-git-deployment-pipelines) antes de prometer o que será promovido. Git e deployment carregam definições/metadados suportados; não restauram os dados das tabelas ou arquivos. Registrar separadamente plano de carga, shortcuts, segurança, conexões e smoke test no destino.
+
 ## Ordem típica
 
 1. Pré-requisitos e configuração autorizada do ambiente.
@@ -34,3 +36,7 @@ Verificar existência, binding, conexão, permissão, execução mínima e saíd
 ## Rollback
 
 Rollback pode exigir redeploy da definição anterior, restauração de configuração, compensação de dados ou forward fix. Declarar explicitamente o que não é revertido pelo artefato. Nunca prometer rollback puramente Git quando houve mutação de dados.
+
+### Exemplo de promoção bloqueada
+
+Uma PR altera notebook e Lakehouse, mas o destino ainda aponta para a conexão de DEV. O diff e o deploy de definição podem passar; a promoção permanece bloqueada até resolver a conexão de HML, confirmar identidade e executar um lote controlado com reconciliação. Se o notebook gravou dados incorretos, voltar o commit não desfaz essa escrita: registrar restauração ou correção de dados como ação separada, com owner e evidência.

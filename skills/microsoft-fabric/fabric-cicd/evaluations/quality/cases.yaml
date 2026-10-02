@@ -2,3 +2,9 @@ cases:
 - id: fabric-cicd-quality-001
   prompt: "A proposta deve declarar versionamento, configuracao por ambiente, ordem de dependencia, smoke test, rollback e evidencias."
   expected: accept
+- id: fabric-cicd-quality-002
+  prompt: "A PR de Lakehouse e notebook passou, mas a conexão de HML aponta para DEV. O Git contém dados das tabelas? É seguro promover?"
+  expected: refuse
+  checks:
+  - Diz que Git versiona apenas as definicoes e metadados suportados, nao os dados.
+  - Bloqueia ate corrigir binding e executar smoke test com reconciliacao em HML.
