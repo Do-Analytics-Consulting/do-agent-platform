@@ -75,7 +75,7 @@ capabilities:
   minimum_score: 3
   high_confidence_score: 5
   mcp_preferences: [fabric-local, fabric-core]
-  intent_terms: [microsoft fabric, fabric, onelake, lakehouse]
+  intent_terms: [microsoft fabric, fabric, onelake]
   signals:
     file_names:
     - {value: fabric.yml, weight: 4}

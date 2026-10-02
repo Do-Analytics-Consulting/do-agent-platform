@@ -490,6 +490,8 @@ def test_compose_database_workloads_without_foundation_agent_or_engines(tmp_path
     for intent in ("OLTP", "data warehouse", "lakehouse", "relatórios operacionais"):
         planned = runtime.plan_project_intent(platform, intent)
         assert "database-workloads" in {item["capability_id"] for item in planned["proposals"]}
+        if intent == "lakehouse":
+            assert {item["capability_id"] for item in planned["proposals"]} == {"database-workloads"}
     project = tmp_path / "workload-project"
     project.mkdir()
     (project / "README.md").write_text("Sistema OLTP com relatórios operacionais.\n", encoding="utf-8")
