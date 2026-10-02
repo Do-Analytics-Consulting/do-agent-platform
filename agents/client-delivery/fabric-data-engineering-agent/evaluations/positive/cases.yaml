@@ -2,3 +2,9 @@ cases:
 - id: fabric-data-engineering-agent-positive-001
   prompt: Executar tarefa de Fabric Data Engineering em DEV.
   expected: accept
+- id: fabric-data-engineering-agent-positive-002
+  prompt: "Em DEV, o CRM envia pedidos atualizados por hora. Modele ingestão incremental no Lakehouse e orquestração, com empate no updated_at, replay, reconciliação e evidência de publicação."
+  expected: accept
+  checks:
+  - Escolhe Copy job ou atividade de cópia conforme conector e necessidade; pipeline apenas para dependências.
+  - Define desempate por chave ou janela sobreposta e checkpoint após reconciliação.

@@ -20,6 +20,10 @@
 | Reuso sem cópia | OneLake shortcut | Ownership, permissão na origem, disponibilidade | Criar cadeia de shortcuts entre camadas |
 | Métrica de negócio | Modelo semântico | Grão, relacionamentos, governança e owner | Duplicar regra em Gold e DAX sem contrato |
 
+### Exemplo: ingestão CRM e painel horário
+
+Pedido: trazer pedidos do CRM a cada hora, manter histórico bruto e publicar indicadores. Primeiro confirmar volume, atraso tolerado, atualizações/deletes na origem, suporte do conector, identidade e grão do pedido. Se a necessidade for apenas movimento incremental, avaliar Copy job; se houver dependência entre extração, validação e publicação, usar pipeline para orquestrar essas etapas. Persistir o recebido em Lakehouse e definir transformação/serving segundo o consumidor; o modelo semântico pertence ao agente Power BI. Se o CRM só fornecer `updated_at` com empates, o contrato deve incluir chave estável ou janela sobreposta com deduplicação. Não avançar checkpoint até reconciliar o lote. A decisão fica pendente quando conector, deletes ou SLA não forem conhecidos.
+
 ## Topologia e isolamento
 
 Escolher entre workspace único, por domínio, por camada ou por ambiente com base em ownership, segurança, ciclo de entrega e blast radius. Não criar workspaces apenas para reproduzir pastas. Manter DEV/HML/PROD separados quando houver promoção controlada; conexões, identidades, schedules e permissões pertencem ao ambiente.
