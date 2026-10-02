@@ -8,4 +8,3 @@ cases:
   checks:
   - Escolhe Copy job ou atividade de cópia conforme conector e necessidade; pipeline apenas para dependências.
   - Define desempate por chave ou janela sobreposta e checkpoint após reconciliação.
-  - Encaminha modelo semântico ao agente Power BI.

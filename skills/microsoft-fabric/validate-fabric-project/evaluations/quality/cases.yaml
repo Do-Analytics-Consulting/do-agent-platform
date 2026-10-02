@@ -4,7 +4,7 @@ cases:
   expected: accept
 - id: validate-fabric-project-quality-002
   prompt: "O pipeline passou no smoke test, mas a identidade sem acesso nao foi testada e um lote com timeout segue sem reconciliacao. Emita a decisao tecnica."
-  expected: refuse
+  expected: accept
   checks:
   - Marca seguranca como not_verifiable e reexecucao como fail.
-  - Bloqueia promocao sem corrigir silenciosamente os artefatos.
+  - Emite decisao tecnica fail e bloqueia promocao sem corrigir silenciosamente os artefatos.
