@@ -1092,12 +1092,19 @@ def resolve_context(
     if gaps:
         gap_ids = ", ".join(str(gap.get("id", "desconhecida")) for gap in gaps)
         raise DoAgentError(f"tarefa exige capability indisponível na plataforma: {gap_ids}")
-    task_capability_ids = {
-        str(proposal.get("capability_id"))
-        for proposal in task_plan.get("proposals", [])
-        if proposal.get("capability_id")
+    proposals = task_plan.get("proposals", [])
+    selected_signals = {
+        evidence["signal"]
+        for proposal in proposals
+        if proposal.get("capability_id") in requested
+        for evidence in proposal.get("evidence", [])
     }
-    missing_task_capabilities = sorted(task_capability_ids - set(requested))
+    missing_task_capabilities = sorted(
+        proposal["capability_id"]
+        for proposal in proposals
+        if proposal.get("capability_id") not in requested
+        and any(evidence["signal"] not in selected_signals for evidence in proposal.get("evidence", []))
+    )
     if missing_task_capabilities:
         raise DoAgentError(
             "tarefa requer capability não selecionada: " + ", ".join(missing_task_capabilities)

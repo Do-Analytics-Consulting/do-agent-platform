@@ -2,6 +2,8 @@
 
 A capability `database-workloads` complementa Database Foundation em LOCAL, DEV e HML. Ela propõe modelos portáveis para quatro tipos de carga e exige confirmação explícita antes da composição. O agente próprio recebe quatro skills de workload e quatro skills de Foundation; não recebe skills de PostgreSQL ou SQL Server nem configura MCPs.
 
+O termo `lakehouse` também pode sugerir Microsoft Fabric. A sugestão não ativa Fabric; uma tarefa que peça Fabric explicitamente exige sua confirmação separada.
+
 | Workload | Decisão verificável |
 | --- | --- |
 | [OLTP](../skills/database/workload/oltp-modeling/SKILL.md) | Limite transacional, invariantes, retry/concorrência e efeitos externos reconciliados. |

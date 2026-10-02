@@ -533,9 +533,18 @@ def test_compose_database_workloads_without_foundation_agent_or_engines(tmp_path
         confirmed_client="acme",
         environment="dev",
         capability_ids=["database-workloads"],
-        task="Modelar OLTP e relatório operacional de pedidos",
+        task="Revisar OLTP, data warehouse, lakehouse e relatórios operacionais",
     )
     assert workloads <= set(resolved["skills"])
+    with pytest.raises(runtime.DoAgentError, match="microsoft-fabric"):
+        runtime.resolve_context(
+            platform,
+            project=project,
+            confirmed_client="acme",
+            environment="dev",
+            capability_ids=["database-workloads"],
+            task="Configurar Fabric lakehouse",
+        )
 
 
 def test_compose_materializes_confirmed_power_bi_context(tmp_path: Path) -> None:
