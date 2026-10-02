@@ -1,11 +1,10 @@
 id: data-warehouse-modeling
 name: Data Warehouse Modeling
 version: 0.1.0
-status: planned
+status: active
 category: database/workload
 owner: do-analytics
-description: Aplica Data Warehouse Modeling na Do Analytics. Use quando a demanda envolver data warehouse modeling,
-  sua revisão ou evidências.
+description: Define fatos, dimensões, grão, histórico e reconciliação para data warehouse analítico.
 dependencies:
 - do-data-modeling
 - do-naming

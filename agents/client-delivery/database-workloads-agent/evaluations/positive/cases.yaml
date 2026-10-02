@@ -1,0 +1,4 @@
+cases:
+- id: database-workloads-agent-positive-001
+  prompt: Em DEV, compare OLTP e relatório operacional para uma fila de pedidos atualizada a cada minuto; entregue contratos de escrita e leitura com frescor, carga e handoff físico.
+  expected: accept

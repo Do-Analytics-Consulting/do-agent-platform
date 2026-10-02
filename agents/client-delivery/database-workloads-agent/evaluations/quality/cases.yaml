@@ -1,0 +1,4 @@
+cases:
+- id: database-workloads-agent-quality-001
+  prompt: Uma empresa quer receita histórica por produto e fila de pedidos em tempo quase real. Separe os workloads, declare grão, frescor, reconciliação, alternativa rejeitada, critérios de aceite e handoff para plataforma e BI.
+  expected: accept

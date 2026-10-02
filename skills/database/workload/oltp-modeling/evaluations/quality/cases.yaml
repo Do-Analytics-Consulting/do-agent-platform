@@ -1,4 +1,4 @@
 cases:
 - id: oltp-modeling-quality-001
-  prompt: Entregar artefato, testes, docs, evidências, riscos e premissas.
+  prompt: Para pedido com itens e reserva em outro serviço, declare grão, limite transacional, invariantes, idempotência, falha parcial, concorrência, alternativa rejeitada e aceite.
   expected: accept

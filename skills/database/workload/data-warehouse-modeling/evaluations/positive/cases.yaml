@@ -1,4 +1,4 @@
 cases:
 - id: data-warehouse-modeling-positive-001
-  prompt: Aplicar Data Warehouse Modeling em DEV com entradas completas.
+  prompt: Em DEV, modele receita mensal por produto a partir de itens de pedido e dimensão cliente com histórico.
   expected: accept

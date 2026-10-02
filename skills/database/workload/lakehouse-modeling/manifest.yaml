@@ -1,11 +1,10 @@
 id: lakehouse-modeling
 name: Lakehouse Modeling
 version: 0.1.0
-status: planned
+status: active
 category: database/workload
 owner: do-analytics
-description: Aplica Lakehouse Modeling na Do Analytics. Use quando a demanda envolver lakehouse modeling, sua revisão
-  ou evidências.
+description: Organiza dados brutos, validados e consumíveis em lakehouse com qualidade e replay.
 dependencies:
 - do-data-modeling
 - do-naming

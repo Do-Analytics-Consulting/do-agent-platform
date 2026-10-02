@@ -1,4 +1,4 @@
 cases:
 - id: oltp-modeling-positive-001
-  prompt: Aplicar Oltp Modeling em DEV com entradas completas.
+  prompt: Em DEV, modele confirmação de pedido e itens na mesma transação, com repetição de comando e reserva remota de estoque.
   expected: accept

@@ -95,6 +95,24 @@ agents:
   - mcp/profiles/production.yaml
   - '**/.env'
   - '**/secrets/**'
+- id: database-workloads-agent
+  read:
+  - skills/**
+  - standards/**
+  - contracts/**
+  - templates/**
+  write:
+  - agents/client-delivery/database-workloads-agent/**
+  - evidence/database-workloads-agent/**
+  suggest:
+  - docs/**
+  - skills/**
+  never_modify:
+  - .github/**
+  - policies/**
+  - mcp/profiles/production.yaml
+  - '**/.env'
+  - '**/secrets/**'
 - id: power-automate-agent
   read:
   - skills/**

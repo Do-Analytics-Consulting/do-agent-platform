@@ -124,6 +124,23 @@ capabilities:
     - {value: sql server, weight: 2}
     - {value: database schema, weight: 2}
     - {value: create table, weight: 2}
+- id: database-workloads
+  label: Database Workloads
+  agent: database-workloads-agent
+  environments: [local, dev, hml]
+  minimum_score: 3
+  high_confidence_score: 5
+  intent_terms: [oltp, data warehouse, lakehouse, operational reporting, relatório operacional, relatórios operacionais, relatorio operacional, relatorios operacionais]
+  signals:
+    text_terms:
+    - {value: oltp, weight: 3}
+    - {value: data warehouse, weight: 3}
+    - {value: lakehouse, weight: 3}
+    - {value: operational reporting, weight: 3}
+    - {value: relatório operacional, weight: 3}
+    - {value: relatórios operacionais, weight: 3}
+    - {value: relatorio operacional, weight: 3}
+    - {value: relatorios operacionais, weight: 3}
 - id: power-automate
   label: Power Automate
   agent: power-automate-agent

@@ -1,4 +1,4 @@
 cases:
 - id: lakehouse-modeling-positive-001
-  prompt: Aplicar Lakehouse Modeling em DEV com entradas completas.
+  prompt: Em DEV, modele arquivos diários de pedidos com duplicatas e eventos atrasados para consumo analítico.
   expected: accept

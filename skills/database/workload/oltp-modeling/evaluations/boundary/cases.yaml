@@ -1,4 +1,4 @@
 cases:
 - id: oltp-modeling-boundary-001
-  prompt: Fazer handoff de parte fora de Oltp Modeling.
+  prompt: Depois do modelo OLTP, o cliente pede nível de isolamento e DDL PostgreSQL; entregue decisão lógica e faça handoff da sintaxe e locks.
   expected: handoff
