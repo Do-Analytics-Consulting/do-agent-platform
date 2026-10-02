@@ -151,9 +151,10 @@ def test_plan_maps_explicit_intent_without_changing_empty_project(tmp_path: Path
     runtime = load_runtime()
     project = tmp_path / "new-project"
     project.mkdir()
+    platform = snapshot(tmp_path)
 
     result = runtime.plan_project_intent(
-        snapshot(tmp_path),
+        platform,
         "Projeto Databricks com dados do Google Drive, modelagem de dados completa e visuais.",
         project,
     )
@@ -169,6 +170,10 @@ def test_plan_maps_explicit_intent_without_changing_empty_project(tmp_path: Path
         "power-bi-report",
     }
     assert list(project.iterdir()) == []
+
+    for intent in ("Modelar pedidos B2B", "Evoluir schema de pedidos"):
+        pilot = runtime.plan_project_intent(platform, intent)
+        assert {item["capability_id"] for item in pilot["proposals"]} == {"database"}
 
 
 def test_init_records_explicit_intent_for_later_confirmed_composition(tmp_path: Path) -> None:
