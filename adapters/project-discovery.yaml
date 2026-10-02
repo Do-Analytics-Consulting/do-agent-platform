@@ -113,7 +113,7 @@ capabilities:
   environments: [local, dev, hml]
   minimum_score: 3
   high_confidence_score: 5
-  intent_terms: [database foundation, modelagem de dados, modelo de dados, banco de dados, database]
+  intent_terms: [database foundation, modelagem de dados, modelo de dados, modelar dados, modelar pedidos, evoluir schema, banco de dados, database]
   signals:
     file_extensions:
     - {value: .sql, weight: 2}

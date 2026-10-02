@@ -2,6 +2,7 @@
 
 ## [Unreleased]
 
+- Ampliados os sinais de intenção de Database Foundation para reconhecer modelagem de pedidos e evolução de schema no planejamento de projetos novos; validado em piloto DEV sintético.
 - Promovidos Database Foundation e seu agente para uso ativo, com 16 skills compostas por confirmação explícita; aprofundadas as decisões de integridade, identidade e desempenho, suas avaliações e a matriz de prontidão. Workloads, PostgreSQL e SQL Server seguem planejados.
 - Aprofundadas as skills Database Foundation de evolução de schema, segurança de migração e estratégia de chaves com casos resolvidos, critérios de avanço/parada, referências primárias e avaliações situacionais; naquele corte, os status ainda eram planejados.
 - Ajustada a leitura de configurações MCP no runtime do Do Agent, preservando apenas nomes de variáveis e campos seguros dos requisitos de máquina.
