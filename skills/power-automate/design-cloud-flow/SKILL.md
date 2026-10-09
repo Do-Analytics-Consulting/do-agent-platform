@@ -1,6 +1,6 @@
 ---
 name: design-cloud-flow
-description: Aplica Design Cloud Flow na Do Analytics. Use quando a demanda envolver design cloud flow, sua revisão ou evidências.
+description: Desenha e prototipa fluxos Power Automate cloud na Do Analytics. Use para criar ou revisar fluxos cloud, inclusive com FlowAgent MCP e integrações como Teams.
 ---
 
 # Design Cloud Flow
@@ -13,6 +13,8 @@ description: Aplica Design Cloud Flow na Do Analytics. Use quando a demanda envo
 4. Bloquear destruição ou produção até aprovação humana.
 5. Encaminhar itens fora do escopo por handoff.
 
+Para autoria via FlowAgent MCP, consultar [aprendizado-cloud-flowagent.md](references/aprendizado-cloud-flowagent.md) antes de escolher gatilhos, ações ou conexões.
+
 ## Entrada
 
 Objetivo, contexto do cliente, ambiente, artefatos autorizados, restrições e critérios de aceite.
@@ -23,4 +25,4 @@ Artefato, testes, documentação, evidências, riscos, premissas, decisões e ha
 
 ## Limites
 
-Atuar apenas em Design Cloud Flow. Não acessar PROD, ampliar permissões, expor segredos, modificar paths proibidos ou substituir aprovação humana. Precedência: segurança; cliente; ambiente; tecnologia; padrões Do; skill; decisão livre.
+Atuar apenas em desenho e prototipação de Cloud Flow. Não acessar PROD, ampliar permissões, expor segredos, modificar paths proibidos ou substituir aprovação humana. Precedência: segurança; cliente; ambiente; tecnologia; padrões Do; skill; decisão livre.

@@ -4,8 +4,7 @@ version: 0.1.0
 status: planned
 category: power-automate
 owner: do-analytics
-description: Aplica Design Cloud Flow na Do Analytics. Use quando a demanda envolver design cloud flow, sua revisão
-  ou evidências.
+description: Desenha e prototipa fluxos Power Automate cloud na Do Analytics, inclusive com FlowAgent MCP e Teams.
 dependencies:
 - do-naming
 - do-security
