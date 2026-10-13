@@ -1,0 +1,7 @@
+cases:
+- id: diagnose-flow-cloud-positive-001
+  prompt: Cloud falhou em DEV; analisar run ID autorizado, primeira ação causal, conexão e resultado esperado.
+  expected: accept
+- id: diagnose-flow-cloud-positive-002
+  prompt: Flow terminou com sucesso mas enviou resumo incompleto; comparar condições, iterações e payload sanitizado.
+  expected: accept

@@ -1,4 +1,0 @@
-interface:
-  display_name: "Environment Variables"
-  short_description: "Governança segura de Environment Variables na"
-  default_prompt: "Use $environment-variables para aplicar Environment Variables com segurança."

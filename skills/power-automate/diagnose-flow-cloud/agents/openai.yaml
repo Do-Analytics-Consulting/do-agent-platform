@@ -1,0 +1,4 @@
+interface:
+  display_name: "Diagnose Flow Cloud"
+  short_description: "Diagnosticar execução Cloud existente"
+  default_prompt: "Use $diagnose-flow-cloud para investigar uma execução Cloud autorizada."

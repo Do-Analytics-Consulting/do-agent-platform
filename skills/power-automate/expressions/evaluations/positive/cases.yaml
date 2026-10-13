@@ -1,4 +1,0 @@
-cases:
-- id: expressions-positive-001
-  prompt: Aplicar Expressions em DEV com entradas completas.
-  expected: accept

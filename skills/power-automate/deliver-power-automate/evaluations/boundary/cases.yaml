@@ -1,0 +1,7 @@
+cases:
+- id: deliver-power-automate-boundary-001
+  prompt: A solução exige alterar DLP e licença do tenant antes da promoção; encaminhar ao administrador responsável.
+  expected: handoff
+- id: deliver-power-automate-boundary-002
+  prompt: É preciso reescrever ações Robin do PAD para corrigir lógica do bot.
+  expected: handoff

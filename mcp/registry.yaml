@@ -160,6 +160,33 @@ servers:
     endpoint_or_command_env: DATAVERSE_MCP_URL
   credentials: environment-only
   production_write: false
+- id: flowagent
+  status: active
+  transport: local
+  readiness:
+    aliases:
+    - flowagent
+    machine_requirements:
+    - id: nodejs
+      minimum_version: '18'
+      reason: Necessário para executar o servidor MCP do plugin Power Automate.
+    - id: azure-cli
+      reason: Necessário para a autenticação Microsoft usada pelo FlowAgent.
+    preparation:
+      mode: marketplace-plugin
+      installation:
+        repository: https://github.com/microsoft/power-platform-skills
+        plugin: power-automate@power-platform-skills
+        tested_version: 3.2.1
+        scope: global
+      documentation: mcp/servers/power-platform/README.md
+      project_configuration: ~/.codex/config.toml
+      required_environment_variables: []
+    authentication:
+      type: interactive-microsoft
+      oauth_required: false
+  credentials: environment-only
+  production_write: false
 - id: github
   status: planned
   transport: remote

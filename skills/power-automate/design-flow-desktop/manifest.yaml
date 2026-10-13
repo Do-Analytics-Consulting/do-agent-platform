@@ -1,0 +1,27 @@
+id: design-flow-desktop
+name: Design Flow Desktop
+version: 0.1.0
+status: active
+category: power-automate
+owner: do-analytics
+description: Desenha fluxos Power Automate Desktop em Robin para colagem e calibração humana no PAD.
+dependencies:
+- do-naming
+- do-security
+- do-testing
+required_inputs:
+- objective
+- context
+- environment
+- acceptance_criteria
+required_outputs:
+- artifact
+- tests
+- documentation
+- evidence
+- risks
+- assumptions
+scope:
+- skills/power-automate/design-flow-desktop/**
+production_access: false
+human_approval_required: true

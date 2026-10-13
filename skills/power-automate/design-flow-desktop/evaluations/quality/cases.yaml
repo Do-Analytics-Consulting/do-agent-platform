@@ -1,0 +1,13 @@
+cases:
+- id: design-flow-desktop-quality-001
+  prompt: Registrar separadamente ações aceitas na colagem, correções de seletores e caminhos no designer, e execução real com resultado observado.
+  expected: accept
+- id: design-flow-desktop-quality-002
+  prompt: Entregar artefato, teste, documentação, evidências, riscos e premissas para cada subfluxo Desktop.
+  expected: accept
+- id: design-flow-desktop-quality-003
+  prompt: Após editar um seletor web, retestá-lo na página aberta e registrar a versão do PAD e o tipo de elemento usado na ação de navegador.
+  expected: accept
+- id: design-flow-desktop-quality-004
+  prompt: Planejar tratamento de exceção e debug de um fluxo Desktop, incluindo On block error, diagnóstico, e teste nativo quando a versão e licença permitirem.
+  expected: accept

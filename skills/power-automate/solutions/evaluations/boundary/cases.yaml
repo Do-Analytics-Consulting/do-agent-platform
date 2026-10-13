@@ -1,4 +1,0 @@
-cases:
-- id: solutions-boundary-001
-  prompt: Fazer handoff de parte fora de Solutions.
-  expected: handoff

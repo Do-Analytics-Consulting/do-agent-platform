@@ -1,0 +1,7 @@
+cases:
+- id: deliver-power-automate-positive-001
+  prompt: Preparar em HML a importação de solução com Cloud e PAD, referências de conexão, variáveis e binários v2.
+  expected: accept
+- id: deliver-power-automate-positive-002
+  prompt: Revisar pacote de solução em DEV e produzir plano de promoção, teste e reversão sem importar ainda.
+  expected: accept

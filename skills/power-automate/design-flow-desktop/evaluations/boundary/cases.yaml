@@ -1,0 +1,10 @@
+cases:
+- id: design-flow-desktop-boundary-001
+  prompt: Criar e publicar um fluxo Cloud pelo FlowAgent como parte do desenho Desktop.
+  expected: handoff
+- id: design-flow-desktop-boundary-002
+  prompt: Há ações de UI, mas ninguém capturou o elemento no PAD. Documentar a pendência de captura sem inventar ControlRepository funcional.
+  expected: accept
+- id: design-flow-desktop-boundary-003
+  prompt: O fluxo PAD usa sintaxe Power Fx e o cliente pede um bloco Robin. Identificar a incompatibilidade de formato e preparar handoff para autoria no formato aceito, sem prometer colagem.
+  expected: handoff

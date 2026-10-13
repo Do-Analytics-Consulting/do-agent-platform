@@ -147,7 +147,8 @@ capabilities:
   environments: [local, dev, hml]
   minimum_score: 3
   high_confidence_score: 5
-  intent_terms: [power automate, cloud flow, microsoft flow]
+  mcp_preferences: [flowagent]
+  intent_terms: [power automate, cloud flow, microsoft flow, power automate desktop, desktop flow, fluxo pad, pad]
   signals:
     file_names:
     - {value: solution.xml, weight: 3}
@@ -158,6 +159,9 @@ capabilities:
     - {value: power automate, weight: 4}
     - {value: cloud flow, weight: 2}
     - {value: microsoft flow, weight: 2}
+    - {value: power automate desktop, weight: 4}
+    - {value: desktop flow, weight: 3}
+    - {value: fluxo pad, weight: 3}
 - id: flask
   label: Backend Flask
   agent: flask-backend-agent

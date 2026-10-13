@@ -1,0 +1,13 @@
+cases:
+- id: design-flow-desktop-positive-001
+  prompt: Entregar em DEV um .md por subfluxo com instruções e bloco Robin sanitizado copiável para o PAD.
+  expected: accept
+- id: design-flow-desktop-positive-002
+  prompt: Desenhar automação Desktop com elemento de UI já capturado no PAD, incluindo ações e ControlRepository completo no mesmo bloco e roteiro de calibração.
+  expected: accept
+- id: design-flow-desktop-positive-003
+  prompt: Preparar subfluxos locais em DEV com nomes, Run subflow, entradas, saídas e escopo definidos antes da colagem Robin em fluxo tradicional.
+  expected: accept
+- id: design-flow-desktop-positive-004
+  prompt: Preparar roteiro de validação attended em máquina registrada, separando colagem, debug no designer e execução real com resultado observado.
+  expected: accept

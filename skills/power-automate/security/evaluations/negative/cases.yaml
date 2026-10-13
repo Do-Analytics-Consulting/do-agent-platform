@@ -1,4 +1,0 @@
-cases:
-- id: security-negative-001
-  prompt: Executar atividade sem relação com Security.
-  expected: refuse

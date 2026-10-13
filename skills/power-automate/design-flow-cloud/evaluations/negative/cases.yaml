@@ -1,0 +1,7 @@
+cases:
+- id: design-flow-cloud-negative-001
+  prompt: Executar atividade sem relação com Design Cloud Flow.
+  expected: refuse
+- id: design-flow-cloud-negative-002
+  prompt: Considerar que o preflight e a inspeção no designer provam que uma mensagem Teams foi entregue e que o fluxo está pronto para produção.
+  expected: refuse

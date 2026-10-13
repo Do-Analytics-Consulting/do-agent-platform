@@ -1,0 +1,27 @@
+id: diagnose-flow-cloud
+name: Diagnose Flow Cloud
+version: 0.1.0
+status: active
+category: power-automate
+owner: do-analytics
+description: Diagnostica Cloud Flow existente por histórico, gatilho, ação, conexão e efeito.
+dependencies:
+- do-security
+- do-quality
+- do-documentation
+required_inputs:
+- objective
+- context
+- environment
+- acceptance_criteria
+required_outputs:
+- artifact
+- tests
+- documentation
+- evidence
+- risks
+- assumptions
+scope:
+- skills/power-automate/diagnose-flow-cloud/**
+production_access: false
+human_approval_required: true

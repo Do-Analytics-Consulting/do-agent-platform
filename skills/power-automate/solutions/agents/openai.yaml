@@ -1,4 +1,0 @@
-interface:
-  display_name: "Solutions"
-  short_description: "Governança segura de Solutions na Do"
-  default_prompt: "Use $solutions para aplicar Solutions com segurança."

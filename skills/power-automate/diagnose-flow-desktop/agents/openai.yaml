@@ -1,0 +1,4 @@
+interface:
+  display_name: "Diagnose Flow Desktop"
+  short_description: "Diagnosticar execução PAD existente"
+  default_prompt: "Use $diagnose-flow-desktop para investigar uma execução PAD autorizada."

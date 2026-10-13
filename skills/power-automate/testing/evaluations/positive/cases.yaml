@@ -1,4 +1,0 @@
-cases:
-- id: testing-positive-001
-  prompt: Aplicar Testing em DEV com entradas completas.
-  expected: accept

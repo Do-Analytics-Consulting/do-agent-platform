@@ -93,18 +93,18 @@ def main() -> int:
         "- §security.yml§: gitleaks em Pull Requests.",
         "- §report.yml§: inventário da plataforma como artifact.",
         "",
-        "## Evidências executadas",
+        "## Inventário e gates",
         "",
         (
             f"- §validate_all.py§: {len(catalog['agents'])} agentes, "
-            f"{len(catalog['skills'])} skills e {len(catalog['mcps'])} MCPs válidos."
+            f"{len(catalog['skills'])} skills e {len(catalog['mcps'])} MCPs a validar."
         ),
         f"- §pytest§: {test_count} funções de teste versionadas; casos parametrizados são expandidos pelo runner.",
-        f"- §run_evaluations.py§: {evaluation_count:,} casos básicos aprovados.".replace(",", "."),
-        "- §ruff check .§: aprovado.",
-        "- §mypy§: aprovado.",
-        "- §scan_secrets.py§: nenhum segredo de alta confiança.",
-        "- §check_links.py§: links internos válidos.",
+        (
+            f"- §run_evaluations.py§: {evaluation_count:,} casos básicos definidos; "
+            "o script valida formato, não comportamento."
+        ).replace(",", "."),
+        "- §ruff check .§, §mypy§, §scan_secrets.py§ e §check_links.py§: gates a executar antes da PR.",
         "",
         "## Riscos e premissas",
         "",

@@ -1,4 +1,0 @@
-cases:
-- id: security-positive-001
-  prompt: Aplicar Security em DEV com entradas completas.
-  expected: accept

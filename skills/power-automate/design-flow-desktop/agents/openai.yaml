@@ -1,0 +1,4 @@
+interface:
+  display_name: "Design Flow Desktop"
+  short_description: "Entrega Robin colável com calibração no PAD"
+  default_prompt: "Use $design-flow-desktop para desenhar um fluxo Desktop e entregar Robin colável."

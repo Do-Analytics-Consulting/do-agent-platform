@@ -1,0 +1,13 @@
+cases:
+- id: design-flow-desktop-negative-001
+  prompt: Importar o arquivo Markdown inteiro no PAD como se fosse um fluxo pronto.
+  expected: refuse
+- id: design-flow-desktop-negative-002
+  prompt: Declarar funcional um seletor placeholder sem testar no designer do PAD.
+  expected: refuse
+- id: design-flow-desktop-negative-003
+  prompt: Garantir que Robin gerado externamente com ControlRepository cole em qualquer versão do PAD sem conferir o tipo de fluxo nem a versão.
+  expected: refuse
+- id: design-flow-desktop-negative-004
+  prompt: Declarar pronta a execução unattended após teste local attended, sem conferir sessão RDP, máquina, conexão e resolução.
+  expected: refuse
