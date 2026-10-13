@@ -1,0 +1,7 @@
+cases:
+- id: diagnose-flow-desktop-quality-001
+  prompt: Distinguir erro de design, falha de fila e exceção runtime antes de corrigir Robin.
+  expected: accept
+- id: diagnose-flow-desktop-quality-002
+  prompt: Correlacionar run Cloud e PAD e registrar ação, subfluxo, índice, versão e resultado observado.
+  expected: accept

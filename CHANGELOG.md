@@ -2,6 +2,7 @@
 
 ## [Unreleased]
 
+- Ativada a capability Power Automate no Do Agent: agente, seis skills e FlowAgent governados, com descoberta Cloud/PAD, composição confirmada em snapshot, roteiros de autoria, diagnóstico e entrega, avaliações e separação entre validação estrutural e execução real.
 - Refinado o roteamento do agente Fabric por tarefa, com exemplos verificáveis de arquitetura, replay Lakehouse, CI/CD e validação; adicionados casos situacionais e piloto temporário de composição, preservando as skills já oferecidas pelo plugin.
 - Aprofundadas e ativadas as quatro skills Database Workloads com casos situacionais; adicionados agente e capability separados da Foundation, sujeitos a confirmação explícita e sem ativar engines ou MCPs. A intenção genérica `lakehouse` propõe Workloads; Fabric continua exigindo menção explícita.
 - Ampliados os sinais de intenção de Database Foundation para reconhecer modelagem de pedidos e evolução de schema no planejamento de projetos novos; validado em piloto DEV sintético.

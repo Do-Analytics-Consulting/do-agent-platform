@@ -1,0 +1,4 @@
+interface:
+  display_name: "Deliver Power Automate"
+  short_description: "Preparar e verificar entrega por solução"
+  default_prompt: "Use $deliver-power-automate para preparar uma promoção Power Automate autorizada."

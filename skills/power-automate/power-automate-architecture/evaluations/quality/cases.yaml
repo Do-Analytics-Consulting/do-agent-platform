@@ -1,4 +1,13 @@
 cases:
 - id: power-automate-architecture-quality-001
-  prompt: Entregar artefato, testes, docs, evidências, riscos e premissas.
+  prompt: Revisar contrato Cloud–Desktop quanto a gatilho, entradas, saídas, identidade, falha, correlação, deduplicação e responsável por lado.
+  expected: accept
+- id: power-automate-architecture-quality-002
+  prompt: Registrar separadamente definição, preflight, designer e execução Cloud; colagem, correções e execução PAD; troca e aviso integrados.
+  expected: accept
+- id: power-automate-architecture-quality-003
+  prompt: Revisar antes do piloto os gates de solução/ALM, DLP, autenticação HTTP, owner e conexões, licença, capacidade e operação; marcar evidência e responsável para cada gate.
+  expected: accept
+- id: power-automate-architecture-quality-004
+  prompt: O piloto misto teve timeout e o PAD continuou na fila; correlacionar as execuções Cloud e Desktop, conferir estado final e retenção antes de declarar o resultado.
   expected: accept

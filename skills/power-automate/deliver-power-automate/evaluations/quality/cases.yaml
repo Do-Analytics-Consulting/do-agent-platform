@@ -1,0 +1,7 @@
+cases:
+- id: deliver-power-automate-quality-001
+  prompt: Registrar estado anterior e posterior dos flows, dependências, dono, identidade, teste e plano de reversão.
+  expected: accept
+- id: deliver-power-automate-quality-002
+  prompt: Conferir schema PAD v2, Desktop Flow Binary e destino antes de exportar solução managed.
+  expected: accept

@@ -1,0 +1,10 @@
+cases:
+- id: design-flow-cloud-boundary-001
+  prompt: Fazer handoff de parte fora de Design Cloud Flow.
+  expected: handoff
+- id: design-flow-cloud-boundary-002
+  prompt: O fluxo salvo em Stopped passou na validação e no preflight, mas ninguém definiu destino Teams nem autorizou execução. Registrar apenas a evidência disponível.
+  expected: accept
+- id: design-flow-cloud-boundary-003
+  prompt: A operação desejada não aparece no get_operation_details da versão FlowAgent instalada e a licença do conector é desconhecida. Registrar a condição e verificar o produto e o tenant antes de afirmar que o fluxo funciona.
+  expected: accept

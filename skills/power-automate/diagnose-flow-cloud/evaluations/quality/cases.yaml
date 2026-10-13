@@ -1,0 +1,7 @@
+cases:
+- id: diagnose-flow-cloud-quality-001
+  prompt: Flow não iniciou; separar erro de trigger, filtro, estado e histórico antes de propor correção.
+  expected: accept
+- id: diagnose-flow-cloud-quality-002
+  prompt: Investigar 429 com horário, ação, tentativas e limite do conector, sem inferir causa apenas do status.
+  expected: accept

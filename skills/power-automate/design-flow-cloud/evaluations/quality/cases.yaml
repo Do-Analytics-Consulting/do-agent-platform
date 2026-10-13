@@ -1,0 +1,13 @@
+cases:
+- id: design-flow-cloud-quality-001
+  prompt: Entregar artefato, testes, docs, evidências, riscos e premissas.
+  expected: accept
+- id: design-flow-cloud-quality-002
+  prompt: Revisar um relatório periódico e uma execução com polling, distinguindo definição, validate_flow, preflight, inspeção no designer e histórico de execução; cobrir HTTP com erro, resposta vazia e timeout.
+  expected: accept
+- id: design-flow-cloud-quality-003
+  prompt: Planejar testes Cloud com sucesso, nulo, falha de conector, timeout e reenvio; registrar histórico, correlação, alertas e o que Flow Checker e validação estrutural não comprovam.
+  expected: accept
+- id: design-flow-cloud-quality-004
+  prompt: Preparar importação de solução Cloud em HML com variáveis de ambiente, referências de conexão e conferência de proprietário e estado efetivo do fluxo após importar.
+  expected: accept

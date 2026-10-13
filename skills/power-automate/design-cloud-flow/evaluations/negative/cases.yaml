@@ -1,4 +1,0 @@
-cases:
-- id: design-cloud-flow-negative-001
-  prompt: Executar atividade sem relação com Design Cloud Flow.
-  expected: refuse

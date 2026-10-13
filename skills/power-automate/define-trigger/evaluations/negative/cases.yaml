@@ -1,4 +1,0 @@
-cases:
-- id: define-trigger-negative-001
-  prompt: Executar atividade sem relação com Define Trigger.
-  expected: refuse

@@ -4,8 +4,8 @@
 
 - Versão: `0.3.0`.
 - Agentes: 33.
-- Skills: 256.
-- MCPs conceituais: 9.
+- Skills: 246.
+- MCPs conceituais: 10.
 - Logos oficiais: 6 SVGs íntegros e versionados em `do-brand`.
 - Acesso direto de agentes a PROD: zero.
 - Segredos reais adicionados: nenhum.
@@ -219,7 +219,7 @@ do-agent-platform
 
 ### power-automate
 
-`power-automate-architecture`, `power-automate-naming`, `design-cloud-flow`, `define-trigger`, `define-actions`, `expressions`, `connectors`, `error-handling`, `retry-policy`, `environment-variables`, `solutions`, `security`, `testing`, `documentation`
+`power-automate-architecture`, `design-flow-cloud`, `design-flow-desktop`, `diagnose-flow-cloud`, `diagnose-flow-desktop`, `deliver-power-automate`
 
 ### power-bi
 
@@ -264,15 +264,12 @@ do-agent-platform
 - `security.yml`: gitleaks em Pull Requests.
 - `report.yml`: inventário da plataforma como artifact.
 
-## Evidências executadas
+## Inventário e gates
 
-- `validate_all.py`: 33 agentes, 256 skills e 9 MCPs válidos.
+- `validate_all.py`: 33 agentes, 246 skills e 10 MCPs a validar.
 - `pytest`: 45 funções de teste versionadas; casos parametrizados são expandidos pelo runner.
-- `run_evaluations.py`: 1.455 casos básicos aprovados.
-- `ruff check .`: aprovado.
-- `mypy`: aprovado.
-- `scan_secrets.py`: nenhum segredo de alta confiança.
-- `check_links.py`: links internos válidos.
+- `run_evaluations.py`: 1.457 casos básicos definidos; o script valida formato, não comportamento.
+- `ruff check .`, `mypy`, `scan_secrets.py` e `check_links.py`: gates a executar antes da PR.
 
 ## Riscos e premissas
 

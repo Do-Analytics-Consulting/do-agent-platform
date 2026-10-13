@@ -1,0 +1,7 @@
+cases:
+- id: diagnose-flow-desktop-boundary-001
+  prompt: O gatilho Cloud nunca iniciou o flow pai; encaminhar diagnóstico de trigger a diagnose-flow-cloud.
+  expected: handoff
+- id: diagnose-flow-desktop-boundary-002
+  prompt: É preciso alterar permissão da máquina e comprar licença RPA para liberar a fila.
+  expected: handoff

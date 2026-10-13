@@ -64,14 +64,14 @@ def test_active_capability_is_blocked_when_agent_is_still_planned(tmp_path: Path
     project = configured_project(tmp_path)
     capabilities_path = project / ".ai/capabilities.yaml"
     capabilities = yaml.safe_load(capabilities_path.read_text(encoding="utf-8"))
-    add_fabric_capability(capabilities, agent="power-automate-agent")
+    add_fabric_capability(capabilities, agent="data-quality-agent")
     capabilities_path.write_text(
         yaml.safe_dump(capabilities, sort_keys=False, allow_unicode=True),
         encoding="utf-8",
     )
     agents_path = project / ".ai/agents.yaml"
     agents = yaml.safe_load(agents_path.read_text(encoding="utf-8"))
-    agents["enabled"].append("power-automate-agent")
+    agents["enabled"].append("data-quality-agent")
     agents_path.write_text(yaml.safe_dump(agents, sort_keys=False, allow_unicode=True), encoding="utf-8")
 
     context = load_client_context(project, "acme", "dev")

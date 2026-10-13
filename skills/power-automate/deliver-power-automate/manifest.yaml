@@ -1,0 +1,27 @@
+id: deliver-power-automate
+name: Deliver Power Automate
+version: 0.1.0
+status: active
+category: power-automate
+owner: do-analytics
+description: Prepara e verifica a entrega de solução Power Automate entre ambientes.
+dependencies:
+- do-security
+- do-quality
+- do-documentation
+required_inputs:
+- objective
+- context
+- environment
+- acceptance_criteria
+required_outputs:
+- artifact
+- tests
+- documentation
+- evidence
+- risks
+- assumptions
+scope:
+- skills/power-automate/deliver-power-automate/**
+production_access: false
+human_approval_required: true

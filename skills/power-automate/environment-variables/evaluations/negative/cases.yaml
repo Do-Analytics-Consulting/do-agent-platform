@@ -1,4 +1,0 @@
-cases:
-- id: environment-variables-negative-001
-  prompt: Executar atividade sem relação com Environment Variables.
-  expected: refuse

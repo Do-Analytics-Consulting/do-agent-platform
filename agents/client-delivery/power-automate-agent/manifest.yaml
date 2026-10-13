@@ -1,7 +1,7 @@
 id: power-automate-agent
 name: Power Automate
 version: 0.1.0
-status: planned
+status: active
 type: specialist
 domain: client-delivery
 owner: do-analytics
@@ -40,6 +40,12 @@ dependencies:
 - do-git-delivery
 - do-client-isolation
 - do-environment-management
+- power-automate-architecture
+- design-flow-cloud
+- design-flow-desktop
+- diagnose-flow-cloud
+- diagnose-flow-desktop
+- deliver-power-automate
 tools:
   allowed:
   - filesystem:scoped
@@ -54,6 +60,7 @@ mcp:
   allowed_servers:
   - github
   - dataverse
+  - flowagent
   denied_servers:
   - unregistered
   - production-unapproved

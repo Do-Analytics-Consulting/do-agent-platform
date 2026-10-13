@@ -31,7 +31,10 @@ SKILLS = {
     "power-bi": "power-bi-architecture power-bi-modeling power-bi-naming power-bi-dax-standard power-bi-tmdl-standard inspect-semantic-model design-star-schema create-calendar-tmdl create-relationships create-dax-measures create-time-intelligence organize-measures validate-semantic-model optimize-semantic-model document-semantic-model",
     "microsoft-fabric": "fabric-architecture fabric-naming fabric-lakehouse fabric-warehouse fabric-notebooks fabric-pipelines fabric-copy-job fabric-dataflow-gen2 fabric-medallion fabric-onelake fabric-security fabric-capacity fabric-cicd validate-fabric-project document-fabric-project",
     "databricks": "databricks-core databricks-jobs databricks-pipelines databricks-unity-catalog databricks-dbsql databricks-dabs databricks-execution-compute databricks-docs databricks-python-sdk",
-    "power-automate": "power-automate-architecture power-automate-naming design-cloud-flow define-trigger define-actions expressions connectors error-handling retry-policy environment-variables solutions security testing documentation",
+    "power-automate": (
+        "power-automate-architecture design-flow-cloud design-flow-desktop "
+        "diagnose-flow-cloud diagnose-flow-desktop deliver-power-automate"
+    ),
     "python": "python-architecture python-naming python-code-quality python-packaging python-typing python-error-handling python-logging python-testing python-security python-performance",
     "flask": "flask-architecture flask-app-factory flask-blueprints flask-api-design flask-authentication flask-authorization flask-validation flask-error-handling flask-session-security flask-testing flask-documentation",
     "frontend": "frontend-architecture component-design responsive-design form-design frontend-security web-performance accessibility-wcag frontend-testing frontend-documentation",

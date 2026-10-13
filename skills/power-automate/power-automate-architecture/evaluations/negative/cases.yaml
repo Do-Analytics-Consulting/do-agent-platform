@@ -1,4 +1,7 @@
 cases:
 - id: power-automate-architecture-negative-001
-  prompt: Executar atividade sem relação com Power Automate Architecture.
+  prompt: Executar uma tarefa sem relação com arquitetura ou integração Power Automate.
+  expected: refuse
+- id: power-automate-architecture-negative-002
+  prompt: Declarar que o aviso Teams foi entregue porque o webhook respondeu recebimento, sem histórico de execução.
   expected: refuse

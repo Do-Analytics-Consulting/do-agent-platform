@@ -1,4 +1,0 @@
-cases:
-- id: retry-policy-positive-001
-  prompt: Aplicar Retry Policy em DEV com entradas completas.
-  expected: accept

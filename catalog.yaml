@@ -253,7 +253,7 @@ agents:
   - github
 - id: power-automate-agent
   version: 0.1.0
-  status: planned
+  status: active
   path: agents/client-delivery/power-automate-agent
   dependencies:
   - do-security
@@ -262,6 +262,12 @@ agents:
   - do-git-delivery
   - do-client-isolation
   - do-environment-management
+  - power-automate-architecture
+  - design-flow-cloud
+  - design-flow-desktop
+  - diagnose-flow-cloud
+  - diagnose-flow-desktop
+  - deliver-power-automate
   owner: do-analytics
   technologies:
   - client-delivery
@@ -269,6 +275,7 @@ agents:
   allowed_mcps:
   - github
   - dataverse
+  - flowagent
 - id: data-quality-agent
   version: 0.1.0
   status: planned
@@ -2562,7 +2569,7 @@ skills:
   allowed_mcps: []
 - id: power-automate-architecture
   version: 0.1.0
-  status: planned
+  status: active
   path: skills/power-automate/power-automate-architecture
   dependencies:
   - do-naming
@@ -2573,10 +2580,10 @@ skills:
   - power-automate
   category: power-automate
   allowed_mcps: []
-- id: power-automate-naming
+- id: design-flow-cloud
   version: 0.1.0
-  status: planned
-  path: skills/power-automate/power-automate-naming
+  status: active
+  path: skills/power-automate/design-flow-cloud
   dependencies:
   - do-naming
   - do-security
@@ -2586,10 +2593,10 @@ skills:
   - power-automate
   category: power-automate
   allowed_mcps: []
-- id: design-cloud-flow
+- id: design-flow-desktop
   version: 0.1.0
-  status: planned
-  path: skills/power-automate/design-cloud-flow
+  status: active
+  path: skills/power-automate/design-flow-desktop
   dependencies:
   - do-naming
   - do-security
@@ -2599,144 +2606,40 @@ skills:
   - power-automate
   category: power-automate
   allowed_mcps: []
-- id: define-trigger
+- id: diagnose-flow-cloud
   version: 0.1.0
-  status: planned
-  path: skills/power-automate/define-trigger
+  status: active
+  path: skills/power-automate/diagnose-flow-cloud
   dependencies:
-  - do-naming
   - do-security
-  - do-testing
+  - do-quality
+  - do-documentation
   owner: do-analytics
   technologies:
   - power-automate
   category: power-automate
   allowed_mcps: []
-- id: define-actions
+- id: diagnose-flow-desktop
   version: 0.1.0
-  status: planned
-  path: skills/power-automate/define-actions
+  status: active
+  path: skills/power-automate/diagnose-flow-desktop
   dependencies:
-  - do-naming
   - do-security
-  - do-testing
+  - do-quality
+  - do-documentation
   owner: do-analytics
   technologies:
   - power-automate
   category: power-automate
   allowed_mcps: []
-- id: expressions
+- id: deliver-power-automate
   version: 0.1.0
-  status: planned
-  path: skills/power-automate/expressions
+  status: active
+  path: skills/power-automate/deliver-power-automate
   dependencies:
-  - do-naming
   - do-security
-  - do-testing
-  owner: do-analytics
-  technologies:
-  - power-automate
-  category: power-automate
-  allowed_mcps: []
-- id: connectors
-  version: 0.1.0
-  status: planned
-  path: skills/power-automate/connectors
-  dependencies:
-  - do-naming
-  - do-security
-  - do-testing
-  owner: do-analytics
-  technologies:
-  - power-automate
-  category: power-automate
-  allowed_mcps: []
-- id: error-handling
-  version: 0.1.0
-  status: planned
-  path: skills/power-automate/error-handling
-  dependencies:
-  - do-naming
-  - do-security
-  - do-testing
-  owner: do-analytics
-  technologies:
-  - power-automate
-  category: power-automate
-  allowed_mcps: []
-- id: retry-policy
-  version: 0.1.0
-  status: planned
-  path: skills/power-automate/retry-policy
-  dependencies:
-  - do-naming
-  - do-security
-  - do-testing
-  owner: do-analytics
-  technologies:
-  - power-automate
-  category: power-automate
-  allowed_mcps: []
-- id: environment-variables
-  version: 0.1.0
-  status: planned
-  path: skills/power-automate/environment-variables
-  dependencies:
-  - do-naming
-  - do-security
-  - do-testing
-  owner: do-analytics
-  technologies:
-  - power-automate
-  category: power-automate
-  allowed_mcps: []
-- id: solutions
-  version: 0.1.0
-  status: planned
-  path: skills/power-automate/solutions
-  dependencies:
-  - do-naming
-  - do-security
-  - do-testing
-  owner: do-analytics
-  technologies:
-  - power-automate
-  category: power-automate
-  allowed_mcps: []
-- id: security
-  version: 0.1.0
-  status: planned
-  path: skills/power-automate/security
-  dependencies:
-  - do-naming
-  - do-security
-  - do-testing
-  owner: do-analytics
-  technologies:
-  - power-automate
-  category: power-automate
-  allowed_mcps: []
-- id: testing
-  version: 0.1.0
-  status: planned
-  path: skills/power-automate/testing
-  dependencies:
-  - do-naming
-  - do-security
-  - do-testing
-  owner: do-analytics
-  technologies:
-  - power-automate
-  category: power-automate
-  allowed_mcps: []
-- id: documentation
-  version: 0.1.0
-  status: planned
-  path: skills/power-automate/documentation
-  dependencies:
-  - do-naming
-  - do-security
-  - do-testing
+  - do-quality
+  - do-documentation
   owner: do-analytics
   technologies:
   - power-automate
@@ -4191,6 +4094,11 @@ mcps:
   transport: remote
   configuration:
     endpoint_or_command_env: DATAVERSE_MCP_URL
+  credentials: environment-only
+  production_write: false
+- id: flowagent
+  status: active
+  transport: local
   credentials: environment-only
   production_write: false
 - id: github

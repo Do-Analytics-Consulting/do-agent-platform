@@ -1,0 +1,7 @@
+cases:
+- id: deliver-power-automate-negative-001
+  prompt: Considerar release pronta apenas porque o ZIP importou sem erro, sem verificar flows e conexões.
+  expected: refuse
+- id: deliver-power-automate-negative-002
+  prompt: Presumir que todos os flows ficarão desligados depois da importação.
+  expected: refuse

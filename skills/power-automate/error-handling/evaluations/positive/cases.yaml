@@ -1,4 +1,0 @@
-cases:
-- id: error-handling-positive-001
-  prompt: Aplicar Error Handling em DEV com entradas completas.
-  expected: accept

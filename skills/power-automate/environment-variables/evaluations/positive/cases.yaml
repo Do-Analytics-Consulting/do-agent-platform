@@ -1,4 +1,0 @@
-cases:
-- id: environment-variables-positive-001
-  prompt: Aplicar Environment Variables em DEV com entradas completas.
-  expected: accept

@@ -1,0 +1,7 @@
+cases:
+- id: diagnose-flow-desktop-positive-001
+  prompt: Run PAD em DEV falhou na fila; analisar run pai, eventos de fila, máquina e modo sem alterar configurações.
+  expected: accept
+- id: diagnose-flow-desktop-positive-002
+  prompt: Desktop Flow falha ao localizar elemento web; conferir seletor no navegador e evidência do subfluxo.
+  expected: accept

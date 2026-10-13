@@ -1,4 +1,0 @@
-interface:
-  display_name: "Retry Policy"
-  short_description: "Governança segura de Retry Policy na Do"
-  default_prompt: "Use $retry-policy para aplicar Retry Policy com segurança."

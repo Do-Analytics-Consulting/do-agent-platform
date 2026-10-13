@@ -1,0 +1,19 @@
+cases:
+- id: design-flow-cloud-positive-001
+  prompt: Aplicar Design Cloud Flow em DEV com entradas completas.
+  expected: accept
+- id: design-flow-cloud-positive-002
+  prompt: Configurar o plugin oficial Power Automate e o FlowAgent MCP no Codex para prototipar um fluxo cloud em DEV.
+  expected: accept
+- id: design-flow-cloud-positive-003
+  prompt: Desenhar em DEV um relatório periódico sanitizado de refreshes de datasets e outro de jobs de pipelines, com configuração, consultas HTTP, classificação, erros e resumo Teams.
+  expected: accept
+- id: design-flow-cloud-positive-004
+  prompt: Prototipar em DEV um fluxo por menção no Teams que roteia um pedido autorizado, inicia uma operação, consulta status com limite de tempo e iterações e comunica sucesso, falha ou timeout.
+  expected: accept
+- id: design-flow-cloud-positive-005
+  prompt: Desenhar em DEV um fluxo agendado em solução que consulta registros paginados, trata nulos e respostas vazias e usa variáveis de ambiente e referências de conexão para promoção entre ambientes.
+  expected: accept
+- id: design-flow-cloud-positive-006
+  prompt: Revisar um fluxo cloud com gatilho automático, filtros de origem, Apply to each e ação de escrita para definir concorrência, correlação e prevenção de duplicidade antes de testar.
+  expected: accept

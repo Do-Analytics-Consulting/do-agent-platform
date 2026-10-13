@@ -1,0 +1,27 @@
+id: design-flow-cloud
+name: Design Flow Cloud
+version: 0.1.0
+status: active
+category: power-automate
+owner: do-analytics
+description: Desenha e prototipa fluxos Power Automate cloud na Do Analytics, inclusive com FlowAgent MCP e Teams.
+dependencies:
+- do-naming
+- do-security
+- do-testing
+required_inputs:
+- objective
+- context
+- environment
+- acceptance_criteria
+required_outputs:
+- artifact
+- tests
+- documentation
+- evidence
+- risks
+- assumptions
+scope:
+- skills/power-automate/design-flow-cloud/**
+production_access: false
+human_approval_required: true

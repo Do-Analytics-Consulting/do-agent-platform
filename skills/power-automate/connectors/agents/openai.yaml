@@ -1,4 +1,0 @@
-interface:
-  display_name: "Connectors"
-  short_description: "Governança segura de Connectors na Do"
-  default_prompt: "Use $connectors para aplicar Connectors com segurança."

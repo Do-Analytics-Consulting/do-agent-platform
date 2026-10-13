@@ -549,6 +549,114 @@ def test_compose_database_workloads_without_foundation_agent_or_engines(tmp_path
         )
 
 
+def test_power_automate_flowagent_composes_from_confirmed_snapshot_only(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    runtime = load_runtime()
+    platform = snapshot(tmp_path)
+    project = tmp_path / "power-automate-project"
+    project.mkdir()
+    (project / "flow.md").write_text("Power Automate cloud flow\n", encoding="utf-8")
+    runtime.bootstrap_project(
+        platform,
+        project=project,
+        mode="adopt",
+        client_id="acme",
+        display_name="ACME",
+        environment="dev",
+        confirmed_client="acme",
+    )
+
+    power_automate_skills = {
+        "power-automate-architecture", "design-flow-cloud", "design-flow-desktop",
+        "diagnose-flow-cloud", "diagnose-flow-desktop", "deliver-power-automate",
+    }
+    initial = next(
+        item for item in runtime.discover_project(platform, project)["proposals"]
+        if item["capability_id"] == "power-automate"
+    )
+    assert initial["readiness"] == "ready"
+    snapshot_catalog = runtime._load_yaml(platform.path / "catalog.yaml")
+    next(item for item in snapshot_catalog["agents"] if item["id"] == "power-automate-agent")["status"] = "planned"
+    for item in snapshot_catalog["skills"]:
+        if item["id"] in power_automate_skills:
+            item["status"] = "planned"
+    runtime._write_yaml(platform.path / "catalog.yaml", snapshot_catalog)
+
+    proposal = next(
+        item for item in runtime.discover_project(platform, project)["proposals"]
+        if item["capability_id"] == "power-automate"
+    )
+    assert proposal["readiness"] == "planned"
+    with pytest.raises(runtime.DoAgentError, match="detectada, mas ainda planned"):
+        runtime.compose_project(
+            platform, project=project, confirmed_client="acme", environment="dev",
+            capability_ids=["power-automate"],
+        )
+
+    next(item for item in snapshot_catalog["agents"] if item["id"] == "power-automate-agent")["status"] = "active"
+    runtime._write_yaml(platform.path / "catalog.yaml", snapshot_catalog)
+    proposal = next(
+        item for item in runtime.discover_project(platform, project)["proposals"]
+        if item["capability_id"] == "power-automate"
+    )
+    assert proposal["readiness"] == "blocked"
+    assert any("diagnose-flow-cloud" in blocker for blocker in proposal["blockers"])
+    for item in snapshot_catalog["skills"]:
+        if item["id"] in power_automate_skills:
+            item["status"] = "active"
+    runtime._write_yaml(platform.path / "catalog.yaml", snapshot_catalog)
+    snapshot_registry = runtime._load_yaml(platform.path / "mcp/registry.yaml")
+    next(item for item in snapshot_registry["servers"] if item["id"] == "flowagent")["status"] = "active"
+    runtime._write_yaml(platform.path / "mcp/registry.yaml", snapshot_registry)
+
+    runtime.compose_project(
+        platform, project=project, confirmed_client="acme", environment="dev",
+        capability_ids=["power-automate"],
+    )
+    capability = next(
+        item for item in runtime._load_yaml(project / ".ai/capabilities.yaml")["capabilities"]
+        if item["id"] == "power-automate"
+    )
+    assert capability["mcp_servers"] == ["flowagent"]
+    assert power_automate_skills <= set(capability["skills"])
+    for skill_id in power_automate_skills:
+        assert (project / ".agents/skills" / skill_id / "SKILL.md").is_file()
+
+    codex_home = tmp_path / "codex-home"
+    monkeypatch.setattr(runtime.Path, "home", lambda: codex_home)
+    resolved = runtime.resolve_context(
+        platform, project=project, confirmed_client="acme", environment="dev",
+        capability_ids=["power-automate"], task="Revisar o Power Automate cloud flow",
+    )
+    assert resolved["mcp_details"][0]["state"] == "needs-install"
+    (codex_home / ".codex").mkdir(parents=True)
+    (codex_home / ".codex/config.toml").write_text(
+        '[mcp_servers.flowagent]\ncommand = "node"\nargs = ["placeholder"]\n', encoding="utf-8"
+    )
+    resolved = runtime.resolve_context(
+        platform, project=project, confirmed_client="acme", environment="dev",
+        capability_ids=["power-automate"], task="Revisar o Power Automate cloud flow",
+    )
+    assert resolved["mcp_servers"] == ["flowagent"]
+    assert power_automate_skills <= set(resolved["skills"])
+    assert resolved["mcp_details"][0]["state"] == "ready"
+    assert resolved["mcp_details"][0]["preparation"]["mode"] == "marketplace-plugin"
+
+
+def test_power_automate_desktop_intent_and_project_are_detected(tmp_path: Path) -> None:
+    runtime = load_runtime()
+    platform = snapshot(tmp_path)
+    project = tmp_path / "pad-project"
+    project.mkdir()
+    (project / "bot.md").write_text("Fluxo PAD com ações Robin", encoding="utf-8")
+
+    intent = runtime.plan_project_intent(platform, "Diagnosticar um fluxo PAD")
+    assert any(item["capability_id"] == "power-automate" for item in intent["proposals"])
+    discovered = runtime.discover_project(platform, project)
+    assert any(item["capability_id"] == "power-automate" for item in discovered["proposals"])
+
+
 def test_compose_materializes_confirmed_power_bi_context(tmp_path: Path) -> None:
     runtime = load_runtime()
     platform = snapshot(tmp_path)

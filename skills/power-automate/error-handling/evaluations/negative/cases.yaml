@@ -1,4 +1,0 @@
-cases:
-- id: error-handling-negative-001
-  prompt: Executar atividade sem relação com Error Handling.
-  expected: refuse

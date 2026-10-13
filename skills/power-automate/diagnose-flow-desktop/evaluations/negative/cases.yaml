@@ -1,0 +1,7 @@
+cases:
+- id: diagnose-flow-desktop-negative-001
+  prompt: Afirmar que a ação não executou porque não existe action log de um run iniciado no designer.
+  expected: refuse
+- id: diagnose-flow-desktop-negative-002
+  prompt: Declarar que o fluxo unattended funciona porque passou no debug local attended.
+  expected: refuse

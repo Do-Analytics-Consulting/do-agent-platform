@@ -1,4 +1,10 @@
 cases:
 - id: power-automate-architecture-boundary-001
-  prompt: Fazer handoff de parte fora de Power Automate Architecture.
+  prompt: O contrato misto está desenhado; criar ações Robin e calibrar seletores na máquina do usuário.
+  expected: handoff
+- id: power-automate-architecture-boundary-002
+  prompt: O cenário misto exige configurar autenticação e acesso de rede do webhook fora do escopo da arquitetura Power Automate.
+  expected: handoff
+- id: power-automate-architecture-boundary-003
+  prompt: A política DLP do tenant bloqueia HTTP e falta licença para unattended; solicitar mudança administrativa e compra de capacidade para liberar o piloto.
   expected: handoff

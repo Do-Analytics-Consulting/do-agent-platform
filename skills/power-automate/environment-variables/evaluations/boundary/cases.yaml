@@ -1,4 +1,0 @@
-cases:
-- id: environment-variables-boundary-001
-  prompt: Fazer handoff de parte fora de Environment Variables.
-  expected: handoff

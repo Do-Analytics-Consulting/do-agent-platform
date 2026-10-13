@@ -1294,74 +1294,40 @@ do-agent-platform
 │   │   │   └── UPSTREAM.md
 │   │   └── README.md
 │   ├── power-automate
-│   │   ├── connectors
+│   │   ├── deliver-power-automate
 │   │   │   ├── agents
 │   │   │   ├── evaluations
+│   │   │   ├── references
 │   │   │   ├── manifest.yaml
 │   │   │   └── SKILL.md
-│   │   ├── define-actions
+│   │   ├── design-flow-cloud
 │   │   │   ├── agents
 │   │   │   ├── evaluations
+│   │   │   ├── references
 │   │   │   ├── manifest.yaml
 │   │   │   └── SKILL.md
-│   │   ├── define-trigger
+│   │   ├── design-flow-desktop
 │   │   │   ├── agents
 │   │   │   ├── evaluations
+│   │   │   ├── references
 │   │   │   ├── manifest.yaml
 │   │   │   └── SKILL.md
-│   │   ├── design-cloud-flow
+│   │   ├── diagnose-flow-cloud
 │   │   │   ├── agents
 │   │   │   ├── evaluations
+│   │   │   ├── references
 │   │   │   ├── manifest.yaml
 │   │   │   └── SKILL.md
-│   │   ├── documentation
+│   │   ├── diagnose-flow-desktop
 │   │   │   ├── agents
 │   │   │   ├── evaluations
-│   │   │   ├── manifest.yaml
-│   │   │   └── SKILL.md
-│   │   ├── environment-variables
-│   │   │   ├── agents
-│   │   │   ├── evaluations
-│   │   │   ├── manifest.yaml
-│   │   │   └── SKILL.md
-│   │   ├── error-handling
-│   │   │   ├── agents
-│   │   │   ├── evaluations
-│   │   │   ├── manifest.yaml
-│   │   │   └── SKILL.md
-│   │   ├── expressions
-│   │   │   ├── agents
-│   │   │   ├── evaluations
+│   │   │   ├── references
 │   │   │   ├── manifest.yaml
 │   │   │   └── SKILL.md
 │   │   ├── power-automate-architecture
 │   │   │   ├── agents
 │   │   │   ├── evaluations
-│   │   │   ├── manifest.yaml
-│   │   │   └── SKILL.md
-│   │   ├── power-automate-naming
-│   │   │   ├── agents
-│   │   │   ├── evaluations
-│   │   │   ├── manifest.yaml
-│   │   │   └── SKILL.md
-│   │   ├── retry-policy
-│   │   │   ├── agents
-│   │   │   ├── evaluations
-│   │   │   ├── manifest.yaml
-│   │   │   └── SKILL.md
-│   │   ├── security
-│   │   │   ├── agents
-│   │   │   ├── evaluations
-│   │   │   ├── manifest.yaml
-│   │   │   └── SKILL.md
-│   │   ├── solutions
-│   │   │   ├── agents
-│   │   │   ├── evaluations
-│   │   │   ├── manifest.yaml
-│   │   │   └── SKILL.md
-│   │   ├── testing
-│   │   │   ├── agents
-│   │   │   ├── evaluations
+│   │   │   ├── references
 │   │   │   ├── manifest.yaml
 │   │   │   └── SKILL.md
 │   │   └── README.md

@@ -1,4 +1,10 @@
 cases:
 - id: power-automate-architecture-positive-001
-  prompt: Aplicar Power Automate Architecture em DEV com entradas completas.
+  prompt: Desenhar em DEV um bot PAD que envia falhas sanitizadas a um webhook Cloud e avisa no Teams; classificar etapas e definir contrato entre lados.
+  expected: accept
+- id: power-automate-architecture-positive-002
+  prompt: Classificar uma automação com gatilho de serviço Cloud, interação com aplicativo local no PAD e retorno de status ao Cloud.
+  expected: accept
+- id: power-automate-architecture-positive-003
+  prompt: Planejar em DEV a prontidão de um fluxo em solução que aciona PAD, verificando referências de conexão, variáveis de ambiente, máquina, modo, licença e rastreio entre execuções.
   expected: accept

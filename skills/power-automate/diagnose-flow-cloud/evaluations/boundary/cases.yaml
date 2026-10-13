@@ -1,0 +1,7 @@
+cases:
+- id: diagnose-flow-cloud-boundary-001
+  prompt: A falha Cloud ocorreu na ação Run a desktop flow; correlacionar IDs e encaminhar inspeção da máquina ao especialista PAD.
+  expected: handoff
+- id: diagnose-flow-cloud-boundary-002
+  prompt: Cliente pede criar um novo Cloud Flow, sem incidente de execução existente.
+  expected: handoff

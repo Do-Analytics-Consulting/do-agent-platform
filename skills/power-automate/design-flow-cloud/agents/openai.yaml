@@ -1,0 +1,4 @@
+interface:
+  display_name: "Design Flow Cloud"
+  short_description: "Governança segura de Design Flow Cloud na Do"
+  default_prompt: "Use $design-flow-cloud para aplicar Design Flow Cloud com segurança."
