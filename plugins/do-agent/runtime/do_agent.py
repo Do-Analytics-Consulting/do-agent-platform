@@ -1063,6 +1063,154 @@ def validate_project(
     return context
 
 
+def _ci_path(root: Path, value: str) -> Path:
+    """Accept only plain paths inside the selected root, including on Windows."""
+    if not isinstance(value, str) or not value or "\\" in value or re.match(r"^[A-Za-z]:", value):
+        raise DoAgentError("caminho de CI inválido")
+    parts = value.split("/")
+    if any(part in {"", ".", ".."} for part in parts):
+        raise DoAgentError("caminho de CI inválido")
+    path = root
+    for part in parts:
+        path = path / part
+        if path.is_symlink() or (hasattr(path, "is_junction") and path.is_junction()):
+            raise DoAgentError("caminho de CI atravessa link ou junction")
+    if not path.resolve().is_relative_to(root.resolve()):
+        raise DoAgentError("caminho de CI sai da raiz permitida")
+    return path
+
+
+def ci_project(
+    snapshot: PlatformSnapshot,
+    *,
+    project: Path,
+    confirmed_client: str,
+    environment: str,
+    profile_id: str,
+    approved_profile_id: str | None = None,
+    expected_commit: str | None = None,
+) -> dict[str, Any]:
+    """Plan or apply a snapshot CI profile without replacing project files."""
+    if environment.lower().strip() == "prod":
+        raise DoAgentError("CI não pode modificar PROD")
+    project = project.resolve()
+    validate_project(snapshot, project=project, confirmed_client=confirmed_client, environment=environment)
+    if not re.fullmatch(r"[a-z0-9][a-z0-9-]*", profile_id):
+        raise DoAgentError("ID de perfil de CI inválido")
+    if approved_profile_id is not None and approved_profile_id != profile_id:
+        raise DoAgentError("--approve-profile deve repetir exatamente --profile")
+    if approved_profile_id is not None and expected_commit != snapshot.commit:
+        raise DoAgentError("--expected-commit deve repetir o commit do snapshot apresentado no plano")
+    evidence: list[dict[str, Any]] = []
+    if profile_id == "power-bi":
+        proposals = discover_project(snapshot, project)["proposals"]
+        evidence = [item for proposal in proposals if proposal["capability_id"] in {"power-bi", "power-bi-report"}
+                    for item in proposal["evidence"]]
+        if not evidence:
+            raise DoAgentError("perfil power-bi exige evidência Power BI no projeto")
+    profile_root = _ci_path(snapshot.path.resolve(), f"ci-profiles/{profile_id}")
+    manifest = _load_yaml(_ci_path(profile_root, "manifest.yaml"))
+    files = manifest.get("files")
+    if manifest.get("id") != profile_id or not isinstance(files, list) or not files:
+        raise DoAgentError("manifesto do perfil de CI inválido")
+    try:
+        permissions = _load_yaml(project / ".ai/permissions.yaml")
+    except (OSError, yaml.YAMLError, DoAgentError) as exc:
+        raise DoAgentError("permissions.yaml ausente ou inválido") from exc
+    if permissions.get("default") != "deny":
+        raise DoAgentError("permissions.yaml exige default: deny")
+    read = permissions.get("read", [])
+    write = permissions.get("write", [])
+    never = permissions.get("never_modify", [])
+    if not all(isinstance(group, list) and all(isinstance(item, str) for item in group)
+               for group in (read, write, never)):
+        raise DoAgentError("permissions.yaml inválido")
+
+    planned: list[str] = []
+    preserved: list[str] = []
+    conflicts: list[str] = []
+    blocked: list[dict[str, Any]] = []
+    file_details: list[dict[str, str]] = []
+    pending: list[tuple[Path, bytes]] = []
+    seen: set[str] = set()
+    for item in files:
+        if not isinstance(item, dict) or set(item) != {"source", "target"}:
+            raise DoAgentError("entrada de arquivo de CI inválida")
+        source_name = item["source"]
+        target_name = item["target"]
+        source = _ci_path(profile_root, source_name)
+        target = _ci_path(project, target_name)
+        if target_name.casefold() in seen:
+            raise DoAgentError("alvo de CI duplicado")
+        seen.add(target_name.casefold())
+        if not source.is_file():
+            raise DoAgentError(f"fonte de CI ausente: {source_name}")
+        content = source.read_bytes()
+        detail = {"source": source_name, "target": target_name, "sha256": hashlib.sha256(content).hexdigest()}
+        file_details.append(detail)
+        missing = []
+        if any(fnmatch.fnmatchcase(target_name, pattern) for pattern in never):
+            missing.append("never_modify")
+        if not any(fnmatch.fnmatchcase(target_name, pattern) for pattern in read):
+            missing.append("read")
+        if not any(fnmatch.fnmatchcase(target_name, pattern) for pattern in write):
+            missing.append("write")
+        if missing:
+            blocked.append({"target": target_name, "reason": missing})
+            detail["status"] = "permission-required"
+            if "read" in missing or "never_modify" in missing:
+                continue
+        if target.exists():
+            if not target.is_file():
+                conflicts.append(target_name)
+            else:
+                existing = target.read_bytes()
+                detail["existing_sha256"] = hashlib.sha256(existing).hexdigest()
+                if existing == content:
+                    preserved.append(target_name)
+                else:
+                    conflicts.append(target_name)
+        elif any(
+            parent.exists() and not parent.is_dir()
+            for parent in target.parents
+            if parent != project and project in parent.parents
+        ):
+            conflicts.append(target_name)
+        else:
+            planned.append(target_name)
+            pending.append((target, content))
+
+    result: dict[str, Any] = {
+        "profile": profile_id,
+        "snapshot_commit": snapshot.commit,
+        "evidence": evidence,
+        "planned": planned,
+        "created": [],
+        "preserved": preserved,
+        "conflicts": conflicts,
+        "blocked": blocked,
+        "files": file_details,
+        "status": "permission-required" if blocked else "conflict" if conflicts else "planned",
+    }
+    if approved_profile_id is not None and blocked:
+        raise DoAgentError("permissões de CI insuficientes: " + ", ".join(
+            f"{item['target']} ({'/'.join(item['reason'])})" for item in blocked
+        ))
+    if approved_profile_id is not None and conflicts:
+        raise DoAgentError("conflitos de CI impedem aplicação: " + ", ".join(conflicts))
+    if approved_profile_id is not None and not conflicts:
+        try:
+            for target, content in pending:
+                target.parent.mkdir(parents=True, exist_ok=True)
+                with target.open("xb") as output:
+                    result["created"].append(target.relative_to(project).as_posix())
+                    output.write(content)
+            result["status"] = "applied"
+        except OSError as exc:
+            raise DoAgentError(f"falha ao aplicar CI; arquivos criados: {result['created']}") from exc
+    return result
+
+
 def _unique(values: list[str]) -> list[str]:
     return list(dict.fromkeys(value for value in values if value))
 
@@ -1360,6 +1508,15 @@ def build_parser() -> argparse.ArgumentParser:
     compose.add_argument("--approve-capability", action="append", required=True)
     _add_platform_arguments(compose)
 
+    ci = subparsers.add_parser("ci")
+    ci.add_argument("--project", type=Path, required=True)
+    ci.add_argument("--confirm-client", required=True)
+    ci.add_argument("--environment", required=True)
+    ci.add_argument("--profile", required=True)
+    ci.add_argument("--approve-profile")
+    ci.add_argument("--expected-commit")
+    _add_platform_arguments(ci)
+
     resolve = subparsers.add_parser("resolve")
     resolve.add_argument("--project", type=Path, required=True)
     resolve.add_argument("--confirm-client", required=True)
@@ -1422,6 +1579,16 @@ def main(argv: list[str] | None = None) -> int:
                 confirmed_client=args.confirm_client,
                 environment=args.environment,
                 capability_ids=args.approve_capability,
+            )
+        elif args.command == "ci":
+            result = ci_project(
+                snapshot,
+                project=args.project,
+                confirmed_client=args.confirm_client,
+                environment=args.environment,
+                profile_id=args.profile,
+                approved_profile_id=args.approve_profile,
+                expected_commit=args.expected_commit,
             )
         elif args.command == "install-mcp":
             result = install_mcp(

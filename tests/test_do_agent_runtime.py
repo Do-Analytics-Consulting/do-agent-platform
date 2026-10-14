@@ -1216,6 +1216,133 @@ def test_install_mcp_refreshes_resolved_mcp_details(tmp_path: Path, monkeypatch:
     assert context["mcp_details"] == refreshed
 
 
+def _ci_fixture(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
+    runtime = load_runtime()
+    platform = snapshot(tmp_path)
+    project = tmp_path / "project"
+    (project / ".ai").mkdir(parents=True)
+    # A profile lists snapshot-relative sources and project-relative targets.
+    profile = platform.path / "ci-profiles/example"
+    profile.mkdir(parents=True)
+    (profile / "workflow.yml").write_text("name: check\n", encoding="utf-8")
+    (profile / "config.yml").write_text("checks: true\n", encoding="utf-8")
+    runtime._write_yaml(profile / "manifest.yaml", {
+        "id": "example",
+        "files": [
+            {"source": "workflow.yml", "target": ".github/workflows/check.yml"},
+            {"source": "config.yml", "target": "ci/config.yml"},
+        ],
+    })
+    runtime._write_yaml(project / ".ai/permissions.yaml", {
+        "default": "deny",
+        "read": [".github/workflows/**", "ci/**"],
+        "write": [".github/workflows/**", "ci/**"],
+        "never_modify": ["**/.env", "**/secrets/**"],
+    })
+    monkeypatch.setattr(runtime, "validate_project", lambda *_args, **_kwargs: {})
+    return runtime, platform, project, profile
+
+
+def test_ci_plan_apply_preserve_and_conflict_preflight(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    runtime, platform, project, _ = _ci_fixture(tmp_path, monkeypatch)
+    kwargs = dict(project=project, confirmed_client="acme", environment="dev", profile_id="example")
+    plan = runtime.ci_project(platform, **kwargs)
+    assert plan["planned"] == [".github/workflows/check.yml", "ci/config.yml"]
+    assert plan["created"] == plan["conflicts"] == []
+    assert plan["snapshot_commit"] == "abc123"
+    assert not (project / "ci/config.yml").exists()
+
+    created = runtime.ci_project(platform, **kwargs, approved_profile_id="example", expected_commit="abc123")
+    assert created["created"] == plan["planned"]
+    repeated = runtime.ci_project(platform, **kwargs, approved_profile_id="example", expected_commit="abc123")
+    assert repeated["preserved"] == plan["planned"]
+
+    (project / "ci/config.yml").write_text("private content", encoding="utf-8")
+    (project / ".github/workflows/check.yml").unlink()
+    conflict = runtime.ci_project(platform, **kwargs)
+    assert conflict["conflicts"] == ["ci/config.yml"]
+    assert "private content" not in str(conflict)
+    with pytest.raises(runtime.DoAgentError, match="conflitos de CI"):
+        runtime.ci_project(platform, **kwargs, approved_profile_id="example", expected_commit="abc123")
+    assert not (project / ".github/workflows/check.yml").exists()
+
+
+def test_ci_permissions_and_approval_are_fail_closed(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    runtime, platform, project, _ = _ci_fixture(tmp_path, monkeypatch)
+    kwargs = dict(project=project, confirmed_client="acme", environment="dev", profile_id="example")
+    with pytest.raises(runtime.DoAgentError, match="PROD"):
+        runtime.ci_project(platform, **{**kwargs, "environment": "prod"})
+    with pytest.raises(runtime.DoAgentError, match="repetir exatamente"):
+        runtime.ci_project(platform, **kwargs, approved_profile_id="other")
+    with pytest.raises(runtime.DoAgentError, match="expected-commit"):
+        runtime.ci_project(platform, **kwargs, approved_profile_id="example", expected_commit="old")
+    permissions = project / ".ai/permissions.yaml"
+    runtime._write_yaml(permissions, {"default": "deny", "read": ["ci/**"], "write": ["ci/**"]})
+    plan = runtime.ci_project(platform, **kwargs)
+    assert plan["blocked"][0] == {"target": ".github/workflows/check.yml", "reason": ["read", "write"]}
+    assert ".github/workflows/check.yml" not in plan["planned"]
+    runtime._write_yaml(permissions, {
+        "default": "deny", "read": [".github/**", "ci/**"], "write": ["ci/**"],
+    })
+    with pytest.raises(runtime.DoAgentError, match="write"):
+        runtime.ci_project(platform, **kwargs, approved_profile_id="example", expected_commit="abc123")
+    assert not (project / "ci/config.yml").exists()
+    runtime._write_yaml(permissions, {
+        "default": "deny", "read": [".github/**", "ci/**"], "write": [".github/**", "ci/**"],
+        "never_modify": ["ci/**"],
+    })
+    with pytest.raises(runtime.DoAgentError, match="never_modify"):
+        runtime.ci_project(platform, **kwargs, approved_profile_id="example", expected_commit="abc123")
+
+
+@pytest.mark.parametrize("target", ["../escape.yml", "/absolute.yml", "C:/escape.yml", "ci//bad.yml"])
+def test_ci_rejects_unsafe_target(tmp_path: Path, monkeypatch: pytest.MonkeyPatch, target: str) -> None:
+    runtime, platform, project, profile = _ci_fixture(tmp_path, monkeypatch)
+    runtime._write_yaml(profile / "manifest.yaml", {
+        "id": "example", "files": [{"source": "config.yml", "target": target}],
+    })
+    with pytest.raises(runtime.DoAgentError, match="caminho"):
+        runtime.ci_project(
+            platform, project=project, confirmed_client="acme", environment="dev", profile_id="example",
+            approved_profile_id="example",
+            expected_commit="abc123",
+        )
+
+
+def test_ci_rejects_linked_target(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    runtime, platform, project, _ = _ci_fixture(tmp_path, monkeypatch)
+    outside = tmp_path / "outside"
+    outside.mkdir()
+    try:
+        (project / "ci").symlink_to(outside, target_is_directory=True)
+    except (OSError, NotImplementedError):
+        pytest.skip("directory symlinks unavailable")
+    with pytest.raises(runtime.DoAgentError, match="link ou junction"):
+        runtime.ci_project(
+            platform, project=project, confirmed_client="acme", environment="dev", profile_id="example",
+            approved_profile_id="example",
+            expected_commit="abc123",
+        )
+    assert list(outside.iterdir()) == []
+
+
+def test_ci_power_bi_requires_discovery_evidence(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    runtime, platform, project, profile = _ci_fixture(tmp_path, monkeypatch)
+    power_bi = profile.parent / "power-bi"
+    profile.rename(power_bi)
+    runtime._write_yaml(power_bi / "manifest.yaml", {
+        "id": "power-bi", "files": [{"source": "config.yml", "target": "ci/config.yml"}],
+    })
+    kwargs = dict(project=project, confirmed_client="acme", environment="dev", profile_id="power-bi")
+    with pytest.raises(runtime.DoAgentError, match="evidência Power BI"):
+        runtime.ci_project(platform, **kwargs)
+    (project / "report.pbip").write_text("{}", encoding="utf-8")
+    result = runtime.ci_project(platform, **kwargs)
+    assert result["evidence"]
+    assert result["evidence"][0]["path"] == "report.pbip"
+    assert not (project / "ci/config.yml").exists()
+
+
 def test_install_global_mcp_keeps_the_kit_in_durable_cache(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     runtime = load_runtime()
     platform = snapshot(tmp_path)
