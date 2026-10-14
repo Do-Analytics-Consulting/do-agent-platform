@@ -214,11 +214,17 @@ def _mcp_details(snapshot: PlatformSnapshot, project: Path, server_ids: list[str
         if not isinstance(readiness, dict):
             details.append({"id": server_id, "state": "not-applicable"})
             continue
-        preparation = readiness.get("preparation") if isinstance(readiness.get("preparation"), dict) else {}
-        authentication = readiness.get("authentication") if isinstance(readiness.get("authentication"), dict) else {}
+        preparation = readiness.get("preparation")
+        if not isinstance(preparation, dict):
+            preparation = {}
+        authentication = readiness.get("authentication")
+        if not isinstance(authentication, dict):
+            authentication = {}
         aliases = [str(item) for item in readiness.get("aliases", []) if isinstance(item, str)]
         machine_requirements = _declared_machine_requirements(readiness)
-        installation = preparation.get("installation") if isinstance(preparation.get("installation"), dict) else {}
+        installation = preparation.get("installation")
+        if not isinstance(installation, dict):
+            installation = {}
         scope = installation.get("scope")
         configured_entries = (
             inventory.get(scope, {})
@@ -1138,12 +1144,12 @@ def _mcp_installation_plan(
     if server.get("transport") != "local":
         raise DoAgentError(f"MCP remoto não é instalado por este runtime: {server_id}")
     readiness = server.get("readiness")
-    preparation = (
-        readiness.get("preparation")
-        if isinstance(readiness, dict) and isinstance(readiness.get("preparation"), dict)
-        else {}
-    )
-    installation = preparation.get("installation") if isinstance(preparation.get("installation"), dict) else {}
+    preparation = readiness.get("preparation") if isinstance(readiness, dict) else None
+    if not isinstance(preparation, dict):
+        preparation = {}
+    installation = preparation.get("installation")
+    if not isinstance(installation, dict):
+        installation = {}
     if preparation.get("mode") != "managed-local-kit" or not installation:
         raise DoAgentError(f"MCP sem instalador governado: {server_id}")
     repository = str(installation.get("repository", ""))
@@ -1157,11 +1163,9 @@ def _mcp_installation_plan(
         raise DoAgentError(f"kit ou entrypoint inválido para {server_id}")
     if scope not in {"global", "project"}:
         raise DoAgentError(f"escopo de instalação inválido para {server_id}")
-    authentication = (
-        readiness.get("authentication")
-        if isinstance(readiness, dict) and isinstance(readiness.get("authentication"), dict)
-        else {}
-    )
+    authentication = readiness.get("authentication") if isinstance(readiness, dict) else None
+    if not isinstance(authentication, dict):
+        authentication = {}
     plan = {
         "server": server_id,
         "kit": kit,
@@ -1196,7 +1200,7 @@ def _fetch_mcp_kit(installation: dict[str, Any], destination: Path) -> Path:
 def _record_mcp_installation(project: Path, plan: dict[str, Any]) -> None:
     path = project / ".ai/mcp-installations.yaml"
     path.parent.mkdir(parents=True, exist_ok=True)
-    data = _load_yaml(path) if path.is_file() else {"version": 1, "installations": []}
+    data: dict[str, Any] = _load_yaml(path) if path.is_file() else {"version": 1, "installations": []}
     rows = [
         row
         for row in data.get("installations", [])
@@ -1311,7 +1315,7 @@ def install_mcp(
             raise DoAgentError(f"instalação do MCP falhou: {getattr(exc, 'stderr', None) or str(exc)}") from exc
 
     _record_mcp_installation(project, plan)
-    result = {"status": "installed", "plan": plan, "receipt": ".ai/mcp-installations.yaml"}
+    result: dict[str, Any] = {"status": "installed", "plan": plan, "receipt": ".ai/mcp-installations.yaml"}
     if details := _refresh_resolved_mcp_details(snapshot, project):
         result["mcp_details"] = details
     return result
