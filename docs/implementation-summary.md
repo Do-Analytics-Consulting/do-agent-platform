@@ -261,7 +261,7 @@ do-agent-platform
 ## Workflows
 
 - `validate.yml`: validações, ownership, avaliações, testes, Ruff e mypy em Python 3.12.
-- `security.yml`: gitleaks em Pull Requests.
+- `security.yml`: Gitleaks CLI nos commits de Pull Requests, sem licença da Action.
 - `report.yml`: inventário da plataforma como artifact.
 
 ## Evidências executadas
