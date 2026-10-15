@@ -1,0 +1,4 @@
+interface:
+  display_name: "Automate UI Desktop"
+  short_description: "Ações web e UI com seletores locais"
+  default_prompt: "Use $automate-ui-desktop com $design-flow-desktop para preparar ações web ou UI do PAD com seletores como placeholders."

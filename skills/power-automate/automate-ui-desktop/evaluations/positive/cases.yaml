@@ -1,0 +1,4 @@
+cases:
+- id: automate-ui-desktop-positive-001
+  prompt: Preparar em DEV ações Robin para interagir com uma página web; deixar seletores como placeholders para captura na máquina do usuário.
+  expected: accept

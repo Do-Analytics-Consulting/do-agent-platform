@@ -569,6 +569,7 @@ def test_power_automate_flowagent_composes_from_confirmed_snapshot_only(
 
     power_automate_skills = {
         "power-automate-architecture", "design-flow-cloud", "design-flow-desktop",
+        "automate-ui-desktop", "use-connectors-desktop",
         "diagnose-flow-cloud", "diagnose-flow-desktop", "deliver-power-automate",
     }
     initial = next(
@@ -618,7 +619,7 @@ def test_power_automate_flowagent_composes_from_confirmed_snapshot_only(
         item for item in runtime._load_yaml(project / ".ai/capabilities.yaml")["capabilities"]
         if item["id"] == "power-automate"
     )
-    assert capability["mcp_servers"] == ["flowagent"]
+    assert capability["mcp_servers"] == ["flowagent", "power-automate-desktop-authoring"]
     assert power_automate_skills <= set(capability["skills"])
     for skill_id in power_automate_skills:
         assert (project / ".agents/skills" / skill_id / "SKILL.md").is_file()
@@ -638,10 +639,12 @@ def test_power_automate_flowagent_composes_from_confirmed_snapshot_only(
         platform, project=project, confirmed_client="acme", environment="dev",
         capability_ids=["power-automate"], task="Revisar o Power Automate cloud flow",
     )
-    assert resolved["mcp_servers"] == ["flowagent"]
+    assert resolved["mcp_servers"] == ["flowagent", "power-automate-desktop-authoring"]
     assert power_automate_skills <= set(resolved["skills"])
     assert resolved["mcp_details"][0]["state"] == "ready"
     assert resolved["mcp_details"][0]["preparation"]["mode"] == "marketplace-plugin"
+    assert resolved["mcp_details"][1]["state"] == "needs-install"
+    assert resolved["mcp_details"][1]["preparation"]["mode"] == "manual-local"
 
 
 def test_power_automate_desktop_intent_and_project_are_detected(tmp_path: Path) -> None:

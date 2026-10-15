@@ -1,0 +1,4 @@
+cases:
+- id: use-connectors-desktop-quality-001
+  prompt: Para uma ação de conector PAD, registrar operação, campos dinâmicos, referência de conexão e evidências separadas de exportação, abertura e execução.
+  expected: accept
