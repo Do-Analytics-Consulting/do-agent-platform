@@ -1,0 +1,4 @@
+cases:
+- id: automate-ui-desktop-boundary-001
+  prompt: A ação web tem sintaxe Robin conhecida, mas o elemento ainda não foi capturado neste computador; documentar a sintaxe e a pendência de execução.
+  expected: accept

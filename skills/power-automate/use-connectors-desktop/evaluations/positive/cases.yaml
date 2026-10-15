@@ -1,0 +1,4 @@
+cases:
+- id: use-connectors-desktop-positive-001
+  prompt: Preparar uma ação Teams de texto em chat de grupo no PAD a partir de Robin exportado, com conexão e destinatário como placeholders.
+  expected: accept

@@ -1,0 +1,27 @@
+id: automate-ui-desktop
+name: Automate UI Desktop
+version: 0.1.0
+status: active
+category: power-automate
+owner: do-analytics
+description: Autoria de ações web e UI Desktop com seletores e repositórios específicos como placeholders do usuário.
+dependencies:
+- do-naming
+- do-security
+- do-testing
+required_inputs:
+- objective
+- context
+- environment
+- acceptance_criteria
+required_outputs:
+- artifact
+- tests
+- documentation
+- evidence
+- risks
+- assumptions
+scope:
+- skills/power-automate/automate-ui-desktop/**
+production_access: false
+human_approval_required: true

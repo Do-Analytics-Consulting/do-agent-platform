@@ -1,0 +1,4 @@
+cases:
+- id: use-connectors-desktop-boundary-001
+  prompt: O catálogo lista uma ação de anexo Teams, mas não há Robin exportado nem execução; marcar a variante como pendente sem inventar sintaxe.
+  expected: accept

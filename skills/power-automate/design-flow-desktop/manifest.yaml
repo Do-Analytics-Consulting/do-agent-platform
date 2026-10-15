@@ -4,7 +4,7 @@ version: 0.1.0
 status: active
 category: power-automate
 owner: do-analytics
-description: Desenha fluxos Power Automate Desktop em Robin para colagem e calibração humana no PAD.
+description: Coordena Robin e subfluxos Desktop, com gravação via MCP em fluxo autorizado e skills de área para web/UI e conectores.
 dependencies:
 - do-naming
 - do-security

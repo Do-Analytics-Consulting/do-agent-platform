@@ -1,4 +1,4 @@
 interface:
   display_name: "Design Flow Desktop"
-  short_description: "Entrega Robin colável com calibração no PAD"
-  default_prompt: "Use $design-flow-desktop para desenhar um fluxo Desktop e entregar Robin colável."
+  short_description: "Robin e autoria de fluxos PAD existentes"
+  default_prompt: "Use $design-flow-desktop para desenhar Robin e, em fluxo autorizado, aplicar via MCP Desktop; componha a skill de UI ou conectores conforme as ações."

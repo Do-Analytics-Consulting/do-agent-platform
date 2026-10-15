@@ -2,4 +2,5 @@ category: power-platform
 servers:
 - dataverse
 - flowagent
+- power-automate-desktop-authoring
 credentials_in_git: false

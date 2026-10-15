@@ -147,7 +147,7 @@ capabilities:
   environments: [local, dev, hml]
   minimum_score: 3
   high_confidence_score: 5
-  mcp_preferences: [flowagent]
+  mcp_preferences: [flowagent, power-automate-desktop-authoring]
   intent_terms: [power automate, cloud flow, microsoft flow, power automate desktop, desktop flow, fluxo pad, pad]
   signals:
     file_names:

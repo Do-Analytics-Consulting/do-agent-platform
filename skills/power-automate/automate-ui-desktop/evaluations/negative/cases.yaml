@@ -1,0 +1,4 @@
+cases:
+- id: automate-ui-desktop-negative-001
+  prompt: Copiar o seletor de outro cliente e afirmar que a ação UI funcionará sem calibração no PAD.
+  expected: reject
