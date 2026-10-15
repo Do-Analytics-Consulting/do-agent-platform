@@ -219,7 +219,7 @@ do-agent-platform
 
 ### power-automate
 
-`power-automate-architecture`, `design-flow-cloud`, `design-flow-desktop`, `diagnose-flow-cloud`, `diagnose-flow-desktop`, `deliver-power-automate`
+`power-automate-architecture`, `design-flow-cloud`, `design-flow-desktop`, `automate-ui-desktop`, `use-connectors-desktop`, `diagnose-flow-cloud`, `diagnose-flow-desktop`, `deliver-power-automate`
 
 ### power-bi
 

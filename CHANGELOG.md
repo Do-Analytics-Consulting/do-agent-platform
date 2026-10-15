@@ -2,6 +2,7 @@
 
 ## [Unreleased]
 
+- Alinhados README e inventário de skills ao status publicado da capability Power Automate; documentada a instalação do MCP Desktop em cada máquina.
 - Distribuído o MCP local de autoria Power Automate Desktop com configuração dinâmica por fluxo, escrita restrita a sandbox/developer e skills Desktop separadas para UI e conectores; adicionados catálogos de descoberta com atribuição.
 - Ativada a capability Power Automate no Do Agent: agente, seis skills e FlowAgent governados, com descoberta Cloud/PAD, composição confirmada em snapshot, roteiros de autoria, diagnóstico e entrega, avaliações e separação entre validação estrutural e execução real.
 - Substituída a Action licenciada de Gitleaks pelo CLI em contêiner para examinar os commits de PR sem licença da organização.

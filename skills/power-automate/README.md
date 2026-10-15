@@ -11,7 +11,7 @@
 | `diagnose-flow-desktop` | Investigar erro de design, fila, máquina, sessão e ação de um Desktop Flow existente. |
 | `deliver-power-automate` | Preparar e verificar uma solução Power Automate entre ambientes, com gates de ALM. |
 
-As oito estão `active` no catálogo da plataforma. O Do Agent pode propor Power Automate pela intenção ou pelos arquivos do projeto, mas só compõe e copia estas skills para `.agents/skills` quando o projeto confirmar a capability. Uma nova tarefa do Codex carrega as skills copiadas; o plugin instalado na máquina, por si, não ativa esta capability. Alterações ainda locais nesta branch não aparecem no snapshot publicado que o plugin busca.
+As oito estão `active` no catálogo da plataforma. O Do Agent pode propor Power Automate pela intenção ou pelos arquivos do projeto, mas só compõe e copia estas skills para `.agents/skills` quando o projeto confirmar a capability. Uma nova tarefa do Codex carrega as skills copiadas; o plugin instalado na máquina, por si, não ativa esta capability. O MCP Desktop requer instalação local em cada máquina, conforme o [guia do servidor](../../mcp/servers/power-automate-desktop/README.md).
 
 ## Cobertura pesquisada
 
