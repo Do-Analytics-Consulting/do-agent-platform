@@ -9,7 +9,8 @@ Requisitos: Windows, Node.js 20+ com npm, Azure CLI e acesso ao ambiente Dataver
 ```powershell
 $padServer = (Resolve-Path -LiteralPath 'mcp/servers/power-automate-desktop').Path
 $node = (Get-Command node -ErrorAction Stop).Source
-if ([version]((& $node --version).TrimStart('v')) -lt [version]'20.0') { throw 'Node.js 20+ é necessário' }
+$nodeVersion = (& $node --version).TrimStart('v')
+if ([version]::Parse($nodeVersion) -lt [version]'20.0') { throw 'Node.js 20+ é necessário' }
 Get-Command npm, az, codex -ErrorAction Stop | Out-Null
 Push-Location $padServer
 npm ci
