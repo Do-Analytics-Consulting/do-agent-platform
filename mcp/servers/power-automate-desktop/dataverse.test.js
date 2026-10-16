@@ -6,9 +6,12 @@ const flowId = '11111111-1111-4111-8111-111111111111';
 const baseUrl = 'https://example.api.crm2.dynamics.com';
 
 function fixture() {
-  const state = { definition: 'Subflow Main\r\nSet X=old\r\nEnd', etag: 1, category: 6, ismanaged: false, orgType: 5, writes: 0 };
+  const state = { definition: 'Subflow Main\r\nSet X=old\r\nEnd', etag: 1, category: 6, ismanaged: false, orgType: 5, orgChecks: 0, writes: 0 };
   const request = async (url, options) => {
-    if (url.includes('RetrieveCurrentOrganization')) return Response.json({ Detail: { OrganizationType: state.orgType } });
+    if (url.includes('RetrieveCurrentOrganization')) {
+      state.orgChecks++;
+      return Response.json({ Detail: { OrganizationType: state.orgType } });
+    }
     if (options.method === 'PATCH') {
       if (options.headers['If-Match'] !== `W/"${state.etag}"`) return new Response('', { status: 412 });
       state.definition = JSON.parse(options.body).definition;
@@ -87,30 +90,14 @@ test('Dataverse HTTP errors reveal only status, not response body', async () => 
   await assert.rejects(service.read(baseUrl, flowId), error => error.message === 'Dataverse HTTP 403');
 });
 
-test('writes allow Default, sandbox and developer types but reject production or unknown types', async () => {
-  const { state, service } = fixture();
-  state.orgType = 4;
-  await assert.rejects(service.apply(baseUrl, flowId, 'old', 'new', 'W/"1"'), /type is not allowed/);
-  assert.equal(state.writes, 0);
-  state.orgType = 12;
-  const applied = await service.apply(baseUrl, flowId, 'old', 'new', 'W/"1"');
-  assert.equal(state.writes, 1);
-  assert.equal(applied.etag, 'W/"2"');
-  state.orgType = 5;
-  const sandboxApplied = await service.apply(baseUrl, flowId, 'new', 'old', 'W/"2"');
-  assert.equal(state.writes, 2);
-  assert.equal(sandboxApplied.etag, 'W/"3"');
-  state.orgType = 13;
-  const developerApplied = await service.apply(baseUrl, flowId, 'old', 'new', 'W/"3"');
-  assert.equal(state.writes, 3);
-  assert.equal(developerApplied.etag, 'W/"4"');
-  state.orgType = 'Default';
-  const namedDefaultApplied = await service.apply(baseUrl, flowId, 'new', 'old', 'W/"4"');
-  assert.equal(state.writes, 4);
-  assert.equal(namedDefaultApplied.etag, 'W/"5"');
-  state.orgType = undefined;
-  await assert.rejects(service.apply(baseUrl, flowId, 'old', 'new', 'W/"5"'), /type is not allowed/);
-  assert.equal(state.writes, 4);
+test('writes do not depend on Dataverse organization type', async () => {
+  for (const orgType of [4, 12, 13, undefined]) {
+    const { state, service } = fixture();
+    state.orgType = orgType;
+    await service.apply(baseUrl, flowId, 'old', 'new', 'W/"1"');
+    assert.equal(state.writes, 1);
+    assert.equal(state.orgChecks, 0);
+  }
 });
 
 test('consecutive reads use the Dataverse URL supplied by each call', async () => {

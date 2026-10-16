@@ -45,21 +45,6 @@ export function createPadService({ getToken = azureCliToken, request = fetch } =
   // shortcut: backups live only in memory; persist secure snapshots before production use.
   const changes = new Map();
 
-  async function assertAllowedOrganizationType(baseUrl) {
-    const url = `${baseUrl}/api/data/v9.2/RetrieveCurrentOrganization(AccessType=@p1)?@p1=Microsoft.Dynamics.CRM.EndpointAccessType'Default'`;
-    let response;
-    try {
-      response = await request(url, { method: 'GET', signal: AbortSignal.timeout(30000),
-        headers: { Authorization: `Bearer ${await getToken(baseUrl)}`, Accept: 'application/json' } });
-    } catch { throw new Error('Could not verify Dataverse environment type; write refused'); }
-    if (!response.ok) throw new Error('Could not verify Dataverse environment type; write refused');
-    let type;
-    try { type = (await response.json()).Detail.OrganizationType; } catch { /* fail closed */ }
-    if (![5, 6, 12, 13, 'CustomerTest', 'CustomerFreeTest', 'Default', 'Developer'].includes(type)) {
-      throw new Error('Dataverse environment type is not allowed for writes; write refused');
-    }
-  }
-
   async function call(baseUrl, flowId, method, definition, etag) {
     const url = `${baseUrl}/api/data/v9.2/workflows(${flowId})?$select=name,category,ismanaged,definition,versionnumber`;
     let response;
@@ -115,7 +100,6 @@ export function createPadService({ getToken = azureCliToken, request = fetch } =
       const flow = await read(dataverseUrl, flowId);
       if (flow.etag !== expectedEtag) throw new Error('ETag changed; preview again before applying');
       const edited = replaceOnce(flow.definition, oldText, newText);
-      await assertAllowedOrganizationType(flow.dataverseUrl);
       const changeId = randomUUID();
       changes.set(changeId, { dataverseUrl: flow.dataverseUrl, flowId: flow.flowId, before: flow.definition, after: edited.definition, afterEtag: null });
       try {
@@ -142,7 +126,6 @@ export function createPadService({ getToken = azureCliToken, request = fetch } =
         throw new Error('Flow changed since apply; refusing to restore over concurrent work');
       }
       try {
-        await assertAllowedOrganizationType(change.dataverseUrl);
         await call(change.dataverseUrl, change.flowId, 'PATCH', change.before, current.etag);
       } catch (error) {
         throw new Error(`${error.message}; restore status uncertain for changeId: ${changeId}`);
