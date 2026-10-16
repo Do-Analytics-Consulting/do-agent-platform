@@ -11,3 +11,6 @@ cases:
 - id: design-flow-desktop-quality-004
   prompt: Planejar tratamento de exceção e debug de um fluxo Desktop, incluindo On block error, diagnóstico, e teste nativo quando a versão e licença permitirem.
   expected: accept
+- id: design-flow-desktop-quality-005
+  prompt: O FlowAgent localizou um fluxo Desktop e seu ambiente, mas resolve_environment retornou provisioned false. Descobrir ApiUrl do Dataverse com a sessão autorizada, confirmar o ambiente e tentar pad_read_flow antes de pedir a URL ao usuário ou concluir que a leitura é impossível.
+  expected: accept

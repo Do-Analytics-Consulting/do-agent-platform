@@ -1,6 +1,26 @@
 # Guia operacional Desktop
 
-Fontes primárias Microsoft Learn consultadas em 13/10/2026. Este guia complementa a skill; o [exemplo sanitizado](exemplo-robin-sanitizado.md) registra evidência local de colagem de um caso simples, sem comprovar sua execução nem a portabilidade de outros blocos.
+Fontes primárias Microsoft Learn consultadas em 13 e 16/10/2026. Este guia complementa a skill; o [exemplo sanitizado](exemplo-robin-sanitizado.md) registra evidência local de colagem de um caso simples, sem comprovar sua execução nem a portabilidade de outros blocos.
+
+## Descoberta do endpoint Dataverse
+
+1. Localize o fluxo Desktop, seu `flowId` e o ambiente pelo FlowAgent (`list_desktop_flows` e contexto do fluxo). Confirme que o ambiente é o solicitado antes de qualquer chamada. `resolve_environment` com `provisioned: false` **não prova** que o fluxo ou Dataverse está inacessível: prossiga com a descoberta somente leitura.
+2. Com a sessão Azure CLI autorizada, consulte o [Global Discovery Service](https://learn.microsoft.com/en-us/power-apps/developer/data-platform/discovery-service). Ele devolve `ApiUrl`, a origem correta da Web API, e `EnvironmentId` para identificar a instância. No cloud comercial:
+
+   ```powershell
+   az rest --method get --resource 'https://globaldisco.crm.dynamics.com' --url 'https://globaldisco.crm.dynamics.com/api/discovery/v2.0/Instances' --url-parameters '$select=EnvironmentId,ApiUrl,FriendlyName' --query 'value[].{environmentId:EnvironmentId,apiUrl:ApiUrl,name:FriendlyName}' --output json
+   ```
+
+3. Se a instância não aparecer ali, consulte a [API de ambientes do Power Platform](https://learn.microsoft.com/en-us/rest/api/power-platform/environmentmanagement/environments/list-environments-for-user) usando o ID do ambiente obtido no FlowAgent. Ela retorna `url`, que pode ser a URL do aplicativo, por exemplo `https://example.crm2.dynamics.com`; **não** passe essa URL diretamente ao MCP. Para esse formato, `https://example.api.crm2.dynamics.com` é apenas uma candidata: confirme-a com `pad_read_flow`. Consulte [Developer resources](https://learn.microsoft.com/en-us/power-apps/developer/data-platform/view-download-developer-resources) se precisar obter o Web API endpoint exato.
+
+   ```powershell
+   $padEnvironmentId = '<ID_DO_AMBIENTE>'
+   az rest --method get --resource 'https://api.powerplatform.com' --url 'https://api.powerplatform.com/environmentmanagement/environments?api-version=2024-10-01' --url-parameters "ids=$padEnvironmentId" --query 'value[].{id:id,url:url,displayName:displayName}' --output json
+   ```
+
+4. Passe ao `pad_read_flow` somente a origem HTTPS `https://<org>.api.crm<regiao>.dynamics.com`, sem `/api/data/...`, e o `flowId` confirmado. Uma leitura bem-sucedida comprova acesso à definição Robin, não abertura no designer, edição nem execução. Se a descoberta não identificar inequivocamente o ambiente ou a leitura falhar, relate a evidência e peça apenas o dado ou acesso que faltar. Não grave URLs, IDs ou Robin reais em exemplos versionados.
+
+Este procedimento foi motivado por uma leitura bem-sucedida do MCP Desktop após `resolve_environment` devolver `provisioned: false`; o retorno isolado havia levado a uma conclusão incorreta de indisponibilidade. A evidência desse caso veio do usuário e não valida gravação ou execução.
 
 ## Entrega e compatibilidade
 
