@@ -2,6 +2,7 @@
 
 ## [Unreleased]
 
+- Projetos novos passam a usar o perfil MCP `development` por padrão, com escrita em local/dev e produção bloqueada.
 - Documentada a descoberta autônoma da URL da Web API do Dataverse para o MCP Desktop e a interpretação de `provisioned: false` do FlowAgent, com caso de avaliação.
 - Removida a restrição do MCP Desktop por tipo de ambiente Dataverse; gravações dependem das permissões Azure CLI, mantendo validação de fluxo PAD, ETag e releitura.
 - Adicionado planejamento e materialização explícita de CI por projeto no Do Agent, começando por perfil Power BI PBIP/TMDL derivado de piloto validado; arquivos existentes e permissões do cliente são preservados.

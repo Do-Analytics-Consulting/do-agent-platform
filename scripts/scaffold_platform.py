@@ -14,6 +14,7 @@ import yaml
 ROOT = Path(__file__).resolve().parents[1]
 INIT = Path(r"C:\Users\guilh\.codex\skills\.system\skill-creator\scripts\init_skill.py")
 VERSION = "0.1.0"
+DEFAULT_CLIENT_MCP_PROFILE = "development"
 EVALS = ("positive", "negative", "boundary", "security", "quality")
 
 AGENTS = {
@@ -934,7 +935,7 @@ def governance(agent_entries: list[dict[str, Any]]) -> None:
     )
     dump(
         "mcp/templates/client-mcp-bindings.yaml",
-        {"client_id": "replace-me", "environment": "dev", "profile": "read-only", "bindings": []},
+        {"client_id": "replace-me", "environment": "dev", "profile": DEFAULT_CLIENT_MCP_PROFILE, "bindings": []},
     )
     ownership = []
     for entry in agent_entries:
@@ -1273,7 +1274,7 @@ def extras() -> None:
     dump(
         f"{c}/.ai/mcp-bindings.yaml",
         {
-            "profile": "read-only",
+            "profile": DEFAULT_CLIENT_MCP_PROFILE,
             "bindings": [],
             "credentials": "environment-only",
         },
