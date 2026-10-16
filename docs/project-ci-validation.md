@@ -47,6 +47,14 @@ Fontes dos contratos: [formato de código no Git](https://learn.microsoft.com/en
 
 Esses checks não validam sintaxe Spark/SQL, execução, dados, permissões de workspace, bindings remotos, configuração entre ambientes, deploy ou rollback. GUIDs de conexões não são classificados como segredos por heurística. Validade estrutural não prova comportamento no Fabric.
 
-Os testes locais incluem contratos positivos/negativos e materialização em projeto temporário separado, com idempotência, conflitos, permissões e bloqueio PROD. UAT remota em repositório DEV sintético será registrada separadamente quando executada; não há execução em workspace Fabric nesta etapa.
+Os testes locais incluem contratos positivos/negativos e materialização em projeto temporário separado, com idempotência, conflitos, permissões e bloqueio PROD. A UAT remota em repositório DEV sintético está registrada abaixo; não há execução em workspace Fabric nesta etapa.
 
 Os dois templates tiveram o comando Gitleaks corrigido para manter dir --redact . antes do comentário shell da versão. Projetos já materializados precisam revisar essa atualização; o runtime não sobrescreve seus arquivos.
+
+## UAT Fabric em repositório separado
+
+Em 2026-10-16, o cliente `do-analytics-ci-fabric-pilot`, ambiente DEV, foi adotado com o snapshot main `0b883c3`. O runtime remoto do snapshot `e8d0dc9dbc94e8969eaed4713a6d42056e880977` materializou o perfil `fabric` no [repositório privado sintético](https://github.com/Do-Analytics-Consulting/do-agent-ci-fabric-uat-20261016). A [PR #1](https://github.com/Do-Analytics-Consulting/do-agent-ci-fabric-uat-20261016/pull/1) contém os três arquivos distribuídos. Uma reconsulta preservou os três arquivos e seus hashes, sem conflitos ou bloqueios de permissão.
+
+A [execução positiva](https://github.com/Do-Analytics-Consulting/do-agent-ci-fabric-uat-20261016/actions/runs/38953616589), commit `af2bbbf`, aprovou os jobs `fabric` e `secrets`: sete testes distribuídos passaram e o scanner examinou aproximadamente 169 KB. O piloto contém um Notebook e um DataPipeline sintéticos; nenhuma conexão, dado de cliente ou workspace Fabric foi utilizado. Isso comprova materialização e execução da Action em outro repositório, sem provar execução no serviço Fabric.
+
+A mutação negativa removeu o `logicalId` do Notebook no commit `cc48e98`. A [execução negativa](https://github.com/Do-Analytics-Consulting/do-agent-ci-fabric-uat-20261016/actions/runs/38953923750) falhou no job `fabric`, com `logicalId must be a UUID string` e exit code 1; `secrets` passou. O commit `bfdb85138b2de57a751f115401105722559ea44d` reverteu a mutação; a [execução de recuperação](https://github.com/Do-Analytics-Consulting/do-agent-ci-fabric-uat-20261016/actions/runs/38954024535) voltou a aprovar os jobs `fabric` e `secrets`. Os três cenários demonstram passagem inicial, bloqueio da alteração inválida e recuperação após restaurar o contrato. Na plataforma, os checks da [PR #54](https://github.com/Do-Analytics-Consulting/do-agent-platform/pull/54) passaram, incluindo 92 testes pytest no Linux, Ruff, mypy e gates de catálogo, avaliações, links e segredos.
