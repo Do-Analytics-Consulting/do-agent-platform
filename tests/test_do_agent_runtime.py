@@ -267,6 +267,8 @@ def test_adopt_preserves_existing_agents_file(tmp_path: Path) -> None:
     assert agents.read_text(encoding="utf-8") == "# Existing rules\n"
     assert ".ai" in result["created"]
     assert result["preserved"] == ["AGENTS.md"]
+    bindings = yaml.safe_load((project / ".ai/mcp-bindings.yaml").read_text(encoding="utf-8"))
+    assert bindings["profile"] == "development"
 
 
 def test_resolve_returns_only_requested_effectively_active_capability(tmp_path: Path) -> None:
