@@ -2,6 +2,8 @@
 
 Plataforma da Do Analytics para governar agentes especialistas, skills, MCPs e políticas, com menor privilégio, isolamento de clientes e ambientes LOCAL/DEV/HML/PROD.
 
+Consulte o [status da plataforma](docs/platform-status.md) para entregas publicadas, evidências operacionais e próximos passos.
+
 ## Arquitetura
 
 ```mermaid

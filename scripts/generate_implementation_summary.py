@@ -42,10 +42,12 @@ def main() -> int:
         f"- Versão: §{catalog['version']}§.",
         f"- Agentes: {len(catalog['agents'])}.",
         f"- Skills: {len(catalog['skills'])}.",
-        f"- MCPs conceituais: {len(catalog['mcps'])}.",
+        f"- MCPs registrados: {len(catalog['mcps'])}.",
         "- Logos oficiais: 6 SVGs íntegros e versionados em §do-brand§.",
-        "- Acesso direto de agentes a PROD: zero.",
-        "- Segredos reais adicionados: nenhum.",
+        "- Política padrão: escrita em PROD bloqueada.",
+        "- Segredos devem permanecer fora dos artefatos versionados.",
+        "",
+        "Estado publicado, evidências e pendências: [status da plataforma](platform-status.md).",
         "",
         "## Árvore",
         "",
@@ -102,16 +104,16 @@ def main() -> int:
         f"- §pytest§: {test_count} funções de teste versionadas; casos parametrizados são expandidos pelo runner.",
         (
             f"- §run_evaluations.py§: {evaluation_count:,} casos básicos definidos; "
-            "o script valida formato, não comportamento."
+            "o script valida formato; não comportamento."
         ).replace(",", "."),
         "- §ruff check .§, §mypy§, §scan_secrets.py§ e §check_links.py§: gates a executar antes da PR.",
         "",
         "## Riscos e premissas",
         "",
-        "- MCPs são conceituais; endpoints e comandos reais entram somente por variáveis de ambiente.",
+        "- MCP registrado não comprova instalação, autenticação ou operação no host; conferir o contexto resolvido.",
         "- A proteção de §main§ precisa ser ativada no provedor Git conforme §.github/branch-protection.md§.",
         "- Agentes §planned§ têm contrato funcional, mas precisam de evolução especializada antes do uso produtivo.",
-        "- Nenhum deploy ou push remoto foi executado.",
+        "- Este inventário gerado não comprova execução dos gates, deploy ou UAT operacional.",
     ]
     content = ("\n".join(lines) + "\n").replace("§", chr(96))
     (ROOT / "docs/implementation-summary.md").write_text(content, encoding="utf-8")

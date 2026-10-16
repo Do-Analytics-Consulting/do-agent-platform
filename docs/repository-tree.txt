@@ -12,20 +12,6 @@ do-agent-platform
 │   ├── branch-protection.md
 │   ├── CODEOWNERS
 │   └── pull_request_template.md
-├── .specs
-│   └── features
-│       ├── active-analytics-capabilities
-│       │   ├── design.md
-│       │   ├── spec.md
-│       │   └── tasks.md
-│       ├── official-domain-sources
-│       │   ├── design.md
-│       │   ├── spec.md
-│       │   └── tasks.md
-│       └── scope-bound-capabilities
-│           ├── design.md
-│           ├── spec.md
-│           └── tasks.md
 ├── adapters
 │   ├── example.adapter.yaml
 │   ├── manifest.yaml
@@ -125,6 +111,13 @@ do-agent-platform
 │   │   │   ├── README.md
 │   │   │   └── workflow.md
 │   │   ├── database-engineering-agent
+│   │   │   ├── evaluations
+│   │   │   ├── handoffs.yaml
+│   │   │   ├── instructions.md
+│   │   │   ├── manifest.yaml
+│   │   │   ├── README.md
+│   │   │   └── workflow.md
+│   │   ├── database-workloads-agent
 │   │   │   ├── evaluations
 │   │   │   ├── handoffs.yaml
 │   │   │   ├── instructions.md
@@ -288,6 +281,14 @@ do-agent-platform
 │   │   └── README.md
 │   ├── manifest.yaml
 │   └── README.md
+├── ci-profiles
+│   └── power-bi
+│       ├── files
+│       │   ├── .github
+│       │   ├── checks
+│       │   ├── scripts
+│       │   └── tests
+│       └── manifest.yaml
 ├── connectors
 │   ├── example.connector.yaml
 │   ├── manifest.yaml
@@ -306,11 +307,16 @@ do-agent-platform
 ├── docs
 │   ├── architecture.md
 │   ├── consolidated-skills-mcps.md
+│   ├── database-foundation-readiness.md
+│   ├── database-workloads-readiness.md
 │   ├── do-agent-installation.md
 │   ├── do-agent-runtime.md
+│   ├── fabric-maturity-readiness.md
 │   ├── implementation-summary.md
 │   ├── manifest.yaml
 │   ├── operations.md
+│   ├── platform-status.md
+│   ├── project-ci-validation.md
 │   ├── README.md
 │   └── repository-tree.txt
 ├── evaluations
@@ -364,6 +370,15 @@ do-agent-platform
 │   │   ├── microsoft-fabric
 │   │   │   ├── README.md
 │   │   │   └── server.yaml
+│   │   ├── power-automate-desktop
+│   │   │   ├── .gitignore
+│   │   │   ├── dataverse.js
+│   │   │   ├── dataverse.test.js
+│   │   │   ├── package-lock.json
+│   │   │   ├── package.json
+│   │   │   ├── README.md
+│   │   │   ├── server.js
+│   │   │   └── server.test.js
 │   │   ├── power-bi
 │   │   │   ├── README.md
 │   │   │   └── server.yaml
@@ -381,8 +396,10 @@ do-agent-platform
 │   │   ├── .codex-plugin
 │   │   │   └── plugin.json
 │   │   ├── runtime
+│   │   │   ├── tests
 │   │   │   ├── do-agent.ps1
-│   │   │   └── do_agent.py
+│   │   │   ├── do_agent.py
+│   │   │   └── machine-readiness.ps1
 │   │   ├── skills
 │   │   │   └── do-agent-bootstrap
 │   │   └── README.md
@@ -475,16 +492,6 @@ do-agent-platform
 │   │   │   └── README.md
 │   │   └── README.md
 │   ├── database
-│   │   ├── databricks
-│   │   │   ├── agents
-│   │   │   ├── evaluations
-│   │   │   ├── manifest.yaml
-│   │   │   └── SKILL.md
-│   │   ├── fabric-warehouse
-│   │   │   ├── agents
-│   │   │   ├── evaluations
-│   │   │   ├── manifest.yaml
-│   │   │   └── SKILL.md
 │   │   ├── foundation
 │   │   │   ├── constraints
 │   │   │   ├── data-quality
@@ -1294,6 +1301,11 @@ do-agent-platform
 │   │   │   └── UPSTREAM.md
 │   │   └── README.md
 │   ├── power-automate
+│   │   ├── automate-ui-desktop
+│   │   │   ├── agents
+│   │   │   ├── evaluations
+│   │   │   ├── manifest.yaml
+│   │   │   └── SKILL.md
 │   │   ├── deliver-power-automate
 │   │   │   ├── agents
 │   │   │   ├── evaluations
@@ -1325,6 +1337,12 @@ do-agent-platform
 │   │   │   ├── manifest.yaml
 │   │   │   └── SKILL.md
 │   │   ├── power-automate-architecture
+│   │   │   ├── agents
+│   │   │   ├── evaluations
+│   │   │   ├── references
+│   │   │   ├── manifest.yaml
+│   │   │   └── SKILL.md
+│   │   ├── use-connectors-desktop
 │   │   │   ├── agents
 │   │   │   ├── evaluations
 │   │   │   ├── references
@@ -1812,6 +1830,7 @@ do-agent-platform
 │   ├── manifest.yaml
 │   ├── README.md
 │   ├── test_brand_templates.py
+│   ├── test_ci_profile.py
 │   ├── test_client_preflight.py
 │   ├── test_do_agent_runtime.py
 │   ├── test_platform.py
