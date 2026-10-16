@@ -45,6 +45,7 @@ do_agent.py adopt     # repositório existente
 do_agent.py plan      # mapeia a intenção declarada, sem alterar arquivos
 do_agent.py discover  # detecta capabilities por evidências, sem alterar arquivos
 do_agent.py compose   # ativa capabilities confirmadas e materializa contexto local
+do_agent.py ci        # planeja ou aplica um perfil de CI confirmado no projeto
 do_agent.py validate  # valida cliente, ambiente e capacidades
 do_agent.py resolve   # produz agentes, skills e MCPs permitidos
 ```
@@ -54,3 +55,19 @@ O bootstrap já materializa as capabilities configuradas como `active` no templa
 Os comandos `init` e `adopt` exigem `--owner`. A saída de `resolve` também inclui `mcp_details`, com prontidão, requisitos de máquina e orientação sanitizada de cada MCP; consulte-a antes de pedir instalação, configuração ou autenticação. Antes de `install-mcp`, o agente executa o preflight para os requisitos declarados e somente instala runtimes-base aprovados individualmente. O runtime instala somente kits MCP locais explicitamente aprovados e pinados no catálogo; não grava credenciais, inicia OAuth nem testa conectividade remota.
 
 Os sinais de tecnologia e termos de intenção são dados versionados em `adapters/project-discovery.yaml`. Em projeto novo, o runtime primeiro mapeia o objetivo declarado para capabilities candidatas e lacunas conhecidas; em projeto existente, também usa evidências dos artefatos. Agentes ou dependências `planned` são apresentados, mas nunca ativados como se estivessem prontos.
+
+## CI por projeto
+
+O perfil `power-bi` adiciona ao repositório do projeto um workflow de PR e checks de estrutura PBIP, parsing TMDL e varredura de segredos. O GitHub Actions executa esses checks sem IA, dados de produção ou credenciais de serviço. O parsing TMDL verifica sintaxe e metadados; não executa DAX nem consulta fontes.
+
+Primeiro gere o plano, sem alterar arquivos:
+
+```powershell
+& <plugin-root>\runtime\do-agent.ps1 ci --project <projeto> --confirm-client <client_id> --environment dev --profile power-bi
+```
+
+Confira os destinos e o commit do snapshot no JSON retornado. Para aplicar, repita o ID em `--approve-profile power-bi` e o commit em `--expected-commit <snapshot_commit>`. O comando preserva arquivos idênticos e bloqueia todo o plano se houver arquivo divergente. Resolva esses conflitos manualmente; o comando não substitui workflows existentes.
+
+O projeto deve autorizar explicitamente leitura e escrita nos destinos do perfil em `.ai/permissions.yaml`. O template padrão não autoriza `.github/**` nem os scripts de CI. Ajustar essa allowlist é uma decisão do responsável pelo projeto. O comando rejeita PROD. Após aplicar, revise os arquivos gerados na branch do projeto e abra uma PR para que a Action seja executada.
+
+Cobertura, limites e evidência do piloto estão em [CI por projeto](../../docs/project-ci-validation.md).
