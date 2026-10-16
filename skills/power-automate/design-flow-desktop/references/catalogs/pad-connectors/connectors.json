@@ -1,0 +1,1520 @@
+[
+ {
+  "slug": "commondataserviceforapps",
+  "title": "Microsoft Dataverse",
+  "actions": [
+   {
+    "name": "Add a new row",
+    "params": 3
+   },
+   {
+    "name": "Add a new row to selected environment",
+    "params": 4
+   },
+   {
+    "name": "Delete a row",
+    "params": 3
+   },
+   {
+    "name": "Delete a row from selected environment",
+    "params": 4
+   },
+   {
+    "name": "Download a file or an image",
+    "params": 4
+   },
+   {
+    "name": "Download a file or an image from selected environment",
+    "params": 5
+   },
+   {
+    "name": "Get a row by ID",
+    "params": 6
+   },
+   {
+    "name": "Get a row by ID from selected environment",
+    "params": 8
+   },
+   {
+    "name": "List rows",
+    "params": 10
+   },
+   {
+    "name": "List rows from selected environment",
+    "params": 12
+   },
+   {
+    "name": "Microsoft Dataverse MCP Server (Preview)",
+    "params": 0
+   },
+   {
+    "name": "Microsoft Dataverse MCP Server (Preview) (Preview)",
+    "params": 0
+   },
+   {
+    "name": "Perform a background operation (preview)",
+    "params": 4
+   },
+   {
+    "name": "Perform a bound action",
+    "params": 4
+   },
+   {
+    "name": "Perform a bound action in selected environment",
+    "params": 5
+   },
+   {
+    "name": "Perform a changeset request",
+    "params": 0
+   },
+   {
+    "name": "Perform an unbound action",
+    "params": 2
+   },
+   {
+    "name": "Perform an unbound action in selected environment",
+    "params": 3
+   },
+   {
+    "name": "Relate rows",
+    "params": 4
+   },
+   {
+    "name": "Relate rows in selected environment",
+    "params": 5
+   },
+   {
+    "name": "Search rows (preview)",
+    "params": 10
+   },
+   {
+    "name": "Unrelate rows",
+    "params": 4
+   },
+   {
+    "name": "Unrelate rows in selected environment",
+    "params": 5
+   },
+   {
+    "name": "Update a row",
+    "params": 4
+   },
+   {
+    "name": "Update a row in selected environment",
+    "params": 5
+   },
+   {
+    "name": "Upload a file or an image",
+    "params": 5
+   },
+   {
+    "name": "Upload a file or an image to selected environment",
+    "params": 6
+   },
+   {
+    "name": "Upsert a row",
+    "params": 4
+   },
+   {
+    "name": "Upsert a row in selected environment",
+    "params": 5
+   }
+  ]
+ },
+ {
+  "slug": "excelonlinebusiness",
+  "title": "Excel Online (Business)",
+  "actions": [
+   {
+    "name": "Add a key column to a table",
+    "params": 5
+   },
+   {
+    "name": "Add a row into a table",
+    "params": 6
+   },
+   {
+    "name": "Add a row into a table [DEPRECATED]",
+    "params": 5
+   },
+   {
+    "name": "Create table",
+    "params": 6
+   },
+   {
+    "name": "Create worksheet",
+    "params": 4
+   },
+   {
+    "name": "Delete a row",
+    "params": 6
+   },
+   {
+    "name": "Get a comment present in a workbook",
+    "params": 4
+   },
+   {
+    "name": "Get a row",
+    "params": 9
+   },
+   {
+    "name": "Get tables",
+    "params": 5
+   },
+   {
+    "name": "Get worksheets",
+    "params": 5
+   },
+   {
+    "name": "List all comments present in a workbook",
+    "params": 3
+   },
+   {
+    "name": "List rows present in a table",
+    "params": 12
+   },
+   {
+    "name": "Reply to a comment present in a workbook",
+    "params": 6
+   },
+   {
+    "name": "Run script",
+    "params": 5
+   },
+   {
+    "name": "Run script from SharePoint library",
+    "params": 7
+   },
+   {
+    "name": "Update a row",
+    "params": 8
+   }
+  ]
+ },
+ {
+  "slug": "microsoftforms",
+  "title": "Microsoft Forms",
+  "actions": [
+   {
+    "name": "Get form details",
+    "params": 1
+   },
+   {
+    "name": "Get response details",
+    "params": 2
+   }
+  ]
+ },
+ {
+  "slug": "office365",
+  "title": "Office 365 Outlook",
+  "actions": [
+   {
+    "name": "Assign a category to multiple emails",
+    "params": 2
+   },
+   {
+    "name": "Assigns an Outlook category",
+    "params": 2
+   },
+   {
+    "name": "Create contact (V2)",
+    "params": 49
+   },
+   {
+    "name": "Create contact [DEPRECATED]",
+    "params": 49
+   },
+   {
+    "name": "Create event (V1) [DEPRECATED]",
+    "params": 58
+   },
+   {
+    "name": "Create event (V2) [DEPRECATED]",
+    "params": 19
+   },
+   {
+    "name": "Create event (V3) [DEPRECATED]",
+    "params": 18
+   },
+   {
+    "name": "Create event (V4)",
+    "params": 22
+   },
+   {
+    "name": "Delete contact (V2)",
+    "params": 2
+   },
+   {
+    "name": "Delete contact [DEPRECATED]",
+    "params": 2
+   },
+   {
+    "name": "Delete email (V2)",
+    "params": 2
+   },
+   {
+    "name": "Delete email [DEPRECATED]",
+    "params": 1
+   },
+   {
+    "name": "Delete event (V2)",
+    "params": 2
+   },
+   {
+    "name": "Delete event [DEPRECATED]",
+    "params": 2
+   },
+   {
+    "name": "Draft an email message",
+    "params": 14
+   },
+   {
+    "name": "Export email (V2)",
+    "params": 2
+   },
+   {
+    "name": "Export email [DEPRECATED]",
+    "params": 1
+   },
+   {
+    "name": "Find meeting times (V2)",
+    "params": 10
+   },
+   {
+    "name": "Find meeting times [DEPRECATED]",
+    "params": 10
+   },
+   {
+    "name": "Flag email (V2)",
+    "params": 3
+   },
+   {
+    "name": "Flag email [DEPRECATED]",
+    "params": 1
+   },
+   {
+    "name": "Forward an email (V2)",
+    "params": 6
+   },
+   {
+    "name": "Forward an email [DEPRECATED]",
+    "params": 3
+   },
+   {
+    "name": "Get Attachment (V2)",
+    "params": 5
+   },
+   {
+    "name": "Get attachment [DEPRECATED]",
+    "params": 2
+   },
+   {
+    "name": "Get calendar view of events (V2) [DEPRECATED]",
+    "params": 8
+   },
+   {
+    "name": "Get calendar view of events (V3)",
+    "params": 8
+   },
+   {
+    "name": "Get calendar view of events [DEPRECATED]",
+    "params": 3
+   },
+   {
+    "name": "Get calendars (V2)",
+    "params": 0
+   },
+   {
+    "name": "Get calendars [DEPRECATED]",
+    "params": 0
+   },
+   {
+    "name": "Get contact (V2)",
+    "params": 2
+   },
+   {
+    "name": "Get contact [DEPRECATED]",
+    "params": 2
+   },
+   {
+    "name": "Get contact folders (V2)",
+    "params": 0
+   },
+   {
+    "name": "Get contact folders [DEPRECATED]",
+    "params": 0
+   },
+   {
+    "name": "Get contacts (V2)",
+    "params": 5
+   },
+   {
+    "name": "Get contacts [DEPRECATED]",
+    "params": 5
+   },
+   {
+    "name": "Get email (V2)",
+    "params": 6
+   },
+   {
+    "name": "Get email [DEPRECATED]",
+    "params": 4
+   },
+   {
+    "name": "Get emails (V2) [DEPRECATED]",
+    "params": 12
+   },
+   {
+    "name": "Get emails (V3)",
+    "params": 13
+   },
+   {
+    "name": "Get emails [DEPRECATED]",
+    "params": 5
+   },
+   {
+    "name": "Get event (V1) [DEPRECATED]",
+    "params": 2
+   },
+   {
+    "name": "Get event (V2) [DEPRECATED]",
+    "params": 2
+   },
+   {
+    "name": "Get event (V3)",
+    "params": 2
+   },
+   {
+    "name": "Get events (V1) [DEPRECATED]",
+    "params": 4
+   },
+   {
+    "name": "Get events (V2) [DEPRECATED]",
+    "params": 5
+   },
+   {
+    "name": "Get events (V3) [DEPRECATED]",
+    "params": 5
+   },
+   {
+    "name": "Get events (V4)",
+    "params": 5
+   },
+   {
+    "name": "Get mail tips for a mailbox (V2)",
+    "params": 1
+   },
+   {
+    "name": "Get mail tips for a mailbox [DEPRECATED]",
+    "params": 1
+   },
+   {
+    "name": "Get Outlook category names",
+    "params": 0
+   },
+   {
+    "name": "Get room lists (V2)",
+    "params": 0
+   },
+   {
+    "name": "Get room lists [DEPRECATED]",
+    "params": 0
+   },
+   {
+    "name": "Get rooms (V2)",
+    "params": 0
+   },
+   {
+    "name": "Get rooms [DEPRECATED]",
+    "params": 0
+   },
+   {
+    "name": "Get rooms in room list (V2)",
+    "params": 1
+   },
+   {
+    "name": "Get rooms in room list [DEPRECATED]",
+    "params": 1
+   },
+   {
+    "name": "Mark as read [DEPRECATED]",
+    "params": 1
+   },
+   {
+    "name": "Mark as read or unread (V2) [DEPRECATED]",
+    "params": 3
+   },
+   {
+    "name": "Mark as read or unread (V3)",
+    "params": 3
+   },
+   {
+    "name": "Move email (V2)",
+    "params": 3
+   },
+   {
+    "name": "Move email [DEPRECATED]",
+    "params": 2
+   },
+   {
+    "name": "Reply to email (V2) [DEPRECATED]",
+    "params": 12
+   },
+   {
+    "name": "Reply to email (V3)",
+    "params": 13
+   },
+   {
+    "name": "Reply to email [DEPRECATED]",
+    "params": 3
+   },
+   {
+    "name": "Respond to an event invite (V2)",
+    "params": 4
+   },
+   {
+    "name": "Respond to an event invite [DEPRECATED]",
+    "params": 4
+   },
+   {
+    "name": "Send a Draft message",
+    "params": 1
+   },
+   {
+    "name": "Send an email (V2)",
+    "params": 11
+   },
+   {
+    "name": "Send an email [DEPRECATED]",
+    "params": 12
+   },
+   {
+    "name": "Send an email from a shared mailbox (V2)",
+    "params": 11
+   },
+   {
+    "name": "Send an email from a shared mailbox [DEPRECATED]",
+    "params": 12
+   },
+   {
+    "name": "Send an HTTP request",
+    "params": 9
+   },
+   {
+    "name": "Send approval email",
+    "params": 12
+   },
+   {
+    "name": "Send email with options",
+    "params": 13
+   },
+   {
+    "name": "Set up automatic replies (V2)",
+    "params": 8
+   },
+   {
+    "name": "Set up automatic replies [DEPRECATED]",
+    "params": 6
+   },
+   {
+    "name": "Update contact (V2)",
+    "params": 50
+   },
+   {
+    "name": "Update contact [DEPRECATED]",
+    "params": 50
+   },
+   {
+    "name": "Update event (V1) [DEPRECATED]",
+    "params": 59
+   },
+   {
+    "name": "Update event (V2) [DEPRECATED]",
+    "params": 20
+   },
+   {
+    "name": "Update event (V3) [DEPRECATED]",
+    "params": 19
+   },
+   {
+    "name": "Update event (V4)",
+    "params": 23
+   },
+   {
+    "name": "Update my contact's photo",
+    "params": 3
+   },
+   {
+    "name": "Updates an email Draft message",
+    "params": 12
+   }
+  ]
+ },
+ {
+  "slug": "onedrive",
+  "title": "OneDrive",
+  "actions": [
+   {
+    "name": "Add file tag",
+    "params": 2
+   },
+   {
+    "name": "Convert file (Preview)",
+    "params": 2
+   },
+   {
+    "name": "Convert file using path (Preview)",
+    "params": 2
+   },
+   {
+    "name": "Copy file",
+    "params": 3
+   },
+   {
+    "name": "Copy file using path",
+    "params": 3
+   },
+   {
+    "name": "Create file",
+    "params": 3
+   },
+   {
+    "name": "Create share link",
+    "params": 2
+   },
+   {
+    "name": "Create share link [DEPRECATED]",
+    "params": 2
+   },
+   {
+    "name": "Create share link by path",
+    "params": 2
+   },
+   {
+    "name": "Create share link by path [DEPRECATED]",
+    "params": 2
+   },
+   {
+    "name": "Delete file",
+    "params": 1
+   },
+   {
+    "name": "Extract archive to folder",
+    "params": 3
+   },
+   {
+    "name": "Find files in folder",
+    "params": 4
+   },
+   {
+    "name": "Find files in folder by path",
+    "params": 4
+   },
+   {
+    "name": "Get file content",
+    "params": 2
+   },
+   {
+    "name": "Get file content using path",
+    "params": 2
+   },
+   {
+    "name": "Get file metadata",
+    "params": 1
+   },
+   {
+    "name": "Get file metadata using path",
+    "params": 1
+   },
+   {
+    "name": "Get file tags",
+    "params": 1
+   },
+   {
+    "name": "Get file thumbnail",
+    "params": 2
+   },
+   {
+    "name": "List files in folder",
+    "params": 1
+   },
+   {
+    "name": "List files in folder [DEPRECATED]",
+    "params": 2
+   },
+   {
+    "name": "List files in root folder",
+    "params": 0
+   },
+   {
+    "name": "Move or rename a file",
+    "params": 3
+   },
+   {
+    "name": "Move or rename a file using path",
+    "params": 3
+   },
+   {
+    "name": "Remove file tag",
+    "params": 2
+   },
+   {
+    "name": "Update file",
+    "params": 2
+   },
+   {
+    "name": "Upload file from URL",
+    "params": 3
+   }
+  ]
+ },
+ {
+  "slug": "onedriveforbusiness",
+  "title": "OneDrive for Business",
+  "actions": [
+   {
+    "name": "Convert file",
+    "params": 2
+   },
+   {
+    "name": "Convert file using path",
+    "params": 2
+   },
+   {
+    "name": "Copy file",
+    "params": 3
+   },
+   {
+    "name": "Copy file using path",
+    "params": 3
+   },
+   {
+    "name": "Create file",
+    "params": 3
+   },
+   {
+    "name": "Create share link",
+    "params": 3
+   },
+   {
+    "name": "Create share link [DEPRECATED]",
+    "params": 3
+   },
+   {
+    "name": "Create share link by path",
+    "params": 3
+   },
+   {
+    "name": "Create share link by path [DEPRECATED]",
+    "params": 3
+   },
+   {
+    "name": "Delete file",
+    "params": 1
+   },
+   {
+    "name": "Extract archive to folder",
+    "params": 3
+   },
+   {
+    "name": "Find files in folder",
+    "params": 4
+   },
+   {
+    "name": "Find files in folder by path",
+    "params": 4
+   },
+   {
+    "name": "Get file content",
+    "params": 2
+   },
+   {
+    "name": "Get file content using path",
+    "params": 2
+   },
+   {
+    "name": "Get file metadata",
+    "params": 1
+   },
+   {
+    "name": "Get file metadata using path",
+    "params": 1
+   },
+   {
+    "name": "Get file thumbnail",
+    "params": 2
+   },
+   {
+    "name": "List files in folder",
+    "params": 1
+   },
+   {
+    "name": "List files in folder [DEPRECATED]",
+    "params": 2
+   },
+   {
+    "name": "List files in root folder",
+    "params": 0
+   },
+   {
+    "name": "Move or rename a file",
+    "params": 3
+   },
+   {
+    "name": "Move or rename a file using path",
+    "params": 3
+   },
+   {
+    "name": "Update file",
+    "params": 2
+   },
+   {
+    "name": "Upload file from URL",
+    "params": 3
+   }
+  ]
+ },
+ {
+  "slug": "onenote",
+  "title": "OneNote (Business)",
+  "actions": [
+   {
+    "name": "Create a page in Quick Notes",
+    "params": 1
+   },
+   {
+    "name": "Create page in a section",
+    "params": 3
+   },
+   {
+    "name": "Create section in a notebook",
+    "params": 2
+   },
+   {
+    "name": "Delete a page",
+    "params": 3
+   },
+   {
+    "name": "Get page content",
+    "params": 3
+   },
+   {
+    "name": "Get pages for a specific section",
+    "params": 2
+   },
+   {
+    "name": "Get recent notebooks",
+    "params": 0
+   },
+   {
+    "name": "Get sections in notebook",
+    "params": 1
+   },
+   {
+    "name": "Update page content",
+    "params": 7
+   }
+  ]
+ },
+ {
+  "slug": "rss",
+  "title": "RSS",
+  "actions": [
+   {
+    "name": "List all RSS feed items",
+    "params": 3
+   }
+  ]
+ },
+ {
+  "slug": "sharepointonline",
+  "title": "SharePoint",
+  "actions": [
+   {
+    "name": "Add attachment",
+    "params": 5
+   },
+   {
+    "name": "Agreements Solution - Generate document within Agreements Solution workspace",
+    "params": 4
+   },
+   {
+    "name": "Approve hub site join request",
+    "params": 2
+   },
+   {
+    "name": "Cancel hub site join request",
+    "params": 2
+   },
+   {
+    "name": "Check if the scheduled version of the item is published [DEPRECATED]",
+    "params": 4
+   },
+   {
+    "name": "Check in file",
+    "params": 5
+   },
+   {
+    "name": "Check out file",
+    "params": 3
+   },
+   {
+    "name": "Copy file",
+    "params": 5
+   },
+   {
+    "name": "Copy file (deprecated)",
+    "params": 4
+   },
+   {
+    "name": "Copy folder",
+    "params": 5
+   },
+   {
+    "name": "Create an approval request for an item or file",
+    "params": 5
+   },
+   {
+    "name": "Create file",
+    "params": 4
+   },
+   {
+    "name": "Create item",
+    "params": 4
+   },
+   {
+    "name": "Create new document set",
+    "params": 5
+   },
+   {
+    "name": "Create new folder",
+    "params": 4
+   },
+   {
+    "name": "Create sharing link for a file or folder",
+    "params": 6
+   },
+   {
+    "name": "Delete attachment",
+    "params": 4
+   },
+   {
+    "name": "Delete file",
+    "params": 2
+   },
+   {
+    "name": "Delete item",
+    "params": 3
+   },
+   {
+    "name": "Discard check out",
+    "params": 3
+   },
+   {
+    "name": "Extract folder",
+    "params": 4
+   },
+   {
+    "name": "Generate a document from a form (preview)",
+    "params": 5
+   },
+   {
+    "name": "Generate document using Microsoft Syntex (preview)",
+    "params": 7
+   },
+   {
+    "name": "Get all lists and libraries",
+    "params": 1
+   },
+   {
+    "name": "Get attachment content",
+    "params": 4
+   },
+   {
+    "name": "Get attachments",
+    "params": 3
+   },
+   {
+    "name": "Get changes for an item or a file (properties only)",
+    "params": 7
+   },
+   {
+    "name": "Get file content",
+    "params": 3
+   },
+   {
+    "name": "Get file content using path",
+    "params": 3
+   },
+   {
+    "name": "Get file metadata",
+    "params": 2
+   },
+   {
+    "name": "Get file metadata using path",
+    "params": 2
+   },
+   {
+    "name": "Get file properties",
+    "params": 4
+   },
+   {
+    "name": "Get file thumbnail",
+    "params": 3
+   },
+   {
+    "name": "Get files (properties only)",
+    "params": 8
+   },
+   {
+    "name": "Get folder metadata",
+    "params": 2
+   },
+   {
+    "name": "Get folder metadata using path",
+    "params": 2
+   },
+   {
+    "name": "Get form metadata (preview)",
+    "params": 3
+   },
+   {
+    "name": "Get item",
+    "params": 4
+   },
+   {
+    "name": "Get items",
+    "params": 8
+   },
+   {
+    "name": "Get list views",
+    "params": 2
+   },
+   {
+    "name": "Get lists",
+    "params": 1
+   },
+   {
+    "name": "Grant access to an item or a folder",
+    "params": 7
+   },
+   {
+    "name": "Join hub site",
+    "params": 4
+   },
+   {
+    "name": "List folder",
+    "params": 2
+   },
+   {
+    "name": "List root folder",
+    "params": 1
+   },
+   {
+    "name": "Move file",
+    "params": 5
+   },
+   {
+    "name": "Move folder",
+    "params": 5
+   },
+   {
+    "name": "Resolve person",
+    "params": 5
+   },
+   {
+    "name": "Send an HTTP request to SharePoint",
+    "params": 5
+   },
+   {
+    "name": "Set content approval status",
+    "params": 6
+   },
+   {
+    "name": "Set hub site join status to pending",
+    "params": 2
+   },
+   {
+    "name": "Stop sharing an item or a file",
+    "params": 3
+   },
+   {
+    "name": "Update file",
+    "params": 3
+   },
+   {
+    "name": "Update file properties",
+    "params": 5
+   },
+   {
+    "name": "Update file properties using AI Builder model results",
+    "params": 5
+   },
+   {
+    "name": "Update item",
+    "params": 5
+   }
+  ]
+ },
+ {
+  "slug": "teams",
+  "title": "Microsoft Teams",
+  "actions": [
+   {
+    "name": "Add a member to a channel",
+    "params": 4
+   },
+   {
+    "name": "Add a member to a team",
+    "params": 3
+   },
+   {
+    "name": "Add a member to a team tag",
+    "params": 3
+   },
+   {
+    "name": "Add a user to a chat",
+    "params": 4
+   },
+   {
+    "name": "Add an item to a section",
+    "params": 3
+   },
+   {
+    "name": "Archive a channel",
+    "params": 3
+   },
+   {
+    "name": "Create a channel",
+    "params": 4
+   },
+   {
+    "name": "Create a chat",
+    "params": 2
+   },
+   {
+    "name": "Create a section",
+    "params": 5
+   },
+   {
+    "name": "Create a tag for a team",
+    "params": 3
+   },
+   {
+    "name": "Create a team",
+    "params": 3
+   },
+   {
+    "name": "Create a Teams meeting",
+    "params": 21
+   },
+   {
+    "name": "Delete a member from a team tag",
+    "params": 3
+   },
+   {
+    "name": "Delete a section",
+    "params": 2
+   },
+   {
+    "name": "Delete a team tag",
+    "params": 2
+   },
+   {
+    "name": "Get a section",
+    "params": 1
+   },
+   {
+    "name": "Get a team",
+    "params": 1
+   },
+   {
+    "name": "Get a team's profile picture",
+    "params": 1
+   },
+   {
+    "name": "Get a team tag",
+    "params": 2
+   },
+   {
+    "name": "Get AI insight",
+    "params": 2
+   },
+   {
+    "name": "Get all ad-hoc call recordings",
+    "params": 5
+   },
+   {
+    "name": "Get all ad-hoc call transcripts",
+    "params": 5
+   },
+   {
+    "name": "Get an @mention token for a team tag",
+    "params": 2
+   },
+   {
+    "name": "Get an @mention token for a user",
+    "params": 1
+   },
+   {
+    "name": "Get an online meeting",
+    "params": 2
+   },
+   {
+    "name": "Get call recording",
+    "params": 2
+   },
+   {
+    "name": "Get call recording content",
+    "params": 2
+   },
+   {
+    "name": "Get call transcript",
+    "params": 2
+   },
+   {
+    "name": "Get call transcript content",
+    "params": 2
+   },
+   {
+    "name": "Get details for a specific channel in a team",
+    "params": 2
+   },
+   {
+    "name": "Get meeting recording",
+    "params": 2
+   },
+   {
+    "name": "Get meeting recording content",
+    "params": 2
+   },
+   {
+    "name": "Get meeting transcript",
+    "params": 2
+   },
+   {
+    "name": "Get meeting transcript content",
+    "params": 2
+   },
+   {
+    "name": "Get message details",
+    "params": 3
+   },
+   {
+    "name": "Get messages in a channel",
+    "params": 2
+   },
+   {
+    "name": "Get messages in a chat",
+    "params": 4
+   },
+   {
+    "name": "Join a member to a channel",
+    "params": 3
+   },
+   {
+    "name": "List AI insights",
+    "params": 1
+   },
+   {
+    "name": "List all channels",
+    "params": 3
+   },
+   {
+    "name": "List all tags for a team",
+    "params": 1
+   },
+   {
+    "name": "List associated teams",
+    "params": 0
+   },
+   {
+    "name": "List call recordings",
+    "params": 1
+   },
+   {
+    "name": "List call transcripts",
+    "params": 1
+   },
+   {
+    "name": "List channels",
+    "params": 3
+   },
+   {
+    "name": "List chat or channel members",
+    "params": 3
+   },
+   {
+    "name": "List chats",
+    "params": 2
+   },
+   {
+    "name": "List joined teams",
+    "params": 0
+   },
+   {
+    "name": "List meeting recordings",
+    "params": 1
+   },
+   {
+    "name": "List meeting transcripts",
+    "params": 1
+   },
+   {
+    "name": "List owned teams",
+    "params": 0
+   },
+   {
+    "name": "List replies of a channel message",
+    "params": 4
+   },
+   {
+    "name": "List section items",
+    "params": 1
+   },
+   {
+    "name": "List sections",
+    "params": 0
+   },
+   {
+    "name": "List team members",
+    "params": 3
+   },
+   {
+    "name": "List the members of a team tag",
+    "params": 2
+   },
+   {
+    "name": "Move a section item",
+    "params": 4
+   },
+   {
+    "name": "Post a choice of options as the Flow bot to a user",
+    "params": 1
+   },
+   {
+    "name": "Post a feed notification",
+    "params": 3
+   },
+   {
+    "name": "Post a message (V2) [DEPRECATED]",
+    "params": 5
+   },
+   {
+    "name": "Post a message (V3) [DEPRECATED]",
+    "params": 4
+   },
+   {
+    "name": "Post a message [DEPRECATED]",
+    "params": 3
+   },
+   {
+    "name": "Post a message as the Flow bot to a channel [DEPRECATED]",
+    "params": 2
+   },
+   {
+    "name": "Post a message as the Flow bot to a user [DEPRECATED]",
+    "params": 1
+   },
+   {
+    "name": "Post a message to myself",
+    "params": 2
+   },
+   {
+    "name": "Post a reply to a message (V2) [DEPRECATED]",
+    "params": 5
+   },
+   {
+    "name": "Post a reply to a message [DEPRECATED]",
+    "params": 6
+   },
+   {
+    "name": "Post adaptive card and wait for a response",
+    "params": 3
+   },
+   {
+    "name": "Post an Adaptive Card to a Teams channel and wait for a response [DEPRECATED]",
+    "params": 5
+   },
+   {
+    "name": "Post an Adaptive Card to a Teams user and wait for a response [DEPRECATED]",
+    "params": 6
+   },
+   {
+    "name": "Post card in a chat or channel",
+    "params": 3
+   },
+   {
+    "name": "Post message in a chat or channel",
+    "params": 3
+   },
+   {
+    "name": "Post your own adaptive card as the Flow bot to a channel [DEPRECATED]",
+    "params": 2
+   },
+   {
+    "name": "Post your own adaptive card as the Flow bot to a user [DEPRECATED]",
+    "params": 1
+   },
+   {
+    "name": "Remove a direct member from a channel",
+    "params": 3
+   },
+   {
+    "name": "Remove a member from a chat",
+    "params": 2
+   },
+   {
+    "name": "Remove a member from a team",
+    "params": 2
+   },
+   {
+    "name": "Remove an item from a section",
+    "params": 3
+   },
+   {
+    "name": "Reply with a message in a channel",
+    "params": 3
+   },
+   {
+    "name": "Reply with an adaptive card in a channel",
+    "params": 3
+   },
+   {
+    "name": "Send a Microsoft Graph HTTP request",
+    "params": 9
+   },
+   {
+    "name": "Shifts: Approve a Swap Shifts request [DEPRECATED]",
+    "params": 3
+   },
+   {
+    "name": "Shifts: Approve a Time Off request [DEPRECATED]",
+    "params": 3
+   },
+   {
+    "name": "Shifts: Approve an Offer Shift request [DEPRECATED]",
+    "params": 3
+   },
+   {
+    "name": "Shifts: Approve an Open Shift request [DEPRECATED]",
+    "params": 3
+   },
+   {
+    "name": "Shifts: Create a new Open Shift [DEPRECATED]",
+    "params": 13
+   },
+   {
+    "name": "Shifts: Decline a Swap Shifts request [DEPRECATED]",
+    "params": 3
+   },
+   {
+    "name": "Shifts: Decline a Time Off request [DEPRECATED]",
+    "params": 3
+   },
+   {
+    "name": "Shifts: Decline an Offer Shift request [DEPRECATED]",
+    "params": 3
+   },
+   {
+    "name": "Shifts: Decline an Open Shift request [DEPRECATED]",
+    "params": 3
+   },
+   {
+    "name": "Shifts: Delete a shift [DEPRECATED]",
+    "params": 2
+   },
+   {
+    "name": "Shifts: Delete an open shift [DEPRECATED]",
+    "params": 2
+   },
+   {
+    "name": "Shifts: Get a schedule's details [DEPRECATED]",
+    "params": 1
+   },
+   {
+    "name": "Shifts: Get a scheduling group [DEPRECATED]",
+    "params": 2
+   },
+   {
+    "name": "Shifts: Get a shift [DEPRECATED]",
+    "params": 2
+   },
+   {
+    "name": "Shifts: Get an open shift [DEPRECATED]",
+    "params": 2
+   },
+   {
+    "name": "Shifts: List all Offer Shift requests [DEPRECATED]",
+    "params": 3
+   },
+   {
+    "name": "Shifts: List all Open Shift requests [DEPRECATED]",
+    "params": 3
+   },
+   {
+    "name": "Shifts: List all Open Shifts [DEPRECATED]",
+    "params": 4
+   },
+   {
+    "name": "Shifts: List all scheduling groups [DEPRECATED]",
+    "params": 2
+   },
+   {
+    "name": "Shifts: List all shifts [DEPRECATED]",
+    "params": 4
+   },
+   {
+    "name": "Shifts: List all Swap Shifts requests [DEPRECATED]",
+    "params": 3
+   },
+   {
+    "name": "Shifts: List all Time Off reasons [DEPRECATED]",
+    "params": 2
+   },
+   {
+    "name": "Shifts: List all Time Off requests [DEPRECATED]",
+    "params": 3
+   },
+   {
+    "name": "Shifts: Update an Open Shift [DEPRECATED]",
+    "params": 14
+   },
+   {
+    "name": "Update a section",
+    "params": 6
+   },
+   {
+    "name": "Update a team tag",
+    "params": 3
+   },
+   {
+    "name": "Update an adaptive card in a chat or channel",
+    "params": 3
+   },
+   {
+    "name": "Update channel",
+    "params": 4
+   }
+  ]
+ },
+ {
+  "slug": "wordonlinebusiness",
+  "title": "Word Online (Business)",
+  "actions": [
+   {
+    "name": "Convert Word Document to PDF",
+    "params": 5
+   },
+   {
+    "name": "Create a Microsoft Word document with the given content",
+    "params": 2
+   },
+   {
+    "name": "Populate a Microsoft Word template",
+    "params": 4
+   }
+  ]
+ }
+]

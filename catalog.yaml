@@ -265,6 +265,8 @@ agents:
   - power-automate-architecture
   - design-flow-cloud
   - design-flow-desktop
+  - automate-ui-desktop
+  - use-connectors-desktop
   - diagnose-flow-cloud
   - diagnose-flow-desktop
   - deliver-power-automate
@@ -276,6 +278,7 @@ agents:
   - github
   - dataverse
   - flowagent
+  - power-automate-desktop-authoring
 - id: data-quality-agent
   version: 0.1.0
   status: planned
@@ -2606,6 +2609,32 @@ skills:
   - power-automate
   category: power-automate
   allowed_mcps: []
+- id: automate-ui-desktop
+  version: 0.1.0
+  status: active
+  path: skills/power-automate/automate-ui-desktop
+  dependencies:
+  - do-naming
+  - do-security
+  - do-testing
+  owner: do-analytics
+  technologies:
+  - power-automate
+  category: power-automate
+  allowed_mcps: []
+- id: use-connectors-desktop
+  version: 0.1.0
+  status: active
+  path: skills/power-automate/use-connectors-desktop
+  dependencies:
+  - do-naming
+  - do-security
+  - do-testing
+  owner: do-analytics
+  technologies:
+  - power-automate
+  category: power-automate
+  allowed_mcps: []
 - id: diagnose-flow-cloud
   version: 0.1.0
   status: active
@@ -4097,6 +4126,11 @@ mcps:
   credentials: environment-only
   production_write: false
 - id: flowagent
+  status: active
+  transport: local
+  credentials: environment-only
+  production_write: false
+- id: power-automate-desktop-authoring
   status: active
   transport: local
   credentials: environment-only

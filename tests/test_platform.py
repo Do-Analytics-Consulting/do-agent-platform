@@ -43,7 +43,7 @@ def test_plugin_release_metadata_is_coherent() -> None:
 def test_inventory_counts_and_statuses() -> None:
     data = catalog()
     assert len(data["agents"]) == 34
-    assert len(data["skills"]) == 246
+    assert len(data["skills"]) == 248
     assert {item["status"] for item in data["agents"]} <= {
         "active",
         "experimental",
@@ -126,6 +126,7 @@ def test_active_mcps_declare_non_sensitive_readiness_metadata() -> None:
 def test_power_automate_capability_is_governed_and_active() -> None:
     registry = yaml.safe_load((ROOT / "mcp/registry.yaml").read_text(encoding="utf-8"))
     flowagent = next(server for server in registry["servers"] if server["id"] == "flowagent")
+    desktop_mcp = next(server for server in registry["servers"] if server["id"] == "power-automate-desktop-authoring")
     discovery = yaml.safe_load((ROOT / "adapters/project-discovery.yaml").read_text(encoding="utf-8"))
     profile = next(item for item in discovery["capabilities"] if item["id"] == "power-automate")
     data = catalog()
@@ -138,6 +139,7 @@ def test_power_automate_capability_is_governed_and_active() -> None:
     assert flowagent["status"] == catalog_mcp["status"] == agent["status"] == manifest["status"] == "active"
     skill_ids = {
         "power-automate-architecture", "design-flow-cloud", "design-flow-desktop",
+        "automate-ui-desktop", "use-connectors-desktop",
         "diagnose-flow-cloud", "diagnose-flow-desktop", "deliver-power-automate",
     }
     assert skill_ids <= set(agent["dependencies"]) == set(manifest["dependencies"])
@@ -145,9 +147,15 @@ def test_power_automate_capability_is_governed_and_active() -> None:
         if skill["id"] in skill_ids:
             skill_manifest = yaml.safe_load((ROOT / skill["path"] / "manifest.yaml").read_text(encoding="utf-8"))
             assert skill["status"] == skill_manifest["status"] == "active"
-    assert profile["mcp_preferences"] == ["flowagent"]
+    assert profile["mcp_preferences"] == ["flowagent", "power-automate-desktop-authoring"]
     assert "flowagent" in agent["allowed_mcps"]
     assert "flowagent" in manifest["mcp"]["allowed_servers"]
+    assert desktop_mcp["status"] == "active"
+    assert desktop_mcp["readiness"]["aliases"] == ["power-automate-desktop-authoring"]
+    assert desktop_mcp["readiness"]["preparation"]["installation"]["scope"] == "global"
+    assert desktop_mcp["readiness"]["preparation"]["required_environment_variables"] == []
+    assert "power-automate-desktop-authoring" in agent["allowed_mcps"]
+    assert "power-automate-desktop-authoring" in manifest["mcp"]["allowed_servers"]
     assert flowagent["readiness"]["aliases"] == ["flowagent"]
     assert flowagent["readiness"]["preparation"]["mode"] == "marketplace-plugin"
     assert flowagent["readiness"]["preparation"]["installation"]["scope"] == "global"
@@ -278,7 +286,7 @@ def test_production_is_human_gated() -> None:
 def test_report_is_consistent() -> None:
     report = build_report()
     assert report["agents"]["total"] == 34
-    assert report["skills"]["total"] == 246
+    assert report["skills"]["total"] == 248
     assert report["production_access"]["agents_with_direct_access"] == 0
 
 

@@ -219,7 +219,7 @@ do-agent-platform
 
 ### power-automate
 
-`power-automate-architecture`, `design-flow-cloud`, `design-flow-desktop`, `diagnose-flow-cloud`, `diagnose-flow-desktop`, `deliver-power-automate`
+`power-automate-architecture`, `design-flow-cloud`, `design-flow-desktop`, `automate-ui-desktop`, `use-connectors-desktop`, `diagnose-flow-cloud`, `diagnose-flow-desktop`, `deliver-power-automate`
 
 ### power-bi
 
@@ -261,7 +261,7 @@ do-agent-platform
 ## Workflows
 
 - `validate.yml`: validações, ownership, avaliações, testes, Ruff e mypy em Python 3.12.
-- `security.yml`: gitleaks em Pull Requests.
+- `security.yml`: Gitleaks CLI nos commits de Pull Requests, sem licença da Action.
 - `report.yml`: inventário da plataforma como artifact.
 
 ## Inventário e gates

@@ -1,0 +1,2617 @@
+[
+ {
+  "id": "access",
+  "title": "Access actions",
+  "actions": [
+   {
+    "name": "Launch Access",
+    "params": 5,
+    "produces": 1
+   },
+   {
+    "name": "Read Access table",
+    "params": 2,
+    "produces": 1
+   },
+   {
+    "name": "Run Access query",
+    "params": 4,
+    "produces": 2
+   },
+   {
+    "name": "Run Access macro",
+    "params": 4,
+    "produces": 0
+   },
+   {
+    "name": "Close Access",
+    "params": 2,
+    "produces": 0
+   }
+  ]
+ },
+ {
+  "id": "activedirectory",
+  "title": "Active Directory actions",
+  "actions": [
+   {
+    "name": "Create group",
+    "params": 6,
+    "produces": 0
+   },
+   {
+    "name": "Get group info",
+    "params": 2,
+    "produces": 1
+   },
+   {
+    "name": "Get group members",
+    "params": 2,
+    "produces": 1
+   },
+   {
+    "name": "Modify group",
+    "params": 5,
+    "produces": 0
+   },
+   {
+    "name": "Create object",
+    "params": 4,
+    "produces": 0
+   },
+   {
+    "name": "Delete object",
+    "params": 2,
+    "produces": 0
+   },
+   {
+    "name": "Move object",
+    "params": 3,
+    "produces": 0
+   },
+   {
+    "name": "Rename object",
+    "params": 3,
+    "produces": 0
+   },
+   {
+    "name": "Create user",
+    "params": 9,
+    "produces": 0
+   },
+   {
+    "name": "Get user info",
+    "params": 2,
+    "produces": 1
+   },
+   {
+    "name": "Modify user",
+    "params": 6,
+    "produces": 0
+   },
+   {
+    "name": "Unlock user",
+    "params": 2,
+    "produces": 0
+   },
+   {
+    "name": "Update user info",
+    "params": 15,
+    "produces": 0
+   },
+   {
+    "name": "Connect to server",
+    "params": 5,
+    "produces": 1
+   },
+   {
+    "name": "Close connection",
+    "params": 1,
+    "produces": 0
+   }
+  ]
+ },
+ {
+  "id": "aibuilder",
+  "title": "AI Builder actions (preview)",
+  "actions": [
+   {
+    "name": "Create text with GPT (preview)",
+    "params": 1,
+    "produces": 2
+   }
+  ]
+ },
+ {
+  "id": "aws",
+  "title": "AWS actions",
+  "actions": [
+   {
+    "name": "Start EC2 instance",
+    "params": 2,
+    "produces": 1
+   },
+   {
+    "name": "Stop EC2 instance",
+    "params": 4,
+    "produces": 1
+   },
+   {
+    "name": "Reboot EC2 instance",
+    "params": 2,
+    "produces": 0
+   },
+   {
+    "name": "Get available EC2 instances",
+    "params": 3,
+    "produces": 1
+   },
+   {
+    "name": "Describe instances",
+    "params": 4,
+    "produces": 1
+   },
+   {
+    "name": "Create snapshot",
+    "params": 5,
+    "produces": 1
+   },
+   {
+    "name": "Describe snapshots",
+    "params": 5,
+    "produces": 1
+   },
+   {
+    "name": "Delete snapshot",
+    "params": 2,
+    "produces": 0
+   },
+   {
+    "name": "Create volume",
+    "params": 10,
+    "produces": 1
+   },
+   {
+    "name": "Attach volume",
+    "params": 4,
+    "produces": 0
+   },
+   {
+    "name": "Detach volume",
+    "params": 5,
+    "produces": 0
+   },
+   {
+    "name": "Describe volumes",
+    "params": 4,
+    "produces": 1
+   },
+   {
+    "name": "Delete volume",
+    "params": 2,
+    "produces": 0
+   },
+   {
+    "name": "Create EC2 session",
+    "params": 6,
+    "produces": 1
+   },
+   {
+    "name": "End EC2 session",
+    "params": 1,
+    "produces": 0
+   }
+  ]
+ },
+ {
+  "id": "azure",
+  "title": "Azure actions",
+  "actions": [
+   {
+    "name": "Get resource groups",
+    "params": 2,
+    "produces": 1
+   },
+   {
+    "name": "Create resource group",
+    "params": 3,
+    "produces": 1
+   },
+   {
+    "name": "Delete resource group",
+    "params": 2,
+    "produces": 0
+   },
+   {
+    "name": "Get disks",
+    "params": 4,
+    "produces": 1
+   },
+   {
+    "name": "Attach disk",
+    "params": 9,
+    "produces": 0
+   },
+   {
+    "name": "Detach disk",
+    "params": 5,
+    "produces": 0
+   },
+   {
+    "name": "Create managed disk",
+    "params": 13,
+    "produces": 1
+   },
+   {
+    "name": "Delete disk",
+    "params": 3,
+    "produces": 0
+   },
+   {
+    "name": "Get snapshots",
+    "params": 4,
+    "produces": 1
+   },
+   {
+    "name": "Create snapshot",
+    "params": 7,
+    "produces": 1
+   },
+   {
+    "name": "Delete snapshot",
+    "params": 3,
+    "produces": 0
+   },
+   {
+    "name": "Get virtual machines",
+    "params": 3,
+    "produces": 1
+   },
+   {
+    "name": "Describe virtual machine",
+    "params": 5,
+    "produces": 1
+   },
+   {
+    "name": "Start virtual machine",
+    "params": 3,
+    "produces": 0
+   },
+   {
+    "name": "Stop virtual machine",
+    "params": 3,
+    "produces": 0
+   },
+   {
+    "name": "Shut down virtual machine",
+    "params": 3,
+    "produces": 0
+   },
+   {
+    "name": "Restart virtual machine",
+    "params": 3,
+    "produces": 0
+   },
+   {
+    "name": "Create session",
+    "params": 4,
+    "produces": 1
+   },
+   {
+    "name": "Get subscriptions",
+    "params": 1,
+    "produces": 1
+   },
+   {
+    "name": "End session",
+    "params": 1,
+    "produces": 0
+   }
+  ]
+ },
+ {
+  "id": "clipboard",
+  "title": "Clipboard actions",
+  "actions": [
+   {
+    "name": "Get clipboard text",
+    "params": 0,
+    "produces": 1
+   },
+   {
+    "name": "Set clipboard Text",
+    "params": 1,
+    "produces": 0
+   },
+   {
+    "name": "Clear clipboard contents",
+    "params": 0,
+    "produces": 0
+   }
+  ]
+ },
+ {
+  "id": "cloudconnectors",
+  "title": "Cloud connectors as Power Automate for desktop actions",
+  "actions": []
+ },
+ {
+  "id": "cmd",
+  "title": "CMD session actions",
+  "actions": [
+   {
+    "name": "Open CMD session",
+    "params": 3,
+    "produces": 1
+   },
+   {
+    "name": "Read from CMD session",
+    "params": 2,
+    "produces": 2
+   },
+   {
+    "name": "Write to CMD session",
+    "params": 3,
+    "produces": 0
+   },
+   {
+    "name": "Wait for text on CMD session",
+    "params": 5,
+    "produces": 0
+   },
+   {
+    "name": "Close CMD session",
+    "params": 1,
+    "produces": 0
+   }
+  ]
+ },
+ {
+  "id": "cognitive",
+  "title": "Cognitive actions",
+  "actions": []
+ },
+ {
+  "id": "compression",
+  "title": "Compression actions",
+  "actions": [
+   {
+    "name": "ZIP files",
+    "params": 5,
+    "produces": 1
+   },
+   {
+    "name": "Unzip files",
+    "params": 5,
+    "produces": 0
+   }
+  ]
+ },
+ {
+  "id": "conditionals",
+  "title": "Conditional actions",
+  "actions": [
+   {
+    "name": "Case",
+    "params": 2,
+    "produces": 0
+   },
+   {
+    "name": "Default case",
+    "params": 0,
+    "produces": 0
+   },
+   {
+    "name": "Else",
+    "params": 0,
+    "produces": 0
+   },
+   {
+    "name": "Else if",
+    "params": 3,
+    "produces": 0
+   },
+   {
+    "name": "If",
+    "params": 0,
+    "produces": 0
+   },
+   {
+    "name": "Switch",
+    "params": 1,
+    "produces": 0
+   }
+  ]
+ },
+ {
+  "id": "cryptography",
+  "title": "Cryptography actions",
+  "actions": [
+   {
+    "name": "Encrypt text with AES",
+    "params": 7,
+    "produces": 3
+   },
+   {
+    "name": "Decrypt text with AES",
+    "params": 9,
+    "produces": 1
+   },
+   {
+    "name": "Encrypt from file with AES",
+    "params": 7,
+    "produces": 3
+   },
+   {
+    "name": "Decrypt to file with AES",
+    "params": 11,
+    "produces": 1
+   },
+   {
+    "name": "Hash text",
+    "params": 3,
+    "produces": 1
+   },
+   {
+    "name": "Hash from file",
+    "params": 3,
+    "produces": 1
+   },
+   {
+    "name": "Hash text with key",
+    "params": 4,
+    "produces": 1
+   },
+   {
+    "name": "Hash from file with key",
+    "params": 4,
+    "produces": 1
+   }
+  ]
+ },
+ {
+  "id": "custommodule",
+  "title": "Custom actions",
+  "actions": []
+ },
+ {
+  "id": "cyberark",
+  "title": "CyberArk actions",
+  "actions": [
+   {
+    "name": "Get password from CyberArk",
+    "params": 13,
+    "produces": 2
+   }
+  ]
+ },
+ {
+  "id": "database",
+  "title": "Database actions",
+  "actions": [
+   {
+    "name": "Configure a connection string manually",
+    "params": 0,
+    "produces": 0
+   },
+   {
+    "name": "Open SQL connection",
+    "params": 1,
+    "produces": 1
+   },
+   {
+    "name": "Execute SQL statement",
+    "params": 0,
+    "produces": 0
+   },
+   {
+    "name": "Natural language to script powered by copilot (preview)",
+    "params": 5,
+    "produces": 1
+   },
+   {
+    "name": "Close SQL connection",
+    "params": 1,
+    "produces": 0
+   }
+  ]
+ },
+ {
+  "id": "datetime",
+  "title": "Date time actions",
+  "actions": [
+   {
+    "name": "Add to datetime",
+    "params": 3,
+    "produces": 1
+   },
+   {
+    "name": "Subtract dates",
+    "params": 3,
+    "produces": 1
+   },
+   {
+    "name": "Get current date and time",
+    "params": 7,
+    "produces": 1
+   }
+  ]
+ },
+ {
+  "id": "display",
+  "title": "Message boxes actions",
+  "actions": [
+   {
+    "name": "Display message",
+    "params": 8,
+    "produces": 1
+   },
+   {
+    "name": "Display input dialog",
+    "params": 5,
+    "produces": 2
+   },
+   {
+    "name": "Display select date dialog",
+    "params": 7,
+    "produces": 3
+   },
+   {
+    "name": "Display select from list dialog",
+    "params": 8,
+    "produces": 5
+   },
+   {
+    "name": "Display select file dialog",
+    "params": 6,
+    "produces": 3
+   },
+   {
+    "name": "Display select folder dialog",
+    "params": 3,
+    "produces": 2
+   },
+   {
+    "name": "Display custom form",
+    "params": 0,
+    "produces": 2
+   }
+  ]
+ },
+ {
+  "id": "email",
+  "title": "Email actions",
+  "actions": [
+   {
+    "name": "Retrieve email messages",
+    "params": 15,
+    "produces": 1
+   },
+   {
+    "name": "Process email messages",
+    "params": 9,
+    "produces": 0
+   },
+   {
+    "name": "Send email",
+    "params": 16,
+    "produces": 0
+   }
+  ]
+ },
+ {
+  "id": "excel",
+  "title": "Excel actions",
+  "actions": [
+   {
+    "name": "Resize columns/rows in Excel worksheet",
+    "params": 12,
+    "produces": 0
+   },
+   {
+    "name": "Run Excel macro",
+    "params": 2,
+    "produces": 0
+   },
+   {
+    "name": "Get active Excel worksheet",
+    "params": 1,
+    "produces": 2
+   },
+   {
+    "name": "Get all Excel worksheets",
+    "params": 1,
+    "produces": 1
+   },
+   {
+    "name": "Delete Excel worksheet",
+    "params": 4,
+    "produces": 0
+   },
+   {
+    "name": "Rename Excel worksheet",
+    "params": 5,
+    "produces": 0
+   },
+   {
+    "name": "Copy Excel worksheet",
+    "params": 7,
+    "produces": 0
+   },
+   {
+    "name": "Activate cell in Excel worksheet",
+    "params": 6,
+    "produces": 0
+   },
+   {
+    "name": "Select cells in Excel worksheet",
+    "params": 10,
+    "produces": 0
+   },
+   {
+    "name": "Get selected cell range from Excel worksheet",
+    "params": 1,
+    "produces": 4
+   },
+   {
+    "name": "Copy cells from Excel worksheet",
+    "params": 6,
+    "produces": 0
+   },
+   {
+    "name": "Paste cells to Excel worksheet",
+    "params": 4,
+    "produces": 0
+   },
+   {
+    "name": "Delete from Excel worksheet",
+    "params": 7,
+    "produces": 0
+   },
+   {
+    "name": "Insert row to Excel worksheet",
+    "params": 2,
+    "produces": 0
+   },
+   {
+    "name": "Delete row from Excel worksheet",
+    "params": 2,
+    "produces": 0
+   },
+   {
+    "name": "Insert column to Excel worksheet",
+    "params": 2,
+    "produces": 0
+   },
+   {
+    "name": "Delete column from Excel worksheet",
+    "params": 2,
+    "produces": 0
+   },
+   {
+    "name": "Find and replace cells in Excel worksheet",
+    "params": 8,
+    "produces": 3
+   },
+   {
+    "name": "Get first free row on column from Excel worksheet",
+    "params": 2,
+    "produces": 1
+   },
+   {
+    "name": "Read formula from Excel",
+    "params": 5,
+    "produces": 1
+   },
+   {
+    "name": "Get table range from Excel worksheet",
+    "params": 3,
+    "produces": 4
+   },
+   {
+    "name": "Auto fill cells in Excel worksheet",
+    "params": 10,
+    "produces": 0
+   },
+   {
+    "name": "Append cells in Excel worksheet",
+    "params": 6,
+    "produces": 0
+   },
+   {
+    "name": "Lookup range in Excel worksheet",
+    "params": 14,
+    "produces": 1
+   },
+   {
+    "name": "Set color of cells in Excel worksheet",
+    "params": 10,
+    "produces": 0
+   },
+   {
+    "name": "Launch Excel",
+    "params": 7,
+    "produces": 1
+   },
+   {
+    "name": "Attach to running Excel",
+    "params": 1,
+    "produces": 1
+   },
+   {
+    "name": "Read from Excel worksheet",
+    "params": 8,
+    "produces": 2
+   },
+   {
+    "name": "Get active cell on Excel worksheet",
+    "params": 1,
+    "produces": 2
+   },
+   {
+    "name": "Save Excel",
+    "params": 4,
+    "produces": 0
+   },
+   {
+    "name": "Write to Excel worksheet",
+    "params": 5,
+    "produces": 0
+   },
+   {
+    "name": "Close Excel",
+    "params": 4,
+    "produces": 0
+   },
+   {
+    "name": "Set active Excel worksheet",
+    "params": 4,
+    "produces": 0
+   },
+   {
+    "name": "Add new worksheet",
+    "params": 3,
+    "produces": 0
+   },
+   {
+    "name": "Get first free column/row from Excel worksheet",
+    "params": 1,
+    "produces": 2
+   },
+   {
+    "name": "Get column name on Excel worksheet",
+    "params": 1,
+    "produces": 1
+   },
+   {
+    "name": "Clear cells in Excel worksheet",
+    "params": 13,
+    "produces": 1
+   },
+   {
+    "name": "Sort cells in Excel worksheet",
+    "params": 11,
+    "produces": 0
+   },
+   {
+    "name": "Filter cells in Excel worksheet",
+    "params": 11,
+    "produces": 0
+   },
+   {
+    "name": "Clear filters in Excel worksheet",
+    "params": 5,
+    "produces": 0
+   },
+   {
+    "name": "Get empty cell",
+    "params": 11,
+    "produces": 3
+   }
+  ]
+ },
+ {
+  "id": "exchange",
+  "title": "Exchange Server actions",
+  "actions": [
+   {
+    "name": "Connect to Exchange server",
+    "params": 9,
+    "produces": 1
+   },
+   {
+    "name": "Retrieve Exchange email messages",
+    "params": 14,
+    "produces": 1
+   },
+   {
+    "name": "Send Exchange email message",
+    "params": 10,
+    "produces": 0
+   },
+   {
+    "name": "Process Exchange email messages",
+    "params": 8,
+    "produces": 0
+   }
+  ]
+ },
+ {
+  "id": "file",
+  "title": "File actions",
+  "actions": [
+   {
+    "name": "If file exists",
+    "params": 2,
+    "produces": 0
+   },
+   {
+    "name": "Wait for file",
+    "params": 2,
+    "produces": 0
+   },
+   {
+    "name": "Copy file(s)",
+    "params": 3,
+    "produces": 1
+   },
+   {
+    "name": "Move file(s)",
+    "params": 3,
+    "produces": 1
+   },
+   {
+    "name": "Delete file(s)",
+    "params": 1,
+    "produces": 0
+   },
+   {
+    "name": "Rename file(s)",
+    "params": 25,
+    "produces": 1
+   },
+   {
+    "name": "Read text from file",
+    "params": 3,
+    "produces": 2
+   },
+   {
+    "name": "Write text to file",
+    "params": 5,
+    "produces": 0
+   },
+   {
+    "name": "Read from CSV file",
+    "params": 8,
+    "produces": 1
+   },
+   {
+    "name": "Write to CSV file",
+    "params": 8,
+    "produces": 0
+   },
+   {
+    "name": "Get file path part",
+    "params": 1,
+    "produces": 5
+   },
+   {
+    "name": "Get temporary file",
+    "params": 0,
+    "produces": 1
+   },
+   {
+    "name": "Convert file to Base64",
+    "params": 1,
+    "produces": 1
+   },
+   {
+    "name": "Convert Base64 to file",
+    "params": 3,
+    "produces": 0
+   },
+   {
+    "name": "Convert file to binary data",
+    "params": 1,
+    "produces": 1
+   },
+   {
+    "name": "Convert binary data to file",
+    "params": 3,
+    "produces": 0
+   }
+  ]
+ },
+ {
+  "id": "flowcontrol",
+  "title": "Flow control actions",
+  "actions": [
+   {
+    "name": "If safe stop requested",
+    "params": 1,
+    "produces": 0
+   },
+   {
+    "name": "Comment",
+    "params": 1,
+    "produces": 0
+   },
+   {
+    "name": "End",
+    "params": 0,
+    "produces": 0
+   },
+   {
+    "name": "End region",
+    "params": 0,
+    "produces": 0
+   },
+   {
+    "name": "Exit subflow",
+    "params": 0,
+    "produces": 0
+   },
+   {
+    "name": "Get last error",
+    "params": 1,
+    "produces": 1
+   },
+   {
+    "name": "Go to",
+    "params": 1,
+    "produces": 0
+   },
+   {
+    "name": "Label",
+    "params": 1,
+    "produces": 0
+   },
+   {
+    "name": "Throw custom error",
+    "params": 2,
+    "produces": 0
+   },
+   {
+    "name": "On block error",
+    "params": 3,
+    "produces": 0
+   },
+   {
+    "name": "Region",
+    "params": 1,
+    "produces": 0
+   },
+   {
+    "name": "Run subflow",
+    "params": 2,
+    "produces": 0
+   },
+   {
+    "name": "Stop flow",
+    "params": 2,
+    "produces": 0
+   },
+   {
+    "name": "Wait",
+    "params": 1,
+    "produces": 0
+   }
+  ]
+ },
+ {
+  "id": "folder",
+  "title": "Folder actions",
+  "actions": [
+   {
+    "name": "If folder exists",
+    "params": 2,
+    "produces": 0
+   },
+   {
+    "name": "Get files in folder",
+    "params": 10,
+    "produces": 1
+   },
+   {
+    "name": "Get subfolders in folder",
+    "params": 10,
+    "produces": 1
+   },
+   {
+    "name": "Create folder",
+    "params": 2,
+    "produces": 1
+   },
+   {
+    "name": "Delete folder",
+    "params": 1,
+    "produces": 0
+   },
+   {
+    "name": "Empty folder",
+    "params": 1,
+    "produces": 0
+   },
+   {
+    "name": "Copy folder",
+    "params": 3,
+    "produces": 1
+   },
+   {
+    "name": "Move folder",
+    "params": 2,
+    "produces": 1
+   },
+   {
+    "name": "Rename folder",
+    "params": 2,
+    "produces": 1
+   },
+   {
+    "name": "Get special folder",
+    "params": 1,
+    "produces": 1
+   }
+  ]
+ },
+ {
+  "id": "ftp",
+  "title": "FTP",
+  "actions": [
+   {
+    "name": "Open FTP connection",
+    "params": 6,
+    "produces": 1
+   },
+   {
+    "name": "List FTP directory",
+    "params": 2,
+    "produces": 2
+   },
+   {
+    "name": "Open secure FTP connection",
+    "params": 10,
+    "produces": 1
+   },
+   {
+    "name": "Close connection",
+    "params": 1,
+    "produces": 0
+   },
+   {
+    "name": "Change working directory",
+    "params": 2,
+    "produces": 0
+   },
+   {
+    "name": "Download file(s) from FTP",
+    "params": 5,
+    "produces": 0
+   },
+   {
+    "name": "Download folder(s) from FTP",
+    "params": 3,
+    "produces": 0
+   },
+   {
+    "name": "Upload File(s) to FTP",
+    "params": 5,
+    "produces": 0
+   },
+   {
+    "name": "Upload folder(s) to FTP",
+    "params": 3,
+    "produces": 0
+   },
+   {
+    "name": "Delete FTP file",
+    "params": 2,
+    "produces": 0
+   },
+   {
+    "name": "Rename FTP File",
+    "params": 3,
+    "produces": 0
+   },
+   {
+    "name": "Create FTP directory",
+    "params": 2,
+    "produces": 0
+   },
+   {
+    "name": "Delete FTP directory",
+    "params": 2,
+    "produces": 0
+   },
+   {
+    "name": "Invoke FTP command",
+    "params": 3,
+    "produces": 2
+   },
+   {
+    "name": "Synchronize directories",
+    "params": 11,
+    "produces": 6
+   }
+  ]
+ },
+ {
+  "id": "googlecognitive",
+  "title": "Google cognitive actions",
+  "actions": [
+   {
+    "name": "Analyze sentiment",
+    "params": 7,
+    "produces": 2
+   },
+   {
+    "name": "Analyze entities",
+    "params": 7,
+    "produces": 2
+   },
+   {
+    "name": "Analyze syntax",
+    "params": 7,
+    "produces": 2
+   },
+   {
+    "name": "Label detection",
+    "params": 5,
+    "produces": 2
+   },
+   {
+    "name": "Landmark detection",
+    "params": 5,
+    "produces": 2
+   },
+   {
+    "name": "Text Detection",
+    "params": 5,
+    "produces": 2
+   },
+   {
+    "name": "Logo detection",
+    "params": 5,
+    "produces": 2
+   },
+   {
+    "name": "Image properties detection",
+    "params": 5,
+    "produces": 2
+   },
+   {
+    "name": "Safe search detection",
+    "params": 5,
+    "produces": 2
+   }
+  ]
+ },
+ {
+  "id": "ibmcognitive",
+  "title": "IBM cognitive actions",
+  "actions": [
+   {
+    "name": "Convert document",
+    "params": 8,
+    "produces": 2
+   },
+   {
+    "name": "Translate",
+    "params": 10,
+    "produces": 2
+   },
+   {
+    "name": "Identify language",
+    "params": 7,
+    "produces": 2
+   },
+   {
+    "name": "Analyze tone",
+    "params": 11,
+    "produces": 2
+   },
+   {
+    "name": "Classify Image",
+    "params": 12,
+    "produces": 2
+   }
+  ]
+ },
+ {
+  "id": "logging",
+  "title": "Log message action",
+  "actions": [
+   {
+    "name": "Log message",
+    "params": 2,
+    "produces": 0
+   }
+  ]
+ },
+ {
+  "id": "loops",
+  "title": "Loop actions",
+  "actions": [
+   {
+    "name": "Exit loop",
+    "params": 0,
+    "produces": 0
+   },
+   {
+    "name": "For each",
+    "params": 1,
+    "produces": 1
+   },
+   {
+    "name": "Loop",
+    "params": 3,
+    "produces": 1
+   },
+   {
+    "name": "Loop condition",
+    "params": 3,
+    "produces": 0
+   },
+   {
+    "name": "Next loop",
+    "params": 0,
+    "produces": 0
+   }
+  ]
+ },
+ {
+  "id": "microsoftcognitive",
+  "title": "Microsoft cognitive actions",
+  "actions": [
+   {
+    "name": "Spell check",
+    "params": 5,
+    "produces": 2
+   },
+   {
+    "name": "Analyze image",
+    "params": 9,
+    "produces": 2
+   },
+   {
+    "name": "Describe image",
+    "params": 7,
+    "produces": 2
+   },
+   {
+    "name": "OCR",
+    "params": 8,
+    "produces": 2
+   },
+   {
+    "name": "Tag image",
+    "params": 6,
+    "produces": 2
+   },
+   {
+    "name": "Detect language",
+    "params": 4,
+    "produces": 2
+   },
+   {
+    "name": "Key phrases",
+    "params": 5,
+    "produces": 2
+   },
+   {
+    "name": "Sentiment",
+    "params": 5,
+    "produces": 2
+   }
+  ]
+ },
+ {
+  "id": "mouseandkeyboard",
+  "title": "Mouse and keyboard actions",
+  "actions": [
+   {
+    "name": "Block Input",
+    "params": 1,
+    "produces": 0
+   },
+   {
+    "name": "Get mouse position",
+    "params": 1,
+    "produces": 2
+   },
+   {
+    "name": "Move mouse",
+    "params": 4,
+    "produces": 0
+   },
+   {
+    "name": "Move mouse to image",
+    "params": 19,
+    "produces": 2
+   },
+   {
+    "name": "Move mouse to text on screen (OCR)",
+    "params": 34,
+    "produces": 4
+   },
+   {
+    "name": "Send mouse click",
+    "params": 7,
+    "produces": 0
+   },
+   {
+    "name": "Send keys",
+    "params": 4,
+    "produces": 0
+   },
+   {
+    "name": "Press/release key",
+    "params": 5,
+    "produces": 0
+   },
+   {
+    "name": "Set key state",
+    "params": 2,
+    "produces": 0
+   },
+   {
+    "name": "Wait for mouse",
+    "params": 2,
+    "produces": 0
+   },
+   {
+    "name": "Get keyboard identifier",
+    "params": 0,
+    "produces": 1
+   },
+   {
+    "name": "Wait for shortcut key",
+    "params": 3,
+    "produces": 1
+   }
+  ]
+ },
+ {
+  "id": "ocr",
+  "title": "OCR actions",
+  "actions": [
+   {
+    "name": "Use the Windows OCR engine",
+    "params": 0,
+    "produces": 0
+   },
+   {
+    "name": "Use the Tesseract OCR engine",
+    "params": 25,
+    "produces": 2
+   },
+   {
+    "name": "Wait for text on screen (OCR)",
+    "params": 26,
+    "produces": 2
+   },
+   {
+    "name": "Extract text with OCR",
+    "params": 21,
+    "produces": 1
+   }
+  ]
+ },
+ {
+  "id": "office365outlook",
+  "title": "Office 365 Outlook",
+  "actions": [
+   {
+    "name": "Add a fixed number of attachments",
+    "params": 0,
+    "produces": 0
+   },
+   {
+    "name": "Add a dynamic number of attachments",
+    "params": 0,
+    "produces": 0
+   }
+  ]
+ },
+ {
+  "id": "outlook",
+  "title": "Outlook actions",
+  "actions": [
+   {
+    "name": "Launch Outlook",
+    "params": 0,
+    "produces": 1
+   },
+   {
+    "name": "Retrieve email messages from Outlook",
+    "params": 11,
+    "produces": 1
+   },
+   {
+    "name": "Send email through Outlook",
+    "params": 11,
+    "produces": 0
+   },
+   {
+    "name": "Process email messages in Outlook",
+    "params": 5,
+    "produces": 0
+   },
+   {
+    "name": "Save Outlook email messages",
+    "params": 7,
+    "produces": 1
+   },
+   {
+    "name": "Respond to Outlook mail message",
+    "params": 9,
+    "produces": 0
+   },
+   {
+    "name": "Close Outlook",
+    "params": 1,
+    "produces": 0
+   }
+  ]
+ },
+ {
+  "id": "pdf",
+  "title": "PDF actions",
+  "actions": [
+   {
+    "name": "Extract text from PDF",
+    "params": 7,
+    "produces": 1
+   },
+   {
+    "name": "Extract tables from PDF",
+    "params": 8,
+    "produces": 1
+   },
+   {
+    "name": "Extract images from PDF",
+    "params": 8,
+    "produces": 0
+   },
+   {
+    "name": "Extract PDF file pages to new PDF file",
+    "params": 5,
+    "produces": 1
+   },
+   {
+    "name": "Merge PDF files",
+    "params": 5,
+    "produces": 1
+   }
+  ]
+ },
+ {
+  "id": "powerautomateenvironment",
+  "title": "Power Automate environment actions",
+  "actions": [
+   {
+    "name": "Retrieve environment variable",
+    "params": 1,
+    "produces": 1
+   }
+  ]
+ },
+ {
+  "id": "powerautomatesecretvariables",
+  "title": "Power Automate secret variables actions",
+  "actions": [
+   {
+    "name": "Get credential",
+    "params": 2,
+    "produces": 1
+   }
+  ]
+ },
+ {
+  "id": "runflow",
+  "title": "Run desktop flow action",
+  "actions": [
+   {
+    "name": "Run desktop flow",
+    "params": 2,
+    "produces": 0
+   }
+  ]
+ },
+ {
+  "id": "sap",
+  "title": "SAP automation actions",
+  "actions": [
+   {
+    "name": "Launch SAP",
+    "params": 9,
+    "produces": 3
+   },
+   {
+    "name": "Attach",
+    "params": 2,
+    "produces": 1
+   },
+   {
+    "name": "Create new SAP session",
+    "params": 1,
+    "produces": 1
+   },
+   {
+    "name": "Select SAP navigation item",
+    "params": 2,
+    "produces": 0
+   },
+   {
+    "name": "Select SAP menu item",
+    "params": 2,
+    "produces": 0
+   },
+   {
+    "name": "Close SAP connection",
+    "params": 1,
+    "produces": 0
+   },
+   {
+    "name": "Start SAP transaction",
+    "params": 2,
+    "produces": 0
+   },
+   {
+    "name": "End SAP transaction",
+    "params": 1,
+    "produces": 0
+   },
+   {
+    "name": "Click SAP UI element",
+    "params": 8,
+    "produces": 0
+   },
+   {
+    "name": "Get details of SAP UI element",
+    "params": 3,
+    "produces": 1
+   },
+   {
+    "name": "Populate SAP text field in element",
+    "params": 4,
+    "produces": 0
+   }
+  ]
+ },
+ {
+  "id": "scripting",
+  "title": "Scripting actions",
+  "actions": [
+   {
+    "name": "Natural language to script powered by Copilot (preview)",
+    "params": 0,
+    "produces": 0
+   },
+   {
+    "name": "Working with variables in scripting actions",
+    "params": 0,
+    "produces": 0
+   },
+   {
+    "name": "Run DOS command",
+    "params": 6,
+    "produces": 3
+   },
+   {
+    "name": "Run VBScript",
+    "params": 3,
+    "produces": 2
+   },
+   {
+    "name": "Run JavaScript",
+    "params": 3,
+    "produces": 2
+   },
+   {
+    "name": "Run PowerShell script",
+    "params": 3,
+    "produces": 2
+   },
+   {
+    "name": "Run Python script",
+    "params": 3,
+    "produces": 2
+   },
+   {
+    "name": "Run .NET script",
+    "params": 5,
+    "produces": 0
+   }
+  ]
+ },
+ {
+  "id": "services",
+  "title": "Windows services actions",
+  "actions": [
+   {
+    "name": "If service",
+    "params": 2,
+    "produces": 0
+   },
+   {
+    "name": "Wait for service",
+    "params": 2,
+    "produces": 0
+   },
+   {
+    "name": "Start service",
+    "params": 1,
+    "produces": 0
+   },
+   {
+    "name": "Stop service",
+    "params": 1,
+    "produces": 0
+   },
+   {
+    "name": "Pause service",
+    "params": 1,
+    "produces": 0
+   },
+   {
+    "name": "Resume service",
+    "params": 1,
+    "produces": 0
+   }
+  ]
+ },
+ {
+  "id": "sharepoint",
+  "title": "SharePoint",
+  "actions": [
+   {
+    "name": "How to download the content of a SharePoint folder",
+    "params": 0,
+    "produces": 0
+   },
+   {
+    "name": "How to upload a local file to SharePoint",
+    "params": 0,
+    "produces": 0
+   }
+  ]
+ },
+ {
+  "id": "system",
+  "title": "System actions",
+  "actions": [
+   {
+    "name": "If process",
+    "params": 4,
+    "produces": 0
+   },
+   {
+    "name": "Wait for process",
+    "params": 5,
+    "produces": 0
+   },
+   {
+    "name": "Run application",
+    "params": 6,
+    "produces": 3
+   },
+   {
+    "name": "Terminate process",
+    "params": 5,
+    "produces": 0
+   },
+   {
+    "name": "Ping",
+    "params": 2,
+    "produces": 2
+   },
+   {
+    "name": "Set Windows environment variable",
+    "params": 3,
+    "produces": 0
+   },
+   {
+    "name": "Get Windows environment variable",
+    "params": 3,
+    "produces": 1
+   },
+   {
+    "name": "Delete Windows environment variable",
+    "params": 2,
+    "produces": 0
+   }
+  ]
+ },
+ {
+  "id": "terminalemulation",
+  "title": "Terminal emulation actions",
+  "actions": [
+   {
+    "name": "Open terminal session",
+    "params": 10,
+    "produces": 1
+   },
+   {
+    "name": "Close terminal session",
+    "params": 1,
+    "produces": 0
+   },
+   {
+    "name": "Move cursor on terminal session",
+    "params": 3,
+    "produces": 0
+   },
+   {
+    "name": "Get text from terminal session",
+    "params": 8,
+    "produces": 1
+   },
+   {
+    "name": "Set text on terminal session",
+    "params": 9,
+    "produces": 0
+   },
+   {
+    "name": "Send key to terminal session",
+    "params": 2,
+    "produces": 0
+   },
+   {
+    "name": "Wait for text on terminal session",
+    "params": 10,
+    "produces": 0
+   },
+   {
+    "name": "Search for text on terminal session",
+    "params": 4,
+    "produces": 1
+   }
+  ]
+ },
+ {
+  "id": "testing",
+  "title": "Testing actions",
+  "actions": [
+   {
+    "name": "Test a desktop flow",
+    "params": 1,
+    "produces": 0
+   },
+   {
+    "name": "Assert",
+    "params": 2,
+    "produces": 0
+   }
+  ]
+ },
+ {
+  "id": "text",
+  "title": "Text actions",
+  "actions": [
+   {
+    "name": "Use the Recognize entities in text action",
+    "params": 0,
+    "produces": 0
+   },
+   {
+    "name": "Append line to text",
+    "params": 2,
+    "produces": 1
+   },
+   {
+    "name": "Get subtext",
+    "params": 5,
+    "produces": 1
+   },
+   {
+    "name": "Crop text",
+    "params": 5,
+    "produces": 2
+   },
+   {
+    "name": "Pad text",
+    "params": 4,
+    "produces": 1
+   },
+   {
+    "name": "Trim text",
+    "params": 2,
+    "produces": 1
+   },
+   {
+    "name": "Reverse text",
+    "params": 1,
+    "produces": 1
+   },
+   {
+    "name": "Change text case",
+    "params": 2,
+    "produces": 1
+   },
+   {
+    "name": "Convert text to number",
+    "params": 1,
+    "produces": 1
+   },
+   {
+    "name": "Convert number to text",
+    "params": 3,
+    "produces": 1
+   },
+   {
+    "name": "Convert text to datetime",
+    "params": 3,
+    "produces": 1
+   },
+   {
+    "name": "Convert datetime to text",
+    "params": 4,
+    "produces": 1
+   },
+   {
+    "name": "Create random text",
+    "params": 6,
+    "produces": 1
+   },
+   {
+    "name": "Join text",
+    "params": 5,
+    "produces": 1
+   },
+   {
+    "name": "Split text",
+    "params": 6,
+    "produces": 1
+   },
+   {
+    "name": "Parse text",
+    "params": 6,
+    "produces": 4
+   },
+   {
+    "name": "Replace text",
+    "params": 6,
+    "produces": 1
+   },
+   {
+    "name": "Escape text for regular expression",
+    "params": 1,
+    "produces": 1
+   },
+   {
+    "name": "Recognize entities in text",
+    "params": 3,
+    "produces": 1
+   },
+   {
+    "name": "Create HTML content",
+    "params": 0,
+    "produces": 1
+   }
+  ]
+ },
+ {
+  "id": "uiautomation",
+  "title": "UI automation actions",
+  "actions": [
+   {
+    "name": "Get details of window",
+    "params": 3,
+    "produces": 1
+   },
+   {
+    "name": "Get details of a UI element in window",
+    "params": 3,
+    "produces": 1
+   },
+   {
+    "name": "Get selected checkboxes in window",
+    "params": 3,
+    "produces": 2
+   },
+   {
+    "name": "Get selected radio button in window",
+    "params": 3,
+    "produces": 2
+   },
+   {
+    "name": "Extract data from window",
+    "params": 3,
+    "produces": 2
+   },
+   {
+    "name": "Extract data from table",
+    "params": 3,
+    "produces": 2
+   },
+   {
+    "name": "Take screenshot of UI element",
+    "params": 4,
+    "produces": 1
+   },
+   {
+    "name": "Focus text field in window",
+    "params": 1,
+    "produces": 0
+   },
+   {
+    "name": "Populate text field in window",
+    "params": 5,
+    "produces": 0
+   },
+   {
+    "name": "Press button in window",
+    "params": 1,
+    "produces": 0
+   },
+   {
+    "name": "Select radio button in window",
+    "params": 0,
+    "produces": 0
+   },
+   {
+    "name": "Set checkbox state in window",
+    "params": 2,
+    "produces": 0
+   },
+   {
+    "name": "Set drop-down list value in window",
+    "params": 5,
+    "produces": 0
+   },
+   {
+    "name": "Get window",
+    "params": 5,
+    "produces": 2
+   },
+   {
+    "name": "Focus window",
+    "params": 5,
+    "produces": 0
+   },
+   {
+    "name": "Set window state",
+    "params": 6,
+    "produces": 0
+   },
+   {
+    "name": "Set window visibility",
+    "params": 6,
+    "produces": 0
+   },
+   {
+    "name": "Move window",
+    "params": 7,
+    "produces": 0
+   },
+   {
+    "name": "Resize window",
+    "params": 7,
+    "produces": 0
+   },
+   {
+    "name": "Close window",
+    "params": 5,
+    "produces": 0
+   },
+   {
+    "name": "If window contains",
+    "params": 6,
+    "produces": 0
+   },
+   {
+    "name": "Wait for window content",
+    "params": 6,
+    "produces": 0
+   },
+   {
+    "name": "If image",
+    "params": 11,
+    "produces": 0
+   },
+   {
+    "name": "Use desktop",
+    "params": 3,
+    "produces": 0
+   },
+   {
+    "name": "Select tab in window",
+    "params": 1,
+    "produces": 0
+   },
+   {
+    "name": "Wait for image",
+    "params": 12,
+    "produces": 2
+   },
+   {
+    "name": "Hover mouse over UI element in window",
+    "params": 1,
+    "produces": 0
+   },
+   {
+    "name": "Click UI element in window",
+    "params": 6,
+    "produces": 0
+   },
+   {
+    "name": "Select menu option in window",
+    "params": 1,
+    "produces": 0
+   },
+   {
+    "name": "Drag and drop UI element in window",
+    "params": 9,
+    "produces": 0
+   },
+   {
+    "name": "Expand/collapse tree node in window",
+    "params": 4,
+    "produces": 0
+   },
+   {
+    "name": "If window",
+    "params": 6,
+    "produces": 0
+   },
+   {
+    "name": "Wait for window",
+    "params": 7,
+    "produces": 0
+   }
+  ]
+ },
+ {
+  "id": "variables",
+  "title": "Variables actions",
+  "actions": [
+   {
+    "name": "Create new data table",
+    "params": 1,
+    "produces": 1
+   },
+   {
+    "name": "Insert row into data table",
+    "params": 4,
+    "produces": 0
+   },
+   {
+    "name": "Delete row from data table",
+    "params": 2,
+    "produces": 0
+   },
+   {
+    "name": "Update data table item",
+    "params": 4,
+    "produces": 0
+   },
+   {
+    "name": "Find or replace in data table",
+    "params": 10,
+    "produces": 1
+   },
+   {
+    "name": "Insert column into data table",
+    "params": 4,
+    "produces": 0
+   },
+   {
+    "name": "Delete column from data table",
+    "params": 4,
+    "produces": 0
+   },
+   {
+    "name": "Delete empty rows from data table",
+    "params": 1,
+    "produces": 0
+   },
+   {
+    "name": "Delete duplicate rows from data table",
+    "params": 1,
+    "produces": 0
+   },
+   {
+    "name": "Clear data table",
+    "params": 1,
+    "produces": 0
+   },
+   {
+    "name": "Sort data table",
+    "params": 5,
+    "produces": 0
+   },
+   {
+    "name": "Filter data table",
+    "params": 3,
+    "produces": 1
+   },
+   {
+    "name": "Merge data tables",
+    "params": 3,
+    "produces": 0
+   },
+   {
+    "name": "Join data tables",
+    "params": 4,
+    "produces": 1
+   },
+   {
+    "name": "Read from CSV text variable",
+    "params": 8,
+    "produces": 1
+   },
+   {
+    "name": "Convert data table to text",
+    "params": 5,
+    "produces": 1
+   },
+   {
+    "name": "Truncate number",
+    "params": 3,
+    "produces": 1
+   },
+   {
+    "name": "Generate random number",
+    "params": 5,
+    "produces": 2
+   },
+   {
+    "name": "Clear list",
+    "params": 1,
+    "produces": 0
+   },
+   {
+    "name": "Remove item from list",
+    "params": 5,
+    "produces": 0
+   },
+   {
+    "name": "Sort list",
+    "params": 8,
+    "produces": 0
+   },
+   {
+    "name": "Shuffle list",
+    "params": 1,
+    "produces": 0
+   },
+   {
+    "name": "Merge lists",
+    "params": 2,
+    "produces": 1
+   },
+   {
+    "name": "Reverse list",
+    "params": 1,
+    "produces": 0
+   },
+   {
+    "name": "Remove duplicate items from list",
+    "params": 2,
+    "produces": 0
+   },
+   {
+    "name": "Find common list items",
+    "params": 2,
+    "produces": 1
+   },
+   {
+    "name": "Subtract lists",
+    "params": 2,
+    "produces": 1
+   },
+   {
+    "name": "Retrieve data table column into list",
+    "params": 2,
+    "produces": 1
+   },
+   {
+    "name": "Convert JSON to custom object",
+    "params": 1,
+    "produces": 1
+   },
+   {
+    "name": "Convert custom object to JSON",
+    "params": 1,
+    "produces": 1
+   },
+   {
+    "name": "Add item to list",
+    "params": 2,
+    "produces": 1
+   },
+   {
+    "name": "Create new list",
+    "params": 0,
+    "produces": 1
+   },
+   {
+    "name": "Increase variable",
+    "params": 2,
+    "produces": 0
+   },
+   {
+    "name": "Decrease variable",
+    "params": 2,
+    "produces": 0
+   },
+   {
+    "name": "Run Power Fx expression",
+    "params": 1,
+    "produces": 0
+   },
+   {
+    "name": "Set variable",
+    "params": 1,
+    "produces": 1
+   }
+  ]
+ },
+ {
+  "id": "web",
+  "title": "HTTP actions",
+  "actions": [
+   {
+    "name": "Download from web",
+    "params": 16,
+    "produces": 2
+   },
+   {
+    "name": "Invoke SOAP web service",
+    "params": 15,
+    "produces": 3
+   },
+   {
+    "name": "Invoke web service",
+    "params": 25,
+    "produces": 4
+   }
+  ]
+ },
+ {
+  "id": "webautomation",
+  "title": "Browser automation actions",
+  "actions": [
+   {
+    "name": "WebDriver-based browser automation",
+    "params": 0,
+    "produces": 0
+   },
+   {
+    "name": "Adding UI elements",
+    "params": 0,
+    "produces": 0
+   },
+   {
+    "name": "Extract data from web page",
+    "params": 12,
+    "produces": 2
+   },
+   {
+    "name": "Get details of web page",
+    "params": 2,
+    "produces": 1
+   },
+   {
+    "name": "Get details of element on web page",
+    "params": 3,
+    "produces": 1
+   },
+   {
+    "name": "Take screenshot of web page",
+    "params": 6,
+    "produces": 0
+   },
+   {
+    "name": "Focus text field on web page",
+    "params": 6,
+    "produces": 0
+   },
+   {
+    "name": "Populate text field on web page",
+    "params": 11,
+    "produces": 0
+   },
+   {
+    "name": "Set check box state on web page",
+    "params": 7,
+    "produces": 0
+   },
+   {
+    "name": "Select radio button on web page",
+    "params": 6,
+    "produces": 0
+   },
+   {
+    "name": "Set drop-down list value on web page",
+    "params": 10,
+    "produces": 0
+   },
+   {
+    "name": "Press button on web page",
+    "params": 6,
+    "produces": 0
+   },
+   {
+    "name": "If web page contains",
+    "params": 4,
+    "produces": 0
+   },
+   {
+    "name": "Wait for web page content",
+    "params": 4,
+    "produces": 0
+   },
+   {
+    "name": "Launch new Internet Explorer",
+    "params": 14,
+    "produces": 1
+   },
+   {
+    "name": "Launch new Firefox",
+    "params": 17,
+    "produces": 1
+   },
+   {
+    "name": "Launch new Chrome",
+    "params": 17,
+    "produces": 1
+   },
+   {
+    "name": "Launch new Microsoft Edge",
+    "params": 17,
+    "produces": 1
+   },
+   {
+    "name": "Create new tab",
+    "params": 6,
+    "produces": 1
+   },
+   {
+    "name": "Go to web page",
+    "params": 7,
+    "produces": 0
+   },
+   {
+    "name": "Click link on web page",
+    "params": 8,
+    "produces": 0
+   },
+   {
+    "name": "Click download link on web page",
+    "params": 3,
+    "produces": 1
+   },
+   {
+    "name": "Run JavaScript function on web page",
+    "params": 0,
+    "produces": 1
+   },
+   {
+    "name": "Hover mouse over element on web page",
+    "params": 3,
+    "produces": 0
+   },
+   {
+    "name": "Close web browser",
+    "params": 1,
+    "produces": 0
+   }
+  ]
+ },
+ {
+  "id": "word",
+  "title": "Word actions",
+  "actions": [
+   {
+    "name": "Launch Word",
+    "params": 6,
+    "produces": 1
+   },
+   {
+    "name": "Attach to running Word",
+    "params": 1,
+    "produces": 1
+   },
+   {
+    "name": "Save Word",
+    "params": 4,
+    "produces": 0
+   },
+   {
+    "name": "Close Word",
+    "params": 4,
+    "produces": 0
+   },
+   {
+    "name": "Read from Word document",
+    "params": 4,
+    "produces": 1
+   },
+   {
+    "name": "Write to Word document",
+    "params": 5,
+    "produces": 0
+   },
+   {
+    "name": "Insert image in Word document",
+    "params": 6,
+    "produces": 0
+   },
+   {
+    "name": "Find and replace words in Word document",
+    "params": 7,
+    "produces": 0
+   }
+  ]
+ },
+ {
+  "id": "workqueues",
+  "title": "Work queues actions",
+  "actions": [
+   {
+    "name": "Process work queue items",
+    "params": 0,
+    "produces": 0
+   },
+   {
+    "name": "Update work queue item",
+    "params": 0,
+    "produces": 0
+   },
+   {
+    "name": "Add work queue item",
+    "params": 0,
+    "produces": 0
+   },
+   {
+    "name": "Add multiple work queue items",
+    "params": 0,
+    "produces": 0
+   },
+   {
+    "name": "Requeue item with delay",
+    "params": 0,
+    "produces": 0
+   },
+   {
+    "name": "Update work queue item processing notes",
+    "params": 0,
+    "produces": 0
+   },
+   {
+    "name": "Get work queue items by filter",
+    "params": 0,
+    "produces": 0
+   }
+  ]
+ },
+ {
+  "id": "workstation",
+  "title": "Workstation actions",
+  "actions": [
+   {
+    "name": "Print document",
+    "params": 1,
+    "produces": 0
+   },
+   {
+    "name": "Get default printer",
+    "params": 0,
+    "produces": 1
+   },
+   {
+    "name": "Set default printer",
+    "params": 1,
+    "produces": 0
+   },
+   {
+    "name": "Show desktop",
+    "params": 1,
+    "produces": 0
+   },
+   {
+    "name": "Lock workstation",
+    "params": 0,
+    "produces": 0
+   },
+   {
+    "name": "Play sound",
+    "params": 3,
+    "produces": 0
+   },
+   {
+    "name": "Empty recycle bin",
+    "params": 0,
+    "produces": 0
+   },
+   {
+    "name": "Take screenshot",
+    "params": 5,
+    "produces": 0
+   },
+   {
+    "name": "Control screen saver",
+    "params": 1,
+    "produces": 0
+   },
+   {
+    "name": "Get screen resolution",
+    "params": 1,
+    "produces": 4
+   },
+   {
+    "name": "Set screen resolution",
+    "params": 5,
+    "produces": 0
+   },
+   {
+    "name": "Log off user",
+    "params": 1,
+    "produces": 0
+   },
+   {
+    "name": "Shutdown computer",
+    "params": 2,
+    "produces": 0
+   }
+  ]
+ },
+ {
+  "id": "xml",
+  "title": "XML actions",
+  "actions": [
+   {
+    "name": "Read XML from file",
+    "params": 2,
+    "produces": 1
+   },
+   {
+    "name": "Write XML to file",
+    "params": 5,
+    "produces": 0
+   },
+   {
+    "name": "Execute XPath expression",
+    "params": 3,
+    "produces": 2
+   },
+   {
+    "name": "Get XML element attribute",
+    "params": 4,
+    "produces": 4
+   },
+   {
+    "name": "Set XML element attribute",
+    "params": 4,
+    "produces": 0
+   },
+   {
+    "name": "Remove XML element attribute",
+    "params": 3,
+    "produces": 0
+   },
+   {
+    "name": "Get XML element value",
+    "params": 3,
+    "produces": 4
+   },
+   {
+    "name": "Set XML element value",
+    "params": 3,
+    "produces": 0
+   },
+   {
+    "name": "Insert XML element",
+    "params": 3,
+    "produces": 0
+   },
+   {
+    "name": "Remove XML element",
+    "params": 2,
+    "produces": 0
+   }
+  ]
+ }
+]

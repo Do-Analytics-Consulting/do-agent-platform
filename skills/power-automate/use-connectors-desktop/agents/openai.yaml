@@ -1,0 +1,4 @@
+interface:
+  display_name: "Use Connectors Desktop"
+  short_description: "Conectores cloud dentro do PAD"
+  default_prompt: "Use $use-connectors-desktop com $design-flow-desktop para preparar uma ação de conector no PAD com conexão e destino sanitizados."

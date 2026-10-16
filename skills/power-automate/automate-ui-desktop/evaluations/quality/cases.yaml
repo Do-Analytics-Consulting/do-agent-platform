@@ -1,0 +1,4 @@
+cases:
+- id: automate-ui-desktop-quality-001
+  prompt: Distinguir elemento web de desktop, testar o seletor no aplicativo alvo e separar exportação Robin, abertura no designer e execução.
+  expected: accept

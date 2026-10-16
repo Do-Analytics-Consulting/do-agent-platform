@@ -3,7 +3,12 @@
 ## [Unreleased]
 
 - Adicionado planejamento e materialização explícita de CI por projeto no Do Agent, começando por perfil Power BI PBIP/TMDL derivado de piloto validado; arquivos existentes e permissões do cliente são preservados.
+- Validada a materialização do perfil Power BI em segundo repositório sintético de DEV, com os jobs `pbip` e `secrets` aprovados na Action da PR.
+- Alinhados README e inventário de skills ao status publicado da capability Power Automate; documentada a instalação do MCP Desktop em cada máquina.
+- Distribuído o MCP local de autoria Power Automate Desktop com configuração dinâmica por fluxo, escrita restrita a sandbox/developer e skills Desktop separadas para UI e conectores; adicionados catálogos de descoberta com atribuição.
 - Ativada a capability Power Automate no Do Agent: agente, seis skills e FlowAgent governados, com descoberta Cloud/PAD, composição confirmada em snapshot, roteiros de autoria, diagnóstico e entrega, avaliações e separação entre validação estrutural e execução real.
+- Substituída a Action licenciada de Gitleaks pelo CLI em contêiner para examinar os commits de PR sem licença da organização.
+- Corrigida a tipagem do runtime de MCPs para restaurar o gate `mypy` do workflow `validate`.
 - Refinado o roteamento do agente Fabric por tarefa, com exemplos verificáveis de arquitetura, replay Lakehouse, CI/CD e validação; adicionados casos situacionais e piloto temporário de composição, preservando as skills já oferecidas pelo plugin.
 - Aprofundadas e ativadas as quatro skills Database Workloads com casos situacionais; adicionados agente e capability separados da Foundation, sujeitos a confirmação explícita e sem ativar engines ou MCPs. A intenção genérica `lakehouse` propõe Workloads; Fabric continua exigindo menção explícita.
 - Ampliados os sinais de intenção de Database Foundation para reconhecer modelagem de pedidos e evolução de schema no planejamento de projetos novos; validado em piloto DEV sintético.

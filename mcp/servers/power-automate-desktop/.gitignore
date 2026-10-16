@@ -1,0 +1,17 @@
+node_modules/
+.tools/
+.specs/
+reference/
+Author-G1.mjs
+Apply-Definition.mjs
+Build-Clean.mjs
+Build-Novo.mjs
+Build-Subfluxos.mjs
+Build-Variant.mjs
+Check-Environment.mjs
+Validate-Live.mjs
+Send-G1Teams.ps1
+Test-DefinitionPatch.ps1
+Use-LocalTools.ps1
+G1-Teams.md
+G1-Teams-diagnostico.md

@@ -187,6 +187,30 @@ servers:
       oauth_required: false
   credentials: environment-only
   production_write: false
+- id: power-automate-desktop-authoring
+  status: active
+  transport: local
+  readiness:
+    aliases:
+    - power-automate-desktop-authoring
+    machine_requirements:
+    - id: nodejs
+      minimum_version: '20'
+      reason: Executa o servidor MCP local de autoria Desktop.
+    - id: azure-cli
+      reason: Obtém token Dataverse para o ambiente selecionado.
+    preparation:
+      mode: manual-local
+      installation:
+        scope: global
+      documentation: mcp/servers/power-platform/README.md
+      project_configuration: ~/.codex/config.toml
+      required_environment_variables: []
+    authentication:
+      type: azure-cli
+      oauth_required: false
+  credentials: environment-only
+  production_write: false
 - id: github
   status: planned
   transport: remote

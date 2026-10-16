@@ -43,6 +43,8 @@ dependencies:
 - power-automate-architecture
 - design-flow-cloud
 - design-flow-desktop
+- automate-ui-desktop
+- use-connectors-desktop
 - diagnose-flow-cloud
 - diagnose-flow-desktop
 - deliver-power-automate
@@ -61,6 +63,7 @@ mcp:
   - github
   - dataverse
   - flowagent
+  - power-automate-desktop-authoring
   denied_servers:
   - unregistered
   - production-unapproved
