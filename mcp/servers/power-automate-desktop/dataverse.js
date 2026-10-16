@@ -45,7 +45,7 @@ export function createPadService({ getToken = azureCliToken, request = fetch } =
   // shortcut: backups live only in memory; persist secure snapshots before production use.
   const changes = new Map();
 
-  async function assertNonProduction(baseUrl) {
+  async function assertAllowedOrganizationType(baseUrl) {
     const url = `${baseUrl}/api/data/v9.2/RetrieveCurrentOrganization(AccessType=@p1)?@p1=Microsoft.Dynamics.CRM.EndpointAccessType'Default'`;
     let response;
     try {
@@ -115,7 +115,7 @@ export function createPadService({ getToken = azureCliToken, request = fetch } =
       const flow = await read(dataverseUrl, flowId);
       if (flow.etag !== expectedEtag) throw new Error('ETag changed; preview again before applying');
       const edited = replaceOnce(flow.definition, oldText, newText);
-      await assertNonProduction(flow.dataverseUrl);
+      await assertAllowedOrganizationType(flow.dataverseUrl);
       const changeId = randomUUID();
       changes.set(changeId, { dataverseUrl: flow.dataverseUrl, flowId: flow.flowId, before: flow.definition, after: edited.definition, afterEtag: null });
       try {
@@ -142,7 +142,7 @@ export function createPadService({ getToken = azureCliToken, request = fetch } =
         throw new Error('Flow changed since apply; refusing to restore over concurrent work');
       }
       try {
-        await assertNonProduction(change.dataverseUrl);
+        await assertAllowedOrganizationType(change.dataverseUrl);
         await call(change.dataverseUrl, change.flowId, 'PATCH', change.before, current.etag);
       } catch (error) {
         throw new Error(`${error.message}; restore status uncertain for changeId: ${changeId}`);
