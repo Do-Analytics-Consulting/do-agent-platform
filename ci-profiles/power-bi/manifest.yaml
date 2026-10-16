@@ -1,0 +1,15 @@
+# Adapted from the approved PBIP CI pilot at
+# https://github.com/Do-Analytics-Consulting/futfanatics-pbip-ci-pilot-20261014
+# Reviewed at commit ba7744585f5fed56c069a3c5e5008a988d4bb7c6.
+id: power-bi
+files:
+  - source: files/.github/workflows/validate-pbip.yml
+    target: .github/workflows/validate-pbip.yml
+  - source: files/scripts/validate_pbip.py
+    target: scripts/validate_pbip.py
+  - source: files/checks/tmdl/Program.cs
+    target: checks/tmdl/Program.cs
+  - source: files/checks/tmdl/TmdlCheck.csproj
+    target: checks/tmdl/TmdlCheck.csproj
+  - source: files/tests/test_validate_pbip.py
+    target: tests/test_validate_pbip.py
