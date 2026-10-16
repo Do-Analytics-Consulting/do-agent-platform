@@ -49,7 +49,12 @@ MCP, as permissões da identidade no serviço nem os controles próprios de cada
 servidor. Selecionar `local` descreve o contexto do projeto, não torna local o
 recurso remoto que uma ferramenta acessa.
 
-## Conferência do projeto PAD de teste
+## PAD concluído por aceite do responsável
+
+Em 2026-10-16, após o teste local, o responsável determinou: "Considere, PAD
+finalizado." A frente Desktop está encerrada no escopo entregue. Migração do
+projeto de teste, segunda máquina e cenários adicionais deixam de ser gates
+para esse encerramento; podem ser tratados quando houver nova demanda.
 
 Em 2026-10-16, o responsável relatou sucesso no projeto local `PAD-teste`.
 A inspeção de configuração confirmou capability Power Automate ativa, FlowAgent
@@ -57,8 +62,9 @@ e MCP Desktop habilitados, com aliases marcados `ready` pelo contexto resolvido.
 
 O projeto foi materializado no snapshot `ac7c69b`, anterior à PR #51. Seus arquivos
 ainda declaram perfil MCP `read-only` e escrita apenas em `docs/deliverables/**`.
-O relato não é aceite dos novos padrões gerais de escrita. Nesta conferência não
-foi feita nova gravação Dataverse, inspeção no designer ou execução do fluxo.
+Essa configuração histórica foi preservada na conferência. O encerramento foi
+aceito pelo responsável; não houve nova gravação Dataverse, inspeção no designer
+ou execução pelo agente durante o registro desse aceite.
 
 O registro global do MCP Desktop nesta máquina aponta para o código local,
 e `server.js`/`dataverse.js` coincidem com a referência de `main` acima. O snapshot
@@ -69,16 +75,11 @@ por `changeId` depende da memória do processo.
 
 ## Próximos passos
 
-1. Atualizar de forma revisada a governança do PAD de teste e validar os padrões
-   pós-PR #51 em criação e adoção. Preservar capabilities e ajustes do cliente;
-   não substituir `.ai/` inteira nem tratar mudança de commit como migração.
-2. Registrar evidência sanitizada por cenário PAD: leitura, prévia, gravação,
-   abertura no designer e execução como etapas distintas. Validar variantes
-   Robin sob demanda; manter seletores e destinos dependentes do usuário.
-3. Validar instalação e operação Desktop em segunda máquina autorizada.
-4. Concluir pilotos Cloud/Desktop e integração por solução antes de ampliar
-   as alegações de cobertura operacional; escolher stack para CI de software.
-5. Encerrar worktrees e branches já integrados após preservar alterações locais;
+1. Escolher stack e projeto piloto para o próximo perfil de CI de software.
+   O perfil de CI Power BI já está entregue.
+2. Tratar novos cenários Cloud e integração por solução quando solicitados;
+   não são pendências para encerrar o PAD aceito.
+3. Encerrar worktrees e branches já integrados após preservar alterações locais;
    o checkout principal ainda contém trabalho não commitado.
 
 As specs e o roadmap de sessão ficam em `.specs/` local, fora do Git. Este arquivo
