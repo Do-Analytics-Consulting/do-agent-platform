@@ -1114,6 +1114,12 @@ def ci_project(
                     for item in proposal["evidence"]]
         if not evidence:
             raise DoAgentError("perfil power-bi exige evidência Power BI no projeto")
+    if profile_id == "fabric":
+        inventory = _project_inventory(project, _load_discovery_profiles(snapshot))
+        evidence = [{"kind": "file", "path": path, "signal": ".platform"}
+                    for path, name, _suffix in inventory["files"] if name == ".platform"]
+        if not evidence:
+            raise DoAgentError("perfil fabric exige evidência .platform no projeto")
     profile_root = _ci_path(snapshot.path.resolve(), f"ci-profiles/{profile_id}")
     manifest = _load_yaml(_ci_path(profile_root, "manifest.yaml"))
     files = manifest.get("files")

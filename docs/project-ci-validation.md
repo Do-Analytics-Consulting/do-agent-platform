@@ -1,6 +1,6 @@
 # CI por projeto
 
-O Do Agent materializa um perfil de CI versionado no repositório do projeto por ação explícita. O primeiro perfil, `power-bi`, cobre a estrutura de um projeto PBIP, o parsing dos arquivos TMDL e uma varredura de segredos. Os arquivos gerados ficam no projeto e passam pela PR normal; `compose` não instala CI.
+O Do Agent materializa um perfil de CI versionado no repositório do projeto por ação explícita. O perfil `power-bi` cobre a estrutura de um projeto PBIP, o parsing dos arquivos TMDL e uma varredura de segredos. Os arquivos gerados ficam no projeto e passam pela PR normal; `compose` não instala CI.
 
 ## Fluxo
 
@@ -32,3 +32,21 @@ Em 2026-10-16, o comando `ci` do snapshot `c26c869727fa8414960391210d91dfd630d35
 A [PR #1 do projeto temporário](https://github.com/Do-Analytics-Consulting/do-agent-ci-power-bi-uat-20261016/pull/1) contém apenas os arquivos materializados. A [execução da Action no PR](https://github.com/Do-Analytics-Consulting/do-agent-ci-power-bi-uat-20261016/actions/runs/38900286701) passou nos jobs `pbip` e `secrets`. O job `pbip` executou testes, validação estrutural e desserialização TMDL com o pacote Microsoft. Isso comprova a materialização e a execução remota em outro repositório, separadamente do piloto de origem.
 
 O PBIP de UAT contém um modelo sintético sem tabelas: essa execução não verifica regras de negócio, DAX, conexão a fontes nem referências de campos em visuais. O GitHub registrou avisos sobre a migração das Actions fixadas de Node.js 20 para 24 e a futura mudança da imagem `ubuntu-latest`; acompanhar essas dependências ao atualizar o perfil.
+
+## Cobertura do perfil Fabric
+
+O perfil `fabric` distribui `.github/workflows/validate-fabric.yml`, `scripts/validate_fabric.py` e `tests/test_validate_fabric.py`. Use o mesmo fluxo acima com `--profile fabric` e `--approve-profile fabric`. O planejamento exige ao menos um arquivo `.platform` no inventário do projeto; esse sinal não ativa capabilities e não declara que o conteúdo já é válido. A Action valida o projeto inteiro, sem credenciais Fabric ou dependências Python externas.
+
+- `.platform`: JSON objeto, `metadata.type` e `metadata.displayName` não vazios, `config.version: "2.0"` e `config.logicalId` UUID único no root. IDs são preservados, inclusive em pastas com nomes diferentes do displayName. O perfil aplica um subconjunto estático explícito do [schema Microsoft v2](https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json); não exige todos os campos do schema (por exemplo, `$schema`), não baixa schemas nem usa URLs fornecidas pelo projeto como autoridade.
+- `Notebook`: exatamente um `notebook-content.py`, `.sql`, `.scala`, `.r` ou `.ipynb`. Texto precisa ser UTF-8 não vazio; ipynb precisa ser objeto JSON com `cells` array. Magics são aceitas; nenhum conteúdo é executado ou tratado como Python puro. Os formatos de texto seguem o Git Fabric. `.ipynb` é uma checagem estrutural adicional de export (somente objeto e cells), não uma afirmação de formato Git oficial ou validação completa de notebook.
+- `DataPipeline`: `pipeline-content.json` objeto com `properties` objeto. `activities` pode estar ausente ou ser array vazio; cada atividade presente exige `name`, `type` e `typeProperties` objeto. Tipos de atividade não são limitados a uma enumeração local.
+- Nenhum item, metadados inválidos, logicalIds duplicados, links/junctions, conteúdo ausente/inválido e outros tipos de item falham com diagnóstico. `item.metadata.json`/`item.config.json` são formato legado sem cobertura e falham explicitamente. Não há sucesso parcial silencioso: um Lakehouse ou Warehouse exige ampliação futura do perfil antes de ficar verde.
+- Workflow executa os testes distribuídos, validador offline e Gitleaks CLI com referências imutáveis herdadas do perfil Power BI. `contents: read` é a única permissão declarada.
+
+Fontes dos contratos: [formato de código no Git](https://learn.microsoft.com/en-us/fabric/cicd/git-integration/source-code-format), [controle de versão de notebooks](https://learn.microsoft.com/en-us/fabric/data-engineering/notebook-source-control-deployment) e [definição DataPipeline](https://learn.microsoft.com/en-us/rest/api/fabric/articles/item-management/definitions/datapipeline-definition). O exemplo antigo de `.platform` na página de formato Git difere do schema v2; este perfil exige `config.version` conforme o schema atual.
+
+Esses checks não validam sintaxe Spark/SQL, execução, dados, permissões de workspace, bindings remotos, configuração entre ambientes, deploy ou rollback. GUIDs de conexões não são classificados como segredos por heurística. Validade estrutural não prova comportamento no Fabric.
+
+Os testes locais incluem contratos positivos/negativos e materialização em projeto temporário separado, com idempotência, conflitos, permissões e bloqueio PROD. UAT remota em repositório DEV sintético será registrada separadamente quando executada; não há execução em workspace Fabric nesta etapa.
+
+Os dois templates tiveram o comando Gitleaks corrigido para manter dir --redact . antes do comentário shell da versão. Projetos já materializados precisam revisar essa atualização; o runtime não sobrescreve seus arquivos.
