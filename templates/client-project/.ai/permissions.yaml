@@ -1,10 +1,16 @@
 default: deny
 read:
-- docs/**
-- .ai/**
+- '**'
 write:
-- docs/deliverables/**
+- '**'
+never_access:
+- .env*
+- '**/.env*'
+- secrets/**
+- '**/secrets/**'
 never_modify:
-- '**/.env'
+- .env*
+- '**/.env*'
+- secrets/**
 - '**/secrets/**'
 production_write: false

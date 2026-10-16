@@ -1127,9 +1127,10 @@ def ci_project(
         raise DoAgentError("permissions.yaml exige default: deny")
     read = permissions.get("read", [])
     write = permissions.get("write", [])
+    never_access = permissions.get("never_access", [])
     never = permissions.get("never_modify", [])
     if not all(isinstance(group, list) and all(isinstance(item, str) for item in group)
-               for group in (read, write, never)):
+               for group in (read, write, never_access, never)):
         raise DoAgentError("permissions.yaml inválido")
 
     planned: list[str] = []
@@ -1155,6 +1156,8 @@ def ci_project(
         detail = {"source": source_name, "target": target_name, "sha256": hashlib.sha256(content).hexdigest()}
         file_details.append(detail)
         missing = []
+        if any(fnmatch.fnmatchcase(target_name, pattern) for pattern in never_access):
+            missing.append("never_access")
         if any(fnmatch.fnmatchcase(target_name, pattern) for pattern in never):
             missing.append("never_modify")
         if not any(fnmatch.fnmatchcase(target_name, pattern) for pattern in read):
@@ -1164,7 +1167,7 @@ def ci_project(
         if missing:
             blocked.append({"target": target_name, "reason": missing})
             detail["status"] = "permission-required"
-            if "read" in missing or "never_modify" in missing:
+            if "read" in missing or "never_access" in missing or "never_modify" in missing:
                 continue
         if target.exists():
             if not target.is_file():

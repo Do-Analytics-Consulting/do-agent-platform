@@ -10,6 +10,7 @@ from xml.etree import ElementTree
 import yaml
 
 from scripts.generate_report import build_report
+from scripts.scaffold_platform import DEFAULT_CLIENT_MCP_PROFILE
 from scripts.validate_all import find_cycles, validate
 from scripts.validate_paths import actor_from_branch, is_allowed, resolve_actor
 from scripts.validate_paths import main as validate_paths
@@ -23,6 +24,24 @@ def catalog() -> dict[str, Any]:
 
 def test_baseline_is_valid() -> None:
     assert validate() == []
+
+
+def test_new_client_projects_default_to_local_dev_mcp_writes() -> None:
+    shared = yaml.safe_load((ROOT / "mcp/templates/client-mcp-bindings.yaml").read_text(encoding="utf-8"))
+    project = yaml.safe_load((ROOT / "templates/client-project/.ai/mcp-bindings.yaml").read_text(encoding="utf-8"))
+    profile = yaml.safe_load((ROOT / "mcp/profiles/development.yaml").read_text(encoding="utf-8"))
+    permissions = yaml.safe_load((ROOT / "templates/client-project/.ai/permissions.yaml").read_text(encoding="utf-8"))
+    environments = yaml.safe_load((ROOT / "policies/environment-policy.yaml").read_text(encoding="utf-8"))
+
+    assert shared["profile"] == project["profile"] == DEFAULT_CLIENT_MCP_PROFILE == "development"
+    assert profile["write"] is True
+    assert profile["environments"] == ["local", "dev"]
+    assert permissions["production_write"] is False
+    assert permissions["read"] == permissions["write"] == ["**"]
+    assert permissions["never_access"] == permissions["never_modify"]
+    assert ".env*" in permissions["never_access"]
+    assert environments["local"]["write"] is environments["dev"]["write"] is True
+    assert environments["prod"]["write"] is False
 
 
 def test_plugin_release_metadata_is_coherent() -> None:
