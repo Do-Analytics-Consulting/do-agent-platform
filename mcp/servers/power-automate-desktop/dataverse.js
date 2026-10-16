@@ -55,8 +55,8 @@ export function createPadService({ getToken = azureCliToken, request = fetch } =
     if (!response.ok) throw new Error('Could not verify Dataverse environment type; write refused');
     let type;
     try { type = (await response.json()).Detail.OrganizationType; } catch { /* fail closed */ }
-    if (![5, 6, 13, 'CustomerTest', 'CustomerFreeTest', 'Developer'].includes(type)) {
-      throw new Error('Dataverse environment is not verified as sandbox or developer; write refused');
+    if (![5, 6, 12, 13, 'CustomerTest', 'CustomerFreeTest', 'Default', 'Developer'].includes(type)) {
+      throw new Error('Dataverse environment type is not allowed for writes; write refused');
     }
   }
 

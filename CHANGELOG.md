@@ -3,6 +3,7 @@
 ## [Unreleased]
 
 - Documentada a descoberta autônoma da URL da Web API do Dataverse para o MCP Desktop e a interpretação de `provisioned: false` do FlowAgent, com caso de avaliação.
+- Liberadas gravações MCP no tipo de organização Dataverse Default (12), mantendo bloqueio para tipos de produção e classificações desconhecidas.
 - Adicionado planejamento e materialização explícita de CI por projeto no Do Agent, começando por perfil Power BI PBIP/TMDL derivado de piloto validado; arquivos existentes e permissões do cliente são preservados.
 - Validada a materialização do perfil Power BI em segundo repositório sintético de DEV, com os jobs `pbip` e `secrets` aprovados na Action da PR.
 - Alinhados README e inventário de skills ao status publicado da capability Power Automate; documentada a instalação do MCP Desktop em cada máquina.

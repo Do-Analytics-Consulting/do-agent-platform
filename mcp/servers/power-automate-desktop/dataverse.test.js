@@ -87,17 +87,30 @@ test('Dataverse HTTP errors reveal only status, not response body', async () => 
   await assert.rejects(service.read(baseUrl, flowId), error => error.message === 'Dataverse HTTP 403');
 });
 
-test('writes fail closed for production or unverified environment type', async () => {
+test('writes allow Default, sandbox and developer types but reject production or unknown types', async () => {
   const { state, service } = fixture();
   state.orgType = 4;
-  await assert.rejects(service.apply(baseUrl, flowId, 'old', 'new', 'W/"1"'), /not verified as sandbox or developer/);
+  await assert.rejects(service.apply(baseUrl, flowId, 'old', 'new', 'W/"1"'), /type is not allowed/);
   assert.equal(state.writes, 0);
+  state.orgType = 12;
+  const applied = await service.apply(baseUrl, flowId, 'old', 'new', 'W/"1"');
+  assert.equal(state.writes, 1);
+  assert.equal(applied.etag, 'W/"2"');
+  state.orgType = 5;
+  const sandboxApplied = await service.apply(baseUrl, flowId, 'new', 'old', 'W/"2"');
+  assert.equal(state.writes, 2);
+  assert.equal(sandboxApplied.etag, 'W/"3"');
+  state.orgType = 13;
+  const developerApplied = await service.apply(baseUrl, flowId, 'old', 'new', 'W/"3"');
+  assert.equal(state.writes, 3);
+  assert.equal(developerApplied.etag, 'W/"4"');
   state.orgType = 'Default';
-  await assert.rejects(service.apply(baseUrl, flowId, 'old', 'new', 'W/"1"'), /not verified as sandbox or developer/);
-  assert.equal(state.writes, 0);
+  const namedDefaultApplied = await service.apply(baseUrl, flowId, 'new', 'old', 'W/"4"');
+  assert.equal(state.writes, 4);
+  assert.equal(namedDefaultApplied.etag, 'W/"5"');
   state.orgType = undefined;
-  await assert.rejects(service.apply(baseUrl, flowId, 'old', 'new', 'W/"1"'), /not verified as sandbox or developer/);
-  assert.equal(state.writes, 0);
+  await assert.rejects(service.apply(baseUrl, flowId, 'old', 'new', 'W/"5"'), /type is not allowed/);
+  assert.equal(state.writes, 4);
 });
 
 test('consecutive reads use the Dataverse URL supplied by each call', async () => {
