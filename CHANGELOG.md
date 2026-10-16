@@ -2,6 +2,7 @@
 
 ## [Unreleased]
 
+- Consolidado o status da plataforma após as PRs #48–#51, com inventário atual, permissões gerais local/dev, limites da conferência PAD e pendências de migração e UAT.
 - Projetos novos ou adotados sem `.ai/` passam a permitir leitura e escrita do projeto em local/dev e a usar o perfil MCP `development`; segredos e produção permanecem bloqueados.
 - Documentada a descoberta autônoma da URL da Web API do Dataverse para o MCP Desktop e a interpretação de `provisioned: false` do FlowAgent, com caso de avaliação.
 - Removida a restrição do MCP Desktop por tipo de ambiente Dataverse; gravações dependem das permissões Azure CLI, mantendo validação de fluxo PAD, ETag e releitura.

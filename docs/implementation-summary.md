@@ -3,12 +3,14 @@
 ## Resultado
 
 - Versão: `0.3.0`.
-- Agentes: 33.
-- Skills: 246.
-- MCPs conceituais: 10.
+- Agentes: 34.
+- Skills: 248.
+- MCPs registrados: 11.
 - Logos oficiais: 6 SVGs íntegros e versionados em `do-brand`.
-- Acesso direto de agentes a PROD: zero.
-- Segredos reais adicionados: nenhum.
+- Política padrão: escrita em PROD bloqueada.
+- Segredos devem permanecer fora dos artefatos versionados.
+
+Estado publicado, evidências e pendências: [status da plataforma](platform-status.md).
 
 ## Árvore
 
@@ -29,20 +31,6 @@ do-agent-platform
 │   ├── branch-protection.md
 │   ├── CODEOWNERS
 │   └── pull_request_template.md
-├── .specs
-│   └── features
-│       ├── active-analytics-capabilities
-│       │   ├── design.md
-│       │   ├── spec.md
-│       │   └── tasks.md
-│       ├── official-domain-sources
-│       │   ├── design.md
-│       │   ├── spec.md
-│       │   └── tasks.md
-│       └── scope-bound-capabilities
-│           ├── design.md
-│           ├── spec.md
-│           └── tasks.md
 ├── adapters
 │   ├── example.adapter.yaml
 │   ├── manifest.yaml
@@ -135,6 +123,20 @@ do-agent-platform
 │   │   │   ├── README.md
 │   │   │   └── workflow.md
 │   │   ├── data-quality-agent
+│   │   │   ├── evaluations
+│   │   │   ├── handoffs.yaml
+│   │   │   ├── instructions.md
+│   │   │   ├── manifest.yaml
+│   │   │   ├── README.md
+│   │   │   └── workflow.md
+│   │   ├── database-engineering-agent
+│   │   │   ├── evaluations
+│   │   │   ├── handoffs.yaml
+│   │   │   ├── instructions.md
+│   │   │   ├── manifest.yaml
+│   │   │   ├── README.md
+│   │   │   └── workflow.md
+│   │   ├── database-workloads-agent
 ```
 
 ## Agentes
@@ -145,7 +147,7 @@ do-agent-platform
 
 ### client-delivery
 
-`power-bi-semantic-model-agent`, `power-bi-report-agent`, `fabric-data-engineering-agent`, `databricks-data-engineering-agent`, `database-engineering-agent`, `power-automate-agent`, `data-quality-agent`, `data-architecture-agent`, `analytics-documentation-agent`
+`power-bi-semantic-model-agent`, `power-bi-report-agent`, `fabric-data-engineering-agent`, `databricks-data-engineering-agent`, `database-engineering-agent`, `database-workloads-agent`, `power-automate-agent`, `data-quality-agent`, `data-architecture-agent`, `analytics-documentation-agent`
 
 ### internal-operations
 
@@ -266,14 +268,14 @@ do-agent-platform
 
 ## Inventário e gates
 
-- `validate_all.py`: 33 agentes, 246 skills e 10 MCPs a validar.
-- `pytest`: 45 funções de teste versionadas; casos parametrizados são expandidos pelo runner.
-- `run_evaluations.py`: 1.457 casos básicos definidos; o script valida formato, não comportamento.
+- `validate_all.py`: 34 agentes, 248 skills e 11 MCPs a validar.
+- `pytest`: 78 funções de teste versionadas; casos parametrizados são expandidos pelo runner.
+- `run_evaluations.py`: 1.482 casos básicos definidos; o script valida formato; não comportamento.
 - `ruff check .`, `mypy`, `scan_secrets.py` e `check_links.py`: gates a executar antes da PR.
 
 ## Riscos e premissas
 
-- MCPs são conceituais; endpoints e comandos reais entram somente por variáveis de ambiente.
+- MCP registrado não comprova instalação, autenticação ou operação no host; conferir o contexto resolvido.
 - A proteção de `main` precisa ser ativada no provedor Git conforme `.github/branch-protection.md`.
 - Agentes `planned` têm contrato funcional, mas precisam de evolução especializada antes do uso produtivo.
-- Nenhum deploy ou push remoto foi executado.
+- Este inventário gerado não comprova execução dos gates, deploy ou UAT operacional.
