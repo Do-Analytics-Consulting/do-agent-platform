@@ -5,7 +5,7 @@ O Do Agent materializa um perfil de CI versionado no repositório do projeto por
 ## Fluxo
 
 1. O responsável confirma cliente, ambiente e perfil. O comando `ci` consulta o snapshot versionado da plataforma e apresenta os destinos propostos sem escrever arquivos.
-2. O projeto deve permitir explicitamente leitura e escrita nesses destinos em `.ai/permissions.yaml`. O template padrão não permite `.github/**` ou scripts de CI.
+2. O projeto deve permitir leitura e escrita nesses destinos em `.ai/permissions.yaml`. O template padrão permite edição do projeto em local/dev; `never_access`, `never_modify` e as permissões específicas do cliente prevalecem.
 3. `--approve-profile power-bi --expected-commit <snapshot_commit>` aplica apenas o perfil planejado no mesmo commit. Arquivos idênticos são preservados. Se algum destino existir com conteúdo divergente, a operação para sem substituir arquivos; o conflito é resolvido pelo responsável.
 4. A PR do projeto dispara o workflow local. O Codex pode consultar a execução durante a sessão de desenvolvimento e investigar logs; o runner não chama modelos.
 

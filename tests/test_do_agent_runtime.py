@@ -269,6 +269,9 @@ def test_adopt_preserves_existing_agents_file(tmp_path: Path) -> None:
     assert result["preserved"] == ["AGENTS.md"]
     bindings = yaml.safe_load((project / ".ai/mcp-bindings.yaml").read_text(encoding="utf-8"))
     assert bindings["profile"] == "development"
+    permissions = yaml.safe_load((project / ".ai/permissions.yaml").read_text(encoding="utf-8"))
+    assert permissions["read"] == permissions["write"] == ["**"]
+    assert permissions["production_write"] is False
 
 
 def test_resolve_returns_only_requested_effectively_active_capability(tmp_path: Path) -> None:
@@ -1297,6 +1300,11 @@ def test_ci_permissions_and_approval_are_fail_closed(tmp_path: Path, monkeypatch
         "never_modify": ["ci/**"],
     })
     with pytest.raises(runtime.DoAgentError, match="never_modify"):
+        runtime.ci_project(platform, **kwargs, approved_profile_id="example", expected_commit="abc123")
+    runtime._write_yaml(permissions, {
+        "default": "deny", "read": ["**"], "write": ["**"], "never_access": ["ci/**"],
+    })
+    with pytest.raises(runtime.DoAgentError, match="never_access"):
         runtime.ci_project(platform, **kwargs, approved_profile_id="example", expected_commit="abc123")
 
 

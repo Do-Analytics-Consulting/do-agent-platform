@@ -1326,9 +1326,10 @@ def extras() -> None:
         f"{c}/.ai/permissions.yaml",
         {
             "default": "deny",
-            "read": ["docs/**", ".ai/**"],
-            "write": ["docs/deliverables/**"],
-            "never_modify": ["**/.env", "**/secrets/**"],
+            "read": ["**"],
+            "write": ["**"],
+            "never_access": [".env*", "**/.env*", "secrets/**", "**/secrets/**"],
+            "never_modify": [".env*", "**/.env*", "secrets/**", "**/secrets/**"],
             "production_write": False,
         },
     )

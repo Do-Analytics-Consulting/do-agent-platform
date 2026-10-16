@@ -47,7 +47,7 @@ Ao concluir `compose`, informe que uma nova tarefa do Codex é necessária para 
 
 Antes de planejar, usar ferramentas ou editar:
 
-1. Leia `.ai/project.yaml` e `.ai/capabilities.yaml`.
+1. Leia `.ai/project.yaml`, `.ai/capabilities.yaml` e `.ai/permissions.yaml`. `never_access` proíbe leitura e escrita; `never_modify` proíbe escrita, mesmo quando `read` ou `write` contêm `**`.
 2. Identifique a capability configurada que corresponde à tarefa. Se ela ainda não estiver ativa, execute `discover`, apresente as evidências e peça confirmação antes de `compose`; nunca habilite por inferência silenciosa.
 3. Execute `validate` com o cliente e ambiente confirmados.
 4. Execute `resolve`, passando cada capability selecionada com `--capability`.

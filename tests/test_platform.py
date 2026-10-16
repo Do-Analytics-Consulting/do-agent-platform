@@ -31,12 +31,17 @@ def test_new_client_projects_default_to_local_dev_mcp_writes() -> None:
     project = yaml.safe_load((ROOT / "templates/client-project/.ai/mcp-bindings.yaml").read_text(encoding="utf-8"))
     profile = yaml.safe_load((ROOT / "mcp/profiles/development.yaml").read_text(encoding="utf-8"))
     permissions = yaml.safe_load((ROOT / "templates/client-project/.ai/permissions.yaml").read_text(encoding="utf-8"))
+    environments = yaml.safe_load((ROOT / "policies/environment-policy.yaml").read_text(encoding="utf-8"))
 
     assert shared["profile"] == project["profile"] == DEFAULT_CLIENT_MCP_PROFILE == "development"
     assert profile["write"] is True
     assert profile["environments"] == ["local", "dev"]
     assert permissions["production_write"] is False
-    assert permissions["write"] == ["docs/deliverables/**"]
+    assert permissions["read"] == permissions["write"] == ["**"]
+    assert permissions["never_access"] == permissions["never_modify"]
+    assert ".env*" in permissions["never_access"]
+    assert environments["local"]["write"] is environments["dev"]["write"] is True
+    assert environments["prod"]["write"] is False
 
 
 def test_plugin_release_metadata_is_coherent() -> None:

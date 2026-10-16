@@ -2,6 +2,8 @@
 
 Copie para um repositório isolado, preencha `.ai/project.yaml` e não inclua segredos.
 
+Em `local` e `dev`, o template permite ler e editar arquivos do projeto inteiro, inclusive `.ai/` e `.github/`. `never_access` proíbe acesso a segredos; `never_modify` impede sua alteração. Escrita em produção permanece bloqueada. Esta política governa o projeto; ferramentas externas também exigem suas próprias permissões.
+
 Antes de planejar ou alterar qualquer arquivo, confirme o cliente e o ambiente:
 
 ```powershell
