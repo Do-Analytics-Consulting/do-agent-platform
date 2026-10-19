@@ -57,6 +57,22 @@ MCP, as permissões da identidade no serviço nem os controles próprios de cada
 servidor. Selecionar `local` descreve o contexto do projeto, não torna local o
 recurso remoto que uma ferramenta acessa.
 
+## Qualidade antes de distribuir
+
+O `Code Health` do Repowise avalia principalmente os arquivos de código analisados;
+não mede a qualidade das instruções em Markdown/YAML nem a execução dos agentes.
+Para distribuir a plataforma, os gates relevantes são a validação de manifestos,
+schemas, catálogo e dependências (`validate_all.py`), os links, o scan de segredos,
+os testes do runtime e dos perfis de CI. `run_evaluations.py` confirma a estrutura
+dos casos de avaliação, mas não executa agentes; a avaliação comportamental segue
+o [protocolo próprio](agent-evaluation.md).
+
+O runtime possui testes para bootstrap, composição, permissões e aprovação de MCP.
+A regressão de falha do instalador de MCP de projeto confirma que o kit copiado é
+removido e que não há recibo de instalação quando o comando falha. Uma nota de
+manutenibilidade isolada não substitui esses testes nem justifica refatorar o
+scaffold sem comportamento a preservar e evidência de risco.
+
 ## PAD concluído por aceite do responsável
 
 Em 2026-10-16, após o teste local, o responsável determinou: "Considere, PAD

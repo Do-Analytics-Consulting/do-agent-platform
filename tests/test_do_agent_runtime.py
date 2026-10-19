@@ -1245,6 +1245,44 @@ def test_install_mcp_requires_matching_approval_and_records_only_metadata(
     }]
 
 
+def test_install_mcp_failure_removes_project_kit_without_receipt(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    runtime = load_runtime()
+    platform_dir = tmp_path / "platform"
+    (platform_dir / "mcp").mkdir(parents=True)
+    shutil.copy2(ROOT / "mcp/registry.yaml", platform_dir / "mcp/registry.yaml")
+    platform = runtime.PlatformSnapshot(platform_dir, "https://github.com/example/platform", "main", "abc123")
+    project = tmp_path / "project"
+    project.mkdir()
+    monkeypatch.setattr(
+        runtime,
+        "validate_project",
+        lambda *_args, **_kwargs: {"capabilities": [{"mcp_servers": ["databricks-local"]}]},
+    )
+
+    def fake_fetch(_installation, destination):
+        kit = destination / "databricks-mcp"
+        kit.mkdir(parents=True)
+        (kit / "configurar_databricks.ps1").write_text("# fixture", encoding="utf-8")
+        return destination
+
+    def fail_installer(command, **_kwargs):
+        raise runtime.subprocess.CalledProcessError(1, command)
+
+    monkeypatch.setattr(runtime, "_fetch_mcp_kit", fake_fetch)
+    monkeypatch.setattr(runtime.subprocess, "run", fail_installer)
+
+    with pytest.raises(runtime.DoAgentError, match="instalação do MCP falhou"):
+        runtime.install_mcp(
+            platform, project=project, confirmed_client="acme", environment="dev",
+            server_id="databricks-local", approved_server_id="databricks-local",
+        )
+
+    assert not (project / "databricks-mcp").exists()
+    assert not (project / ".ai/mcp-installations.yaml").exists()
+
+
 def test_install_mcp_refreshes_resolved_mcp_details(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     runtime = load_runtime()
     platform = snapshot(tmp_path)

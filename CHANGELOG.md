@@ -2,6 +2,7 @@
 
 ## [Unreleased]
 
+- Adicionada regressão para falha do instalador MCP de projeto: o runtime remove o kit copiado e não registra instalação quando o comando falha. O status agora distingue Code Health da qualidade das instruções e dos gates de distribuição.
 - Corrigida a validação de ownership para conferir origem e destino de renames; o bootstrap agora desfaz arquivos materializados quando uma etapa tardia falha, com regressões para os dois casos.
 - O verificador de links agora examina Markdown rastreado pelo Git, sem confundir clones e ferramentas locais ignorados com documentação da plataforma.
 - Aprofundadas 11 skills transversais ativas e seus casos de avaliação situacional; o gate informa explicitamente que valida definições, não comportamento. Adicionado protocolo de avaliação manual.
