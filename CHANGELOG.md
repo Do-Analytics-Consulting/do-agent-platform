@@ -2,6 +2,7 @@
 
 ## [Unreleased]
 
+- Adicionado guia prático de desenvolvimento com agentes Do Agent, incluindo bootstrap, preflight, `do-spec-driven`, papéis, PR, CI e handoff local; README e instalação agora apontam para o fluxo.
 - Adicionado perfil CI Databricks offline para bundles YAML com jobs e tarefas notebook/Python locais: includes e arquivos, chaves e dependências de tarefas, testes e scan de segredos. Cobertura limitada e explícita, sem autenticação, execução ou deploy; materialização preserva permissões e arquivos existentes.
 
 - Adicionado perfil CI Fabric offline para `.platform` v2, Notebook e DataPipeline, com testes distribuídos, materialização governada e workflow sem credenciais Fabric; tipos sem cobertura falham explicitamente.

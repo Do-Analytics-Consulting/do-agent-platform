@@ -2,6 +2,8 @@
 
 Este guia padroniza a instalação do plugin `do-agent` em uma máquina Windows e a adoção de projetos pela `do-agent-platform`.
 
+Depois da instalação, siga o [guia de trabalho com agentes](do-agent-usage-guide.md) para abrir demandas, usar `do-spec-driven`, revisar mudanças e retomar sessões.
+
 ## Pré-requisitos
 
 - Codex instalado e autenticado com a conta de trabalho;

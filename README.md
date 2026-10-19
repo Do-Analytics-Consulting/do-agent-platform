@@ -4,6 +4,8 @@ Plataforma da Do Analytics para governar agentes especialistas, skills, MCPs e p
 
 Consulte o [status da plataforma](docs/platform-status.md) para entregas publicadas, evidências operacionais e próximos passos.
 
+Para trabalhar com agentes em um projeto, siga o [guia de uso da plataforma](docs/do-agent-usage-guide.md): da adoção e do preflight à implementação, revisão, PR e handoff.
+
 ## Arquitetura
 
 ```mermaid
