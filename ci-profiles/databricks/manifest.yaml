@@ -1,0 +1,8 @@
+id: databricks
+files:
+  - source: files/.github/workflows/validate-databricks.yml
+    target: .github/workflows/validate-databricks.yml
+  - source: files/scripts/validate_databricks.py
+    target: scripts/validate_databricks.py
+  - source: files/tests/test_validate_databricks.py
+    target: tests/test_validate_databricks.py

@@ -1120,6 +1120,12 @@ def ci_project(
                     for path, name, _suffix in inventory["files"] if name == ".platform"]
         if not evidence:
             raise DoAgentError("perfil fabric exige evidência .platform no projeto")
+    if profile_id == "databricks":
+        inventory = _project_inventory(project, _load_discovery_profiles(snapshot))
+        evidence = [{"kind": "file", "path": path, "signal": "databricks.yml"}
+                    for path, _name, _suffix in inventory["files"] if path == "databricks.yml"]
+        if not evidence:
+            raise DoAgentError("perfil databricks exige evidência databricks.yml na raiz do projeto")
     profile_root = _ci_path(snapshot.path.resolve(), f"ci-profiles/{profile_id}")
     manifest = _load_yaml(_ci_path(profile_root, "manifest.yaml"))
     files = manifest.get("files")
