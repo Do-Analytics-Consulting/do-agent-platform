@@ -70,4 +70,6 @@ Confira os destinos e o commit do snapshot no JSON retornado. Para aplicar, repi
 
 O projeto deve autorizar explicitamente leitura e escrita nos destinos do perfil em `.ai/permissions.yaml`. O template padrão não autoriza `.github/**` nem os scripts de CI. Ajustar essa allowlist é uma decisão do responsável pelo projeto. O comando rejeita PROD. Após aplicar, revise os arquivos gerados na branch do projeto e abra uma PR para que a Action seja executada.
 
+O perfil `fabric` usa o mesmo comando com `--profile fabric` e `--approve-profile fabric`: valida offline `.platform` v2, Notebook e DataPipeline, com testes e scan de segredos. Exige evidência `.platform`; outros tipos e metadados legados falham explicitamente. Não executa notebooks/pipelines nem acessa workspaces ou conexões Fabric.
+
 Cobertura, limites e evidência do piloto estão em [CI por projeto](../../docs/project-ci-validation.md).

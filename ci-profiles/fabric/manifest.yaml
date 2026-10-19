@@ -1,0 +1,8 @@
+id: fabric
+files:
+  - source: files/.github/workflows/validate-fabric.yml
+    target: .github/workflows/validate-fabric.yml
+  - source: files/scripts/validate_fabric.py
+    target: scripts/validate_fabric.py
+  - source: files/tests/test_validate_fabric.py
+    target: tests/test_validate_fabric.py

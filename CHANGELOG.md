@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Adicionado perfil CI Fabric offline para `.platform` v2, Notebook e DataPipeline, com testes distribuídos, materialização governada e workflow sem credenciais Fabric; tipos sem cobertura falham explicitamente.
+
 - Registrado aceite do responsável encerrando a frente PAD; validações adicionais deixam de ser gates e o próximo planejamento de CI é o perfil de software.
 - Consolidado o status da plataforma após as PRs #48–#51, com inventário atual, permissões gerais local/dev, limites da conferência PAD e pendências de migração e UAT.
 - Projetos novos ou adotados sem `.ai/` passam a permitir leitura e escrita do projeto em local/dev e a usar o perfil MCP `development`; segredos e produção permanecem bloqueados.
