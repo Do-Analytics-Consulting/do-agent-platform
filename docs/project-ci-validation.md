@@ -13,6 +13,11 @@ O perfil é distribuído pelo commit do snapshot da plataforma. Projetos que já
 
 ## Cobertura do perfil Power BI
 
+A ampliação para validação técnica de expressões DAX está em prova de ferramenta.
+O [relatório de prontidão](power-bi-dax-validation.md) registra a limitação observada do
+MCP offline e a dependência de escolher um validador apropriado. Essa investigação não
+acrescenta um gate DAX ao perfil distribuído.
+
 - Estrutura PBIP: referências de relatório/modelo, JSON, TMDL presente e consistência das páginas. Uma página pode ser removida se `pageOrder`, arquivos e páginas ativa/inicial continuarem coerentes.
 - TMDL: app .NET 8 chama `TmdlSerializer.DeserializeDatabaseFromFolder` do pacote `Microsoft.AnalysisServices` 19.118.3.0. A [documentação Microsoft](https://learn.microsoft.com/en-us/analysis-services/tmdl/tmdl-how-to?view=sql-analysis-services-2025) descreve os erros de sintaxe e metadados que a desserialização detecta.
 - Segredos: Gitleaks CLI no workflow, sem `gitleaks-action`.

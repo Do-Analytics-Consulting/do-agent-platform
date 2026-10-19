@@ -1,0 +1,37 @@
+{
+  "name": "DoDaxProof",
+  "id": "DoDaxProof",
+  "compatibilityLevel": 1600,
+  "model": {
+    "culture": "en-US",
+    "tables": [
+      {
+        "name": "Sales",
+        "columns": [
+          {
+            "name": "Amount",
+            "dataType": "decimal",
+            "sourceColumn": "Amount"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Synthetic",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": "#table(type table [Amount = number], {{10}, {20}})"
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Total",
+            "expression": "SUM('Sales'[Missing])",
+            "formatString": "0.00"
+          }
+        ]
+      }
+    ]
+  }
+}

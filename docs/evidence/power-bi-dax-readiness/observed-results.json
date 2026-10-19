@@ -1,0 +1,407 @@
+{
+  "date": "2026-10-19",
+  "context": "Do Analytics, local synthetic fixtures; no live server/workspace or customer data",
+  "tools": "Power BI modeling MCP available in this session; package version not reported by tool response",
+  "cases": [
+    {
+      "case": "valid",
+      "connect": {
+        "request": {
+          "operation": "ConnectBimFile",
+          "bimFilePath": "C:/Users/doana/dev/do-agent-platform/.test-tmp-power-bi-dax-worktree/.specs/features/power-bi-dax-validation/proof/valid.bim"
+        },
+        "response": {
+          "isError": false,
+          "body": [
+            {
+              "message": "Successfully loaded database 'DoDaxProof' from BIM file",
+              "operation": "ConnectBimFile",
+              "data": {
+                "connectionName": "BIM-DoDaxProof",
+                "databaseName": "DoDaxProof",
+                "filePath": "C:/Users/doana/dev/do-agent-platform/.test-tmp-power-bi-dax-worktree/.specs/features/power-bi-dax-validation/proof/valid.bim",
+                "tablesLoaded": 1,
+                "measuresLoaded": 1,
+                "relationshipsLoaded": 0,
+                "loadedAt": "2026-10-19T16:40:21.1101538Z"
+              }
+            }
+          ]
+        }
+      },
+      "get": {
+        "request": {
+          "operation": "Get",
+          "connectionName": "BIM-DoDaxProof",
+          "references": [
+            {
+              "tableName": "Sales",
+              "name": "Total"
+            }
+          ]
+        },
+        "response": {
+          "isError": false,
+          "body": [
+            {
+              "message": "Processed 1 measure(s): 1 succeeded, 0 failed",
+              "operation": "Get",
+              "summary": {
+                "totalItems": 1,
+                "successCount": 1,
+                "failureCount": 0,
+                "executionTime": "00:00:00.0001667"
+              },
+              "results": [
+                {
+                  "message": "Successfully retrieved measure 'Total'",
+                  "index": 0,
+                  "itemIdentifier": "Total",
+                  "data": {
+                    "tableName": "Sales",
+                    "name": "Total",
+                    "expression": "SUM('Sales'[Amount])",
+                    "description": "",
+                    "formatString": "0.00",
+                    "isHidden": false,
+                    "isSimpleMeasure": false,
+                    "displayFolder": "",
+                    "dataType": "Unknown",
+                    "dataCategory": "",
+                    "lineageTag": "",
+                    "sourceLineageTag": "",
+                    "annotations": [],
+                    "extendedProperties": [],
+                    "state": "Ready",
+                    "errorMessage": "",
+                    "modifiedTime": "0001-01-01T00:00:00",
+                    "structureModifiedTime": "0001-01-01T00:00:00"
+                  },
+                  "warnings": []
+                }
+              ],
+              "warnings": []
+            }
+          ]
+        }
+      },
+      "validate": {
+        "request": {
+          "operation": "Validate",
+          "connectionName": "BIM-DoDaxProof",
+          "query": "EVALUATE ROW(\"Total\", [Total])",
+          "timeoutSeconds": 10
+        },
+        "response": {
+          "isError": true,
+          "body": [
+            {
+              "message": "Error validating DAX query: DAX query operations are not supported on offline connections",
+              "operation": "Validate"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case": "missing-column",
+      "connect": {
+        "request": {
+          "operation": "ConnectBimFile",
+          "bimFilePath": "C:/Users/doana/dev/do-agent-platform/.test-tmp-power-bi-dax-worktree/.specs/features/power-bi-dax-validation/proof/missing-column.bim"
+        },
+        "response": {
+          "isError": false,
+          "body": [
+            {
+              "message": "Successfully loaded database 'DoDaxProof' from BIM file",
+              "operation": "ConnectBimFile",
+              "data": {
+                "connectionName": "BIM-DoDaxProof",
+                "databaseName": "DoDaxProof",
+                "filePath": "C:/Users/doana/dev/do-agent-platform/.test-tmp-power-bi-dax-worktree/.specs/features/power-bi-dax-validation/proof/missing-column.bim",
+                "tablesLoaded": 1,
+                "measuresLoaded": 1,
+                "relationshipsLoaded": 0,
+                "loadedAt": "2026-10-19T16:40:21.5825896Z"
+              }
+            }
+          ]
+        }
+      },
+      "get": {
+        "request": {
+          "operation": "Get",
+          "connectionName": "BIM-DoDaxProof",
+          "references": [
+            {
+              "tableName": "Sales",
+              "name": "Total"
+            }
+          ]
+        },
+        "response": {
+          "isError": false,
+          "body": [
+            {
+              "message": "Processed 1 measure(s): 1 succeeded, 0 failed",
+              "operation": "Get",
+              "summary": {
+                "totalItems": 1,
+                "successCount": 1,
+                "failureCount": 0,
+                "executionTime": "00:00:00.0000451"
+              },
+              "results": [
+                {
+                  "message": "Successfully retrieved measure 'Total'",
+                  "index": 0,
+                  "itemIdentifier": "Total",
+                  "data": {
+                    "tableName": "Sales",
+                    "name": "Total",
+                    "expression": "SUM('Sales'[Missing])",
+                    "description": "",
+                    "formatString": "0.00",
+                    "isHidden": false,
+                    "isSimpleMeasure": false,
+                    "displayFolder": "",
+                    "dataType": "Unknown",
+                    "dataCategory": "",
+                    "lineageTag": "",
+                    "sourceLineageTag": "",
+                    "annotations": [],
+                    "extendedProperties": [],
+                    "state": "Ready",
+                    "errorMessage": "",
+                    "modifiedTime": "0001-01-01T00:00:00",
+                    "structureModifiedTime": "0001-01-01T00:00:00"
+                  },
+                  "warnings": []
+                }
+              ],
+              "warnings": []
+            }
+          ]
+        }
+      },
+      "validate": {
+        "request": {
+          "operation": "Validate",
+          "connectionName": "BIM-DoDaxProof",
+          "query": "EVALUATE ROW(\"Total\", [Total])",
+          "timeoutSeconds": 10
+        },
+        "response": {
+          "isError": true,
+          "body": [
+            {
+              "message": "Error validating DAX query: DAX query operations are not supported on offline connections",
+              "operation": "Validate"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case": "invalid-syntax",
+      "connect": {
+        "request": {
+          "operation": "ConnectBimFile",
+          "bimFilePath": "C:/Users/doana/dev/do-agent-platform/.test-tmp-power-bi-dax-worktree/.specs/features/power-bi-dax-validation/proof/invalid-syntax.bim"
+        },
+        "response": {
+          "isError": false,
+          "body": [
+            {
+              "message": "Successfully loaded database 'DoDaxProof' from BIM file",
+              "operation": "ConnectBimFile",
+              "data": {
+                "connectionName": "BIM-DoDaxProof",
+                "databaseName": "DoDaxProof",
+                "filePath": "C:/Users/doana/dev/do-agent-platform/.test-tmp-power-bi-dax-worktree/.specs/features/power-bi-dax-validation/proof/invalid-syntax.bim",
+                "tablesLoaded": 1,
+                "measuresLoaded": 1,
+                "relationshipsLoaded": 0,
+                "loadedAt": "2026-10-19T16:40:21.6753861Z"
+              }
+            }
+          ]
+        }
+      },
+      "get": {
+        "request": {
+          "operation": "Get",
+          "connectionName": "BIM-DoDaxProof",
+          "references": [
+            {
+              "tableName": "Sales",
+              "name": "Total"
+            }
+          ]
+        },
+        "response": {
+          "isError": false,
+          "body": [
+            {
+              "message": "Processed 1 measure(s): 1 succeeded, 0 failed",
+              "operation": "Get",
+              "summary": {
+                "totalItems": 1,
+                "successCount": 1,
+                "failureCount": 0,
+                "executionTime": "00:00:00.0000398"
+              },
+              "results": [
+                {
+                  "message": "Successfully retrieved measure 'Total'",
+                  "index": 0,
+                  "itemIdentifier": "Total",
+                  "data": {
+                    "tableName": "Sales",
+                    "name": "Total",
+                    "expression": "SUM(",
+                    "description": "",
+                    "formatString": "0.00",
+                    "isHidden": false,
+                    "isSimpleMeasure": false,
+                    "displayFolder": "",
+                    "dataType": "Unknown",
+                    "dataCategory": "",
+                    "lineageTag": "",
+                    "sourceLineageTag": "",
+                    "annotations": [],
+                    "extendedProperties": [],
+                    "state": "Ready",
+                    "errorMessage": "",
+                    "modifiedTime": "0001-01-01T00:00:00",
+                    "structureModifiedTime": "0001-01-01T00:00:00"
+                  },
+                  "warnings": []
+                }
+              ],
+              "warnings": []
+            }
+          ]
+        }
+      },
+      "validate": {
+        "request": {
+          "operation": "Validate",
+          "connectionName": "BIM-DoDaxProof",
+          "query": "EVALUATE ROW(\"Total\", [Total])",
+          "timeoutSeconds": 10
+        },
+        "response": {
+          "isError": true,
+          "body": [
+            {
+              "message": "Error validating DAX query: DAX query operations are not supported on offline connections",
+              "operation": "Validate"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case": "circular",
+      "connect": {
+        "request": {
+          "operation": "ConnectBimFile",
+          "bimFilePath": "C:/Users/doana/dev/do-agent-platform/.test-tmp-power-bi-dax-worktree/.specs/features/power-bi-dax-validation/proof/circular.bim"
+        },
+        "response": {
+          "isError": false,
+          "body": [
+            {
+              "message": "Successfully loaded database 'DoDaxProof' from BIM file",
+              "operation": "ConnectBimFile",
+              "data": {
+                "connectionName": "BIM-DoDaxProof",
+                "databaseName": "DoDaxProof",
+                "filePath": "C:/Users/doana/dev/do-agent-platform/.test-tmp-power-bi-dax-worktree/.specs/features/power-bi-dax-validation/proof/circular.bim",
+                "tablesLoaded": 1,
+                "measuresLoaded": 2,
+                "relationshipsLoaded": 0,
+                "loadedAt": "2026-10-19T16:40:21.760547Z"
+              }
+            }
+          ]
+        }
+      },
+      "get": {
+        "request": {
+          "operation": "Get",
+          "connectionName": "BIM-DoDaxProof",
+          "references": [
+            {
+              "tableName": "Sales",
+              "name": "Total"
+            }
+          ]
+        },
+        "response": {
+          "isError": false,
+          "body": [
+            {
+              "message": "Processed 1 measure(s): 1 succeeded, 0 failed",
+              "operation": "Get",
+              "summary": {
+                "totalItems": 1,
+                "successCount": 1,
+                "failureCount": 0,
+                "executionTime": "00:00:00.0000511"
+              },
+              "results": [
+                {
+                  "message": "Successfully retrieved measure 'Total'",
+                  "index": 0,
+                  "itemIdentifier": "Total",
+                  "data": {
+                    "tableName": "Sales",
+                    "name": "Total",
+                    "expression": "[Other] + 1",
+                    "description": "",
+                    "formatString": "",
+                    "isHidden": false,
+                    "isSimpleMeasure": false,
+                    "displayFolder": "",
+                    "dataType": "Unknown",
+                    "dataCategory": "",
+                    "lineageTag": "",
+                    "sourceLineageTag": "",
+                    "annotations": [],
+                    "extendedProperties": [],
+                    "state": "Ready",
+                    "errorMessage": "",
+                    "modifiedTime": "0001-01-01T00:00:00",
+                    "structureModifiedTime": "0001-01-01T00:00:00"
+                  },
+                  "warnings": []
+                }
+              ],
+              "warnings": []
+            }
+          ]
+        }
+      },
+      "validate": {
+        "request": {
+          "operation": "Validate",
+          "connectionName": "BIM-DoDaxProof",
+          "query": "EVALUATE ROW(\"Total\", [Total])",
+          "timeoutSeconds": 10
+        },
+        "response": {
+          "isError": true,
+          "body": [
+            {
+              "message": "Error validating DAX query: DAX query operations are not supported on offline connections",
+              "operation": "Validate"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
