@@ -25,6 +25,8 @@ Revise o plano com o agente. Confirme **cliente (`client_id`), nome, owner, ambi
 
 O projeto passa a ter governança em `.ai/`, skills selecionadas em `.agents/skills` e descrições de agentes em `.codex/agents`. Abra outra tarefa do Codex após a composição para carregá-las. Esses arquivos **não são processos ou subagentes em execução**: descrevem papéis e procedimentos disponíveis ao agente da conversa. A composição não instala automaticamente MCPs ou CI. [Detalhes do bootstrap](../plugins/do-agent/skills/do-agent-bootstrap/SKILL.md).
 
+Ao citar um agente pelo ID na conversa, peça que o Codex use a definição materializada e confirme no `resolve` que a capability está ativa. A menção ao ID não inicia, por si só, um subagente separado; quando precisar de delegação real, peça essa ação explicitamente e confira o resultado.
+
 ## 2. Comece cada demanda com contexto e preflight
 
 Abra o repositório governado e informe um resultado observável, escopo e restrições. Peça que o agente leia `.ai/project.yaml`, `.ai/capabilities.yaml`, `.ai/permissions.yaml` e `AGENTS.md`, execute `validate` com cliente/ambiente confirmados e `resolve` para as capabilities da tarefa **antes de planejar a solução ou editar**. Depois, leia os manifestos dos agentes e das skills resolvidos e o ownership pertinente à mudança. O `resolve` informa quais agentes, skills e MCPs estão permitidos e o estado dos MCPs; uma sugestão de MCP não autoriza instalação ou login.

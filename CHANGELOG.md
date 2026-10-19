@@ -2,6 +2,7 @@
 
 ## [Unreleased]
 
+- Alinhados o guia de instalação e a skill de bootstrap ao `--owner` obrigatório; esclarecido que o bootstrap preserva `AGENTS.md` existente, registra intenção somente quando informada e que citar um agente materializado não inicia um subagente.
 - Adicionada regressão para falha do instalador MCP de projeto: o runtime remove o kit copiado e não registra instalação quando o comando falha. O status agora distingue Code Health da qualidade das instruções e dos gates de distribuição.
 - Corrigida a validação de ownership para conferir origem e destino de renames; o bootstrap agora desfaz arquivos materializados quando uma etapa tardia falha, com regressões para os dois casos.
 - O verificador de links agora examina Markdown rastreado pelo Git, sem confundir clones e ferramentas locais ignorados com documentação da plataforma.
