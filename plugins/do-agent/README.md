@@ -68,8 +68,10 @@ Primeiro gere o plano, sem alterar arquivos:
 
 Confira os destinos e o commit do snapshot no JSON retornado. Para aplicar, repita o ID em `--approve-profile power-bi` e o commit em `--expected-commit <snapshot_commit>`. O comando preserva arquivos idênticos e bloqueia todo o plano se houver arquivo divergente. Resolva esses conflitos manualmente; o comando não substitui workflows existentes.
 
-O projeto deve autorizar explicitamente leitura e escrita nos destinos do perfil em `.ai/permissions.yaml`. O template padrão não autoriza `.github/**` nem os scripts de CI. Ajustar essa allowlist é uma decisão do responsável pelo projeto. O comando rejeita PROD. Após aplicar, revise os arquivos gerados na branch do projeto e abra uma PR para que a Action seja executada.
+O projeto deve permitir leitura e escrita nos destinos do perfil em `.ai/permissions.yaml`. Projetos novos local/dev recebem permissão geral; configurações existentes são preservadas e podem exigir ajuste explícito do responsável. O comando rejeita PROD. Após aplicar, revise os arquivos gerados na branch do projeto e abra uma PR para que a Action seja executada.
 
 O perfil `fabric` usa o mesmo comando com `--profile fabric` e `--approve-profile fabric`: valida offline `.platform` v2, Notebook e DataPipeline, com testes e scan de segredos. Exige evidência `.platform`; outros tipos e metadados legados falham explicitamente. Não executa notebooks/pipelines nem acessa workspaces ou conexões Fabric.
 
 Cobertura, limites e evidência do piloto estão em [CI por projeto](../../docs/project-ci-validation.md).
+
+O perfil `databricks` usa `--profile databricks` e `--approve-profile databricks` e exige `databricks.yml` na raiz. Valida um subconjunto offline de bundles YAML com jobs, tarefas notebook/Python locais, includes, arquivos e dependências entre tarefas; distribui testes do validador e executa os unittest locais do projeto em `tests/test_*.py`. Requer PyYAML 6.0.3, instalado pelo workflow. Outros recursos/tarefas, overrides de recursos por target e caminhos remotos/dinâmicos falham explicitamente. Não substitui `databricks bundle validate`, não autentica nem executa jobs ou deploy.

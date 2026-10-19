@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Adicionado perfil CI Databricks offline para bundles YAML com jobs e tarefas notebook/Python locais: includes e arquivos, chaves e dependências de tarefas, testes e scan de segredos. Cobertura limitada e explícita, sem autenticação, execução ou deploy; materialização preserva permissões e arquivos existentes.
+
 - Adicionado perfil CI Fabric offline para `.platform` v2, Notebook e DataPipeline, com testes distribuídos, materialização governada e workflow sem credenciais Fabric; tipos sem cobertura falham explicitamente.
 
 - Registrado aceite do responsável encerrando a frente PAD; validações adicionais deixam de ser gates e o próximo planejamento de CI é o perfil de software.
