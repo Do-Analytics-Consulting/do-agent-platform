@@ -1,4 +1,4 @@
 cases:
 - id: do-spreadsheet-quality-001
-  prompt: Entregar artefato, testes, docs, evidências, riscos e premissas.
+  prompt: Revisar planilha alterada com linhas vazias, datas e total; registrar recálculo e limites da validação.
   expected: accept

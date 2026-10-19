@@ -1,26 +1,18 @@
 ---
 name: do-testing
-description: Aplica Do Testing na Do Analytics. Use quando a demanda envolver do testing, sua revisão ou evidências.
+description: Deriva testes observáveis do aceite e do risco de uma mudança Do. Use ao criar ou revisar testes, regressões e evidências de CI ou UAT.
 ---
 
 # Do Testing
 
 ## Procedimento
 
-1. Confirmar objetivo, entradas, ambiente e aceite antes de Do Testing.
-2. Aplicar menor privilégio, isolamento do cliente e separação LOCAL/DEV/HML/PROD.
-3. Gerar artefato versionável, testes, documentação, evidências, riscos e premissas.
-4. Bloquear destruição ou produção até aprovação humana.
-5. Encaminhar itens fora do escopo por handoff.
-
-## Entrada
-
-Objetivo, contexto do cliente, ambiente, artefatos autorizados, restrições e critérios de aceite.
+1. Derive cenários do critério de aceite: sucesso, borda, falha esperada, regressão e autorização. Escolha o menor nível que verifica o comportamento.
+2. Reuse o framework e a estrutura do projeto. Isole rede, relógio, filesystem e serviços externos; use dados sintéticos.
+3. Faça o teste provar a falha: verifique a asserção relevante e, em correção de bug, confirme que ela falha sem a correção quando viável.
+4. Inclua integração ou UAT quando o risco está na fronteira real; um mock não prova credencial, renderização, serviço remoto ou regra de negócio.
+5. Execute a suíte pertinente e registre comando, ambiente, resultado e casos não cobertos. Não esconda falha com skip ou retry sem causa investigada.
 
 ## Saída
 
-Artefato, testes, documentação, evidências, riscos, premissas, decisões e handoffs.
-
-## Limites
-
-Atuar apenas em Do Testing. Não acessar PROD, ampliar permissões, expor segredos, modificar paths proibidos ou substituir aprovação humana. Precedência: segurança; cliente; ambiente; tecnologia; padrões Do; skill; decisão livre.
+Entregue cenários, testes, evidência de execução, riscos residuais e handoff para especialidade ou ambiente que não possa verificar localmente.

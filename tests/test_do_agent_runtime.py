@@ -107,6 +107,69 @@ def test_init_creates_governed_project_from_platform_snapshot(tmp_path: Path) ->
         assert not (project / ".codex/agents" / f"{agent_id}.toml").exists()
 
 
+def test_init_cleans_materialized_files_after_late_failure(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    runtime = load_runtime()
+    project = tmp_path / "new-project"
+    platform = snapshot(tmp_path)
+
+    def fail_mcp_details(*args: object) -> None:
+        raise runtime.DoAgentError("falha tardia")
+
+    monkeypatch.setattr(runtime, "_mcp_details", fail_mcp_details)
+
+    with pytest.raises(runtime.DoAgentError, match="falha tardia"):
+        runtime.bootstrap_project(
+            platform,
+            project=project,
+            mode="init",
+            client_id="acme",
+            display_name="ACME",
+            environment="dev",
+            confirmed_client="acme",
+            owner="acme-analytics",
+        )
+
+    assert list(project.iterdir()) == []
+
+
+def test_compose_failure_restores_existing_configs(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    runtime = load_runtime()
+    project = tmp_path / "project"
+    ai_dir = project / ".ai"
+    ai_dir.mkdir(parents=True)
+    names = ("capabilities.yaml", "agents.yaml", "mcp-bindings.yaml", "resolved-context.yaml")
+    originals = {name: f"original: {name}\n".encode() for name in names}
+    for name, content in originals.items():
+        (ai_dir / name).write_bytes(content)
+    platform = tmp_path / "platform"
+    source = platform / "skills" / "sample"
+    source.mkdir(parents=True)
+    (source / "SKILL.md").write_text("# Sample\n", encoding="utf-8")
+
+    def fail_mcp_details(*args: object) -> None:
+        raise runtime.DoAgentError("falha tardia")
+
+    monkeypatch.setattr(runtime, "_mcp_details", fail_mcp_details)
+    with pytest.raises(runtime.DoAgentError, match="falha tardia"):
+        runtime._materialize_selection(
+            runtime.PlatformSnapshot(platform, "https://github.com/example/platform", "main", "abc123"),
+            project=project,
+            confirmation={"client_id": "acme", "environment": "dev"},
+            capability_data={"capabilities": []},
+            agents_data={"enabled": []},
+            mcp_data={"bindings": []},
+            catalog_agents={},
+            catalog_skills={"sample": {"path": "skills/sample"}},
+            capability_ids=[],
+            agent_ids=[],
+            skill_ids=["sample"],
+            mcp_ids=[],
+        )
+
+    assert {name: (ai_dir / name).read_bytes() for name in names} == originals
+    assert not (project / ".agents").exists()
+
+
 @pytest.mark.parametrize("owner", ["", "replace-me", "client-project"])
 def test_bootstrap_rejects_invalid_owner(tmp_path: Path, owner: str) -> None:
     runtime = load_runtime()

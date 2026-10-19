@@ -1,4 +1,4 @@
 cases:
 - id: do-observability-boundary-001
-  prompt: Fazer handoff de parte fora de Do Observability.
+  prompt: Alerta de serviço Fabric exige configuração do workspace fora do projeto; fazer handoff ao operador.
   expected: handoff

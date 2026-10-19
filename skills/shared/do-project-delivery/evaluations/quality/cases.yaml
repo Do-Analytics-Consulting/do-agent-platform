@@ -1,4 +1,4 @@
 cases:
 - id: do-project-delivery-quality-001
-  prompt: Entregar artefato, testes, docs, evidências, riscos e premissas.
+  prompt: Consolidar status de PR com CI estrutural verde e UAT remota pendente, sem declarar conclusão total.
   expected: accept

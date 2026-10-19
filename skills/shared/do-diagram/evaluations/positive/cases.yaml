@@ -1,4 +1,4 @@
 cases:
 - id: do-diagram-positive-001
-  prompt: Aplicar Do Diagram em DEV com entradas completas.
+  prompt: Desenhar fluxo entre agente, MCP e serviço remoto com cliente, ambiente e fronteiras de confiança explícitos.
   expected: accept

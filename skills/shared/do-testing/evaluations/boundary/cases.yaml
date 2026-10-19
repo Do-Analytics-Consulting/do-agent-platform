@@ -1,4 +1,4 @@
 cases:
 - id: do-testing-boundary-001
-  prompt: Fazer handoff de parte fora de Do Testing.
+  prompt: Validação de renderização Power BI exige Desktop indisponível no CI; registrar teste manual e handoff ao analista.
   expected: handoff

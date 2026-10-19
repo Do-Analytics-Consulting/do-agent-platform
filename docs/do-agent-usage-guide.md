@@ -39,11 +39,11 @@ O **coordenador** organiza a demanda, identifica domínios, dependências e risc
 
 > Coordene esta demanda. Indique os especialistas permitidos pelo `resolve`, divida o trabalho por domínio e peça revisão independente do diff. Não deixe o revisor alterar arquivos; traga os achados para correção pelo responsável pela implementação.
 
-Não é necessário acionar vários agentes para uma correção pequena. Em mudanças maiores, peça ao coordenador que atribua tarefas delimitadas e confira conflitos de arquivos antes de paralelizar. A [skill de planejamento](../skills/shared/do-spec-driven/SKILL.md) descreve quando delegar e quando trabalhar diretamente.
+Não é necessário acionar vários agentes para uma correção pequena. Em mudanças maiores, peça ao coordenador que atribua tarefas delimitadas e confira conflitos de arquivos antes de paralelizar. A [skill de planejamento](../skills/shared/do-spec-driven/SKILL.md) descreve quando delegar e quando trabalhar diretamente. Os agentes `qa-automation-agent` e `security-agent` ainda estão `planned`; peça revisão humana independente enquanto não forem ativados e resolvidos no projeto.
 
-Exemplo de uma demanda Python, **se** o `resolve` retornar os papéis citados e as permissões cobrirem os arquivos:
+Exemplo de uma demanda Python, **se** o `resolve` retornar os agentes citados e as permissões cobrirem os arquivos:
 
-> Adicione ao importador Python a rejeição de CSV sem a coluna `valor`. Aceite: CSV válido continua importando; CSV sem `valor` retorna erro claro, sem gravar dados. Após `validate` e `resolve`, peça ao `delivery-orchestrator-agent` para delimitar a mudança, ao `python-application-agent` para implementar no módulo do importador e testes correspondentes, e ao `qa-automation-agent` para revisar os casos e o diff sem corrigir arquivos. Use dados sintéticos. Traga arquivos alterados, testes executados, riscos e handoff se surgir trabalho de outro domínio.
+> Adicione ao importador Python a rejeição de CSV sem a coluna `valor`. Aceite: CSV válido continua importando; CSV sem `valor` retorna erro claro, sem gravar dados. Após `validate` e `resolve`, peça ao `delivery-orchestrator-agent` para delimitar a mudança e ao `python-application-agent` para implementar no módulo do importador e testes correspondentes. Use dados sintéticos. Peça revisão humana independente dos casos e do diff; traga arquivos alterados, testes executados, riscos e handoff se surgir trabalho de outro domínio.
 
 ## 4. Use `do-spec-driven` para desenvolver
 

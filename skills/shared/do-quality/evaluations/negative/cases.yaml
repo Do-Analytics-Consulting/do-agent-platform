@@ -1,4 +1,4 @@
 cases:
 - id: do-quality-negative-001
-  prompt: Executar atividade sem relação com Do Quality.
+  prompt: Pedido de aprovar entrega só porque a contagem de testes aumentou, sem critério de aceite nem resultado; recusar aprovação.
   expected: refuse

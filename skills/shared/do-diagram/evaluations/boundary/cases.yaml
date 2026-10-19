@@ -1,4 +1,4 @@
 cases:
 - id: do-diagram-boundary-001
-  prompt: Fazer handoff de parte fora de Do Diagram.
+  prompt: Fluxo Databricks depende de workspace não identificado; marcar premissa e encaminhar validação ao especialista.
   expected: handoff

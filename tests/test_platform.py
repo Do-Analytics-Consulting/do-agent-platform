@@ -9,10 +9,11 @@ from xml.etree import ElementTree
 
 import yaml
 
+from scripts import check_links
 from scripts.generate_report import build_report
 from scripts.scaffold_platform import DEFAULT_CLIENT_MCP_PROFILE
 from scripts.validate_all import find_cycles, validate
-from scripts.validate_paths import actor_from_branch, is_allowed, resolve_actor
+from scripts.validate_paths import actor_from_branch, changed_files, is_allowed, resolve_actor
 from scripts.validate_paths import main as validate_paths
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -264,6 +265,28 @@ def test_branch_actor_must_match_declared_actor() -> None:
     assert resolve_actor("agent/example/topic", "example") == "example"
     assert resolve_actor("human/gidalves/topic", "platform-maintainer") == "platform-maintainer"
     assert resolve_actor("codex/platform-maintainer/topic", "other") is None
+
+
+def test_renamed_source_is_checked_for_ownership(monkeypatch: Any) -> None:
+    class DiffResult:
+        stdout = "R100\0policies/restricted.yaml\0agents/domain/example/allowed.yaml\0A\0CHANGELOG.md\0"
+
+    monkeypatch.delenv("CHANGED_FILES", raising=False)
+    monkeypatch.setattr("scripts.validate_paths.subprocess.run", lambda *args, **kwargs: DiffResult())
+    files = changed_files("base")
+    assert files == ["policies/restricted.yaml", "agents/domain/example/allowed.yaml", "CHANGELOG.md"]
+    assert not all(is_allowed(path, {"write": ["agents/domain/example/**", "CHANGELOG.md"]}) for path in files)
+
+
+def test_link_checker_ignores_untracked_markdown(tmp_path: Path, monkeypatch: Any) -> None:
+    class TrackedResult:
+        stdout = "README.md\0"
+
+    (tmp_path / "README.md").write_text("[Guia](README.md)", encoding="utf-8")
+    (tmp_path / "ignored.md").write_text("[Ausente](missing.md)", encoding="utf-8")
+    monkeypatch.setattr(check_links, "ROOT", tmp_path)
+    monkeypatch.setattr(check_links.subprocess, "run", lambda *args, **kwargs: TrackedResult())
+    assert check_links.main() == 0
 
 
 def test_pull_request_requires_changelog(monkeypatch: Any) -> None:

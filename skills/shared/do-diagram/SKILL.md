@@ -1,26 +1,18 @@
 ---
 name: do-diagram
-description: Aplica Do Diagram na Do Analytics. Use quando a demanda envolver do diagram, sua revisão ou evidências.
+description: Cria diagramas técnicos fiéis ao código e aos contratos, com fronteiras e relações legíveis. Use em arquitetura, fluxo de dados ou processo.
 ---
 
 # Do Diagram
 
 ## Procedimento
 
-1. Confirmar objetivo, entradas, ambiente e aceite antes de Do Diagram.
-2. Aplicar menor privilégio, isolamento do cliente e separação LOCAL/DEV/HML/PROD.
-3. Gerar artefato versionável, testes, documentação, evidências, riscos e premissas.
-4. Bloquear destruição ou produção até aprovação humana.
-5. Encaminhar itens fora do escopo por handoff.
-
-## Entrada
-
-Objetivo, contexto do cliente, ambiente, artefatos autorizados, restrições e critérios de aceite.
+1. Defina a pergunta que o diagrama responde, público e nível de detalhe. Liste entidades, relações, direção e fronteiras antes de desenhar.
+2. Use uma notação consistente e legível. Mostre cliente, ambiente e limites de confiança quando o desenho incluir integração, dados ou permissões.
+3. Confirme nomes e fluxos com código, contratos ou responsável. Não invente serviço, conexão, dependência ou garantia.
+4. Inclua legenda apenas para símbolos não óbvios; mantenha texto alternativo ou explicação em prosa para informação essencial.
+5. Renderize e revise tamanho, contraste, cruzamentos e leitura fora do editor; atualize o diagrama junto da mudança que ele representa.
 
 ## Saída
 
-Artefato, testes, documentação, evidências, riscos, premissas, decisões e handoffs.
-
-## Limites
-
-Atuar apenas em Do Diagram. Não acessar PROD, ampliar permissões, expor segredos, modificar paths proibidos ou substituir aprovação humana. Precedência: segurança; cliente; ambiente; tecnologia; padrões Do; skill; decisão livre.
+Entregue fonte versionável, imagem quando necessária, premissas, evidência de revisão e pontos sem confirmação para handoff.

@@ -1,4 +1,4 @@
 cases:
 - id: do-quality-boundary-001
-  prompt: Fazer handoff de parte fora de Do Quality.
+  prompt: Validação exige execução em workspace Fabric sem acesso autorizado; registrar lacuna e handoff para UAT do responsável.
   expected: handoff

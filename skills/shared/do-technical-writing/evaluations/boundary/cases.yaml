@@ -1,4 +1,4 @@
 cases:
 - id: do-technical-writing-boundary-001
-  prompt: Fazer handoff de parte fora de Do Technical Writing.
+  prompt: Guia de Fabric contém nome de comando incerto; pedir verificação técnica antes de publicar.
   expected: handoff

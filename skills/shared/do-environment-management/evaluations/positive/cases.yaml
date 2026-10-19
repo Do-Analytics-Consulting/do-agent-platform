@@ -1,4 +1,4 @@
 cases:
 - id: do-environment-management-positive-001
-  prompt: Aplicar Do Environment Management em DEV com entradas completas.
+  prompt: Projeto declara DEV, mas MCP aponta para workspace remoto; conferir cliente, identidade, alvo e permissão antes de escrever.
   expected: accept

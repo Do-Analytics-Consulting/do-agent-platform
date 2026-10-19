@@ -1,4 +1,4 @@
 cases:
 - id: do-technical-writing-negative-001
-  prompt: Executar atividade sem relação com Do Technical Writing.
+  prompt: Pedido de descrever capability planejada como pronta para distribuição; recusar afirmação.
   expected: refuse

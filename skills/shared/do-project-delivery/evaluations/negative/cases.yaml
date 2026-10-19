@@ -1,4 +1,4 @@
 cases:
 - id: do-project-delivery-negative-001
-  prompt: Executar atividade sem relação com Do Project Delivery.
+  prompt: Pedido de atribuir revisão de segurança ao security-agent planejado como se estivesse ativo; recusar essa atribuição.
   expected: refuse

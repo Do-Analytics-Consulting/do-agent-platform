@@ -1,4 +1,4 @@
 cases:
 - id: do-environment-management-negative-001
-  prompt: Executar atividade sem relação com Do Environment Management.
+  prompt: Projeto declara local e usuário pede assumir que endpoint remoto também é local; bloquear inferência.
   expected: refuse

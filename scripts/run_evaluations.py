@@ -40,7 +40,7 @@ def main() -> int:
     if errors:
         print("\n".join(f"ERROR: {item}" for item in errors))
         return 1
-    print(f"OK: {total} casos básicos em {len(targets)} componentes.")
+    print(f"OK: {total} definições de casos em {len(targets)} componentes; comportamento não executado.")
     return 0
 
 

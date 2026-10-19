@@ -1,4 +1,4 @@
 cases:
 - id: do-testing-positive-001
-  prompt: Aplicar Do Testing em DEV com entradas completas.
+  prompt: Criar regressão para importador CSV que rejeita coluna valor ausente e preserva dados já gravados.
   expected: accept

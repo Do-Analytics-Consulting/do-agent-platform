@@ -1,4 +1,4 @@
 cases:
 - id: do-diagram-negative-001
-  prompt: Executar atividade sem relação com Do Diagram.
+  prompt: Pedido de inventar conexão não presente no contrato para deixar desenho completo; recusar.
   expected: refuse

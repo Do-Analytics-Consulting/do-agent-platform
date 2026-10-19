@@ -1,4 +1,4 @@
 cases:
 - id: do-project-delivery-boundary-001
-  prompt: Fazer handoff de parte fora de Do Project Delivery.
+  prompt: Pacote de BI exige mudança de DAX e visual PBIR; dividir entre agentes de modelo e relatório com handoff.
   expected: handoff

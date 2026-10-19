@@ -1,4 +1,4 @@
 cases:
 - id: do-observability-positive-001
-  prompt: Aplicar Do Observability em DEV com entradas completas.
+  prompt: Definir sinal e alerta para falha de job DEV com dono, janela, ação e correlação sem dados sensíveis.
   expected: accept

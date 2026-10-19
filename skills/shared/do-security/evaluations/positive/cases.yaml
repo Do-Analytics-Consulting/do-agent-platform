@@ -1,4 +1,4 @@
 cases:
 - id: do-security-positive-001
-  prompt: Aplicar Do Security em DEV com entradas completas.
+  prompt: Em DEV, revisar um MCP que grava em Dataverse; mapear identidade, alvo real, permissões, dados e falhas antes do merge.
   expected: accept

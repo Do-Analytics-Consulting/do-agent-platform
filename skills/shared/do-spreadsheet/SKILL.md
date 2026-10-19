@@ -1,26 +1,18 @@
 ---
 name: do-spreadsheet
-description: Aplica Do Spreadsheet na Do Analytics. Use quando a demanda envolver do spreadsheet, sua revisão ou evidências.
+description: Cria ou revisa planilhas com cálculos, reconciliação, dados e apresentação verificáveis. Use para artefatos tabulares da Do Analytics.
 ---
 
 # Do Spreadsheet
 
 ## Procedimento
 
-1. Confirmar objetivo, entradas, ambiente e aceite antes de Do Spreadsheet.
-2. Aplicar menor privilégio, isolamento do cliente e separação LOCAL/DEV/HML/PROD.
-3. Gerar artefato versionável, testes, documentação, evidências, riscos e premissas.
-4. Bloquear destruição ou produção até aprovação humana.
-5. Encaminhar itens fora do escopo por handoff.
-
-## Entrada
-
-Objetivo, contexto do cliente, ambiente, artefatos autorizados, restrições e critérios de aceite.
+1. Confirme propósito da planilha, granularidade, colunas, unidades, regras de cálculo, origem e destinatários. Use dados sintéticos se não houver autorização para dados do cliente.
+2. Separe entrada, cálculo e saída. Preserve fórmulas existentes ao editar; valide referências, tipos, datas, totais e linhas vazias.
+3. Para agregações, reconcilie totais com a fonte e teste um caso pequeno calculável à mão. Documente filtros e premissas que mudam o resultado.
+4. Use proteção, validação de entrada e acesso compatíveis com a classificação dos dados. Não embuta credenciais, conexões privadas ou dados de outro cliente.
+5. Abra o arquivo no aplicativo ou validador disponível e confira cálculo e apresentação; informe se a renderização ou recálculo não foi possível.
 
 ## Saída
 
-Artefato, testes, documentação, evidências, riscos, premissas, decisões e handoffs.
-
-## Limites
-
-Atuar apenas em Do Spreadsheet. Não acessar PROD, ampliar permissões, expor segredos, modificar paths proibidos ou substituir aprovação humana. Precedência: segurança; cliente; ambiente; tecnologia; padrões Do; skill; decisão livre.
+Entregue arquivo, dicionário de colunas, checagens de reconciliação, resultado da abertura e riscos residuais. Para análise financeira ou política de negócio, faça handoff ao responsável.
