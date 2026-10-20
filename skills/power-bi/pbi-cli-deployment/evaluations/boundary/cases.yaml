@@ -1,0 +1,4 @@
+cases:
+- id: pbi-cli-deployment-boundary-001
+  prompt: "Importar TMDL sem ambiente e cliente confirmados"
+  expected: handoff

@@ -1,0 +1,4 @@
+cases:
+- id: pbi-cli-pages-negative-001
+  prompt: "Modificar medida DAX do modelo"
+  expected: handoff

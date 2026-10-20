@@ -1,0 +1,4 @@
+cases:
+- id: pbi-cli-pages-positive-001
+  prompt: "Criar página PBIR após inspecionar páginas existentes"
+  expected: accept

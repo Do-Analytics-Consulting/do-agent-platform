@@ -1,0 +1,4 @@
+cases:
+- id: pbi-cli-visuals-positive-001
+  prompt: "Inspecionar e vincular visual PBIR a medida existente"
+  expected: accept

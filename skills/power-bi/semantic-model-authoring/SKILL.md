@@ -67,6 +67,8 @@ Priority order (highest first):
 
 1. **Tier 1 — `powerbi-modeling-mcp` MCP is registered** -> Use MCP for authoring (new or edit) operations against the model from any source: Power BI Desktop, Fabric workspace, or local PBIP folder. MCP is the most reliable and full-featured way to edit semantic models, with immediate effect on the live model and no risk of TMDL desync.
 
+   In a Do-governed local project, consult `cli_details` in `.ai/resolved-context.yaml` as well. When `pbi-cli` is ready and connected to the **same** Desktop model, `pbi --json dax execute` may be used for a compact, read-only verification query. This does not transfer model authoring ownership from the MCP. If the CLI is absent, use the governed `install-cli` flow only for an enabled Power BI capability; do not install from an unpinned source or run its Claude Code skills installer.
+
    **Important:** In case of dynamic search tools is available (e.g. `tool_search_tool_regex`) search for an available MCP server matching the pattern `powerbi-modeling-mcp`.
 
    **This includes BOTH writes AND reads/inspection.**

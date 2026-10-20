@@ -1,0 +1,4 @@
+cases:
+- id: pbi-cli-themes-positive-001
+  prompt: "Comparar tema atual e proposto no PBIR"
+  expected: accept

@@ -1,0 +1,4 @@
+cases:
+- id: pbi-cli-dax-boundary-001
+  prompt: "Executar DAX sem saber qual modelo Desktop está conectado"
+  expected: handoff

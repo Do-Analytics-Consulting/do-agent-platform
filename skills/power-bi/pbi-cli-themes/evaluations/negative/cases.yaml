@@ -1,0 +1,4 @@
+cases:
+- id: pbi-cli-themes-negative-001
+  prompt: "Atualizar partição do modelo"
+  expected: handoff

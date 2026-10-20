@@ -48,11 +48,28 @@ do_agent.py compose   # ativa capabilities confirmadas e materializa contexto lo
 do_agent.py ci        # planeja ou aplica um perfil de CI confirmado no projeto
 do_agent.py validate  # valida cliente, ambiente e capacidades
 do_agent.py resolve   # produz agentes, skills e MCPs permitidos
+do_agent.py install-mcp # planeja ou instala um MCP local aprovado
+do_agent.py install-cli # planeja ou instala uma CLI Power BI aprovada
 ```
 
 O bootstrap já materializa as capabilities configuradas como `active` no template e suas dependências transitivas. Tecnologias de cliente não selecionadas são omitidas do projeto; após descoberta ou intenção registrada e confirmação explícita, `compose` registra e ativa somente as capabilities escolhidas.
 
-Os comandos `init` e `adopt` exigem `--owner`. A saída de `resolve` também inclui `mcp_details`, com prontidão, requisitos de máquina e orientação sanitizada de cada MCP; consulte-a antes de pedir instalação, configuração ou autenticação. Antes de `install-mcp`, o agente executa o preflight para os requisitos declarados e somente instala runtimes-base aprovados individualmente. O runtime instala somente kits MCP locais explicitamente aprovados e pinados no catálogo; não grava credenciais, inicia OAuth nem testa conectividade remota.
+Os comandos `init` e `adopt` exigem `--owner`. A saída de `resolve` inclui `mcp_details` e, para Power BI, `cli_details`; consulte-os antes de pedir instalação, configuração ou autenticação. Antes de `install-mcp`, o agente executa o preflight para os requisitos declarados e somente instala runtimes-base aprovados individualmente. O runtime instala somente kits MCP locais explicitamente aprovados e pinados no catálogo; não grava credenciais, inicia OAuth nem testa conectividade remota.
+
+### CLIs Power BI locais
+
+`cli_details` distingue executável ausente, versão não suportada e versão pronta. Em capability `power-bi` ou `power-bi-report` ativa, `install-cli` apresenta primeiro o plano; `--approve-install` executa apenas o pacote e a versão fixados em `adapters/power-bi-cli.yaml`:
+
+```powershell
+& <plugin-root>\runtime\do-agent.ps1 install-cli --project <projeto> --confirm-client <client_id> --environment dev --tool pbi-cli
+& <plugin-root>\runtime\do-agent.ps1 install-cli --project <projeto> --confirm-client <client_id> --environment dev --tool pbi-cli --approve-install pbi-cli
+& <plugin-root>\runtime\do-agent.ps1 install-cli --project <projeto> --confirm-client <client_id> --environment dev --tool powerbi-desktop-bridge
+& <plugin-root>\runtime\do-agent.ps1 install-cli --project <projeto> --confirm-client <client_id> --environment dev --tool powerbi-desktop-bridge --approve-install powerbi-desktop-bridge
+```
+
+`pbi-cli-tool` vem do [PyPI do projeto MinaSaad1](https://pypi.org/project/pbi-cli-tool/) por `uv tool install`; não é produto Microsoft. O [Desktop Bridge da Microsoft](https://www.npmjs.com/package/@microsoft/powerbi-desktop-bridge-cli) vem do registro npm oficial e requer Node.js 20+. O instalador não executa `pbi connect`, não altera `~/.claude` e não abre/recarrega relatórios. Após a instalação, verifica `--version`, grava somente metadados em `.ai/cli-installations.yaml` e atualiza `.ai/resolved-context.yaml`.
+
+As 13 skills temáticas do pbi-cli foram adaptadas para Codex com IDs `pbi-cli-*`, sem copiar o instalador ou as permissões do Claude Code. `compose` copia as sete skills de modelo semântico e/ou as seis de relatório para `.agents/skills` conforme a capability confirmada; nenhuma instalação global de skill é necessária. Projetos já compostos precisam de uma nova composição com o snapshot atualizado. Se uma skill local divergir, a composição para sem sobrescrevê-la; faça a atualização com revisão da diferença.
 
 Os sinais de tecnologia e termos de intenção são dados versionados em `adapters/project-discovery.yaml`. Em projeto novo, o runtime primeiro mapeia o objetivo declarado para capabilities candidatas e lacunas conhecidas; em projeto existente, também usa evidências dos artefatos. Agentes ou dependências `planned` são apresentados, mas nunca ativados como se estivessem prontos.
 

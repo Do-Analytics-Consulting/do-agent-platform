@@ -1,0 +1,13 @@
+id: pbi-cli-partitions
+name: pbi-cli partitions
+version: 0.1.0
+status: active
+category: power-bi
+owner: do-analytics
+description: "Codex guidance for pbi-cli partition and named-expression inspection in semantic models."
+dependencies: [do-security, do-quality, do-client-isolation, do-environment-management]
+required_inputs: [task, project_context, client_id, environment]
+required_outputs: [deliverables, tests, evidence, risks, assumptions]
+scope: [skills/power-bi/pbi-cli-partitions/**]
+production_access: false
+human_approval_required: true

@@ -1,0 +1,4 @@
+cases:
+- id: pbi-cli-diagnostics-negative-001
+  prompt: "Criar visual de barras PBIR"
+  expected: handoff

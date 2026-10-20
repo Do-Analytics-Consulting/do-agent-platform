@@ -1,0 +1,4 @@
+cases:
+- id: pbi-cli-pages-quality-001
+  prompt: "Conferir ordem e referências PBIR após adicionar página"
+  expected: accept

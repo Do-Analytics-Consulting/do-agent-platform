@@ -1,0 +1,4 @@
+cases:
+- id: pbi-cli-custom-visuals-positive-001
+  prompt: "Importar um .pbiviz validado no relatório PBIR de DEV"
+  expected: accept

@@ -51,11 +51,14 @@ Antes de planejar, usar ferramentas ou editar:
 2. Identifique a capability configurada que corresponde à tarefa. Se ela ainda não estiver ativa, execute `discover`, apresente as evidências e peça confirmação antes de `compose`; nunca habilite por inferência silenciosa.
 3. Execute `validate` com o cliente e ambiente confirmados.
 4. Execute `resolve`, passando cada capability selecionada com `--capability`.
-5. Consulte `mcp_details` no resultado de `resolve` e em `.ai/resolved-context.yaml` antes de alegar ausência de MCP ou solicitar instalação, configuração ou autenticação. Use somente os agentes, skills e MCPs retornados; os detalhes são orientação, não autorização para instalar, fazer login ou gravar credenciais.
+5. Consulte `mcp_details` e `cli_details` no resultado de `resolve` e em `.ai/resolved-context.yaml` antes de alegar ausência de MCP/CLI ou solicitar instalação, configuração ou autenticação. Use somente os agentes, skills, MCPs e CLIs retornados; os detalhes são orientação, não autorização para instalar, fazer login ou gravar credenciais.
 6. Antes de cada `install-mcp`, execute `readiness check` e avalie somente os requisitos de máquina declarados para aquele MCP. Se algo faltar, siga o plano e a aprovação granular de Machine Readiness; não inicie o kit enquanto a revalidação não estiver `ready`.
+7. Para `pbi-cli` e `powerbi-desktop-bridge`, use `install-cli` somente em capability Power BI ativa. Primeiro obtenha o plano sem `--approve-install`; depois execute com o mesmo ID aprovado. O runtime usa versões fixas do PyPI do projeto e do registro npm oficial, verifica a versão no `PATH` e atualiza `cli_details`. O Bridge requer Node.js 20+. Não execute `pbi-cli skills install`: ele altera o Claude Code global. As 13 skills `pbi-cli-*` adaptadas para Codex são copiadas por `compose` para `.agents/skills`, separadas por domínio de modelo e relatório; confirme que a CLI está pronta antes de usá-las.
 
 ```powershell
 & <plugin-root>\runtime\do-agent.ps1 resolve --project <projeto> --confirm-client <cliente> --environment dev --capability <id> --task "<tarefa>"
+& <plugin-root>\runtime\do-agent.ps1 install-cli --project <projeto> --confirm-client <cliente> --environment dev --tool pbi-cli
+& <plugin-root>\runtime\do-agent.ps1 install-cli --project <projeto> --confirm-client <cliente> --environment dev --tool pbi-cli --approve-install pbi-cli
 ```
 
 O resultado deve registrar `repository`, `ref` e `commit`. Não substitua a origem remota por um checkout local. Falhas de download, validação ou autorização bloqueiam a execução; não contorne o runtime.

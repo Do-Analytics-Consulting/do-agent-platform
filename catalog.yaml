@@ -40,6 +40,13 @@ agents:
   - do-git-delivery
   - do-client-isolation
   - do-environment-management
+  - pbi-cli-dax
+  - pbi-cli-deployment
+  - pbi-cli-diagnostics
+  - pbi-cli-docs
+  - pbi-cli-modeling
+  - pbi-cli-partitions
+  - pbi-cli-security
   - power-bi-architecture
   - power-bi-naming
   - power-bi-modeling
@@ -74,6 +81,12 @@ agents:
   - do-git-delivery
   - do-client-isolation
   - do-environment-management
+  - pbi-cli-custom-visuals
+  - pbi-cli-filters
+  - pbi-cli-pages
+  - pbi-cli-report
+  - pbi-cli-themes
+  - pbi-cli-visuals
   - powerbi-report-planning
   - powerbi-report-design
   - powerbi-report-authoring
@@ -1313,6 +1326,123 @@ skills:
   technologies:
   - database
   category: database
+  allowed_mcps: []
+- id: pbi-cli-dax
+  version: 0.1.0
+  status: active
+  path: skills/power-bi/pbi-cli-dax
+  dependencies: [do-security, do-quality, do-client-isolation, do-environment-management]
+  owner: do-analytics
+  technologies: [power-bi]
+  category: power-bi
+  allowed_mcps: []
+- id: pbi-cli-deployment
+  version: 0.1.0
+  status: active
+  path: skills/power-bi/pbi-cli-deployment
+  dependencies: [do-security, do-quality, do-client-isolation, do-environment-management]
+  owner: do-analytics
+  technologies: [power-bi]
+  category: power-bi
+  allowed_mcps: []
+- id: pbi-cli-diagnostics
+  version: 0.1.0
+  status: active
+  path: skills/power-bi/pbi-cli-diagnostics
+  dependencies: [do-security, do-quality, do-client-isolation, do-environment-management]
+  owner: do-analytics
+  technologies: [power-bi]
+  category: power-bi
+  allowed_mcps: []
+- id: pbi-cli-docs
+  version: 0.1.0
+  status: active
+  path: skills/power-bi/pbi-cli-docs
+  dependencies: [do-security, do-quality, do-client-isolation, do-environment-management]
+  owner: do-analytics
+  technologies: [power-bi]
+  category: power-bi
+  allowed_mcps: []
+- id: pbi-cli-modeling
+  version: 0.1.0
+  status: active
+  path: skills/power-bi/pbi-cli-modeling
+  dependencies: [do-security, do-quality, do-client-isolation, do-environment-management]
+  owner: do-analytics
+  technologies: [power-bi]
+  category: power-bi
+  allowed_mcps: []
+- id: pbi-cli-partitions
+  version: 0.1.0
+  status: active
+  path: skills/power-bi/pbi-cli-partitions
+  dependencies: [do-security, do-quality, do-client-isolation, do-environment-management]
+  owner: do-analytics
+  technologies: [power-bi]
+  category: power-bi
+  allowed_mcps: []
+- id: pbi-cli-security
+  version: 0.1.0
+  status: active
+  path: skills/power-bi/pbi-cli-security
+  dependencies: [do-security, do-quality, do-client-isolation, do-environment-management]
+  owner: do-analytics
+  technologies: [power-bi]
+  category: power-bi
+  allowed_mcps: []
+- id: pbi-cli-custom-visuals
+  version: 0.1.0
+  status: active
+  path: skills/power-bi/pbi-cli-custom-visuals
+  dependencies: [do-security, do-quality, do-client-isolation, do-environment-management]
+  owner: do-analytics
+  technologies: [power-bi]
+  category: power-bi
+  allowed_mcps: []
+- id: pbi-cli-filters
+  version: 0.1.0
+  status: active
+  path: skills/power-bi/pbi-cli-filters
+  dependencies: [do-security, do-quality, do-client-isolation, do-environment-management]
+  owner: do-analytics
+  technologies: [power-bi]
+  category: power-bi
+  allowed_mcps: []
+- id: pbi-cli-pages
+  version: 0.1.0
+  status: active
+  path: skills/power-bi/pbi-cli-pages
+  dependencies: [do-security, do-quality, do-client-isolation, do-environment-management]
+  owner: do-analytics
+  technologies: [power-bi]
+  category: power-bi
+  allowed_mcps: []
+- id: pbi-cli-report
+  version: 0.1.0
+  status: active
+  path: skills/power-bi/pbi-cli-report
+  dependencies: [do-security, do-quality, do-client-isolation, do-environment-management]
+  owner: do-analytics
+  technologies: [power-bi]
+  category: power-bi
+  allowed_mcps: []
+- id: pbi-cli-themes
+  version: 0.1.0
+  status: active
+  path: skills/power-bi/pbi-cli-themes
+  dependencies: [do-security, do-quality, do-client-isolation, do-environment-management]
+  owner: do-analytics
+  technologies: [power-bi]
+  category: power-bi
+  allowed_mcps: []
+- id: pbi-cli-visuals
+  version: 0.1.0
+  status: active
+  path: skills/power-bi/pbi-cli-visuals
+  dependencies: [do-security, do-quality, do-client-isolation, do-environment-management]
+  owner: do-analytics
+  technologies: [power-bi]
+  category: power-bi
   allowed_mcps: []
 - id: power-bi-architecture
   version: 0.1.0

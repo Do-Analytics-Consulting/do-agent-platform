@@ -1,0 +1,4 @@
+cases:
+- id: pbi-cli-docs-quality-001
+  prompt: "Conferir nomes, medidas e origem da documentação gerada"
+  expected: accept

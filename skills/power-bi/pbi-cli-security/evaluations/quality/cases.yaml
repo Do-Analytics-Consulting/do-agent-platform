@@ -1,0 +1,4 @@
+cases:
+- id: pbi-cli-security-quality-001
+  prompt: "Testar acesso por perfil afetado após mudança autorizada"
+  expected: accept

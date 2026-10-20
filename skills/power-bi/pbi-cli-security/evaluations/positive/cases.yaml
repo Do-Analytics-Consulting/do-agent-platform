@@ -1,0 +1,4 @@
+cases:
+- id: pbi-cli-security-positive-001
+  prompt: "Listar roles e perspectivas do modelo confirmado"
+  expected: accept

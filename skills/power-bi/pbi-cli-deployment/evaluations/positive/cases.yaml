@@ -1,0 +1,4 @@
+cases:
+- id: pbi-cli-deployment-positive-001
+  prompt: "Comparar duas exportações TMDL do modelo em DEV"
+  expected: accept

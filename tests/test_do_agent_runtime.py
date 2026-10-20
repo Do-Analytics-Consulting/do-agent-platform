@@ -56,6 +56,14 @@ def snapshot(tmp_path: Path):
     )
 
 
+def cli_snapshot(tmp_path: Path):
+    runtime = load_runtime()
+    platform = tmp_path / "platform"
+    (platform / "adapters").mkdir(parents=True)
+    shutil.copy2(ROOT / "adapters/power-bi-cli.yaml", platform / "adapters/power-bi-cli.yaml")
+    return runtime.PlatformSnapshot(platform, "https://github.com/example/platform", "main", "abc123")
+
+
 def test_init_creates_governed_project_from_platform_snapshot(tmp_path: Path) -> None:
     runtime = load_runtime()
     project = tmp_path / "new-project"
@@ -763,6 +771,9 @@ def test_compose_materializes_confirmed_power_bi_context(tmp_path: Path) -> None
     assert "power-bi-tmdl-standard" in power_bi["skills"]
     assert power_bi["mcp_servers"] == ["power-bi-local"]
     assert (project / ".agents/skills/power-bi-modeling/SKILL.md").is_file()
+    model_cli_skills = {"dax", "deployment", "diagnostics", "docs", "modeling", "partitions", "security"}
+    assert all((project / f".agents/skills/pbi-cli-{topic}/SKILL.md").is_file() for topic in model_cli_skills)
+    assert not (project / ".agents/skills/pbi-cli-visuals").exists()
     assert (project / ".agents/skills/do-security/SKILL.md").is_file()
     assert (project / ".codex/agents/power-bi-semantic-model-agent.toml").is_file()
     assert (project / ".ai/resolved-context.yaml").is_file()
@@ -819,6 +830,9 @@ def test_compose_materializes_power_bi_report_context_from_intent(tmp_path: Path
     assert report["status"] == "active"
     assert report["mcp_servers"] == ["power-bi-report-local", "power-bi-local"]
     assert (project / ".agents/skills/powerbi-report-authoring/SKILL.md").is_file()
+    report_cli_skills = {"custom-visuals", "filters", "pages", "report", "themes", "visuals"}
+    assert all((project / f".agents/skills/pbi-cli-{topic}/SKILL.md").is_file() for topic in report_cli_skills)
+    assert not (project / ".agents/skills/pbi-cli-partitions").exists()
     assert (project / ".codex/agents/power-bi-report-agent.toml").is_file()
 
     resolved = runtime.resolve_context(
@@ -1323,6 +1337,176 @@ def test_install_mcp_refreshes_resolved_mcp_details(tmp_path: Path, monkeypatch:
     assert result["mcp_details"] == refreshed
     context = runtime._load_yaml(project / ".ai/resolved-context.yaml")
     assert context["mcp_details"] == refreshed
+
+
+def test_cli_discovery_reports_installed_versions_without_mutation(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    runtime = load_runtime()
+    platform = cli_snapshot(tmp_path)
+    monkeypatch.setattr(runtime.shutil, "which", lambda name: f"C:/tools/{name}.exe")
+
+    def version(command, **_kwargs):
+        value = "pbi-cli, version 3.12.0" if "pbi.exe" in command[0] else "1.0.0"
+        return runtime.subprocess.CompletedProcess(command, 0, value, "")
+
+    monkeypatch.setattr(runtime.subprocess, "run", version)
+    details = runtime._cli_details(platform, ["power-bi-report"])
+    assert [(item["id"], item["state"]) for item in details] == [
+        ("pbi-cli", "ready"), ("powerbi-desktop-bridge", "ready"),
+    ]
+    assert len(runtime._cli_details(platform, ["power-bi"])) == 1
+
+
+def test_cli_discovery_accepts_older_snapshot_without_catalog(tmp_path: Path) -> None:
+    runtime = load_runtime()
+    platform = runtime.PlatformSnapshot(tmp_path, "https://github.com/example/platform", "main", "abc123")
+    assert runtime._cli_details(platform, ["power-bi"]) == []
+    with pytest.raises(runtime.DoAgentError, match="não instalável"):
+        runtime._cli_installation_plan(platform, "pbi-cli")
+
+
+def test_cli_discovery_distinguishes_missing_and_wrong_version(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    runtime = load_runtime()
+    platform = cli_snapshot(tmp_path)
+    monkeypatch.setattr(runtime.shutil, "which", lambda name: None if name == "pbi" else "bridge.exe")
+    monkeypatch.setattr(runtime.subprocess, "run", lambda command, **_kwargs: (
+        runtime.subprocess.CompletedProcess(command, 0, "0.9.0", "")
+    ))
+    details = runtime._cli_details(platform, ["power-bi-report"])
+    assert [item["state"] for item in details] == ["needs-install", "unsupported-version"]
+
+
+def test_cli_install_requires_capability_and_exact_approval(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    runtime = load_runtime()
+    platform = cli_snapshot(tmp_path)
+    project = tmp_path / "project"
+    project.mkdir()
+    monkeypatch.setattr(runtime, "validate_project", lambda *_args, **_kwargs: {
+        "capabilities": [{"id": "power-bi-report", "status": "active"}],
+    })
+    plan = runtime.install_cli(
+        platform, project=project, confirmed_client="acme", environment="dev", tool_id="pbi-cli",
+    )
+    assert plan["status"] == "approval-required"
+    assert plan["plan"]["registry"] == "https://pypi.org/simple"
+    assert not (project / ".ai").exists()
+    with pytest.raises(runtime.DoAgentError, match="repetir exatamente"):
+        runtime.install_cli(
+            platform, project=project, confirmed_client="acme", environment="dev",
+            tool_id="pbi-cli", approved_tool_id="powerbi-desktop-bridge",
+        )
+    monkeypatch.setattr(runtime, "validate_project", lambda *_args, **_kwargs: {"capabilities": []})
+    with pytest.raises(runtime.DoAgentError, match="não habilitada"):
+        runtime.install_cli(
+            platform, project=project, confirmed_client="acme", environment="dev", tool_id="pbi-cli",
+        )
+
+
+@pytest.mark.parametrize("tool_id,manager,registry", [
+    ("pbi-cli", "uv", "https://pypi.org/simple"),
+    ("powerbi-desktop-bridge", "npm", "https://registry.npmjs.org"),
+])
+def test_cli_install_uses_only_pinned_official_registry_and_refreshes_context(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, tool_id: str, manager: str, registry: str,
+) -> None:
+    runtime = load_runtime()
+    platform = cli_snapshot(tmp_path)
+    project = tmp_path / "project"
+    (project / ".ai").mkdir(parents=True)
+    runtime._write_yaml(project / ".ai/resolved-context.yaml", {
+        "version": 1, "capabilities": ["power-bi-report"],
+    })
+    monkeypatch.setattr(runtime, "validate_project", lambda *_args, **_kwargs: {
+        "capabilities": [{"id": "power-bi-report", "status": "active"}],
+    })
+    calls: list[list[str]] = []
+    probes = 0
+
+    def details(_snapshot, _capabilities):
+        nonlocal probes
+        probes += 1
+        return [{"id": tool_id, "state": "needs-install" if probes == 1 else "ready"}]
+
+    monkeypatch.setattr(runtime, "_cli_details", details)
+    monkeypatch.setattr(runtime.shutil, "which", lambda command: command if command in {manager, "node"} else None)
+
+    def run(command, **_kwargs):
+        if command[0] == "node":
+            return runtime.subprocess.CompletedProcess(command, 0, "v20.0.0", "")
+        calls.append(command)
+
+    monkeypatch.setattr(runtime.subprocess, "run", run)
+    result = runtime.install_cli(
+        platform, project=project, confirmed_client="acme", environment="dev",
+        tool_id=tool_id, approved_tool_id=tool_id,
+    )
+    assert result["status"] == "installed"
+    assert calls[0][0] == manager
+    assert any(registry in part for part in calls[0])
+    assert result["cli_details"][0]["state"] == "ready"
+    receipt = runtime._load_yaml(project / ".ai/cli-installations.yaml")
+    assert receipt["installations"][0]["tool"] == tool_id
+    assert receipt["installations"][0]["registry"] == registry
+
+
+def test_cli_install_failure_does_not_create_receipt(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    runtime = load_runtime()
+    platform = cli_snapshot(tmp_path)
+    project = tmp_path / "project"
+    project.mkdir()
+    monkeypatch.setattr(runtime, "validate_project", lambda *_args, **_kwargs: {
+        "capabilities": [{"id": "power-bi", "status": "active"}],
+    })
+    monkeypatch.setattr(runtime, "_cli_details", lambda *_args: [{"id": "pbi-cli", "state": "needs-install"}])
+    monkeypatch.setattr(runtime.shutil, "which", lambda _name: "uv")
+
+    def fail(command, **_kwargs):
+        raise runtime.subprocess.CalledProcessError(1, command)
+
+    monkeypatch.setattr(runtime.subprocess, "run", fail)
+    with pytest.raises(runtime.DoAgentError, match="instalação da CLI.*falhou"):
+        runtime.install_cli(
+            platform, project=project, confirmed_client="acme", environment="dev",
+            tool_id="pbi-cli", approved_tool_id="pbi-cli",
+        )
+    assert not (project / ".ai/cli-installations.yaml").exists()
+
+
+@pytest.mark.parametrize("field,value", [
+    ("registry", "https://example.com/simple"),
+    ("command", "unexpected"),
+    ("capabilities", ["power-bi", "power-bi-report", "database"]),
+])
+def test_cli_install_rejects_tampered_registry(tmp_path: Path, field: str, value: object) -> None:
+    runtime = load_runtime()
+    platform = cli_snapshot(tmp_path)
+    path = platform.path / "adapters/power-bi-cli.yaml"
+    data = runtime._load_yaml(path)
+    data["tools"][0][field] = value
+    runtime._write_yaml(path, data)
+    with pytest.raises(runtime.DoAgentError, match="origem ou versão inválida"):
+        runtime._cli_installation_plan(platform, "pbi-cli")
+
+
+def test_cli_discovery_does_not_execute_tampered_command(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    runtime = load_runtime()
+    platform = cli_snapshot(tmp_path)
+    path = platform.path / "adapters/power-bi-cli.yaml"
+    data = runtime._load_yaml(path)
+    data["tools"][0]["command"] = "unexpected"
+    runtime._write_yaml(path, data)
+    monkeypatch.setattr(runtime.shutil, "which", lambda _name: pytest.fail("unexpected probe"))
+    with pytest.raises(runtime.DoAgentError, match="origem ou versão inválida"):
+        runtime._cli_details(platform, ["power-bi"])
 
 
 def _ci_fixture(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):

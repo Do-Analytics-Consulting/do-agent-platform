@@ -1,0 +1,4 @@
+cases:
+- id: pbi-cli-filters-boundary-001
+  prompt: "Editar filtro sem identificar página ou visual"
+  expected: handoff

@@ -1,0 +1,4 @@
+cases:
+- id: pbi-cli-themes-boundary-001
+  prompt: "Aplicar tema sem arquivo JSON validado"
+  expected: handoff

@@ -63,7 +63,7 @@ def test_plugin_release_metadata_is_coherent() -> None:
 def test_inventory_counts_and_statuses() -> None:
     data = catalog()
     assert len(data["agents"]) == 34
-    assert len(data["skills"]) == 248
+    assert len(data["skills"]) == 261
     assert {item["status"] for item in data["agents"]} <= {
         "active",
         "experimental",
@@ -328,7 +328,7 @@ def test_production_is_human_gated() -> None:
 def test_report_is_consistent() -> None:
     report = build_report()
     assert report["agents"]["total"] == 34
-    assert report["skills"]["total"] == 248
+    assert report["skills"]["total"] == 261
     assert report["production_access"]["agents_with_direct_access"] == 0
 
 

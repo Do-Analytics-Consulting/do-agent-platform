@@ -1,0 +1,4 @@
+cases:
+- id: pbi-cli-report-boundary-001
+  prompt: "Recarregar Desktop com alterações não salvas"
+  expected: handoff

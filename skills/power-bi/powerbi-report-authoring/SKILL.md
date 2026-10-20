@@ -136,24 +136,29 @@ integrate and validate.
 
 ## CLI Setup
 
-**Prerequisite: Node.js 20 or later.** Check with `node --version`. If missing
-or older, install from [nodejs.org](https://nodejs.org/) or via your package
-manager — Windows: `winget install OpenJS.NodeJS.LTS`; macOS: `brew install node`;
-Linux: distro package or [nodesource](https://github.com/nodesource/distributions).
+In a Do-governed project, read `cli_details` from `.ai/resolved-context.yaml`.
+If `powerbi-desktop-bridge` or `pbi-cli` is missing, use the Do Agent
+`install-cli` plan and its exact approved install command. The catalog pins
+the package, version and official registry. Do not run `npm install @latest`
+or `pbi-cli skills install` as a substitute: the latter changes Claude Code's
+global configuration, not this Codex project.
 
-Before using the CLIs in a session, ensure the latest global versions are
-installed:
-
-```bash
-npm install -g @microsoft/powerbi-report-authoring-cli@latest @microsoft/powerbi-desktop-bridge-cli@latest
-```
-
-Confirm both are on `PATH`:
+`powerbi-desktop` requires Node.js 20 or later. `powerbi-report-author` remains
+a separate authoring CLI; check its availability before using its metadata or
+validation commands. Confirm the commands needed for the task are on `PATH`:
 
 ```bash
 powerbi-report-author --version
 powerbi-desktop --version
+pbi --version
 ```
+
+Use `pbi --json report validate` for PBIR checks or
+`pbi --json dax execute "EVALUATE ..."` for compact, task-scoped model checks
+when `pbi-cli` is ready. Check `powerbi-desktop status` and save the open
+Desktop project before `reload`; then verify rendered changes with `reload`
+and `screenshot`. A successful
+JSON validation alone does not prove that calculations display correctly.
 
 ## PBIR File Layout
 

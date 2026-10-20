@@ -1,0 +1,13 @@
+id: pbi-cli-modeling
+name: pbi-cli modeling
+version: 0.1.0
+status: active
+category: power-bi
+owner: do-analytics
+description: "Codex guidance for pbi-cli semantic-model table, measure, relationship, and hierarchy inspection."
+dependencies: [do-security, do-quality, do-client-isolation, do-environment-management]
+required_inputs: [task, project_context, client_id, environment]
+required_outputs: [deliverables, tests, evidence, risks, assumptions]
+scope: [skills/power-bi/pbi-cli-modeling/**]
+production_access: false
+human_approval_required: true

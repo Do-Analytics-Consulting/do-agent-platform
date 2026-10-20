@@ -266,6 +266,49 @@ def _mcp_details(snapshot: PlatformSnapshot, project: Path, server_ids: list[str
     return details
 
 
+def _cli_catalog(snapshot: PlatformSnapshot) -> list[dict[str, Any]]:
+    path = snapshot.path / "adapters/power-bi-cli.yaml"
+    if not path.is_file():
+        return []
+    registry = _load_yaml(path)
+    if registry.get("version") != 1 or not isinstance(registry.get("tools"), list):
+        raise DoAgentError("catálogo de CLIs Power BI inválido")
+    return registry["tools"]
+
+
+def _cli_details(snapshot: PlatformSnapshot, capability_ids: list[str]) -> list[dict[str, Any]]:
+    """Probe only catalogued executables; do not connect, download or mutate."""
+    selected = set(capability_ids)
+    details: list[dict[str, Any]] = []
+    for tool in _cli_catalog(snapshot):
+        if not selected.intersection(tool.get("capabilities", [])):
+            continue
+        _, tool = _cli_installation_plan(snapshot, str(tool.get("id", "")))
+        executable = shutil.which(str(tool["command"]))
+        state = "needs-install"
+        detected_version = None
+        if executable:
+            try:
+                result = subprocess.run(
+                    [executable, "--version"], capture_output=True, text=True, timeout=10, check=False,
+                )
+                match = re.search(r"(?<!\d)\d+\.\d+\.\d+(?!\d)", result.stdout + result.stderr)
+                detected_version = match.group(0) if match else None
+                state = (
+                    "ready" if result.returncode == 0 and detected_version == tool["version"]
+                    else "unsupported-version" if result.returncode == 0 and detected_version else "unverified"
+                )
+            except (OSError, subprocess.TimeoutExpired):
+                state = "unverified"
+        details.append({
+            "id": tool["id"], "state": state, "command": tool["command"],
+            "required_version": tool["version"], "detected_version": detected_version,
+            "manager": tool["manager"], "package": tool["package"],
+            "registry": tool["registry"], "project": tool["project"],
+        })
+    return details
+
+
 def _load_discovery_profiles(snapshot: PlatformSnapshot) -> dict[str, Any]:
     path = snapshot.path / "adapters/project-discovery.yaml"
     if not path.is_file():
@@ -552,6 +595,7 @@ def _agent_toml(agent: dict[str, Any], agent_dir: Path) -> str:
         f"denied_mcp_servers: {', '.join(str(item) for item in mcp.get('denied_servers', [])) or 'none'}",
         "mcp_readiness: consulte .ai/resolved-context.yaml antes de alegar ausência de MCP ou solicitar "
         "instalação, configuração ou autenticação.",
+        "cli_readiness: consulte cli_details em .ai/resolved-context.yaml antes de usar ou instalar CLIs Power BI.",
         "handoffs:",
         *(f"- {route['condition']} -> {route['to']}" for route in routes),
     ]
@@ -675,6 +719,7 @@ def _materialize_selection(
             "skills": skill_ids,
             "mcp_servers": mcp_ids,
             "mcp_details": _mcp_details(snapshot, project, mcp_ids),
+            "cli_details": _cli_details(snapshot, capability_ids),
             "platform": {
                 "repository": snapshot.repository,
                 "ref": snapshot.ref,
@@ -1321,6 +1366,7 @@ def resolve_context(
         "skills": _unique([skill for item in selected for skill in item["skills"]]),
         "mcp_servers": mcp_ids,
         "mcp_details": _mcp_details(snapshot, project.resolve(), mcp_ids),
+        "cli_details": _cli_details(snapshot, requested),
     }
 
 
@@ -1419,6 +1465,133 @@ def _refresh_resolved_mcp_details(snapshot: PlatformSnapshot, project: Path) -> 
     context["mcp_details"] = details
     _write_yaml(path, context)
     return details
+
+
+def _cli_installation_plan(snapshot: PlatformSnapshot, tool_id: str) -> tuple[dict[str, Any], dict[str, Any]]:
+    """Accept only the two reviewed package identities and official registries."""
+    allowed = {
+        "pbi-cli": (
+            "pbi", ("power-bi", "power-bi-report"), "pbi-cli-tool", "uv-tool",
+            "https://pypi.org/simple", "https://github.com/MinaSaad1/pbi-cli", "user",
+        ),
+        "powerbi-desktop-bridge": (
+            "powerbi-desktop", ("power-bi-report",), "@microsoft/powerbi-desktop-bridge-cli",
+            "npm-global", "https://registry.npmjs.org", "https://github.com/microsoft/skills-for-fabric",
+            "global",
+        ),
+    }
+    tool = next((item for item in _cli_catalog(snapshot) if item.get("id") == tool_id), None)
+    if not isinstance(tool, dict) or tool_id not in allowed:
+        raise DoAgentError(f"CLI não instalável: {tool_id}")
+    capabilities = tool.get("capabilities")
+    identity = (
+        tool.get("command"), tuple(capabilities) if isinstance(capabilities, list) else None,
+        tool.get("package"), tool.get("manager"), tool.get("registry"),
+        tool.get("project"), tool.get("scope"),
+    )
+    if (
+        identity != allowed[tool_id]
+        or not re.fullmatch(r"\d+\.\d+\.\d+", str(tool.get("version", "")))
+    ):
+        raise DoAgentError(f"origem ou versão inválida para {tool_id}")
+    plan = {
+        "tool": tool_id, "package": tool["package"], "version": tool["version"],
+        "manager": tool["manager"], "registry": tool["registry"],
+        "project": tool["project"], "scope": tool["scope"],
+        "effects": "instala um executável fora do projeto, acessível às sessões locais",
+    }
+    return plan, tool
+
+
+def _refresh_resolved_cli_details(snapshot: PlatformSnapshot, project: Path) -> list[dict[str, Any]] | None:
+    path = project / ".ai/resolved-context.yaml"
+    if not path.is_file():
+        return None
+    context = _load_yaml(path)
+    capability_ids = context.get("capabilities", [])
+    if not isinstance(capability_ids, list) or not all(isinstance(item, str) for item in capability_ids):
+        raise DoAgentError(f"contexto CLI inválido: {path}")
+    details = _cli_details(snapshot, capability_ids)
+    context["cli_details"] = details
+    _write_yaml(path, context)
+    return details
+
+
+def install_cli(
+    snapshot: PlatformSnapshot, *, project: Path, confirmed_client: str,
+    environment: str, tool_id: str, approved_tool_id: str | None = None,
+) -> dict[str, Any]:
+    """Plan or install one exact, capability-scoped CLI from its official registry."""
+    project = project.resolve()
+    validated = validate_project(snapshot, project=project, confirmed_client=confirmed_client, environment=environment)
+    enabled = {
+        item["id"] for item in _cli_catalog(snapshot)
+        if any(
+            cap["status"] == "active" and cap["id"] in item.get("capabilities", [])
+            for cap in validated["capabilities"]
+        )
+    }
+    if tool_id not in enabled:
+        raise DoAgentError(f"CLI não habilitada neste projeto: {tool_id}")
+    plan, tool = _cli_installation_plan(snapshot, tool_id)
+    if approved_tool_id is None:
+        return {"status": "approval-required", "plan": plan}
+    if approved_tool_id != tool_id:
+        raise DoAgentError("--approve-install deve repetir exatamente o ID de --tool")
+
+    current = _cli_details(snapshot, tool["capabilities"])
+    state = next(item["state"] for item in current if item["id"] == tool_id)
+    if state == "ready":
+        return {"status": "already-installed", "plan": plan}
+    manager = "uv" if tool["manager"] == "uv-tool" else "npm"
+    executable = shutil.which(manager)
+    if not executable:
+        raise DoAgentError(f"pré-requisito ausente para {tool_id}: {manager}")
+    if tool_id == "powerbi-desktop-bridge":
+        node = shutil.which("node")
+        if not node:
+            raise DoAgentError("pré-requisito ausente para powerbi-desktop-bridge: Node.js 20+")
+        try:
+            node_version = subprocess.run([node, "--version"], capture_output=True, text=True, timeout=10, check=True)
+            match = re.search(r"v?(\d+)\.", node_version.stdout)
+            if not match:
+                raise ValueError("versão sem número principal")
+            major = int(match.group(1))
+        except (OSError, subprocess.CalledProcessError, subprocess.TimeoutExpired, ValueError) as exc:
+            raise DoAgentError("versão do Node.js não pôde ser verificada") from exc
+        if major < 20:
+            raise DoAgentError("powerbi-desktop-bridge requer Node.js 20+")
+    if tool["manager"] == "uv-tool":
+        command = [
+            executable, "tool", "install", f"{tool['package']}=={tool['version']}",
+            "--default-index", tool["registry"], "--no-python-downloads",
+        ]
+        if state == "unsupported-version":
+            command.append("--force")
+    else:
+        command = [
+            executable, "install", "--global", f"{tool['package']}@{tool['version']}",
+            f"--registry={tool['registry']}", "--ignore-scripts", "--no-audit", "--no-fund",
+        ]
+    try:
+        subprocess.run(command, check=True, capture_output=True, text=True, timeout=300)
+    except (OSError, subprocess.CalledProcessError, subprocess.TimeoutExpired) as exc:
+        raise DoAgentError(f"instalação da CLI {tool_id} falhou: {type(exc).__name__}") from exc
+    installed = next(item for item in _cli_details(snapshot, tool["capabilities"]) if item["id"] == tool_id)
+    if installed["state"] != "ready":
+        raise DoAgentError(f"CLI {tool_id} instalada, mas a versão fixada não ficou disponível no PATH")
+    path = project / ".ai/cli-installations.yaml"
+    data: dict[str, Any] = _load_yaml(path) if path.is_file() else {"version": 1, "installations": []}
+    installations = data.get("installations", [])
+    if not isinstance(installations, list):
+        raise DoAgentError(f"recibo CLI inválido: {path}")
+    rows = [item for item in installations if isinstance(item, dict) and item.get("tool") != tool_id]
+    rows.append({key: plan[key] for key in ("tool", "package", "version", "manager", "registry")})
+    _write_yaml(path, {"version": 1, "installations": rows})
+    result: dict[str, Any] = {"status": "installed", "plan": plan, "receipt": ".ai/cli-installations.yaml"}
+    if details := _refresh_resolved_cli_details(snapshot, project):
+        result["cli_details"] = details
+    return result
 
 
 def _powershell_command() -> str:
@@ -1580,6 +1753,14 @@ def build_parser() -> argparse.ArgumentParser:
     install.add_argument("--server", required=True)
     install.add_argument("--approve-install")
     _add_platform_arguments(install)
+
+    install_cli_parser = subparsers.add_parser("install-cli")
+    install_cli_parser.add_argument("--project", type=Path, required=True)
+    install_cli_parser.add_argument("--confirm-client", required=True)
+    install_cli_parser.add_argument("--environment", required=True)
+    install_cli_parser.add_argument("--tool", required=True)
+    install_cli_parser.add_argument("--approve-install")
+    _add_platform_arguments(install_cli_parser)
     return parser
 
 
@@ -1646,6 +1827,15 @@ def main(argv: list[str] | None = None) -> int:
                 environment=args.environment,
                 server_id=args.server,
                 approved_server_id=args.approve_install,
+            )
+        elif args.command == "install-cli":
+            result = install_cli(
+                snapshot,
+                project=args.project,
+                confirmed_client=args.confirm_client,
+                environment=args.environment,
+                tool_id=args.tool,
+                approved_tool_id=args.approve_install,
             )
         else:
             result = resolve_context(

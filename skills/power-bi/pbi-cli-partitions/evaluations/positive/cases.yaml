@@ -1,0 +1,4 @@
+cases:
+- id: pbi-cli-partitions-positive-001
+  prompt: "Listar partições de uma tabela do modelo confirmado"
+  expected: accept

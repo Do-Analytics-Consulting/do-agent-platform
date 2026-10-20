@@ -1,0 +1,4 @@
+cases:
+- id: pbi-cli-docs-positive-001
+  prompt: "Gerar inventário de tabelas e medidas do modelo confirmado"
+  expected: accept

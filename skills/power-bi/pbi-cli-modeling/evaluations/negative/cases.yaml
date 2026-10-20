@@ -1,0 +1,4 @@
+cases:
+- id: pbi-cli-modeling-negative-001
+  prompt: "Criar bookmark em relatório"
+  expected: handoff
