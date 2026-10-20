@@ -1,0 +1,4 @@
+cases:
+- id: pbi-cli-custom-visuals-quality-001
+  prompt: "Conferir GUID, versão e visual renderizado após importar .pbiviz"
+  expected: accept

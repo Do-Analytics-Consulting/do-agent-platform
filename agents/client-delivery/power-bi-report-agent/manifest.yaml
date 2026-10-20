@@ -37,6 +37,12 @@ dependencies:
 - do-git-delivery
 - do-client-isolation
 - do-environment-management
+- pbi-cli-custom-visuals
+- pbi-cli-filters
+- pbi-cli-pages
+- pbi-cli-report
+- pbi-cli-themes
+- pbi-cli-visuals
 - powerbi-report-planning
 - powerbi-report-design
 - powerbi-report-authoring

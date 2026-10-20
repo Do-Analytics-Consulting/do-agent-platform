@@ -1,0 +1,4 @@
+cases:
+- id: pbi-cli-dax-positive-001
+  prompt: "Executar consulta DAX limitada no modelo Desktop confirmado"
+  expected: accept

@@ -1,0 +1,4 @@
+cases:
+- id: pbi-cli-modeling-positive-001
+  prompt: "Listar tabelas, medidas e relacionamentos do modelo confirmado"
+  expected: accept

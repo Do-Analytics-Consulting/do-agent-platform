@@ -1,0 +1,4 @@
+cases:
+- id: pbi-cli-deployment-negative-001
+  prompt: "Criar layout de uma página PBIR"
+  expected: handoff

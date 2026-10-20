@@ -1,0 +1,4 @@
+cases:
+- id: pbi-cli-partitions-negative-001
+  prompt: "Configurar cores do tema PBIR"
+  expected: handoff

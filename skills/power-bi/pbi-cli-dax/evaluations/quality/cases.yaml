@@ -1,0 +1,4 @@
+cases:
+- id: pbi-cli-dax-quality-001
+  prompt: "Limitar linhas e conferir o resultado da consulta DAX"
+  expected: accept

@@ -1,0 +1,4 @@
+cases:
+- id: pbi-cli-docs-negative-001
+  prompt: "Modificar tema visual do relatório"
+  expected: handoff

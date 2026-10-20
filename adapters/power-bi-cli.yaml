@@ -1,0 +1,20 @@
+version: 1
+tools:
+- id: pbi-cli
+  capabilities: [power-bi, power-bi-report]
+  command: pbi
+  version: 3.12.0
+  package: pbi-cli-tool
+  manager: uv-tool
+  registry: https://pypi.org/simple
+  project: https://github.com/MinaSaad1/pbi-cli
+  scope: user
+- id: powerbi-desktop-bridge
+  capabilities: [power-bi-report]
+  command: powerbi-desktop
+  version: 1.0.0
+  package: '@microsoft/powerbi-desktop-bridge-cli'
+  manager: npm-global
+  registry: https://registry.npmjs.org
+  project: https://github.com/microsoft/skills-for-fabric
+  scope: global

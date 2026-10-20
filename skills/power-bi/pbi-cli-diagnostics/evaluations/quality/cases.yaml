@@ -1,0 +1,4 @@
+cases:
+- id: pbi-cli-diagnostics-quality-001
+  prompt: "Limitar duração do trace e remover valores sensíveis da evidência"
+  expected: accept

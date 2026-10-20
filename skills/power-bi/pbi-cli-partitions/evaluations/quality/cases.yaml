@@ -1,0 +1,4 @@
+cases:
+- id: pbi-cli-partitions-quality-001
+  prompt: "Verificar expressão e política de atualização da partição"
+  expected: accept

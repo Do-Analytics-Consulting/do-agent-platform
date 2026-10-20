@@ -1,0 +1,4 @@
+cases:
+- id: pbi-cli-custom-visuals-negative-001
+  prompt: "Alterar a segurança RLS do modelo"
+  expected: handoff

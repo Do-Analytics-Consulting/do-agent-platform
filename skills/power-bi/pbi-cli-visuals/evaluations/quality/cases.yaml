@@ -1,0 +1,4 @@
+cases:
+- id: pbi-cli-visuals-quality-001
+  prompt: "Validar PBIR e capturar visual renderizado após vínculo"
+  expected: accept

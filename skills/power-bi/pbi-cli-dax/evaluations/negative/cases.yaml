@@ -1,0 +1,4 @@
+cases:
+- id: pbi-cli-dax-negative-001
+  prompt: "Criar tema de relatório PBIR"
+  expected: handoff

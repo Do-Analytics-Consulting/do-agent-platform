@@ -1,0 +1,4 @@
+cases:
+- id: pbi-cli-modeling-quality-001
+  prompt: "Reconsultar objeto após uma edição autorizada"
+  expected: accept

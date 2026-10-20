@@ -1,0 +1,4 @@
+cases:
+- id: pbi-cli-report-positive-001
+  prompt: "Validar estrutura PBIR e obter resumo do relatório"
+  expected: accept

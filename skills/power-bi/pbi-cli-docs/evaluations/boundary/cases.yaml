@@ -1,0 +1,4 @@
+cases:
+- id: pbi-cli-docs-boundary-001
+  prompt: "Documentar modelo quando não há conexão identificada"
+  expected: handoff

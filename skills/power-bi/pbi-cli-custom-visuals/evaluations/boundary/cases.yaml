@@ -1,0 +1,4 @@
+cases:
+- id: pbi-cli-custom-visuals-boundary-001
+  prompt: "Criar pacote .pbiviz sem projeto Node ou relatório identificado"
+  expected: handoff

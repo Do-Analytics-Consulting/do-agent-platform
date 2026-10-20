@@ -1,0 +1,4 @@
+cases:
+- id: pbi-cli-filters-positive-001
+  prompt: "Inspecionar e ajustar filtro de página PBIR em DEV"
+  expected: accept

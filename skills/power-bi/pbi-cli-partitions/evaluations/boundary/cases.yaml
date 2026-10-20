@@ -1,0 +1,4 @@
+cases:
+- id: pbi-cli-partitions-boundary-001
+  prompt: "Alterar fonte de partição sem ambiente validado"
+  expected: handoff

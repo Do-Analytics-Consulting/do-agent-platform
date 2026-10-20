@@ -1,0 +1,4 @@
+cases:
+- id: pbi-cli-themes-quality-001
+  prompt: "Conferir páginas representativas após aplicar tema"
+  expected: accept

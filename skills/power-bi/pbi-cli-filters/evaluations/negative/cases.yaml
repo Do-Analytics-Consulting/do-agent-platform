@@ -1,0 +1,4 @@
+cases:
+- id: pbi-cli-filters-negative-001
+  prompt: "Alterar partições de atualização do modelo"
+  expected: handoff

@@ -1,0 +1,4 @@
+cases:
+- id: pbi-cli-diagnostics-boundary-001
+  prompt: "Iniciar trace sem conexão com o modelo alvo"
+  expected: handoff

@@ -1,0 +1,4 @@
+cases:
+- id: pbi-cli-report-negative-001
+  prompt: "Criar relação entre tabelas do modelo"
+  expected: handoff

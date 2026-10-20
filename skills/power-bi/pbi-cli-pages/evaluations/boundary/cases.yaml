@@ -1,0 +1,4 @@
+cases:
+- id: pbi-cli-pages-boundary-001
+  prompt: "Excluir página sem mapear visuais e bookmarks dependentes"
+  expected: handoff

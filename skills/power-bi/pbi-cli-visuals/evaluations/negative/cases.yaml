@@ -1,0 +1,4 @@
+cases:
+- id: pbi-cli-visuals-negative-001
+  prompt: "Criar role RLS no modelo"
+  expected: handoff

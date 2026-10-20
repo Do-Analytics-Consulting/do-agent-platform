@@ -1,0 +1,4 @@
+cases:
+- id: pbi-cli-modeling-boundary-001
+  prompt: "Modificar medida sem identificar modelo ou owner"
+  expected: handoff

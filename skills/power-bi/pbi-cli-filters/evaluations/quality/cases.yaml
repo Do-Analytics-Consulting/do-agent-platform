@@ -1,0 +1,4 @@
+cases:
+- id: pbi-cli-filters-quality-001
+  prompt: "Validar PBIR e conferir filtro aplicado na renderização"
+  expected: accept

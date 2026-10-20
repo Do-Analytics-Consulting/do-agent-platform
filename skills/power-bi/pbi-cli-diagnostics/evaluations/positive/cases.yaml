@@ -1,0 +1,4 @@
+cases:
+- id: pbi-cli-diagnostics-positive-001
+  prompt: "Obter estatísticas compactas do modelo confirmado"
+  expected: accept

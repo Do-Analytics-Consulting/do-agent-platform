@@ -1,0 +1,4 @@
+cases:
+- id: pbi-cli-report-quality-001
+  prompt: "Verificar validação PBIR e captura da página no Desktop"
+  expected: accept
