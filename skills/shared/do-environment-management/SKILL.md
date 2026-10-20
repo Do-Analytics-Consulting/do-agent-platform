@@ -1,26 +1,20 @@
 ---
 name: do-environment-management
-description: Aplica Do Environment Management na Do Analytics. Use quando a demanda envolver do environment management, sua revisão ou evidências.
+description: Confirma ambiente e alvo efetivo de ferramentas, credenciais e deploys Do. Use ao configurar LOCAL, DEV, HML ou PROD e antes de operações remotas.
 ---
 
 # Do Environment Management
 
 ## Procedimento
 
-1. Confirmar objetivo, entradas, ambiente e aceite antes de Do Environment Management.
-2. Aplicar menor privilégio, isolamento do cliente e separação LOCAL/DEV/HML/PROD.
-3. Gerar artefato versionável, testes, documentação, evidências, riscos e premissas.
-4. Bloquear destruição ou produção até aprovação humana.
-5. Encaminhar itens fora do escopo por handoff.
-
-## Entrada
-
-Objetivo, contexto do cliente, ambiente, artefatos autorizados, restrições e critérios de aceite.
+1. Leia `.ai/project.yaml`, confirmação do cliente e política de ambiente. Compare o ambiente declarado com o alvo efetivo de CLI, perfil, workspace, endpoint ou MCP.
+2. Separe configuração por cliente e ambiente. Não reutilize token, perfil, cache sensível ou conexão entre clientes; mantenha segredos no gerenciador autorizado.
+3. Em LOCAL/DEV, limite escrita ao projeto e recurso confirmados. Em HML, identifique janela, aprovação e rollback exigidos. Em PROD, agentes fazem somente leitura; mudança segue aprovação e processo humano.
+4. Antes de executar, mostre alvo, identidade, operação, efeitos e reversão. Um projeto marcado `local` pode apontar para serviço remoto; valide ambos.
+5. Após a operação, registre ambiente real, versão, resultado e evidência sem valores secretos. Bloqueie divergência entre declaração e alvo.
 
 ## Saída
 
-Artefato, testes, documentação, evidências, riscos, premissas, decisões e handoffs.
+Entregue matriz cliente × ambiente × recurso × permissão, evidência da confirmação, riscos e handoff para o dono da infraestrutura quando a mudança ultrapassar o projeto.
 
-## Limites
-
-Atuar apenas em Do Environment Management. Não acessar PROD, ampliar permissões, expor segredos, modificar paths proibidos ou substituir aprovação humana. Precedência: segurança; cliente; ambiente; tecnologia; padrões Do; skill; decisão livre.
+Exemplo: `.ai/project.yaml` marcado `local` e um MCP Dataverse autenticado no tenant do cliente exigem confirmação do tenant, ambiente e identidade remotos antes de qualquer gravação.

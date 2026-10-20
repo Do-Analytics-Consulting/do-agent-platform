@@ -1,26 +1,18 @@
 ---
 name: do-technical-writing
-description: Aplica Do Technical Writing na Do Analytics. Use quando a demanda envolver do technical writing, sua revisão ou evidências.
+description: Escreve instruções técnicas verificáveis para uso e operação da plataforma. Use em guias, referências, runbooks e revisão de clareza.
 ---
 
 # Do Technical Writing
 
 ## Procedimento
 
-1. Confirmar objetivo, entradas, ambiente e aceite antes de Do Technical Writing.
-2. Aplicar menor privilégio, isolamento do cliente e separação LOCAL/DEV/HML/PROD.
-3. Gerar artefato versionável, testes, documentação, evidências, riscos e premissas.
-4. Bloquear destruição ou produção até aprovação humana.
-5. Encaminhar itens fora do escopo por handoff.
-
-## Entrada
-
-Objetivo, contexto do cliente, ambiente, artefatos autorizados, restrições e critérios de aceite.
+1. Defina público, tarefa e decisão que o texto deve permitir. Leia fonte técnica e confirme versão, comandos e limitações antes de escrever.
+2. Abra com resultado e pré-requisitos; organize passos na ordem de execução, com entrada, comando e resultado observável.
+3. Use termos consistentes com código e interface. Expanda siglas na primeira menção e diferencie requisito, recomendação e exemplo.
+4. Prefira exemplos mínimos com dados sintéticos. Indique falhas comuns e recuperação quando um passo pode deixar estado parcial.
+5. Revise links, caminhos, blocos de código e acessibilidade de tabelas/diagramas. Peça revisão técnica para afirmações de outro domínio.
 
 ## Saída
 
-Artefato, testes, documentação, evidências, riscos, premissas, decisões e handoffs.
-
-## Limites
-
-Atuar apenas em Do Technical Writing. Não acessar PROD, ampliar permissões, expor segredos, modificar paths proibidos ou substituir aprovação humana. Precedência: segurança; cliente; ambiente; tecnologia; padrões Do; skill; decisão livre.
+Entregue texto versionado, público e fonte consultada, exemplos verificados, pendências e riscos. Não apresente capacidade planejada como pronta.

@@ -1,4 +1,4 @@
 cases:
 - id: do-quality-positive-001
-  prompt: Aplicar Do Quality em DEV com entradas completas.
+  prompt: Revisar correção de importador CSV que deve rejeitar ausência da coluna valor sem gravar dados; derivar sucesso, falha e regressão.
   expected: accept

@@ -1,4 +1,4 @@
 cases:
 - id: do-observability-negative-001
-  prompt: Executar atividade sem relação com Do Observability.
+  prompt: Pedido de criar alerta por toda mensagem de log sem condição acionável; recusar.
   expected: refuse

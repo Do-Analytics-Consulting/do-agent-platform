@@ -1,4 +1,4 @@
 cases:
 - id: do-technical-writing-positive-001
-  prompt: Aplicar Do Technical Writing em DEV com entradas completas.
+  prompt: Escrever passo a passo de adoção do plugin com entrada, comando, resultado esperado e recuperação de falha.
   expected: accept

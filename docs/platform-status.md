@@ -1,7 +1,7 @@
 # Status da plataforma
 
-Atualizado em 2026-10-16. Referência de código: `main` em `8e28568`, após a
-[PR #51](https://github.com/Do-Analytics-Consulting/do-agent-platform/pull/51).
+Atualizado em 2026-10-19. As evidências abaixo incluem entregas até a
+[PR #55](https://github.com/Do-Analytics-Consulting/do-agent-platform/pull/55).
 Este registro distingue publicação, configuração local e validação operacional.
 
 ## Inventário e maturidade
@@ -14,8 +14,8 @@ autenticação e execução continuam sendo verificadas no host e no projeto.
 | Frente | Estado publicado | Limite de evidência |
 | --- | --- | --- |
 | Power BI Semantic Model e Report | Capabilities e agentes ativos; MCPs locais de modelo e PBIR ativos. | Autoria e acesso dependem do modelo/projeto selecionado e da configuração local. |
-| Microsoft Fabric | Capability ativa; Fabric Local e Fabric Core ativos. | OAuth, workspace e permissões Fabric são verificados separadamente. |
-| Databricks | Capability ativa; MCP local ativo, configurado por projeto. | Perfil CLI e autenticação precisam corresponder ao cliente e workspace. |
+| Microsoft Fabric | Capability ativa; Fabric Local e Fabric Core ativos; CI estrutural de Notebook e DataPipeline validado em piloto DEV. | OAuth, workspace, permissões e execução Fabric são verificados separadamente. |
+| Databricks | Capability ativa; MCP local ativo, configurado por projeto; CI estático de bundles com jobs locais validado em piloto DEV. | Perfil CLI, autenticação, schema completo e execução no workspace são verificados separadamente. |
 | Database Foundation e Workloads | Capabilities e agentes ativos para orientação e composição. | A ativação não provisiona engine, conexão ou MCP de banco. |
 | Python | Capability e agente ativos. | CI de software aguarda escolha de uma stack piloto. |
 | Power Automate | Capability, agente, oito skills, FlowAgent e MCP Desktop ativos. | Robin, seletores, conexões, abertura no PAD e execução exigem evidência por cenário. |
@@ -23,6 +23,14 @@ autenticação e execução continuam sendo verificadas no host e no projeto.
 
 ## Entregas recentes
 
+- [PR #55](https://github.com/Do-Analytics-Consulting/do-agent-platform/pull/55):
+  perfil CI Databricks distribuído e validado em repositório DEV sintético,
+  com execução positiva, mutação negativa e recuperação. Valida um subconjunto
+  estático de bundles; não executa jobs nem acessa workspace.
+- [PR #54](https://github.com/Do-Analytics-Consulting/do-agent-platform/pull/54):
+  perfil CI Fabric distribuído e validado em repositório DEV sintético, também
+  com execução positiva, mutação negativa e recuperação. Valida estrutura de
+  Notebook e DataPipeline; não executa itens no serviço.
 - [PR #48](https://github.com/Do-Analytics-Consulting/do-agent-platform/pull/48):
   comando `ci` e perfil Power BI publicados. A materialização em segundo
   repositório DEV e os jobs remotos `pbip` e `secrets` passaram; fontes e limites
@@ -49,6 +57,22 @@ MCP, as permissões da identidade no serviço nem os controles próprios de cada
 servidor. Selecionar `local` descreve o contexto do projeto, não torna local o
 recurso remoto que uma ferramenta acessa.
 
+## Qualidade antes de distribuir
+
+O `Code Health` do Repowise avalia principalmente os arquivos de código analisados;
+não mede a qualidade das instruções em Markdown/YAML nem a execução dos agentes.
+Para distribuir a plataforma, os gates relevantes são a validação de manifestos,
+schemas, catálogo e dependências (`validate_all.py`), os links, o scan de segredos,
+os testes do runtime e dos perfis de CI. `run_evaluations.py` confirma a estrutura
+dos casos de avaliação, mas não executa agentes; a avaliação comportamental segue
+o [protocolo próprio](agent-evaluation.md).
+
+O runtime possui testes para bootstrap, composição, permissões e aprovação de MCP.
+A regressão de falha do instalador de MCP de projeto confirma que o kit copiado é
+removido e que não há recibo de instalação quando o comando falha. Uma nota de
+manutenibilidade isolada não substitui esses testes nem justifica refatorar o
+scaffold sem comportamento a preservar e evidência de risco.
+
 ## PAD concluído por aceite do responsável
 
 Em 2026-10-16, após o teste local, o responsável determinou: "Considere, PAD
@@ -66,9 +90,10 @@ Essa configuração histórica foi preservada na conferência. O encerramento fo
 aceito pelo responsável; não houve nova gravação Dataverse, inspeção no designer
 ou execução pelo agente durante o registro desse aceite.
 
-O registro global do MCP Desktop nesta máquina aponta para o código local,
-e `server.js`/`dataverse.js` coincidem com a referência de `main` acima. O snapshot
-e as permissões de um projeto são uma camada distinta do servidor global.
+Na conferência de 2026-10-16, o registro global do MCP Desktop nesta máquina
+apontava para o código local, e `server.js`/`dataverse.js` coincidiam com
+`main` em `8e28568`. O snapshot e as permissões de um projeto são uma camada
+distinta do servidor global.
 Os [limites do MCP Desktop](../mcp/servers/power-automate-desktop/README.md)
 continuam aplicáveis: sem criação/publicação/execução de fluxo; restauração
 por `changeId` depende da memória do processo.
@@ -76,11 +101,15 @@ por `changeId` depende da memória do processo.
 ## Próximos passos
 
 1. Escolher stack e projeto piloto para o próximo perfil de CI de software.
-   O perfil de CI Power BI já está entregue.
+   Os perfis Power BI, Fabric e Databricks já estão entregues em seus escopos estáticos.
 2. Tratar novos cenários Cloud e integração por solução quando solicitados;
    não são pendências para encerrar o PAD aceito.
-3. Encerrar worktrees e branches já integrados após preservar alterações locais;
-   o checkout principal ainda contém trabalho não commitado.
+3. Executar avaliação comportamental registrada das skills transversais revisadas
+   e continuar a revisão das outras skills ativas antes de apresentar o catálogo
+   completo como cobertura operacional.
+
+O [protocolo de avaliação](agent-evaluation.md) separa a checagem estrutural do
+corpus no CI da avaliação comportamental ainda dependente de execução registrada.
 
 As specs e o roadmap de sessão ficam em `.specs/` local, fora do Git. Este arquivo
 é o status compartilhado; o [resumo gerado](implementation-summary.md) apresenta

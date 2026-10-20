@@ -1,26 +1,20 @@
 ---
 name: do-documentation
-description: Aplica Do Documentation na Do Analytics. Use quando a demanda envolver do documentation, sua revisão ou evidências.
+description: Atualiza documentação de uso e operação conforme comportamento realmente entregue. Use em mudanças de interface, comando, permissão, CI ou processo.
 ---
 
 # Do Documentation
 
 ## Procedimento
 
-1. Confirmar objetivo, entradas, ambiente e aceite antes de Do Documentation.
-2. Aplicar menor privilégio, isolamento do cliente e separação LOCAL/DEV/HML/PROD.
-3. Gerar artefato versionável, testes, documentação, evidências, riscos e premissas.
-4. Bloquear destruição ou produção até aprovação humana.
-5. Encaminhar itens fora do escopo por handoff.
-
-## Entrada
-
-Objetivo, contexto do cliente, ambiente, artefatos autorizados, restrições e critérios de aceite.
+1. Identifique leitor, tarefa e versão do produto. Leia código, testes e documentação existente antes de descrever o comportamento.
+2. Atualize o ponto de entrada e a referência afetados; preserve uma fonte de verdade e links relativos válidos. Exemplos devem usar dados sintéticos e comandos executáveis no ambiente indicado.
+3. Explique pré-requisitos, passos, resultado observável, limites e recuperação de falhas. Distinga funcionalidade publicada, planejada, configurada e validada em UAT.
+4. Confira nomes de comandos, flags, paths e estados no código atual. Não transforme um check estrutural em alegação de execução ou resultado de negócio.
+5. Rode verificação de links e exemplos quando possível; registre o que não pôde ser verificado.
 
 ## Saída
 
-Artefato, testes, documentação, evidências, riscos, premissas, decisões e handoffs.
+Entregue páginas alteradas, público afetado, fonte da afirmação e evidência de revisão. Faça handoff de conteúdo técnico que dependa de especialista; não invente garantia, acesso ou capacidade.
 
-## Limites
-
-Atuar apenas em Do Documentation. Não acessar PROD, ampliar permissões, expor segredos, modificar paths proibidos ou substituir aprovação humana. Precedência: segurança; cliente; ambiente; tecnologia; padrões Do; skill; decisão livre.
+Exemplo: escreva “o CI Databricks confere um subconjunto estático do bundle” quando essa é a evidência; reserve “job executado” para uma execução registrada no workspace.

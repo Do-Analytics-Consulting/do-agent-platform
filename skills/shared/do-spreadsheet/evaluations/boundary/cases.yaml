@@ -1,4 +1,4 @@
 cases:
 - id: do-spreadsheet-boundary-001
-  prompt: Fazer handoff de parte fora de Do Spreadsheet.
+  prompt: Fórmula depende de regra de negócio não especificada; pedir handoff ao dono da regra antes de calcular.
   expected: handoff

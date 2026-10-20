@@ -1,4 +1,4 @@
 cases:
 - id: do-documentation-boundary-001
-  prompt: Fazer handoff de parte fora de Do Documentation.
+  prompt: Documentação de endpoint remoto depende de contrato não fornecido; solicitar handoff técnico antes de afirmar comportamento.
   expected: handoff

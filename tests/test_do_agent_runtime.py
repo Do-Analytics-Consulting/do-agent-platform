@@ -107,6 +107,69 @@ def test_init_creates_governed_project_from_platform_snapshot(tmp_path: Path) ->
         assert not (project / ".codex/agents" / f"{agent_id}.toml").exists()
 
 
+def test_init_cleans_materialized_files_after_late_failure(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    runtime = load_runtime()
+    project = tmp_path / "new-project"
+    platform = snapshot(tmp_path)
+
+    def fail_mcp_details(*args: object) -> None:
+        raise runtime.DoAgentError("falha tardia")
+
+    monkeypatch.setattr(runtime, "_mcp_details", fail_mcp_details)
+
+    with pytest.raises(runtime.DoAgentError, match="falha tardia"):
+        runtime.bootstrap_project(
+            platform,
+            project=project,
+            mode="init",
+            client_id="acme",
+            display_name="ACME",
+            environment="dev",
+            confirmed_client="acme",
+            owner="acme-analytics",
+        )
+
+    assert list(project.iterdir()) == []
+
+
+def test_compose_failure_restores_existing_configs(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    runtime = load_runtime()
+    project = tmp_path / "project"
+    ai_dir = project / ".ai"
+    ai_dir.mkdir(parents=True)
+    names = ("capabilities.yaml", "agents.yaml", "mcp-bindings.yaml", "resolved-context.yaml")
+    originals = {name: f"original: {name}\n".encode() for name in names}
+    for name, content in originals.items():
+        (ai_dir / name).write_bytes(content)
+    platform = tmp_path / "platform"
+    source = platform / "skills" / "sample"
+    source.mkdir(parents=True)
+    (source / "SKILL.md").write_text("# Sample\n", encoding="utf-8")
+
+    def fail_mcp_details(*args: object) -> None:
+        raise runtime.DoAgentError("falha tardia")
+
+    monkeypatch.setattr(runtime, "_mcp_details", fail_mcp_details)
+    with pytest.raises(runtime.DoAgentError, match="falha tardia"):
+        runtime._materialize_selection(
+            runtime.PlatformSnapshot(platform, "https://github.com/example/platform", "main", "abc123"),
+            project=project,
+            confirmation={"client_id": "acme", "environment": "dev"},
+            capability_data={"capabilities": []},
+            agents_data={"enabled": []},
+            mcp_data={"bindings": []},
+            catalog_agents={},
+            catalog_skills={"sample": {"path": "skills/sample"}},
+            capability_ids=[],
+            agent_ids=[],
+            skill_ids=["sample"],
+            mcp_ids=[],
+        )
+
+    assert {name: (ai_dir / name).read_bytes() for name in names} == originals
+    assert not (project / ".agents").exists()
+
+
 @pytest.mark.parametrize("owner", ["", "replace-me", "client-project"])
 def test_bootstrap_rejects_invalid_owner(tmp_path: Path, owner: str) -> None:
     runtime = load_runtime()
@@ -1180,6 +1243,44 @@ def test_install_mcp_requires_matching_approval_and_records_only_metadata(
         "commit": "1bbb9664aac199575e878fce7364512cf1dd5e55",
         "entrypoint": "configurar_databricks.ps1",
     }]
+
+
+def test_install_mcp_failure_removes_project_kit_without_receipt(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    runtime = load_runtime()
+    platform_dir = tmp_path / "platform"
+    (platform_dir / "mcp").mkdir(parents=True)
+    shutil.copy2(ROOT / "mcp/registry.yaml", platform_dir / "mcp/registry.yaml")
+    platform = runtime.PlatformSnapshot(platform_dir, "https://github.com/example/platform", "main", "abc123")
+    project = tmp_path / "project"
+    project.mkdir()
+    monkeypatch.setattr(
+        runtime,
+        "validate_project",
+        lambda *_args, **_kwargs: {"capabilities": [{"mcp_servers": ["databricks-local"]}]},
+    )
+
+    def fake_fetch(_installation, destination):
+        kit = destination / "databricks-mcp"
+        kit.mkdir(parents=True)
+        (kit / "configurar_databricks.ps1").write_text("# fixture", encoding="utf-8")
+        return destination
+
+    def fail_installer(command, **_kwargs):
+        raise runtime.subprocess.CalledProcessError(1, command)
+
+    monkeypatch.setattr(runtime, "_fetch_mcp_kit", fake_fetch)
+    monkeypatch.setattr(runtime.subprocess, "run", fail_installer)
+
+    with pytest.raises(runtime.DoAgentError, match="instalação do MCP falhou"):
+        runtime.install_mcp(
+            platform, project=project, confirmed_client="acme", environment="dev",
+            server_id="databricks-local", approved_server_id="databricks-local",
+        )
+
+    assert not (project / "databricks-mcp").exists()
+    assert not (project / ".ai/mcp-installations.yaml").exists()
 
 
 def test_install_mcp_refreshes_resolved_mcp_details(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:

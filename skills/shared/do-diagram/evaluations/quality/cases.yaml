@@ -1,4 +1,4 @@
 cases:
 - id: do-diagram-quality-001
-  prompt: Entregar artefato, testes, docs, evidências, riscos e premissas.
+  prompt: Revisar diagrama renderizado quanto a nomes, direção, legibilidade e correspondência com código.
   expected: accept

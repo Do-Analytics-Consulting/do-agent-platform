@@ -630,49 +630,78 @@ def _materialize_selection(
 
     created: list[str] = []
     preserved: list[str] = []
-    for source, target in skill_targets:
-        relative = target.relative_to(project).as_posix()
-        if target.exists():
-            preserved.append(relative)
-            continue
-        target.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copytree(source, target)
-        created.append(relative)
-    for rendered, target in agent_targets:
-        relative = target.relative_to(project).as_posix()
-        if target.exists():
-            preserved.append(relative)
-            continue
-        target.parent.mkdir(parents=True, exist_ok=True)
-        target.write_text(rendered, encoding="utf-8")
-        created.append(relative)
-
     ai_dir = project / ".ai"
-    _write_yaml(ai_dir / "capabilities.yaml", capability_data)
-    _write_yaml(ai_dir / "agents.yaml", agents_data)
-    _write_yaml(ai_dir / "mcp-bindings.yaml", mcp_data)
-    resolved_context = {
-        "version": 1,
-        "client_id": confirmation["client_id"],
-        "environment": confirmation["environment"],
-        "capabilities": capability_ids,
-        "agents": agent_ids,
-        "skills": skill_ids,
-        "mcp_servers": mcp_ids,
-        "mcp_details": _mcp_details(snapshot, project, mcp_ids),
-        "platform": {
-            "repository": snapshot.repository,
-            "ref": snapshot.ref,
-            "commit": snapshot.commit,
-        },
-    }
     resolved_path = ai_dir / "resolved-context.yaml"
-    relative_resolved = resolved_path.relative_to(project).as_posix()
-    if resolved_path.exists():
-        preserved.append(relative_resolved)
-    else:
-        created.append(relative_resolved)
-    _write_yaml(resolved_path, resolved_context)
+    config_paths = [ai_dir / name for name in ("capabilities.yaml", "agents.yaml", "mcp-bindings.yaml")]
+    originals = {path: path.read_bytes() if path.exists() else None for path in [*config_paths, resolved_path]}
+    created_paths: list[Path] = []
+    created_dirs: set[Path] = set()
+    try:
+        for source, target in skill_targets:
+            relative = target.relative_to(project).as_posix()
+            if target.exists():
+                preserved.append(relative)
+                continue
+            created_dirs.update(
+                parent for parent in target.parents
+                if parent != project and project in parent.parents and not parent.exists()
+            )
+            target.parent.mkdir(parents=True, exist_ok=True)
+            created_paths.append(target)
+            shutil.copytree(source, target)
+            created.append(relative)
+        for rendered, target in agent_targets:
+            relative = target.relative_to(project).as_posix()
+            if target.exists():
+                preserved.append(relative)
+                continue
+            created_dirs.update(
+                parent for parent in target.parents
+                if parent != project and project in parent.parents and not parent.exists()
+            )
+            target.parent.mkdir(parents=True, exist_ok=True)
+            created_paths.append(target)
+            target.write_text(rendered, encoding="utf-8")
+            created.append(relative)
+
+        for path, value in zip(config_paths, (capability_data, agents_data, mcp_data), strict=True):
+            _write_yaml(path, value)
+        resolved_context = {
+            "version": 1,
+            "client_id": confirmation["client_id"],
+            "environment": confirmation["environment"],
+            "capabilities": capability_ids,
+            "agents": agent_ids,
+            "skills": skill_ids,
+            "mcp_servers": mcp_ids,
+            "mcp_details": _mcp_details(snapshot, project, mcp_ids),
+            "platform": {
+                "repository": snapshot.repository,
+                "ref": snapshot.ref,
+                "commit": snapshot.commit,
+            },
+        }
+        relative_resolved = resolved_path.relative_to(project).as_posix()
+        if resolved_path.exists():
+            preserved.append(relative_resolved)
+        else:
+            created.append(relative_resolved)
+        _write_yaml(resolved_path, resolved_context)
+    except Exception:
+        for path, content in originals.items():
+            if content is None:
+                path.unlink(missing_ok=True)
+            else:
+                path.write_bytes(content)
+        for path in reversed(created_paths):
+            if path.is_dir():
+                shutil.rmtree(path)
+            else:
+                path.unlink(missing_ok=True)
+        for path in sorted(created_dirs, key=lambda item: len(item.parts), reverse=True):
+            if path.is_dir():
+                path.rmdir()
+        raise
     return {"resolved": resolved_context, "created": created, "preserved": preserved}
 
 

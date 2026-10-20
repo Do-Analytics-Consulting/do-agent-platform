@@ -58,13 +58,22 @@ def changed_files(base: str | None) -> list[str]:
     if not base:
         return []
     result = subprocess.run(
-        ["git", "diff", "--name-only", f"{base}...HEAD"],
+        ["git", "diff", "--name-status", "-z", "--find-renames", f"{base}...HEAD"],
         cwd=ROOT,
         check=True,
         capture_output=True,
         text=True,
     )
-    return [item.strip().replace("\\", "/") for item in result.stdout.splitlines() if item.strip()]
+    entries = result.stdout.split("\0")
+    files: list[str] = []
+    index = 0
+    while index < len(entries) and entries[index]:
+        status = entries[index]
+        index += 1
+        paths = 2 if status.startswith("R") else 1
+        files.extend(path.replace("\\", "/") for path in entries[index : index + paths])
+        index += paths
+    return files
 
 
 def main() -> int:

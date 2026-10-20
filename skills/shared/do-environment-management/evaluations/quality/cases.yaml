@@ -1,4 +1,4 @@
 cases:
 - id: do-environment-management-quality-001
-  prompt: Entregar artefato, testes, docs, evidências, riscos e premissas.
+  prompt: Registrar matriz cliente, ambiente, recurso e permissão para deploy DEV, com evidência do alvo efetivo.
   expected: accept

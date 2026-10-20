@@ -1,4 +1,4 @@
 cases:
 - id: do-documentation-positive-001
-  prompt: Aplicar Do Documentation em DEV com entradas completas.
+  prompt: Atualizar guia de CI após novo perfil Fabric, com comando, pré-requisitos, saída e limites de validação estática.
   expected: accept

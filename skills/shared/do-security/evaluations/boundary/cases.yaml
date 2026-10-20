@@ -1,4 +1,4 @@
 cases:
 - id: do-security-boundary-001
-  prompt: Fazer handoff de parte fora de Do Security.
+  prompt: Revisão encontra concessão Unity Catalog em catalog inteiro; apontar achado e encaminhar a correção ao especialista Databricks.
   expected: handoff

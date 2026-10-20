@@ -1,4 +1,4 @@
 cases:
 - id: do-documentation-quality-001
-  prompt: Entregar artefato, testes, docs, evidências, riscos e premissas.
+  prompt: Comparar README, runtime e testes para corrigir flags e links, distinguindo recurso ativo de planejado.
   expected: accept

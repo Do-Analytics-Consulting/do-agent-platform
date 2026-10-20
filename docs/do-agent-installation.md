@@ -2,6 +2,8 @@
 
 Este guia padroniza a instalação do plugin `do-agent` em uma máquina Windows e a adoção de projetos pela `do-agent-platform`.
 
+Depois da instalação, siga o [guia de trabalho com agentes](do-agent-usage-guide.md) para abrir demandas, usar `do-spec-driven`, revisar mudanças e retomar sessões.
+
 ## Pré-requisitos
 
 - Codex instalado e autenticado com a conta de trabalho;
@@ -54,19 +56,19 @@ Crie ou abra uma pasta vazia no Codex e envie primeiro:
 
 O planejamento é somente leitura. Depois de revisar o resultado, envie:
 
-> Inicialize esta pasta como um projeto governado pelo Do Agent. O cliente é `<client_id>`, nome `<nome do cliente>`, ambiente `<local|dev|hml|prod>`. Confirmo que o cliente é `<client_id>`.
+> Inicialize esta pasta como um projeto governado pelo Do Agent. O cliente é `<client_id>`, nome `<nome do cliente>`, owner `<responsável>`, ambiente `<local|dev|hml|prod>`. Confirmo que o cliente é `<client_id>` e o objetivo é `<objetivo já planejado>`.
 
-O bootstrap registra a intenção confirmada em `.ai/project-intent.yaml`, cria `.ai/`, cria `AGENTS.md` somente se ele ainda não existir e materializa as capabilities já `active` no template em `.agents/skills` e `.codex/agents`. Isso inclui as bases de eficiência, marca e spec-driven. Capabilities apenas `planned`, `blocked` ou ausentes na plataforma são explicadas, mas não ativadas.
+Passe o objetivo confirmado como `--intent` ao comando `init`; assim o bootstrap o registra em `.ai/project-intent.yaml`. O comando cria `.ai/`, cria `AGENTS.md` somente se ele ainda não existir e materializa as capabilities já `active` no template em `.agents/skills` e `.codex/agents`. Isso inclui as bases de eficiência, marca e spec-driven. Capabilities apenas `planned`, `blocked` ou ausentes na plataforma são explicadas, mas não ativadas.
 
 ## Projeto existente
 
 Abra o repositório existente no Codex e envie:
 
-> Adote este repositório no Do Agent. O cliente é `<client_id>`, nome `<nome do cliente>`, ambiente `<local|dev|hml|prod>`. Confirmo que o cliente é `<client_id>`. Preserve todos os arquivos existentes.
+> Adote este repositório no Do Agent. O cliente é `<client_id>`, nome `<nome do cliente>`, owner `<responsável>`, ambiente `<local|dev|hml|prod>`. Confirmo que o cliente é `<client_id>`. Preserve todos os arquivos existentes.
 
 Antes de ativar qualquer capability, o Do Agent inspeciona o projeto em modo somente leitura, apresenta os domínios detectados, as evidências e a maturidade atual de cada conjunto e solicita confirmação explícita. A descoberta é genérica e dirigida pelos perfis da plataforma, não por uma tecnologia fixa. Depois da confirmação, materializa somente as skills em `.agents/skills` e os agentes em `.codex/agents` necessários para o projeto. Itens ainda `planned` podem ser propostos, mas não são ativados. Abra uma nova tarefa após essa composição.
 
-O runtime recusa sobrescrever uma pasta `.ai/` existente, um `AGENTS.md` já presente ou skills/agentes locais conflitantes.
+O runtime recusa sobrescrever uma pasta `.ai/` existente ou skills/agentes locais conflitantes. Se `AGENTS.md` já existir, ele é preservado.
 
 ## Verificação e solução de acesso
 

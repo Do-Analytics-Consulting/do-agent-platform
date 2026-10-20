@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import re
+import subprocess
 import sys
 from pathlib import Path
 
@@ -23,9 +24,15 @@ def is_vendored(document: Path) -> bool:
 
 def main() -> int:
     errors: list[str] = []
-    for document in ROOT.rglob("*.md"):
-        if any(part in {".git", ".venv"} for part in document.parts):
-            continue
+    tracked = subprocess.run(
+        ["git", "ls-files", "-z", "--", "*.md"],
+        cwd=ROOT,
+        check=True,
+        capture_output=True,
+        text=True,
+    ).stdout
+    for relative in filter(None, tracked.split("\0")):
+        document = ROOT / relative
         # Upstream snapshots intentionally retain source-repository links. They
         # are not platform-authored links and their canonical target is recorded
         # in each skill's UPSTREAM.md.

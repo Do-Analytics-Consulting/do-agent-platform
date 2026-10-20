@@ -1,4 +1,4 @@
 cases:
 - id: do-environment-management-boundary-001
-  prompt: Fazer handoff de parte fora de Do Environment Management.
+  prompt: Alteração de configuração de HML exige janela e rollback definidos pelo operador; fazer handoff antes da aplicação.
   expected: handoff

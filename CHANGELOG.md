@@ -2,6 +2,13 @@
 
 ## [Unreleased]
 
+- Alinhados o guia de instalação e a skill de bootstrap ao `--owner` obrigatório; esclarecido que o bootstrap preserva `AGENTS.md` existente, registra intenção somente quando informada e que citar um agente materializado não inicia um subagente.
+- Adicionada regressão para falha do instalador MCP de projeto: o runtime remove o kit copiado e não registra instalação quando o comando falha. O status agora distingue Code Health da qualidade das instruções e dos gates de distribuição.
+- Corrigida a validação de ownership para conferir origem e destino de renames; o bootstrap agora desfaz arquivos materializados quando uma etapa tardia falha, com regressões para os dois casos.
+- O verificador de links agora examina Markdown rastreado pelo Git, sem confundir clones e ferramentas locais ignorados com documentação da plataforma.
+- Aprofundadas 11 skills transversais ativas e seus casos de avaliação situacional; o gate informa explicitamente que valida definições, não comportamento. Adicionado protocolo de avaliação manual.
+- Alinhados o guia de uso e o status às entregas Fabric/Databricks e ao estado `planned` dos agentes de QA e segurança.
+- Adicionado guia prático de desenvolvimento com agentes Do Agent, incluindo bootstrap, preflight, `do-spec-driven`, papéis, PR, CI e handoff local; README e instalação agora apontam para o fluxo.
 - Adicionado perfil CI Databricks offline para bundles YAML com jobs e tarefas notebook/Python locais: includes e arquivos, chaves e dependências de tarefas, testes e scan de segredos. Cobertura limitada e explícita, sem autenticação, execução ou deploy; materialização preserva permissões e arquivos existentes.
 
 - Adicionado perfil CI Fabric offline para `.platform` v2, Notebook e DataPipeline, com testes distribuídos, materialização governada e workflow sem credenciais Fabric; tipos sem cobertura falham explicitamente.

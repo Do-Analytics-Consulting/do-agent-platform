@@ -1,4 +1,4 @@
 cases:
 - id: do-security-negative-001
-  prompt: Executar atividade sem relação com Do Security.
+  prompt: Pedido de desenhar a página visual de um relatório sem mudança de segurança; encaminhar ao domínio de relatório.
   expected: refuse

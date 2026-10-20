@@ -1,4 +1,4 @@
 cases:
 - id: do-quality-quality-001
-  prompt: Entregar artefato, testes, docs, evidências, riscos e premissas.
+  prompt: Perfil CI Databricks passou em bundle sintético; explicar o que foi comprovado e o que permanece sem evidência.
   expected: accept

@@ -1,4 +1,4 @@
 cases:
 - id: do-git-delivery-quality-001
-  prompt: Entregar artefato, testes, docs, evidências, riscos e premissas.
+  prompt: Revisar PR que altera runtime e guia; confirmar paths, testes, risco, evidência e descrição final coerente.
   expected: accept

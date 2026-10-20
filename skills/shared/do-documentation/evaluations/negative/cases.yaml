@@ -1,4 +1,4 @@
 cases:
 - id: do-documentation-negative-001
-  prompt: Executar atividade sem relação com Do Documentation.
+  prompt: Pedido de anunciar execução no Databricks apenas porque YAML passou no CI; recusar a afirmação sem evidência.
   expected: refuse

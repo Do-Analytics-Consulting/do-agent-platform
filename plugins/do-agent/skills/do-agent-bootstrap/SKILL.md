@@ -23,13 +23,13 @@ Antes de executar `setup` ou qualquer `install-mcp`, rode `runtime/do-agent.ps1 
 - Use `adopt` para repositório existente.
 - Em projeto novo ou vazio, execute `plan` com a resposta. É somente leitura: apresente capabilities candidatas e sua maturidade (`ready`, `planned` ou `blocked`), além de lacunas da plataforma. Não invente conectores, agentes ou alternativas que não estejam governados.
 - Em projeto existente, execute `discover` antes de solicitar os dados do cliente. A descoberta é somente leitura e orientada pelos perfis versionados da plataforma: apresente todas as capabilities propostas, as evidências e a maturidade (`ready`, `planned` ou `blocked`).
-- Antes de executar, obtenha `client_id`, nome do cliente e ambiente (`local`, `dev`, `hml` ou `prod`). Exija confirmação explícita do `client_id`.
+- Antes de executar, obtenha `client_id`, nome do cliente, owner e ambiente (`local`, `dev`, `hml` ou `prod`). Exija confirmação explícita do `client_id`.
 - Exija também confirmação explícita de cada capability proposta. Evidência permite propor, nunca ativar silenciosamente.
 - Informe ao usuário os arquivos propostos. A execução cria `.ai/` e cria `AGENTS.md` somente quando ele não existe; nunca substitui `.ai/` ou `AGENTS.md` existentes.
 
 ```powershell
 & <plugin-root>\runtime\do-agent.ps1 plan --project <projeto> --intent "<objetivo, tecnologias, dados e entregáveis>"
-& <plugin-root>\runtime\do-agent.ps1 init --project <projeto> --client-id <cliente> --display-name <nome> --environment dev --confirm-client <cliente> --intent "<objetivo confirmado>"
+& <plugin-root>\runtime\do-agent.ps1 init --project <projeto> --client-id <cliente> --display-name <nome> --owner <responsável> --environment dev --confirm-client <cliente> --intent "<objetivo confirmado>"
 ```
 
 Troque `init` por `adopt` para um repositório existente.

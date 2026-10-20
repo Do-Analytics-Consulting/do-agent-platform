@@ -1,4 +1,4 @@
 cases:
 - id: do-spreadsheet-positive-001
-  prompt: Aplicar Do Spreadsheet em DEV com entradas completas.
+  prompt: Montar planilha sintética de pedidos com valor por linha, total reconciliado e dicionário de colunas.
   expected: accept
