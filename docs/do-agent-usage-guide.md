@@ -27,6 +27,21 @@ O projeto passa a ter governança em `.ai/`, skills selecionadas em `.agents/ski
 
 Ao citar um agente pelo ID na conversa, peça que o Codex use a definição materializada e confirme no `resolve` que a capability está ativa. A menção ao ID não inicia, por si só, um subagente separado; quando precisar de delegação real, peça essa ação explicitamente e confira o resultado.
 
+### Documente o projeto após a composição
+
+Peça o plano de documentação oficial pelo comando `documentation`, sem escrita. O [guia privado Do-Analytics](https://github.com/Do-Analytics-Consulting/Do-Analytics) é a fonte única de autoria; a plataforma distribui sete modelos Markdown da revisão `814b779dc934807786a3ba7f5fb1f614bcf682de`, com hashes verificáveis. Cada projeto/cliente usa seu próprio repositório. Escolha um destino relativo compatível com a documentação existente (padrão `docs`), inclusive a raiz documental de um artefato; não é obrigatório copiar a árvore do guia.
+
+> Após a composição, planeje a documentação deste projeto em `<destino relativo>`, cliente confirmado `<client_id>`, ambiente `dev`. Mostre os arquivos propostos, preservados e pendências. Use a mesma revisão imutável da plataforma na aplicação e preserve todo documento existente. Depois da revisão do plano, aplique somente os modelos ausentes.
+
+```powershell
+& <plugin-root>\runtime\do-agent.ps1 documentation --project <projeto> --confirm-client <cliente> --environment dev --destination docs --platform-ref <commit-imutável-da-plataforma>
+& <plugin-root>\runtime\do-agent.ps1 documentation --project <projeto> --confirm-client <cliente> --environment dev --destination docs --platform-ref <mesmo-commit-imutável-da-plataforma> --apply --expected-commit <snapshot_commit-do-plano>
+```
+
+Substitua os placeholders; revise o plano antes da aplicação. São três modelos comuns: arquitetura, fontes de dados e implantação. Com `power-bi` ou `power-bi-report` efetivamente ativa, entram também contexto de negócio, dicionário de dados, dicionário de medidas e avaliação. A detecção de tecnologia não basta. O comando não muda `init`/`adopt`/`compose`, não busca o guia separadamente e não exige nova autenticação.
+
+Documentos existentes permanecem intactos; diferenças viram pendência de revisão manual por PR. `.ai/documentation.yaml` registra a origem apenas dos documentos realmente criados e preserva a proveniência original em reaplicações. Peça ao especialista que use `do-documentation`, leia documentos e evidências locais, preencha somente fatos verificados e marque desconhecidos como **A confirmar**. Modelo criado ainda precisa de preenchimento e revisão: não significa documentação concluída, aceite ou QA executado. Preserve ADRs, evidências, governança e modelos Word/PowerPoint; não copie relatórios reais nem execute scripts do guia. Consulte os [resultados, bloqueios e recuperação do comando](do-agent-runtime.md#documentação-oficial-de-projetos).
+
 ## 2. Comece cada demanda com contexto e preflight
 
 Abra o repositório governado e informe um resultado observável, escopo e restrições. Peça que o agente leia `.ai/project.yaml`, `.ai/capabilities.yaml`, `.ai/permissions.yaml` e `AGENTS.md`, execute `validate` com cliente/ambiente confirmados e `resolve` para as capabilities da tarefa **antes de planejar a solução ou editar**. Depois, leia os manifestos dos agentes e das skills resolvidos e o ownership pertinente à mudança. O `resolve` informa quais agentes, skills e MCPs estão permitidos e o estado dos MCPs; uma sugestão de MCP não autoriza instalação ou login.

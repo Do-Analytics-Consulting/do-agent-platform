@@ -55,6 +55,8 @@ Em `init` ou `adopt`, informe um `--owner` explícito e válido. O `resolve` pre
 
 Para documentos e apresentações institucionais, use os modelos oficiais versionados em `templates/do-analytics/`. As skills `do-doc`, `do-slides` e `do-brand` tratam esses arquivos como referência visual antes de criar novos artefatos.
 
+Para documentação técnica de projetos, o [guia oficial Do-Analytics](https://github.com/Do-Analytics-Consulting/Do-Analytics) permanece a fonte única de autoria. Após `compose`, proponha o [plano `documentation` e sua aplicação explícita](docs/do-agent-runtime.md#documentação-oficial-de-projetos): modelos ausentes são criados com proveniência, documentos existentes são preservados e o especialista completa o conteúdo com evidências.
+
 Em projeto governado, antes de qualquer planejamento, uso de ferramenta ou alteração, execute o preflight do runtime com confirmação explícita: `& <plugin-root>\runtime\do-agent.ps1 validate --project <projeto> --confirm-client <client_id> --environment <ambiente>`. Ele usa o snapshot remoto da plataforma e mostra a matriz efetiva (`Ativo`, `Desativado`, `Planejado` ou `Bloqueado`) das capabilities configuradas; o script interno `client_preflight.py` não é copiado para clientes.
 
 A política `policies/token-efficiency.yaml` aplica busca seletiva, compressão de contexto e entrega concisa. Cada cliente pode ajustar os limites em `.ai/token-budget.yaml`; segurança, precisão e pedidos explícitos sempre podem exceder o orçamento.
