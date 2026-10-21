@@ -1306,6 +1306,270 @@ def ci_project(
     return result
 
 
+
+_DOCUMENTATION_MODELS = {
+    'arquitetura.md': 'docs/arquitetura.md',
+    'fontes-dados.md': 'docs/fontes-dados.md',
+    'implantacao.md': 'docs/implantacao.md',
+    **{name + '.md': 'powerbi/modelos/' + name + '.md' for name in (
+        'contexto-negocio', 'dicionario-dados', 'dicionario-medidas', 'avaliacao'
+    )},
+}
+_DOCUMENTATION_REPOSITORY = 'https://github.com/Do-Analytics-Consulting/Do-Analytics.git'
+
+
+def documentation_project(
+    snapshot: PlatformSnapshot,
+    *,
+    project: Path,
+    confirmed_client: str,
+    environment: str,
+    destination: str = 'docs',
+    apply: bool = False,
+    expected_commit: str | None = None,
+) -> dict[str, Any]:
+    """Deliver pinned official models without replacing any project document."""
+    if environment.lower().strip() == 'prod':
+        raise DoAgentError('documentação não pode modificar PROD')
+    if apply and expected_commit != snapshot.commit:
+        raise DoAgentError('--expected-commit deve repetir o commit do snapshot apresentado no plano')
+    project = project.resolve()
+    _ci_path(project, destination)
+    forbidden = {'.ai', '.git', '.agents', '.codex', '.claude', '.github', 'secrets'}
+    if any(part.casefold() in forbidden or part.casefold().startswith('.env')
+           or not re.fullmatch(r'[\w .-]+', part) or part.endswith((' ', '.'))
+           for part in destination.split('/')):
+        raise DoAgentError('destino de documentação protegido ou inválido')
+    for name in ('permissions.yaml', 'project.yaml', 'capabilities.yaml', 'agents.yaml', 'mcp-bindings.yaml'):
+        _ci_path(project, '.ai/' + name)
+    try:
+        permissions = _load_yaml(project / '.ai/permissions.yaml')
+    except (OSError, yaml.YAMLError) as exc:
+        raise DoAgentError('permissions.yaml ausente ou inválido') from exc
+    groups = [permissions.get(key, []) for key in ('read', 'write', 'never_access', 'never_modify')]
+    if permissions.get('default') != 'deny' or not all(
+        isinstance(group, list) and all(isinstance(item, str) for item in group) for group in groups
+    ):
+        raise DoAgentError('permissions.yaml exige default: deny e listas de caminhos')
+    read, write, never_access, never_modify = groups
+
+    def denied(name: str) -> list[str]:
+        def matches(patterns: list[str], *, ancestors: bool = False) -> bool:
+            names = [name]
+            if ancestors:
+                names += [parent.as_posix() for parent in Path(name).parents if parent.as_posix() != '.']
+            return any(fnmatch.fnmatchcase(candidate.casefold(), pattern.casefold())
+                       for candidate in names for pattern in patterns)
+        return [key for key, denied_value in (
+            ('read', not matches(read)), ('write', not matches(write)),
+            ('never_access', matches(never_access, ancestors=True)),
+            ('never_modify', matches(never_modify, ancestors=True)),
+        ) if denied_value]
+
+    root = _ci_path(snapshot.path.resolve(), 'templates/project-documentation')
+    try:
+        manifest = _load_yaml(_ci_path(root, 'manifest.yaml'))
+    except (OSError, yaml.YAMLError) as exc:
+        raise DoAgentError('manifesto documental inválido') from exc
+    source = manifest.get('source')
+    if (manifest.get('id') != 'project-documentation' or manifest.get('status') != 'active'
+        or not isinstance(source, dict) or set(source) != {'repository', 'ref', 'commit'}
+        or source.get('repository') != _DOCUMENTATION_REPOSITORY
+        or not isinstance(source.get('commit'), str) or not re.fullmatch(r'[0-9a-f]{40}', source['commit'])
+        or source.get('ref') != source['commit']):
+        raise DoAgentError('origem documental exige repositório oficial e commit imutável')
+    context_blocked = []
+    for name in ('project.yaml', 'capabilities.yaml', 'agents.yaml', 'mcp-bindings.yaml'):
+        target_name = '.ai/' + name
+        _ci_path(project, target_name)
+        reasons = [reason for reason in denied(target_name) if reason in {'read', 'never_access'}]
+        if reasons:
+            context_blocked.append({'target': target_name, 'reason': reasons})
+    if not context_blocked:
+        capabilities = _load_yaml(project / '.ai/capabilities.yaml').get('capabilities', [])
+        if isinstance(capabilities, list) and any(isinstance(item, dict) and item.get('id') == 'brand'
+                                                 and item.get('status') == 'active' for item in capabilities):
+            brand_name = '.ai/brand/brand.yaml'
+            _ci_path(project, brand_name)
+            reasons = [reason for reason in denied(brand_name) if reason in {'read', 'never_access'}]
+            if reasons:
+                context_blocked.append({'target': brand_name, 'reason': reasons})
+    if context_blocked:
+        if apply:
+            raise DoAgentError('permissões insuficientes para ler contexto do cliente')
+        return {
+            'source': source, 'snapshot_commit': snapshot.commit, 'destination': destination,
+            'planned': [], 'created': [], 'preserved': [], 'review_required': [],
+            'blocked': context_blocked, 'conflicts': [], 'files': [], 'status': 'permission-required',
+        }
+    context = validate_project(snapshot, project=project, confirmed_client=confirmed_client, environment=environment)
+    active = {item['id'] for item in context['capabilities'] if item['status'] == 'active'}
+    entries = manifest.get('files')
+    if not isinstance(entries, list) or len(entries) != len(_DOCUMENTATION_MODELS):
+        raise DoAgentError('manifesto deve conter os sete modelos aprovados')
+    selected: list[tuple[str, bytes, dict[str, Any]]] = []
+    seen: set[str] = set()
+    for item in entries:
+        if not isinstance(item, dict) or set(item) != {'source', 'path', 'target', 'sha256', 'capabilities'}:
+            raise DoAgentError('entrada documental inválida')
+        name = item['target']
+        if (not isinstance(name, str) or name not in _DOCUMENTATION_MODELS or name.casefold() in seen
+            or item['source'] != _DOCUMENTATION_MODELS[name] or item['path'] != 'files/' + name):
+            raise DoAgentError('modelo documental não aprovado ou duplicado')
+        seen.add(name.casefold())
+        expected_caps = [] if item['source'].startswith('docs/') else ['power-bi', 'power-bi-report']
+        if item['capabilities'] != expected_caps:
+            raise DoAgentError('seleção documental por capability inválida')
+        path = _ci_path(root, item['path'])
+        if not path.is_file():
+            raise DoAgentError('modelo documental ausente')
+        content = path.read_bytes()
+        digest = hashlib.sha256(content).hexdigest()
+        if item['sha256'] != digest:
+            raise DoAgentError('SHA-256 documental divergente')
+        if not expected_caps or active.intersection(expected_caps):
+            target_name = destination + '/' + name
+            selected.append((target_name, content, {
+                'target': target_name, 'source': {**source, 'path': item['source']}, 'sha256': digest,
+            }))
+
+    receipt_name = '.ai/documentation.yaml'
+    receipt_path = _ci_path(project, receipt_name)
+    result: dict[str, Any] = {
+        'source': source, 'snapshot_commit': snapshot.commit, 'destination': destination,
+        'planned': [], 'created': [], 'preserved': [], 'review_required': [],
+        'blocked': [], 'conflicts': [], 'files': [], 'status': 'planned',
+    }
+    pending: list[tuple[str, bytes, dict[str, Any]]] = []
+    # Check every target and receipt before reading existing documentation.
+    staging_name = '.ai/documentation.yaml.pending'
+    names = [name for name, _, _ in selected] + [receipt_name]
+    for name in names:
+        _ci_path(project, name)
+        reasons = denied(name)
+        if reasons:
+            result['blocked'].append({'target': name, 'reason': reasons})
+    if result['blocked']:
+        result['status'] = 'permission-required'
+        if apply:
+            raise DoAgentError('permissões documentais insuficientes')
+        return result
+    old_receipt: bytes | None = None
+    receipt: dict[str, Any] = {'files': []}
+    if receipt_path.exists():
+        if not receipt_path.is_file():
+            result['conflicts'].append(receipt_name)
+        else:
+            old_receipt = receipt_path.read_bytes()
+            try:
+                receipt = yaml.safe_load(old_receipt)
+            except yaml.YAMLError as exc:
+                raise DoAgentError('recibo documental inválido') from exc
+            if not isinstance(receipt, dict) or not isinstance(receipt.get('files'), list):
+                raise DoAgentError('recibo documental inválido')
+            recorded_targets: set[str] = set()
+            for entry in receipt['files']:
+                if (not isinstance(entry, dict) or set(entry) != {'target', 'source', 'sha256'}
+                    or not isinstance(entry.get('target'), str) or not isinstance(entry.get('sha256'), str)
+                    or not re.fullmatch(r'[0-9a-f]{64}', entry['sha256'])):
+                    raise DoAgentError('recibo documental inválido')
+                origin = entry['source']
+                if (not isinstance(origin, dict) or set(origin) != {'repository', 'ref', 'commit', 'path'}
+                    or origin.get('repository') != _DOCUMENTATION_REPOSITORY
+                    or not isinstance(origin.get('commit'), str)
+                    or not re.fullmatch(r'[0-9a-f]{40}', origin['commit'])
+                    or origin.get('ref') != origin['commit']
+                    or origin.get('path') not in _DOCUMENTATION_MODELS.values()):
+                    raise DoAgentError('origem no recibo documental inválida')
+                target_name = entry['target']
+                _ci_path(project, target_name)
+                if target_name.casefold() in recorded_targets or target_name.casefold() == receipt_name:
+                    raise DoAgentError('alvo duplicado ou protegido no recibo documental')
+                recorded_targets.add(target_name.casefold())
+    for name, content, detail in selected:
+        target = _ci_path(project, name)
+        result['files'].append(detail.copy())
+        if target.exists():
+            if not target.is_file():
+                result['conflicts'].append(name)
+            else:
+                result['preserved'].append(name)
+                if target.read_bytes() != content:
+                    result['review_required'].append(name)
+        elif any(parent.exists() and not parent.is_dir() for parent in target.parents
+                 if parent != project and project in parent.parents):
+            result['conflicts'].append(name)
+        elif any(entry['target'].casefold() == name.casefold() for entry in receipt['files']):
+            # A deleted tracked document needs review, never new provenance.
+            result['conflicts'].append(name)
+        else:
+            result['planned'].append(name)
+            pending.append((name, content, detail))
+    if pending:
+        staging_path = _ci_path(project, staging_name)
+        if staging_path.exists():
+            result['conflicts'].append(staging_name)
+        reasons = denied(staging_name)
+        if reasons:
+            result['blocked'].append({'target': staging_name, 'reason': reasons})
+            result['status'] = 'permission-required'
+            if apply:
+                raise DoAgentError('permissões documentais insuficientes para recibo temporário')
+            return result
+    if result['conflicts']:
+        result['status'] = 'conflict'
+        if apply:
+            raise DoAgentError('conflitos documentais impedem aplicação')
+        return result
+    if not apply:
+        return result
+    created: list[Path] = []
+    directories: list[Path] = []
+    staging: Path | None = None
+    try:
+        for name, content, _ in pending:
+            target = _ci_path(project, name)
+            missing = [parent for parent in target.parents if parent != project and project in parent.parents
+                       and not parent.exists()]
+            for parent in reversed(missing):
+                parent.mkdir()
+                directories.append(parent)
+            with target.open('xb') as output:
+                created.append(target)
+                output.write(content)
+        if pending:
+            updated = {**receipt, 'files': receipt['files'] + [detail for _, _, detail in pending]}
+            staging_path = _ci_path(project, staging_name)
+            with staging_path.open('xb') as output:
+                staging = staging_path
+                output.write(yaml.safe_dump(updated, sort_keys=False, allow_unicode=True).encode('utf-8'))
+            _ci_path(project, receipt_name)
+            current = receipt_path.read_bytes() if receipt_path.exists() else None
+            if current != old_receipt:
+                raise DoAgentError('recibo documental mudou durante a aplicação')
+            if old_receipt is None:
+                with receipt_path.open('xb') as output:
+                    created.append(receipt_path)
+                    output.write(staging.read_bytes())
+            else:
+                os.replace(staging, receipt_path)
+        result['created'] = [name for name, _, _ in pending]
+        result['status'] = 'applied'
+    except (OSError, DoAgentError) as exc:
+        for path in reversed(created):
+            path.unlink()
+        for path in reversed(directories):
+            try:
+                path.rmdir()
+            except OSError:
+                pass  # A concurrent writer may have populated this new directory.
+        raise DoAgentError('falha ao aplicar documentação; arquivos novos revertidos') from exc
+    finally:
+        if staging is not None and staging.exists():
+            staging.unlink()
+    return result
+
+
 def _unique(values: list[str]) -> list[str]:
     return list(dict.fromkeys(value for value in values if value))
 
@@ -1738,6 +2002,14 @@ def build_parser() -> argparse.ArgumentParser:
     ci.add_argument("--expected-commit")
     _add_platform_arguments(ci)
 
+    documentation = subparsers.add_parser("documentation")
+    documentation.add_argument("--project", type=Path, required=True)
+    documentation.add_argument("--confirm-client", required=True)
+    documentation.add_argument("--environment", required=True)
+    documentation.add_argument("--destination", default="docs")
+    documentation.add_argument("--apply", action="store_true")
+    documentation.add_argument("--expected-commit")
+    _add_platform_arguments(documentation)
     resolve = subparsers.add_parser("resolve")
     resolve.add_argument("--project", type=Path, required=True)
     resolve.add_argument("--confirm-client", required=True)
@@ -1817,6 +2089,16 @@ def main(argv: list[str] | None = None) -> int:
                 environment=args.environment,
                 profile_id=args.profile,
                 approved_profile_id=args.approve_profile,
+                expected_commit=args.expected_commit,
+            )
+        elif args.command == "documentation":
+            result = documentation_project(
+                snapshot,
+                project=args.project,
+                confirmed_client=args.confirm_client,
+                environment=args.environment,
+                destination=args.destination,
+                apply=args.apply,
                 expected_commit=args.expected_commit,
             )
         elif args.command == "install-mcp":
