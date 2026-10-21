@@ -43,6 +43,19 @@ O bootstrap materializa imediatamente as capabilities que já chegam `active` no
 
 Ao concluir `compose`, informe que uma nova tarefa do Codex é necessária para carregar as skills e os agentes específicos do projeto.
 
+## Documentação após composição
+
+Após `compose`, proponha o plano explícito de documentação oficial. `init`, `adopt` e `compose` continuam independentes desse comando. A fonte única de autoria é o [guia privado Do-Analytics](https://github.com/Do-Analytics-Consulting/Do-Analytics), revisão `814b779dc934807786a3ba7f5fb1f614bcf682de`; o runtime usa o snapshot de sete Markdown distribuído na plataforma, sem buscar o guia separadamente nem mudar autenticação.
+
+```powershell
+& <plugin-root>\runtime\do-agent.ps1 documentation --project <projeto> --confirm-client <cliente> --environment dev --destination docs --platform-ref <commit-imutável-da-plataforma>
+& <plugin-root>\runtime\do-agent.ps1 documentation --project <projeto> --confirm-client <cliente> --environment dev --destination docs --platform-ref <mesmo-commit-imutável-da-plataforma> --apply --expected-commit <snapshot_commit-do-plano>
+```
+
+O primeiro comando é somente leitura. Apresente os arquivos planejados, preservados, bloqueados e conflitos antes de aplicar. Use a mesma revisão imutável da plataforma e o `snapshot_commit` retornado pelo plano. `--destination` é relativo ao projeto e opcional (padrão `docs`); pode apontar para a raiz de documentação do artefato já existente, sem impor a hierarquia do guia. Respeite permissões inclusive para `.ai/documentation.yaml`; PROD, escapes de raiz e links/junctions são bloqueados.
+
+São três modelos comuns (`arquitetura.md`, `fontes-dados.md`, `implantacao.md`) e quatro adicionais somente com `power-bi` ou `power-bi-report` efetivamente ativa (`contexto-negocio.md`, `dicionario-dados.md`, `dicionario-medidas.md`, `avaliacao.md`). Nunca ative capability para obter modelos. O comando cria ausentes e preserva existentes; diferenças exigem revisão manual por PR. O recibo `.ai/documentation.yaml` registra fontes apenas dos documentos realmente criados, sem reatribuir origem em reaplicações. Encaminhe o preenchimento ao especialista com `do-documentation`: fatos verificados, desconhecidos **A confirmar**, nenhuma cópia de relatório real. Modelos criados não comprovam documentação concluída nem aceite/QA. Preserve ADRs, evidências e modelos Word/PowerPoint.
+
 ## Trabalho em projeto governado
 
 Antes de planejar, usar ferramentas ou editar:

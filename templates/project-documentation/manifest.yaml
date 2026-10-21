@@ -1,0 +1,53 @@
+id: project-documentation
+version: 0.1.0
+owner: do-analytics
+status: active
+scope: templates/project-documentation/**
+source:
+  repository: https://github.com/Do-Analytics-Consulting/Do-Analytics.git
+  ref: 814b779dc934807786a3ba7f5fb1f614bcf682de
+  commit: 814b779dc934807786a3ba7f5fb1f614bcf682de
+files:
+- source: docs/arquitetura.md
+  path: files/arquitetura.md
+  target: arquitetura.md
+  sha256: 89df5f1de825ba4685744906a9b1c04c6a050d8fc0c5f1731cd8f89f5491aa81
+  capabilities: []
+- source: docs/fontes-dados.md
+  path: files/fontes-dados.md
+  target: fontes-dados.md
+  sha256: 0c1bd28482670b24169df81c0e3cf244ace6872e804a739a9c12e250cc4f6634
+  capabilities: []
+- source: docs/implantacao.md
+  path: files/implantacao.md
+  target: implantacao.md
+  sha256: 4b19b46840304ec2980ba71eee579d6d4f9115aabf73d754d62ec1e40e0814e7
+  capabilities: []
+- source: powerbi/modelos/contexto-negocio.md
+  path: files/contexto-negocio.md
+  target: contexto-negocio.md
+  sha256: d8ce616c142d0240e4cebaa131000628974cf24229ca1682a207249b37fb7ad5
+  capabilities:
+  - power-bi
+  - power-bi-report
+- source: powerbi/modelos/dicionario-dados.md
+  path: files/dicionario-dados.md
+  target: dicionario-dados.md
+  sha256: ef0821dd298942f4cd189d53d83d3da7d2e382cc212b098c3c6fc19b978ac13b
+  capabilities:
+  - power-bi
+  - power-bi-report
+- source: powerbi/modelos/dicionario-medidas.md
+  path: files/dicionario-medidas.md
+  target: dicionario-medidas.md
+  sha256: 528df2e5ac0549a7732aa90a4c1687a623a529de83dcda64f49f630ab9387862
+  capabilities:
+  - power-bi
+  - power-bi-report
+- source: powerbi/modelos/avaliacao.md
+  path: files/avaliacao.md
+  target: avaliacao.md
+  sha256: ca98a597577bc11a80d35af0a89d7c9fbefa847bc54101709202ce042e05b7b7
+  capabilities:
+  - power-bi
+  - power-bi-report
