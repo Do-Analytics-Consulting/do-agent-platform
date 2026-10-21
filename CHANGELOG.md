@@ -2,6 +2,7 @@
 
 ## [Unreleased]
 
+- Distribuídos sete modelos Markdown oficiais de documentação de projetos do guia Do-Analytics, com commit fixado, hashes SHA-256 e seleção comum/Power BI; a autoria permanece no repositório oficial.
 - Adicionada descoberta das CLIs `pbi-cli` e Power BI Desktop Bridge no contexto do Do Agent, com versões fixadas e instalação governada pelos registros oficiais. Adaptadas as 13 skills temáticas do pbi-cli para Codex, compostas por capability em `.agents/skills` sem modificar Claude Code.
 - Alinhados o guia de instalação e a skill de bootstrap ao `--owner` obrigatório; esclarecido que o bootstrap preserva `AGENTS.md` existente, registra intenção somente quando informada e que citar um agente materializado não inicia um subagente.
 - Adicionada regressão para falha do instalador MCP de projeto: o runtime remove o kit copiado e não registra instalação quando o comando falha. O status agora distingue Code Health da qualidade das instruções e dos gates de distribuição.

@@ -1,2 +1,4 @@
 # Preserve official brand assets byte-for-byte on every platform.
 skills/shared/do-brand/assets/logos/*.svg -text
+# Preserve pinned upstream documentation bytes and manifest hashes on every platform.
+templates/project-documentation/files/*.md -text
