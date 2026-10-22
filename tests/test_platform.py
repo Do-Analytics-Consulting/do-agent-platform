@@ -63,7 +63,7 @@ def test_plugin_release_metadata_is_coherent() -> None:
 def test_inventory_counts_and_statuses() -> None:
     data = catalog()
     assert len(data["agents"]) == 34
-    assert len(data["skills"]) == 261
+    assert len(data["skills"]) == 262
     assert {item["status"] for item in data["agents"]} <= {
         "active",
         "experimental",

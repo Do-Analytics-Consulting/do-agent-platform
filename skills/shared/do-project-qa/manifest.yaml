@@ -1,0 +1,32 @@
+id: do-project-qa
+name: Do Project QA
+version: 0.1.0
+status: experimental
+category: shared
+owner: do-analytics
+description: Avalia aceite de projetos por evidência, com parecer transversal, cobertura explícita e handoff ao especialista.
+dependencies:
+- do-testing
+- do-quality
+- do-security
+required_inputs:
+- objective
+- context
+- environment
+- acceptance_criteria
+- evaluated_revision
+- permissions
+required_outputs:
+- artifact
+- tests
+- documentation
+- evidence
+- risks
+- assumptions
+- verdict
+- criterion_matrix
+- findings
+scope:
+- skills/shared/do-project-qa/**
+production_access: false
+human_approval_required: true

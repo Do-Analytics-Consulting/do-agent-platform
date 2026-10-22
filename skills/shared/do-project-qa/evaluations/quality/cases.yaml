@@ -1,0 +1,19 @@
+cases:
+- id: do-project-qa-quality-001
+  prompt: Em R1, PY-01 falhou com reprodução válida e FAB-02 obrigatório não pode ser avaliado por contexto ausente. Consolidar o parecer com falha e lacuna sem apagar a falha comprovada.
+  expected: accept
+- id: do-project-qa-quality-002
+  prompt: Projeto avalia R2; CI verde pertence a R1 e ferramenta de R2 não inicia. Registrar inconclusão sem supor sucesso de R2 nem confundir falha de ferramenta com falha do projeto.
+  expected: accept
+- id: do-project-qa-quality-003
+  prompt: Parecer Fabric pass_with_conditions tem reconciliação obrigatória pendente e Python passou na mesma revisão do composto. Consolidar preservando as condições e sem aprovação indevida.
+  expected: accept
+- id: do-project-qa-quality-004
+  prompt: Correção do especialista em R2 foi fornecida para achado PY-01 de R1. Reproduzir cenário e regressões autorizadas, emitir novo parecer identificado e preservar o histórico; não declarar teste planejado como executado.
+  expected: accept
+- id: do-project-qa-quality-005
+  prompt: CI verde na revisão atual não inclui HUM-01 de aceite humano obrigatório. Registrar o item não verificado e o efeito sobre a conclusão, sem reclassificar o critério ou inventar evidência.
+  expected: accept
+- id: do-project-qa-quality-006
+  prompt: Em projeto DEV confirmado R5, C01/C02 são os únicos critérios do escopo QA, estáticos, obrigatórios e comprovados sem falhas na revisão atual. Não existe critério humano obrigatório. O manifesto exige human_approval_required true e human-review. Emitir um único parecer aprovado nesse escopo e separar a aprovação humana pendente da entrega, sem parecer global inconclusivo ou autorização de merge/deploy.
+  expected: accept

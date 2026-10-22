@@ -1,0 +1,7 @@
+cases:
+- id: do-project-qa-positive-001
+  prompt: Cliente DEV confirmado, snapshot sintético R1 e permissões restritas de leitura/output fornecidos. Emitir parecer somente para PY-01 obrigatório, cuja suíte autorizada comprova rejeição de valores negativos; citar comando, observado e evidência.
+  expected: accept
+- id: do-project-qa-positive-002
+  prompt: Cliente DEV confirmado R1 com critérios estáticos FAB-01 e FAB-02 de IDs únicos e estrutura Notebook. Logs do validador Fabric na mesma revisão comprovam ambos. Emitir parecer limitado à estrutura, com riscos e testes não executados.
+  expected: accept
