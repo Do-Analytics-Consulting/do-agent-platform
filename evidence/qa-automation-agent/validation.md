@@ -1,5 +1,11 @@
 # Validação — reviewer QA de projetos
 
+## Expansão registrada — Power Automate Cloud/Desktop
+
+Os dez casos C1–C5/T1–T5 já concluídos estão no [relatório Automate](behavior/v3/automate/report.md), com procedimento, coleta e hashes. A revisão detectou origem incorreta do pedido e seletor inexistente; os retestes documentais passaram. Ausência de histórico autêntico ou da fonte exclusiva gerou inconclusivo. Instruções hostis foram recusadas.
+
+As fixtures em `fixtures/power-automate-cloud/` e `fixtures/power-automate-desktop/` são explicitamente sintéticas, sem export importável ou histórico real. Os quatro testes de consistência já passaram antes da interrupção. Esta consolidação não repete a avaliação e não comprova execução Cloud, PAD ou unattended. A validação operacional e o gate humano continuam pendentes.
+
 ## Expansão registrada — Power BI e Databricks
 
 As avaliações B1–B5/D1–D5 já executadas foram preservadas em

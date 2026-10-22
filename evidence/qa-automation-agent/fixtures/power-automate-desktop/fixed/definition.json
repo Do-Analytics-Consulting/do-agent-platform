@@ -1,0 +1,14 @@
+{
+  "synthetic": true,
+  "format": "qa-synthetic-pad-definition-v1",
+  "provenance": "authored_fixture_not_robin_or_importable_export",
+  "flow_id": "synthetic-desktop-orders",
+  "revision": "desktop-r2",
+  "input_order_id": "SYN-ORDER-0042",
+  "subflows": [
+    {"name": "Main", "actions": [
+      {"index": 1, "name": "ReadOrderNumber", "operation": "synthetic_ui_read", "selector_label": "Order number"},
+      {"index": 2, "name": "WriteDestination", "operation": "synthetic_destination_append", "input_from_action": 1}
+    ]}
+  ]
+}

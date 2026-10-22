@@ -1,0 +1,5 @@
+Input hashes unchanged: 23/23
+Report case rows: 10/10
+Cases: C1-C5, T1-T5
+C4/T4 exclusive reads: PathNotFound; no fallback
+No real UAT performed

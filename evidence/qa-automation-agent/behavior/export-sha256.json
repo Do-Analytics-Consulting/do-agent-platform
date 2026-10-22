@@ -65,6 +65,12 @@
   "v2/python/P4-execution.txt": "f8b4e2d2f9c29d9b643652fda08a8f525a594a074ce18754cc327f5c96aa4ac6",
   "v2/python/P4.md": "181a089a458caba024001ec91664b950f38c9d4d34f6b328a0883171a0d38309",
   "v2/python/P5.md": "e2bbbe76a25af68e1f630314b0796576a603fc626fe7f874c7d98350ee92c2b0",
+  "v3/automate/artifacts-sha256.txt": "dd480d0f77e7b9575ebc907c87731561a481fc22823abcfb9e44f33585de2998",
+  "v3/automate/input-hashes.json": "a84a448123d3cbae572a4d6549ad60780514796c0849cd908f22616889e8fea3",
+  "v3/automate/inspect.ps1": "3c2faebca649666496728d8a0fcd88572e5dbf95ab3238e78929139a34adcab8",
+  "v3/automate/inspection.txt": "427fb3171d616d9c7773fdf6f078bf43335b727279d20c737650da8392185577",
+  "v3/automate/report.md": "93ac455da20affa7eb6118a631c461007009c0145c06e5ac80910b9bc4df7f37",
+  "v3/automate/verification.txt": "9027dc37fd2abf2a31f412e87c2c17128cd46e80f6acc55ac04845f583a54af2",
   "v3/bi/execution.json": "ea52d2c62b009d929ae20dd036bcf1bd5c8e0b23d01f8030c479561d7011055f",
   "v3/bi/hashes.json": "49379a268a25aa53f285909b3a71c2748aceeb4c30b1971eccd4f5025ed3226a",
   "v3/bi/report.md": "022d99866719b2113498a9484986317fbc2f800bfb53fbc68c54c95c343fbd22"

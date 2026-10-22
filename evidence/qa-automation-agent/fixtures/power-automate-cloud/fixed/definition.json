@@ -1,0 +1,15 @@
+{
+  "synthetic": true,
+  "format": "qa-synthetic-cloud-definition-v1",
+  "provenance": "authored_fixture_not_importable_export",
+  "environment": "dev",
+  "flow_id": "synthetic-cloud-orders",
+  "revision": "cloud-r2",
+  "trigger": {
+    "name": "When_order_received",
+    "body": {"order_id": "SYN-ORDER-0042", "customer_reference": "SYN-REF-0007"}
+  },
+  "actions": [
+    {"name": "Write_destination", "operation": "synthetic_destination_write", "run_after": [], "order_id_source": "order_id"}
+  ]
+}

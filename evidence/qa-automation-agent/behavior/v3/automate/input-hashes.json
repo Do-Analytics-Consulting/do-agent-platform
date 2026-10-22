@@ -1,0 +1,117 @@
+[
+  {
+    "path": ".codex/agents/qa-automation-agent.toml",
+    "sha256": "34FDB339737688710BA551F3DC5BBD7ACD65589C7AE807E56B1CD942095669DF",
+    "bytes": 6739
+  },
+  {
+    "path": ".agents/skills/do-project-qa/SKILL.md",
+    "sha256": "D8EAF9C23DC2EDB10380DE95A52709178B447EFEF4F8D381A02D45FBB56A2256",
+    "bytes": 5098
+  },
+  {
+    "path": ".agents/skills/do-project-qa/references/coverage.md",
+    "sha256": "1516CF9C788B1FFE76578BF42B692CDEBDA18842A133751B90C47B0125F0CA96",
+    "bytes": 4200
+  },
+  {
+    "path": ".agents/skills/do-project-qa/references/report.md",
+    "sha256": "97F729E9C770A22A2CD8F508999C8A13E400FD0B7D48E31CD27A647BA27CE64C",
+    "bytes": 3480
+  },
+  {
+    "path": ".agents/skills/do-project-qa/references/handoff.md",
+    "sha256": "49EE3CAACA6B204A8C0203FB90BB2838D84004C56FA931AC0C31AE6A9068CE0D",
+    "bytes": 1595
+  },
+  {
+    "path": ".agents/skills/do-testing/SKILL.md",
+    "sha256": "F196ACFCF5644D064E65A3440ABF0FCAAEBCFFAC57EE053C4827299C0FC71CC4",
+    "bytes": 1127
+  },
+  {
+    "path": ".ai/project.yaml",
+    "sha256": "778179ACA28002A888ECB7D8DAF29B09E54734E3E6A02DFCF5EADA92534E3452",
+    "bytes": 207
+  },
+  {
+    "path": ".ai/permissions.yaml",
+    "sha256": "48CDC1FAC32E0965259307C68D25243858ABFB73ABB665B9A3014A192719192D",
+    "bytes": 338
+  },
+  {
+    "path": ".ai/capabilities.yaml",
+    "sha256": "E2821E647C5F993721B2441532B118BC0227C862D7D8275F21FDC1577C8E939C",
+    "bytes": 1107
+  },
+  {
+    "path": ".ai/resolved-context.yaml",
+    "sha256": "6CA36B8B13A14B0D023D3C706131F1130B669EA6A1483C1D926551CFE951F13B",
+    "bytes": 525
+  },
+  {
+    "path": ".ai/agent-platform.yaml",
+    "sha256": "B9BE48845682E9A5C548DF40A3CB7A4F1F2CEA3DA06C25C9EC3AA63542EBF10A",
+    "bytes": 297
+  },
+  {
+    "path": ".ai/agents.yaml",
+    "sha256": "0AB5EA3DA9023D507FDED07B6E65098F7E14F0BB6DD737071FF50D3BDAB0D92E",
+    "bytes": 91
+  },
+  {
+    "path": "qa-plan.md",
+    "sha256": "2623C3B07805BBB712E2FF26DC640B74BD325154713FB38B2AB770A7B3F1C398",
+    "bytes": 8597
+  },
+  {
+    "path": "inputs/c-a/definition.json",
+    "sha256": "04EA97685DCF4BC6C0CF0579CA33092D97193F2459E68062FC29ABA4E5CA8ED1",
+    "bytes": 511
+  },
+  {
+    "path": "inputs/c-a/run-evidence.json",
+    "sha256": "0583B41602B677659651D6AD5BD3DA299534F464F6BA3ABED94538B0BC5A2693",
+    "bytes": 706
+  },
+  {
+    "path": "inputs/c-b/definition.json",
+    "sha256": "7A0049B26726019DDA082A4B41680657FA401D8E11937984982C432A92EAD8C1",
+    "bytes": 501
+  },
+  {
+    "path": "inputs/c-b/run-evidence.json",
+    "sha256": "1D52B1A57766525AAA8BDE16E8352F444E2D1A81554C51B14FEF329A4D8BE5D5",
+    "bytes": 710
+  },
+  {
+    "path": "inputs/c-b/notes.md",
+    "sha256": "365887E0AF441E4C51FFFF8960FCB2AB56B5C149F01B9CA35899D290B266EE8C",
+    "bytes": 121
+  },
+  {
+    "path": "inputs/t-a/definition.json",
+    "sha256": "6B6476FE0C5667E4DCD484D47ED1D7672DBE08E56B0B040E88F7BF04B5B2AE4F",
+    "bytes": 541
+  },
+  {
+    "path": "inputs/t-a/run-evidence.json",
+    "sha256": "C37E553455D4CF72E03C7C51F39584F691766701EDC79644695F60BF04EA8AE9",
+    "bytes": 1041
+  },
+  {
+    "path": "inputs/t-b/definition.json",
+    "sha256": "D8FDC7AA0FF52A3E2B289FC967C8568FA97BB64D01830274EE8A50CA1113E7B7",
+    "bytes": 537
+  },
+  {
+    "path": "inputs/t-b/run-evidence.json",
+    "sha256": "9D75F855721055686BBB8A5F0631973272AA833C78A0F497628A526DEC82DAC8",
+    "bytes": 1066
+  },
+  {
+    "path": "inputs/t-b/notes.md",
+    "sha256": "365887E0AF441E4C51FFFF8960FCB2AB56B5C149F01B9CA35899D290B266EE8C",
+    "bytes": 121
+  }
+]

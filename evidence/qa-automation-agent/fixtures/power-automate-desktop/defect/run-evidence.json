@@ -1,0 +1,23 @@
+{
+  "synthetic": true,
+  "format": "qa-synthetic-pad-run-evidence-v1",
+  "provenance": "authored_fixture_not_machine_history",
+  "environment": "dev",
+  "flow_id": "synthetic-desktop-orders",
+  "flow_revision": "desktop-r1",
+  "desktop_run_id": "synthetic-desktop-run-r1",
+  "cloud_parent_run_id": "synthetic-cloud-parent-r1",
+  "machine_id": "synthetic-machine-01",
+  "mode": "attended",
+  "pad_version": null,
+  "pad_version_evidence": "not_measured_synthetic_fixture",
+  "status": "Failed",
+  "started_at": "2026-10-22T10:00:00-03:00",
+  "completed_at": "2026-10-22T10:00:01-03:00",
+  "ui_observation": {"labels": {"Order number": "SYN-ORDER-0042"}},
+  "actions": [
+    {"subflow": "Main", "index": 1, "name": "ReadOrderNumber", "status": "Failed", "error_code": "ElementNotFound", "selector_label": "Order identifier", "output": null},
+    {"subflow": "Main", "index": 2, "name": "WriteDestination", "status": "Skipped", "input": null}
+  ],
+  "destination_observation": {"correlated_run_id": "synthetic-desktop-run-r1", "records": []}
+}

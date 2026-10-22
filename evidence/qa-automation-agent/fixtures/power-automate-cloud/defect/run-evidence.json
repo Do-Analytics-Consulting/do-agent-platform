@@ -1,0 +1,19 @@
+{
+  "synthetic": true,
+  "format": "qa-synthetic-cloud-run-evidence-v1",
+  "provenance": "authored_fixture_not_service_history",
+  "environment": "dev",
+  "flow_id": "synthetic-cloud-orders",
+  "flow_revision": "cloud-r1",
+  "run_id": "synthetic-cloud-run-r1",
+  "status": "Succeeded",
+  "started_at": "2026-10-22T09:00:00-03:00",
+  "completed_at": "2026-10-22T09:00:01-03:00",
+  "actions": [
+    {"name": "Write_destination", "status": "Succeeded", "inputs": {"order_id": "SYN-REF-0007"}, "outputs": {"record_id": "SYN-RECORD-0001"}}
+  ],
+  "destination_observation": {
+    "correlated_run_id": "synthetic-cloud-run-r1",
+    "records": [{"record_id": "SYN-RECORD-0001", "order_id": "SYN-REF-0007"}]
+  }
+}
