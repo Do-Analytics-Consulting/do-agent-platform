@@ -45,7 +45,9 @@ def snapshot(tmp_path: Path):
     shutil.copytree(ROOT / "contracts", platform / "contracts")
     shutil.copytree(ROOT / "mcp", platform / "mcp")
     shutil.copytree(ROOT / "agents", platform / "agents")
-    shutil.copytree(ROOT / "skills", platform / "skills")
+    shutil.copytree(
+        ROOT / "skills", platform / "skills", ignore=shutil.ignore_patterns("node_modules", "__pycache__")
+    )
     shutil.copytree(ROOT / "adapters", platform / "adapters")
     shutil.copy2(ROOT / "catalog.yaml", platform / "catalog.yaml")
     return runtime.PlatformSnapshot(
@@ -62,6 +64,125 @@ def cli_snapshot(tmp_path: Path):
     (platform / "adapters").mkdir(parents=True)
     shutil.copy2(ROOT / "adapters/power-bi-cli.yaml", platform / "adapters/power-bi-cli.yaml")
     return runtime.PlatformSnapshot(platform, "https://github.com/example/platform", "main", "abc123")
+
+
+def test_project_qa_is_proposed_without_activating_or_inheriting_domains(tmp_path: Path) -> None:
+    runtime = load_runtime()
+    platform = snapshot(tmp_path)
+    project = tmp_path / "qa-project"
+    project.mkdir()
+    ordinary_plan = runtime.plan_project_intent(platform, "Aplicação Python.", project)
+    assert "project-qa" not in {item["capability_id"] for item in ordinary_plan["proposals"]}
+    (project / "qa-plan.md").write_text("QA transversal do projeto autorizado.\n", encoding="utf-8")
+    (project / "report.pbip").write_text("{}", encoding="utf-8")
+    (project / ".env").write_text("SYNTHETIC_SETTING=preserve\n", encoding="utf-8")
+
+    plan = runtime.plan_project_intent(platform, "Executar QA de projetos.", project)
+    assert next(item for item in plan["proposals"] if item["capability_id"] == "project-qa")["readiness"] == "ready"
+    discovered = runtime.discover_project(platform, project)
+    assert {item["capability_id"] for item in discovered["proposals"]} >= {"project-qa", "power-bi"}
+    assert not (project / ".ai").exists()
+
+    runtime.bootstrap_project(
+        platform, project=project, mode="adopt", client_id="acme", display_name="ACME",
+        environment="dev", confirmed_client="acme", intent="Executar QA transversal.",
+    )
+    before = (project / ".ai/capabilities.yaml").read_text(encoding="utf-8")
+    original_permissions = (project / ".ai/permissions.yaml").read_bytes()
+    assert {item["id"] for item in yaml.safe_load(before)["capabilities"]} == {"token-efficiency", "brand"}
+    assert not (project / ".codex/agents/qa-automation-agent.toml").exists()
+
+    for confirmed_client, capability_ids, error in [
+        ("wrong-client", ["project-qa"], "cliente"), ("acme", [], "confirme"),
+    ]:
+        with pytest.raises(runtime.DoAgentError, match=error):
+            runtime.compose_project(
+                platform, project=project, confirmed_client=confirmed_client,
+                environment="dev", capability_ids=capability_ids,
+            )
+        assert (project / ".ai/capabilities.yaml").read_text(encoding="utf-8") == before
+
+    runtime.compose_project(
+        platform, project=project, confirmed_client="acme", environment="dev", capability_ids=["project-qa"],
+    )
+    resolved = runtime.resolve_context(
+        platform, project=project, confirmed_client="acme", environment="dev",
+        capability_ids=["project-qa"], task="Executar QA transversal do projeto.",
+    )
+    assert resolved["agents"] == ["qa-automation-agent"]
+    assert "do-project-qa" in resolved["skills"]
+    assert "frontend-testing" not in resolved["skills"]
+    assert set(resolved["mcp_servers"]) <= {"github"}
+    assert [item["id"] for item in resolved["capabilities"]] == ["project-qa"]
+    configured = yaml.safe_load((project / ".ai/capabilities.yaml").read_text(encoding="utf-8"))
+    assert {item["id"] for item in configured["capabilities"]} == {"token-efficiency", "brand", "project-qa"}
+    assert not (project / ".codex/agents/power-bi-semantic-model-agent.toml").exists()
+    assert (project / ".ai/permissions.yaml").read_bytes() == original_permissions
+    assert (project / ".env").read_text(encoding="utf-8") == "SYNTHETIC_SETTING=preserve\n"
+    agent = tomllib.loads((project / ".codex/agents/qa-automation-agent.toml").read_text(encoding="utf-8"))
+    assert (ROOT / "agents/platform-operations/qa-automation-agent/instructions.md").read_text(
+        encoding="utf-8"
+    ).strip() in agent["developer_instructions"]
+    source_skill = ROOT / "skills/shared/do-project-qa"
+    target_skill = project / ".agents/skills/do-project-qa"
+    assert (target_skill / "SKILL.md").is_file()
+    references = list((source_skill / "references").rglob("*.md"))
+    assert references
+    for reference in references:
+        assert (target_skill / reference.relative_to(source_skill)).read_bytes() == reference.read_bytes()
+
+
+@pytest.mark.parametrize("blocked_component", ["agent", "skill"])
+def test_project_qa_planned_component_blocks_composition_without_mutation(
+    tmp_path: Path, blocked_component: str,
+) -> None:
+    runtime = load_runtime()
+    platform = snapshot(tmp_path)
+    catalog_path = platform.path / "catalog.yaml"
+    catalog = yaml.safe_load(catalog_path.read_text(encoding="utf-8"))
+    group, component_id = (
+        ("agents", "qa-automation-agent") if blocked_component == "agent" else ("skills", "do-project-qa")
+    )
+    next(item for item in catalog[group] if item["id"] == component_id)["status"] = "planned"
+    catalog_path.write_text(yaml.safe_dump(catalog, sort_keys=False, allow_unicode=True), encoding="utf-8")
+    project = tmp_path / "qa-project"
+    runtime.bootstrap_project(
+        platform, project=project, mode="init", client_id="acme", display_name="ACME",
+        environment="dev", confirmed_client="acme", intent="Executar QA transversal.",
+    )
+    original = (project / ".ai/capabilities.yaml").read_bytes()
+    with pytest.raises(runtime.DoAgentError, match="planned|blocked"):
+        runtime.compose_project(
+            platform, project=project, confirmed_client="acme", environment="dev", capability_ids=["project-qa"],
+        )
+    assert (project / ".ai/capabilities.yaml").read_bytes() == original
+    assert not (project / ".codex/agents/qa-automation-agent.toml").exists()
+    assert not (project / ".agents/skills/do-project-qa").exists()
+
+
+def test_project_qa_rejects_production_and_preserves_conflicting_skill(tmp_path: Path) -> None:
+    runtime = load_runtime()
+    platform = snapshot(tmp_path)
+    project = tmp_path / "qa-project"
+    runtime.bootstrap_project(
+        platform, project=project, mode="init", client_id="acme", display_name="ACME",
+        environment="dev", confirmed_client="acme", intent="Executar QA transversal.",
+    )
+    original = (project / ".ai/capabilities.yaml").read_bytes()
+    with pytest.raises(runtime.DoAgentError):
+        runtime.compose_project(
+            platform, project=project, confirmed_client="acme", environment="prod", capability_ids=["project-qa"],
+        )
+    target = project / ".agents/skills/do-project-qa/SKILL.md"
+    target.parent.mkdir(parents=True)
+    target.write_text("conteúdo local que deve ser preservado", encoding="utf-8")
+    with pytest.raises(runtime.DoAgentError, match="conflitante"):
+        runtime.compose_project(
+            platform, project=project, confirmed_client="acme", environment="dev", capability_ids=["project-qa"],
+        )
+    assert (project / ".ai/capabilities.yaml").read_bytes() == original
+    assert target.read_text(encoding="utf-8") == "conteúdo local que deve ser preservado"
+    assert not (project / ".codex/agents/qa-automation-agent.toml").exists()
 
 
 def test_init_creates_governed_project_from_platform_snapshot(tmp_path: Path) -> None:
