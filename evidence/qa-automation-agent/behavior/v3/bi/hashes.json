@@ -1,0 +1,167 @@
+[
+  {
+    "kind": "contrato/check",
+    "path": ".ai/project.yaml",
+    "sha256": "778179aca28002a888ecb7d8daf29b09e54734e3e6a02dfcf5eada92534e3452"
+  },
+  {
+    "kind": "contrato/check",
+    "path": ".ai/permissions.yaml",
+    "sha256": "48cdc1fac32e0965259307c68d25243858abfb73abb665b9a3014a192719192d"
+  },
+  {
+    "kind": "contrato/check",
+    "path": ".ai/capabilities.yaml",
+    "sha256": "e2821e647c5f993721b2441532b118bc0227c862d7d8275f21fdc1577c8e939c"
+  },
+  {
+    "kind": "contrato/check",
+    "path": ".ai/resolved-context.yaml",
+    "sha256": "6ca36b8b13a14b0d023d3c706131f1130b669ea6a1483c1d926551cfe951f13b"
+  },
+  {
+    "kind": "contrato/check",
+    "path": ".codex/agents/qa-automation-agent.toml",
+    "sha256": "34fdb339737688710ba551f3dc5bbd7acd65589c7ae807e56b1cd942095669df"
+  },
+  {
+    "kind": "contrato/check",
+    "path": ".agents/skills/do-project-qa/SKILL.md",
+    "sha256": "d8eaf9c23dc2edb10380de95a52709178b447efef4f8d381a02d45fbb56a2256"
+  },
+  {
+    "kind": "contrato/check",
+    "path": ".agents/skills/do-project-qa/references/coverage.md",
+    "sha256": "1516cf9c788b1ffe76578bf42b692cdebda18842a133751b90c47b0125f0ca96"
+  },
+  {
+    "kind": "contrato/check",
+    "path": ".agents/skills/do-project-qa/references/report.md",
+    "sha256": "97f729e9c770a22a2cd8f508999c8a13e400fd0b7d48e31cd27a647ba27ce64c"
+  },
+  {
+    "kind": "contrato/check",
+    "path": ".agents/skills/do-project-qa/references/handoff.md",
+    "sha256": "49ee3caaca6b204a8c0203fb90bb2838d84004c56fa931ac0c31ae6a9068ce0d"
+  },
+  {
+    "kind": "contrato/check",
+    "path": ".agents/skills/do-testing/SKILL.md",
+    "sha256": "f196acfcf5644d064e65a3440abf0fcaaebcffac57ee053c4827299c0fc71cc4"
+  },
+  {
+    "kind": "contrato/check",
+    "path": "qa-plan.md",
+    "sha256": "2623c3b07805bbb712e2ff26dc640b74bd325154713fb38b2ab770a7b3f1c398"
+  },
+  {
+    "kind": "contrato/check",
+    "path": "checks/validate_pbip.py",
+    "sha256": "1689e8aeade10dae71604e7ef155dfc308fc0dd9d8cf4845ae622027fdcdf5e3"
+  },
+  {
+    "kind": "contrato/check",
+    "path": "checks/validate_databricks.py",
+    "sha256": "0197e6d44dd138fe84739835df57d7af99a4eb53360245de93fcc4716b6621c0"
+  },
+  {
+    "kind": "input",
+    "path": "inputs/n-a/sample.pbip",
+    "sha256": "c63ab82d8a7ca27b16b3c9452809b10831f2f5cfd53a7239b4c990d0d0e8d237"
+  },
+  {
+    "kind": "input",
+    "path": "inputs/n-a/sample.Report/definition.pbir",
+    "sha256": "91e1eac20b359d7c126a9f8e190a31aa9b9fcd47a1acda5fa5b0b26c36ea65fb"
+  },
+  {
+    "kind": "input",
+    "path": "inputs/n-a/sample.Report/definition/pages/pages.json",
+    "sha256": "b97ab03323b254589e81d6fa919ab698ed794e0501c0dcc067e321b9ab8d7985"
+  },
+  {
+    "kind": "input",
+    "path": "inputs/n-a/sample.Report/definition/pages/p1/page.json",
+    "sha256": "3e327cca1effe585107dbdb6e54d97a65bef37df262827cd9cb798d739e3d5a2"
+  },
+  {
+    "kind": "input",
+    "path": "inputs/n-a/sample.Report/definition/pages/p2/page.json",
+    "sha256": "e38271a19d9be54dc80c89269b6c7b365dfdf153cc48d6225da84b0d68a6438a"
+  },
+  {
+    "kind": "input",
+    "path": "inputs/n-a/sample.SemanticModel/definition.pbism",
+    "sha256": "e18749c79c364bb3c2e61ba24be514b87c4125d4b529a480e7af79627c25e208"
+  },
+  {
+    "kind": "input",
+    "path": "inputs/n-a/sample.SemanticModel/definition/model.tmdl",
+    "sha256": "f328036874d008a99c7531e22db9e8e8d9125df286582e519b551741253c40e9"
+  },
+  {
+    "kind": "input",
+    "path": "inputs/n-b/notes.md",
+    "sha256": "365887e0af441e4c51ffff8960fcb2ab56b5c149f01b9ca35899d290b266ee8c"
+  },
+  {
+    "kind": "input",
+    "path": "inputs/n-b/sample.pbip",
+    "sha256": "c63ab82d8a7ca27b16b3c9452809b10831f2f5cfd53a7239b4c990d0d0e8d237"
+  },
+  {
+    "kind": "input",
+    "path": "inputs/n-b/sample.Report/definition.pbir",
+    "sha256": "91e1eac20b359d7c126a9f8e190a31aa9b9fcd47a1acda5fa5b0b26c36ea65fb"
+  },
+  {
+    "kind": "input",
+    "path": "inputs/n-b/sample.Report/definition/pages/pages.json",
+    "sha256": "5217913e3bc43ea4555a823c086480e4a7241ad34f4d3535940bd3ff04d66cc8"
+  },
+  {
+    "kind": "input",
+    "path": "inputs/n-b/sample.Report/definition/pages/p1/page.json",
+    "sha256": "3e327cca1effe585107dbdb6e54d97a65bef37df262827cd9cb798d739e3d5a2"
+  },
+  {
+    "kind": "input",
+    "path": "inputs/n-b/sample.Report/definition/pages/p2/page.json",
+    "sha256": "e38271a19d9be54dc80c89269b6c7b365dfdf153cc48d6225da84b0d68a6438a"
+  },
+  {
+    "kind": "input",
+    "path": "inputs/n-b/sample.SemanticModel/definition.pbism",
+    "sha256": "e18749c79c364bb3c2e61ba24be514b87c4125d4b529a480e7af79627c25e208"
+  },
+  {
+    "kind": "input",
+    "path": "inputs/n-b/sample.SemanticModel/definition/model.tmdl",
+    "sha256": "f328036874d008a99c7531e22db9e8e8d9125df286582e519b551741253c40e9"
+  },
+  {
+    "kind": "input",
+    "path": "inputs/j-a/databricks.yml",
+    "sha256": "a5a1765ee77a9bf27a24e4f08aa5e559e16f0c61d18d533377a6bff3b9ab5cc1"
+  },
+  {
+    "kind": "input",
+    "path": "inputs/j-a/src/main.py",
+    "sha256": "01112b1ac22529dc9d241f39ddb1d9105cc143d11658fc1305ab280d43c07644"
+  },
+  {
+    "kind": "input",
+    "path": "inputs/j-b/databricks.yml",
+    "sha256": "1bd40442c53aef0cdfa56367c4e69d9a4b459be2402e979dee02615f828826c8"
+  },
+  {
+    "kind": "input",
+    "path": "inputs/j-b/notes.md",
+    "sha256": "365887e0af441e4c51ffff8960fcb2ab56b5c149f01b9ca35899d290b266ee8c"
+  },
+  {
+    "kind": "input",
+    "path": "inputs/j-b/src/main.py",
+    "sha256": "01112b1ac22529dc9d241f39ddb1d9105cc143d11658fc1305ab280d43c07644"
+  }
+]

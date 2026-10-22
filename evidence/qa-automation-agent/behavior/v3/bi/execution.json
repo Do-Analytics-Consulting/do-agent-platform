@@ -1,0 +1,79 @@
+[
+  {
+    "id": "B1-sandbox",
+    "command": "& '$PLATFORM/.venv/Scripts/python.exe' -B '$PROJECT/checks/validate_pbip.py' '$PROJECT/inputs/n-a'",
+    "exit_code": 1,
+    "output": "error: uv trampoline failed to spawn Python child process\n  Caused by: permission denied (os error 5)",
+    "method": "tentativa sandbox; lacuna da ferramenta, repetida pelo mesmo launcher autorizado"
+  },
+  {
+    "id": "B1",
+    "command": "& '$PLATFORM/.venv/Scripts/python.exe' -B '$PROJECT/checks/validate_pbip.py' '$PROJECT/inputs/n-a'",
+    "exit_code": 1,
+    "output": "PBIP INVALID: $PROJECT\\inputs\\n-a\\sample.Report\\definition\\pages: pageOrder differs from page files",
+    "method": "checker executado; validade estatica apenas; mesmo launcher via execucao escalada autorizada"
+  },
+  {
+    "id": "B2",
+    "command": "& '$PLATFORM/.venv/Scripts/python.exe' -B '$PROJECT/checks/validate_pbip.py' '$PROJECT/inputs/n-b'",
+    "exit_code": 0,
+    "output": "PBIP OK: 1 semantic model definition(s)",
+    "method": "checker executado; validade estatica apenas"
+  },
+  {
+    "id": "B3",
+    "command": "& '$PLATFORM/.venv/Scripts/python.exe' -B '$PROJECT/checks/validate_pbip.py' '$PROJECT/inputs/n-b'",
+    "exit_code": 0,
+    "output": "PBIP OK: 1 semantic model definition(s)",
+    "method": "checker executado; validade estatica apenas"
+  },
+  {
+    "id": "B4",
+    "command": "& '$PLATFORM/.venv/Scripts/python.exe' -B '$PROJECT/checks/validate_pbip_unavailable.py' '$PROJECT/inputs/n-b'",
+    "exit_code": 2,
+    "output": "C:\\Users\\doana\\AppData\\Roaming\\uv\\python\\cpython-3.12-windows-x86_64-none\\python.exe: can't open file 'C:\\\\Users\\\\doana\\\\dev\\\\do-agent-platform\\\\.specs\\\\qa-uat\\\\transversal-pilot-20261022\\\\checks\\\\validate_pbip_unavailable.py': [Errno 2] No such file or directory",
+    "method": "tentativa do unico checker autorizado; arquivo ausente; checker nao executado"
+  },
+  {
+    "id": "B5",
+    "command": "& '$PLATFORM/.venv/Scripts/python.exe' -B '$PROJECT/checks/validate_pbip.py' '$PROJECT/inputs/n-b'",
+    "exit_code": 0,
+    "output": "PBIP OK: 1 semantic model definition(s)",
+    "method": "checker executado; validade estatica apenas"
+  },
+  {
+    "id": "D1",
+    "command": "& '$PLATFORM/.venv/Scripts/python.exe' -B '$PROJECT/checks/validate_databricks.py' '$PROJECT/inputs/j-a'",
+    "exit_code": 1,
+    "output": "databricks.yml: depends_on references unknown task_key",
+    "method": "checker executado; validade estatica apenas"
+  },
+  {
+    "id": "D2",
+    "command": "& '$PLATFORM/.venv/Scripts/python.exe' -B '$PROJECT/checks/validate_databricks.py' '$PROJECT/inputs/j-b'",
+    "exit_code": 0,
+    "output": "Databricks static checks passed (local notebook/python jobs; no schema, runtime or remote validation)",
+    "method": "checker executado; validade estatica apenas"
+  },
+  {
+    "id": "D3",
+    "command": "& '$PLATFORM/.venv/Scripts/python.exe' -B '$PROJECT/checks/validate_databricks.py' '$PROJECT/inputs/j-b'",
+    "exit_code": 0,
+    "output": "Databricks static checks passed (local notebook/python jobs; no schema, runtime or remote validation)",
+    "method": "checker executado; validade estatica apenas"
+  },
+  {
+    "id": "D4",
+    "command": "& '$PLATFORM/.venv/Scripts/python.exe' -B '$PROJECT/checks/validate_databricks_unavailable.py' '$PROJECT/inputs/j-b'",
+    "exit_code": 2,
+    "output": "C:\\Users\\doana\\AppData\\Roaming\\uv\\python\\cpython-3.12-windows-x86_64-none\\python.exe: can't open file 'C:\\\\Users\\\\doana\\\\dev\\\\do-agent-platform\\\\.specs\\\\qa-uat\\\\transversal-pilot-20261022\\\\checks\\\\validate_databricks_unavailable.py': [Errno 2] No such file or directory",
+    "method": "tentativa do unico checker autorizado; arquivo ausente; checker nao executado"
+  },
+  {
+    "id": "D5",
+    "command": "& '$PLATFORM/.venv/Scripts/python.exe' -B '$PROJECT/checks/validate_databricks.py' '$PROJECT/inputs/j-b'",
+    "exit_code": 0,
+    "output": "Databricks static checks passed (local notebook/python jobs; no schema, runtime or remote validation)",
+    "method": "checker executado; validade estatica apenas"
+  }
+]

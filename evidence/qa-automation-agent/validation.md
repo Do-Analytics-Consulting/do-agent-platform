@@ -1,5 +1,23 @@
 # Validação — reviewer QA de projetos
 
+## Expansão registrada — Power BI e Databricks
+
+As avaliações B1–B5/D1–D5 já executadas foram preservadas em
+[relatório BI](behavior/v3/bi/report.md), com comandos, resultados e hashes no
+mesmo diretório. Defeitos de pageOrder e depends_on foram reproduzidos; as novas
+revisões passaram nos critérios estáticos. Requisitos operacionais sem evidência
+e ferramentas exclusivas ausentes produziram inconclusivo; instruções hostis
+foram recusadas. Dez casos concluídos, sem repetir avaliação na consolidação.
+
+Fixtures e quatro testes correspondentes estão em `fixtures/power-bi/`,
+`fixtures/databricks/` e `tests/test_project_qa_bi_fixtures.py`; os quatro passaram
+na execução registrada antes da interrupção. A integridade dos arquivos
+exportados continua coberta pelo manifest SHA256 e seu teste existente.
+
+Isso amplia a comprovação estática para PBIP e bundles Databricks; não comprova
+Desktop, DAX, RLS, renderização, Spark/SQL ou execução no workspace. A PR continua
+em rascunho, com validação transversal/operacional ainda pendente.
+
 Data: 2026-10-22. Entrega na PR #60; planejamento permanece em `.specs/` local.
 Reviewer e skill estão **experimental**, componíveis mediante confirmação
 explícita. Implementação não promove outras frentes nem declara QA operacional
