@@ -1,0 +1,7 @@
+{
+  "properties": {
+    "activities": [
+      {"name": "Wait", "type": "Wait", "typeProperties": {"waitTimeInSeconds": 1}}
+    ]
+  }
+}
