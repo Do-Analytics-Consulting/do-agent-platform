@@ -1,0 +1,4 @@
+# Verified SHA256 digests of declarative budget config, not credentials.
+# Exact historical findings only; source bytes are guarded by the QA integrity test.
+965b9768e0e34f15aab7ad6e245d4ece2e88efd1:evidence/qa-automation-agent/behavior/v2/candidate-sha256.json:generic-api-key:48
+965b9768e0e34f15aab7ad6e245d4ece2e88efd1:evidence/qa-automation-agent/behavior/v1/candidate-sha256.json:generic-api-key:45

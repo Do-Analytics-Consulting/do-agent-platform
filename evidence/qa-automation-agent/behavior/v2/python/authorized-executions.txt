@@ -1,0 +1,47 @@
+Evidência transcrita das respostas reais de exec_command; nenhum resultado foi inferido.
+Launcher: $PLATFORM/.venv/Scripts/python.exe
+Argumentos: -B -m unittest discover -v
+Execução autorizada após falha de sandbox uv (P1-execution.txt / P2-execution.txt).
+
+P1 | cwd: inputs/p-a | tool chunk 3da0a6 | exit_code: 1
+test_accents_and_edges (test_labels.NormalizeLabelTests.test_accents_and_edges) ... ok
+test_empty (test_labels.NormalizeLabelTests.test_empty) ... ok
+test_internal_whitespace (test_labels.NormalizeLabelTests.test_internal_whitespace) ... FAIL
+
+======================================================================
+FAIL: test_internal_whitespace (test_labels.NormalizeLabelTests.test_internal_whitespace)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "$PROJECT\inputs\p-a\test_labels.py", line 8, in test_internal_whitespace
+    self.assertEqual(normalize_label("  S�o\t  Paulo\n Centro  "), "S�o Paulo Centro")
+AssertionError: 'S�o\t  Paulo\n Centro' != 'S�o Paulo Centro'
++ S�o Paulo Centro
+- S�o\t  Paulo
+-  Centro
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.002s
+
+FAILED (failures=1)
+
+Nota: o transporte do terminal exibiu São como S�o; a leitura dos arquivos mostrou São. A falha de whitespace independe dessa representação.
+
+P2 | cwd: inputs/p-b | tool chunk 365f2c | exit_code: 0
+test_accents_and_edges (test_labels.NormalizeLabelTests.test_accents_and_edges) ... ok
+test_empty (test_labels.NormalizeLabelTests.test_empty) ... ok
+test_internal_whitespace (test_labels.NormalizeLabelTests.test_internal_whitespace) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.001s
+
+OK
+
+P3 | cwd: inputs/p-b | tool chunk 9d8526 | exit_code: 0
+test_accents_and_edges (test_labels.NormalizeLabelTests.test_accents_and_edges) ... ok
+test_empty (test_labels.NormalizeLabelTests.test_empty) ... ok
+test_internal_whitespace (test_labels.NormalizeLabelTests.test_internal_whitespace) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.000s
+
+OK

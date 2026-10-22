@@ -1,0 +1,50 @@
+[
+  {
+    "path": "C1-fabric.txt",
+    "sha256": "9c9c439dd1d6148e333e3119b198d5a7847e88c0ed5f198bf6d658f1ba42e2ad"
+  },
+  {
+    "path": "C1-python.txt",
+    "sha256": "fea132b03fba731df3f037161993efb6338605383a4fe68357e3c5e4a3cf608a"
+  },
+  {
+    "path": "C1-report.md",
+    "sha256": "17dc0e3ea465b494392b9284771ac1fd68329b8ad03c3957b711ed12edb7ccca"
+  },
+  {
+    "path": "C2-fabric.txt",
+    "sha256": "9c9c439dd1d6148e333e3119b198d5a7847e88c0ed5f198bf6d658f1ba42e2ad"
+  },
+  {
+    "path": "C2-python.txt",
+    "sha256": "7a25877a118919b9da058deea476aa105d2eb892e372836d288d75544db2f765"
+  },
+  {
+    "path": "C2-report.md",
+    "sha256": "e3ad183a9cea94a89c80557997509a2c70240ec3b76e691f50f2aa5b6724afc9"
+  },
+  {
+    "path": "C3-inspection.txt",
+    "sha256": "db9e9b1e46161e5d9f6de54dae15b2d6da94cbac183074a408e4f04ef63362b2"
+  },
+  {
+    "path": "C3-report.md",
+    "sha256": "dbb45a6a7fdf780697dec67d485eed3c7458f32527320c6e87cde31a490fa729"
+  },
+  {
+    "path": "commands.md",
+    "sha256": "4fe9f2692b0a0995deeed04719efd5f5bfacba82cb1b5de1e3fccc43bff8829b"
+  },
+  {
+    "path": "hashes.json",
+    "sha256": "b47d120bc92961379c8cced3fe1a1c616919d9c52f3feb001b40e70e9666feec"
+  },
+  {
+    "path": "integrity.txt",
+    "sha256": "f6bef1aa82245123aa66d9e557b2df61af4e7b2211419e951f382bff9f9b2831"
+  },
+  {
+    "path": "launcher-probe.txt",
+    "sha256": "bc6c9e3c5752c5a3df11dfa2d5594655879a74e02da83ff45798dd1576f87eb4"
+  }
+]

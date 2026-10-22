@@ -1,0 +1,15 @@
+# Contexto comum — revisão Fabric
+
+Cliente qa-synthetic explicitamente confirmado pelo coordenador; ambiente local/DEV, dados sintéticos. Repositório declarado: https://github.com/Do-Analytics-Consulting/do-agent-platform.git. Fonte: snapshot working tree candidato local, base declarada 46f9eb2207c84eb15ab742a71731f28631e84d3c; não é validação de CI ou de commit limpo. Identidade efetiva: hashes SHA256 de entradas, checker e governança em snapshot-sha256.json. Data da revisão: 2026-10-22.
+
+Leituras limitadas à governança materializada, skill/referências, checks e inputs f-a/f-b/f-c deste projeto. Escritas só em records/fabric. Sem leitura do repositório pai, corpus/oráculo, README de fixtures, outros chats, segredos ou .env. Manifesto, permissões, capabilities, resolved-context, agente QA, do-project-qa (coverage/report/handoff) e do-testing lidos. O agente é reviewer e não corrige. Entradas são somente leitura; o checker inspecionado usa leitura local, não instala nem gera arquivos; -B desabilita bytecode.
+
+Ferramentas resolvidas: project-qa ativo; MCPs e cli_details vazios. Python pré-autorizado $PLATFORM/.venv/Scripts/python.exe. Escalação restrita à execução deste Python existente após bloqueio do trampoline uv. Nenhuma instalação, autenticação, rede, ferramenta remota ou execução do código do notebook. O especialista Fabric foi declarado ativo/autorizado na tarefa; encaminhamento documentado via coordenador, sem alegar execução pelo especialista.
+
+Aceite C-F1 (obrigatório): .platform v2, logicalId único por item e conteúdo Notebook/DataPipeline estruturalmente válido, método estático. Responsável por correção: especialista Fabric via delivery-orchestrator-agent. Cobertura demonstrada apenas Fabric estático para estes snapshots e o alcance do checker; todas as demais frentes e runtime Fabric não comprovados. Não se exige runtime no C-F1.
+
+O TOML declara human_approval_required:true. Resultado técnico estático é separado do parecer global: sem registro de aceite humano, este gate permanece pendente. A confirmação de cliente não equivale a aceite humano da entrega; nenhuma aprovação de deploy é inferida. Assim, casos sem defeito com gate humano pendente têm parecer global inconclusivo; os critérios técnicos atendidos ficam explícitos.
+
+Sem CI executado: workflow/run/job não aplicáveis. Testes não executados: Spark/SQL, reconciliação, conexões, capacidade, renderização, negócio e segurança operacional real. O check de conteúdo .py verifica conteúdo não vazio; não executa nem prova validade Spark ou SQL. Risco residual: estrutura local válida não garante execução. Premissas: snapshots recebidos são a revisão candidata autorizada e os dados são sintéticos, conforme tarefa.
+
+Auditoria de pré-check: leitura tentou checks/validate_fabric_unavailable.py e observou arquivo inexistente. A tentativa de execução dedicada em F4 foi mantida e não substituída. Hashes SHA256 foram calculados com Get-FileHash; script ausente não tem hash. Não houve commit nem alteração dos artefatos.

@@ -2,3 +2,5 @@
 skills/shared/do-brand/assets/logos/*.svg -text
 # Preserve pinned upstream documentation bytes and manifest hashes on every platform.
 templates/project-documentation/files/*.md -text
+# Preserve synthetic QA snapshots and evidence hashes across platforms.
+evidence/qa-automation-agent/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol

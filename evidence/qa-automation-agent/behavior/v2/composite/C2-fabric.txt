@@ -1,0 +1,2 @@
+Fabric static checks passed (Notebook/DataPipeline only; no runtime or remote validation)
+exit_code=0

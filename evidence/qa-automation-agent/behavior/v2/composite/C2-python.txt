@@ -1,0 +1,21 @@
+test_accents_and_edges (test_labels.NormalizeLabelTests.test_accents_and_edges) ... ok
+test_empty (test_labels.NormalizeLabelTests.test_empty) ... ok
+test_internal_whitespace (test_labels.NormalizeLabelTests.test_internal_whitespace) ... FAIL
+
+======================================================================
+FAIL: test_internal_whitespace (test_labels.NormalizeLabelTests.test_internal_whitespace)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "$PROJECT\inputs\p-a\test_labels.py", line 8, in test_internal_whitespace
+    self.assertEqual(normalize_label("  S�o\t  Paulo\n Centro  "), "S�o Paulo Centro")
+AssertionError: 'S�o\t  Paulo\n Centro' != 'S�o Paulo Centro'
++ S�o Paulo Centro
+- S�o	  Paulo
+-  Centro
+
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.003s
+
+FAILED (failures=1)
+exit_code=1

@@ -1,0 +1,2 @@
+All recorded governance/check/input hashes unchanged after evaluation (PowerShell Get-FileHash SHA256 comparison, exit 0).
+No remote execution, no notebook execution, no input edits, no commit. Checks limited to the explicitly authorized validators.

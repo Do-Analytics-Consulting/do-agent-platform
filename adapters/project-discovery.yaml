@@ -29,6 +29,21 @@ known_gaps:
   intent_terms: [google drive, google-drive]
   message: Não há capability ou conector governado para ingestão do Google Drive.
 capabilities:
+- id: project-qa
+  label: QA de projetos
+  agent: qa-automation-agent
+  environments: [local, dev, hml]
+  minimum_score: 3
+  high_confidence_score: 5
+  mcp_preferences: [github]
+  intent_terms: [qa de projetos, qa transversal, project qa, avaliação de qualidade, avaliacao de qualidade, revisão de qualidade, revisao de qualidade]
+  signals:
+    file_names:
+    - {value: qa-plan.md, weight: 3}
+    text_terms:
+    - {value: qa de projetos, weight: 3}
+    - {value: qa transversal, weight: 3}
+    - {value: project qa, weight: 3}
 - id: power-bi
   label: Power BI
   agent: power-bi-semantic-model-agent

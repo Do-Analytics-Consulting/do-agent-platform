@@ -1,12 +1,19 @@
 # Status da plataforma
 
-Atualizado em 2026-10-19. As evidências abaixo incluem entregas até a
+Atualizado em 2026-10-22. O histórico abaixo inclui entregas até a
 [PR #55](https://github.com/Do-Analytics-Consulting/do-agent-platform/pull/55).
 Este registro distingue publicação, configuração local e validação operacional.
 
+Em implementação/revisão na [PR #60](https://github.com/Do-Analytics-Consulting/do-agent-platform/pull/60):
+reviewer transversal `project-qa`, skill `do-project-qa` e composição explícita,
+com testes de integração e fixtures locais Python/Fabric estático. O
+[guia de QA](project-qa.md) e as [evidências](../evidence/qa-automation-agent/validation.md)
+distinguem o candidato da cobertura comprovada. Essa entrega não está publicada
+em `main` até o merge da PR.
+
 ## Inventário e maturidade
 
-O [catálogo](../catalog.yaml) registra 34 agentes, 248 skills e 11 MCPs.
+O [catálogo](../catalog.yaml) nesta branch registra 34 agentes, 262 skills e 11 MCPs.
 O [registro MCP](../mcp/registry.yaml) contém sete servidores `active` e quatro
 `planned`. Esses estados indicam disponibilidade na plataforma; instalação,
 autenticação e execução continuam sendo verificadas no host e no projeto.

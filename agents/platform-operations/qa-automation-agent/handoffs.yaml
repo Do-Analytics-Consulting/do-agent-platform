@@ -3,8 +3,8 @@ routes:
   to: delivery-orchestrator-agent
 - condition: security_review
   to: security-agent
-- condition: quality_review
-  to: qa-automation-agent
+- condition: defect_correction_or_missing_domain_evidence
+  to: delivery-orchestrator-agent
 - condition: documentation
   to: documentation-agent
 contract: contracts/handoff.schema.json

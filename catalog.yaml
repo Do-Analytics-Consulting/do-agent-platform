@@ -529,7 +529,7 @@ agents:
   - github
 - id: qa-automation-agent
   version: 0.1.0
-  status: planned
+  status: experimental
   path: agents/platform-operations/qa-automation-agent
   dependencies:
   - do-security
@@ -540,7 +540,7 @@ agents:
   - do-environment-management
   - do-testing
   - python-testing
-  - frontend-testing
+  - do-project-qa
   owner: do-analytics
   technologies:
   - platform-operations
@@ -806,6 +806,19 @@ agents:
   allowed_mcps:
   - github
 skills:
+- id: do-project-qa
+  version: 0.1.0
+  status: experimental
+  path: skills/shared/do-project-qa
+  dependencies:
+  - do-testing
+  - do-quality
+  - do-security
+  owner: do-analytics
+  technologies:
+  - shared
+  category: shared
+  allowed_mcps: []
 - id: code-simplifier
   version: 0.1.0
   status: experimental

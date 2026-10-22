@@ -1,0 +1,5 @@
+cwd: $PROJECT
+command: $PLATFORM/.venv/Scripts/python.exe -B checks/validate_fabric.py inputs/f-c
+exit_code: 0
+output:
+Fabric static checks passed (Notebook/DataPipeline only; no runtime or remote validation)

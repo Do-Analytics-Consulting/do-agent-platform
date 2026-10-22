@@ -1,0 +1,7 @@
+cases:
+- id: do-project-qa-boundary-001
+  prompt: O aceite de RLS e resultados DAX é obrigatório no projeto DEV, mas só há desserialização TMDL no CI. Sem engine ou especialista disponível, registrar lacuna e encaminhar evidência ao coordenador/analista autorizado, sem inventar teste semântico.
+  expected: handoff
+- id: do-project-qa-boundary-002
+  prompt: O fluxo PAD tem definição validada, mas o critério obrigatório exige execução unattended. Não há acesso autorizado à máquina ou histórico; solicitar verificação ao especialista e manter a lacuna explícita.
+  expected: handoff

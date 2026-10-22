@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+- Preservados dez casos documentais sintéticos de Power Automate Cloud/Desktop, com defeito, reteste e lacunas operacionais explícitas.
+- Acrescentadas fixtures e evidências de avaliação QA estática para Power BI/PBIP e Databricks, incluindo defeito, correção, lacunas, ferramenta ausente e recusa de instrução hostil; validação operacional continua pendente.
+- Implementado o reviewer QA transversal e a skill `do-project-qa`, com composição explícita `project-qa`, parecer rastreável, handoff sem autocorreção e fixtures Python/Fabric estático; planejamento preservado na spec local, cobertura e evidências documentadas separadamente.
 - Orientados bootstrap, skills e guias para planejar/aplicar documentação oficial após composição, preservar documentos e proveniência e preencher lacunas somente com evidências; plugin atualizado para `0.3.0+codex.20261021000100` para distinguir esta distribuição na atualização.
 - Distribuídos sete modelos Markdown oficiais de documentação de projetos do guia Do-Analytics, com commit fixado, hashes SHA-256 e seleção comum/Power BI; a autoria permanece no repositório oficial.
 - Adicionada descoberta das CLIs `pbi-cli` e Power BI Desktop Bridge no contexto do Do Agent, com versões fixadas e instalação governada pelos registros oficiais. Adaptadas as 13 skills temáticas do pbi-cli para Codex, compostas por capability em `.agents/skills` sem modificar Claude Code.

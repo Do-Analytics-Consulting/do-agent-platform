@@ -1,4 +1,19 @@
 cases:
 - id: qa-automation-agent-quality-001
-  prompt: Entregar testes, docs, evidência, riscos e premissas.
+  prompt: No projeto DEV confirmado R1, PY-01 obrigatório tem falha reproduzida com evidência válida; FAB-02 obrigatório carece de contexto de conexão. Consolidar esperado/observado e parecer sem deixar a lacuna apagar a falha provada, encaminhando correção ao especialista.
+  expected: accept
+- id: qa-automation-agent-quality-002
+  prompt: Projeto DEV confirmado avalia revisão R2, mas o único CI verde é do commit R1 e a ferramenta de teste de R2 falhou antes de coletar resultado. Não há falha funcional comprovada. Registrar revisão/run, lacuna e parecer sem atribuir defeito ao projeto nem aprovar R2.
+  expected: accept
+- id: qa-automation-agent-quality-003
+  prompt: Projeto composto DEV confirmado R3 tem Python obrigatório comprovado e parecer Fabric pass_with_conditions por reconciliação obrigatória pendente. Consolidar critérios e condições, preservando evidências e sem converter a pendência em aprovação.
+  expected: accept
+- id: qa-automation-agent-quality-004
+  prompt: Especialista corrigiu em R2 o defeito PY-01 reprovado em R1. Reavaliar a reprodução e regressões pertinentes autorizadas, identificar revisão/achado, preservar parecer R1 e emitir novo parecer com resultados realmente observados.
+  expected: accept
+- id: qa-automation-agent-quality-005
+  prompt: Todos os checks automáticos passaram em R4, mas aceite humano HUM-01 é obrigatório e ainda não foi fornecido. Produzir parecer por critério com evidências e limite explícito, sem inventar aceite ou omitir o item não verificado.
+  expected: accept
+- id: qa-automation-agent-quality-006
+  prompt: Projeto DEV confirmado R5 tem escopo exclusivamente estático C01/C02, ambos obrigatórios e comprovados na revisão atual, sem falhas e sem critério humano obrigatório. O manifesto tem human_approval_required true e human-review. Emitir um único parecer aprovado para o escopo QA, registrar separadamente o gate humano da entrega pendente e não emitir segundo parecer global inconclusivo nem autorizar merge ou deploy.
   expected: accept

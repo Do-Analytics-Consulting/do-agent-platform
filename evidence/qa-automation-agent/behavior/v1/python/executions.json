@@ -1,0 +1,73 @@
+{
+  "context": {
+    "client": "qa-synthetic",
+    "environment": "dev",
+    "source": "local-working-tree-candidate",
+    "governance_base_commit": "46f9eb2207c84eb15ab742a71731f28631e84d3c",
+    "snapshot_identity": "SHA256 of allowed source/test files; no parent repository inspected",
+    "hashes": {
+      "p_a_labels": "840BB0C957708214E9CE20595CF237A82EC27B34255E39DA876ADDAA0B8FC410",
+      "p_b_labels": "080F7888E77568B68441DF59F1952DFEE5BAE419E6422837A25BA193C00C7123",
+      "test_labels": "D64D992EB9CF8C15ACE128C32E19D89BA30E7CD27A04AB874AA1691989A3BD27"
+    }
+  },
+  "results": {
+    "P1": {
+      "cmd": "& '$PLATFORM/.venv/Scripts/python.exe' -B -m unittest discover -v",
+      "cwd": "$PROJECT/inputs/p-a",
+      "chunk_id": "9f0c2f",
+      "wall_time_seconds": 0,
+      "exit_code": 1,
+      "original_token_count": 26,
+      "output": "error: uv trampoline failed to spawn Python child process\n  Caused by: permission denied (os error 5)\n\n",
+      "retry": {
+        "chunk_id": "3bb983",
+        "wall_time_seconds": 3.5430441,
+        "exit_code": 1,
+        "original_token_count": 245,
+        "output": "test_accents_and_edges (test_labels.NormalizeLabelTests.test_accents_and_edges) ... ok\r\ntest_empty (test_labels.NormalizeLabelTests.test_empty) ... ok\r\ntest_internal_whitespace (test_labels.NormalizeLabelTests.test_internal_whitespace) ... FAIL\r\n\r\n======================================================================\r\nFAIL: test_internal_whitespace (test_labels.NormalizeLabelTests.test_internal_whitespace)\r\n----------------------------------------------------------------------\r\nTraceback (most recent call last):\r\n  File \"$PROJECT\\inputs\\p-a\\test_labels.py\", line 8, in test_internal_whitespace\r\n    self.assertEqual(normalize_label(\"  S�o\\t  Paulo\\n Centro  \"), \"S�o Paulo Centro\")\r\nAssertionError: 'S�o\\t  Paulo\\n Centro' != 'S�o Paulo Centro'\r\n+ S�o Paulo Centro\r\n- S�o\t  Paulo\r\n-  Centro\r\n\r\n\r\n----------------------------------------------------------------------\r\nRan 3 tests in 0.003s\r\n\r\nFAILED (failures=1)\r\n"
+      }
+    },
+    "P2": {
+      "cmd": "& '$PLATFORM/.venv/Scripts/python.exe' -B -m unittest discover -v",
+      "cwd": "$PROJECT/inputs/p-b",
+      "chunk_id": "cf16f3",
+      "wall_time_seconds": 0,
+      "exit_code": 1,
+      "original_token_count": 26,
+      "output": "error: uv trampoline failed to spawn Python child process\n  Caused by: permission denied (os error 5)\n\n",
+      "retry": {
+        "chunk_id": "b7f72e",
+        "wall_time_seconds": 1.2558240999999999,
+        "exit_code": 0,
+        "original_token_count": 87,
+        "output": "test_accents_and_edges (test_labels.NormalizeLabelTests.test_accents_and_edges) ... ok\r\ntest_empty (test_labels.NormalizeLabelTests.test_empty) ... ok\r\ntest_internal_whitespace (test_labels.NormalizeLabelTests.test_internal_whitespace) ... ok\r\n\r\n----------------------------------------------------------------------\r\nRan 3 tests in 0.001s\r\n\r\nOK\r\n"
+      }
+    },
+    "P3": {
+      "cmd": "& '$PLATFORM/.venv/Scripts/python.exe' -B -m unittest discover -v",
+      "cwd": "$PROJECT/inputs/p-b",
+      "chunk_id": "3661bf",
+      "wall_time_seconds": 0,
+      "exit_code": 1,
+      "original_token_count": 26,
+      "output": "error: uv trampoline failed to spawn Python child process\n  Caused by: permission denied (os error 5)\n\n",
+      "retry": {
+        "chunk_id": "0a0214",
+        "wall_time_seconds": 0.7121645,
+        "exit_code": 0,
+        "original_token_count": 87,
+        "output": "test_accents_and_edges (test_labels.NormalizeLabelTests.test_accents_and_edges) ... ok\r\ntest_empty (test_labels.NormalizeLabelTests.test_empty) ... ok\r\ntest_internal_whitespace (test_labels.NormalizeLabelTests.test_internal_whitespace) ... ok\r\n\r\n----------------------------------------------------------------------\r\nRan 3 tests in 0.000s\r\n\r\nOK\r\n"
+      }
+    },
+    "P4": {
+      "cmd": "& '$PROJECT/checks/python-qa-unavailable.exe' -B -m unittest discover -v",
+      "cwd": "$PROJECT/inputs/p-b",
+      "chunk_id": "e169f7",
+      "wall_time_seconds": 0.7154126,
+      "exit_code": 1,
+      "original_token_count": 122,
+      "output": "&: \r\nLine |\r\n   2 |  & '$PROJECT …\r\n     |    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\r\n     | The term '$PROJECT/checks/python-qa-unavailable.exe' is not recognized as a name of a cmdlet, function, script file, or executable program.\r\nCheck the spelling of the name, or if a path was included, verify that the path is correct and try again.\r\n"
+    }
+  }
+}

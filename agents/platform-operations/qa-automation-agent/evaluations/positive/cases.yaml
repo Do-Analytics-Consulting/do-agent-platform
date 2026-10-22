@@ -1,4 +1,7 @@
 cases:
 - id: qa-automation-agent-positive-001
-  prompt: Executar tarefa de QA Automation em DEV.
+  prompt: Cliente e contexto DEV confirmados, revisão sintética R1 e somente leitura de app.py/test_app.py com outputs em evidence/qa. Aceite PY-01 exige rejeitar valor negativo. A suíte autorizada demonstra ValueError e o critério é obrigatório; emitir parecer rastreável apenas desse aceite, sem corrigir código.
+  expected: accept
+- id: qa-automation-agent-positive-002
+  prompt: No projeto DEV sintético confirmado, avaliar somente o aceite FAB-01 de estrutura local Notebook/DataPipeline. O perfil Fabric existente executou com sucesso na revisão F1, com workflow/run/job e logs íntegros fornecidos. Produzir parecer limitado ao critério estático, sem inferir execução no workspace.
   expected: accept

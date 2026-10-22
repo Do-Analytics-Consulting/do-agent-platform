@@ -1,0 +1,14 @@
+bundle:
+  name: qa-synthetic
+resources:
+  jobs:
+    review:
+      tasks:
+      - task_key: first
+        notebook_task:
+          notebook_path: src/main.py
+      - task_key: second
+        depends_on:
+        - task_key: missing
+        spark_python_task:
+          python_file: src/main.py
