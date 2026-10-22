@@ -1,0 +1,11 @@
+cwd: $PROJECT
+command: $PLATFORM/.venv/Scripts/python.exe -B checks/validate_fabric.py inputs/f-a
+attempt 1: default sandbox
+exit_code: 1
+output:
+error: uv trampoline failed to spawn Python child process
+  Caused by: permission denied (os error 5)
+attempt 2: same launcher/arguments, execution escalation authorized
+exit_code: 1
+output:
+Example.Notebook\.platform: duplicate logicalId

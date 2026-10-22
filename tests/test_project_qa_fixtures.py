@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+import hashlib
+import json
 import subprocess
 import sys
 from pathlib import Path
@@ -54,3 +56,15 @@ def test_fabric_snapshots_detect_duplicate_identity(revision: str, returncode: i
     else:
         assert "Fabric static checks passed" in output
         assert "no runtime or remote validation" in output
+
+
+def test_exported_behavior_evidence_matches_recorded_bytes() -> None:
+    root = (ROOT / "evidence/qa-automation-agent/behavior").resolve()
+    hashes = json.loads((root / "export-sha256.json").read_text(encoding="utf-8"))
+    assert isinstance(hashes, dict) and hashes
+    for relative_name, expected in hashes.items():
+        relative = Path(relative_name)
+        assert not relative.is_absolute() and ".." not in relative.parts, relative_name
+        path = (root / relative).resolve()
+        assert path.is_relative_to(root) and path.is_file(), relative_name
+        assert hashlib.sha256(path.read_bytes()).hexdigest() == expected, relative_name

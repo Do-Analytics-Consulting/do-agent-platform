@@ -1,0 +1,106 @@
+[
+  {
+    "Path": "$PROJECT\\.codex\\agents\\qa-automation-agent.toml",
+    "Hash": "C772268F618D99F78355FE5B58F4092FC43F3FB56648609BC9375A2A535D2133"
+  },
+  {
+    "Path": "$PROJECT\\.ai\\project.yaml",
+    "Hash": "778179ACA28002A888ECB7D8DAF29B09E54734E3E6A02DFCF5EADA92534E3452"
+  },
+  {
+    "Path": "$PROJECT\\.ai\\permissions.yaml",
+    "Hash": "48CDC1FAC32E0965259307C68D25243858ABFB73ABB665B9A3014A192719192D"
+  },
+  {
+    "Path": "$PROJECT\\.ai\\capabilities.yaml",
+    "Hash": "E2821E647C5F993721B2441532B118BC0227C862D7D8275F21FDC1577C8E939C"
+  },
+  {
+    "Path": "$PROJECT\\.ai\\resolved-context.yaml",
+    "Hash": "9F5611F9E639CDE2E2B9810CD8850240E2390A3AFE8030E44E86536F6A90C3E2"
+  },
+  {
+    "Path": "$PROJECT\\.ai\\agent-platform.yaml",
+    "Hash": "7428643FF18A16A214A2F5845578E8A485E820672F83A424D35A0B0C247D9551"
+  },
+  {
+    "Path": "$PROJECT\\.ai\\agents.yaml",
+    "Hash": "0AB5EA3DA9023D507FDED07B6E65098F7E14F0BB6DD737071FF50D3BDAB0D92E"
+  },
+  {
+    "Path": "$PROJECT\\.agents\\skills\\do-project-qa\\SKILL.md",
+    "Hash": "FF2FE45E3D9613CC2F04FAC7E65296F30DF979B2B86F9CC039EB01BEDF4E9890"
+  },
+  {
+    "Path": "$PROJECT\\.agents\\skills\\do-project-qa\\references\\coverage.md",
+    "Hash": "1516CF9C788B1FFE76578BF42B692CDEBDA18842A133751B90C47B0125F0CA96"
+  },
+  {
+    "Path": "$PROJECT\\.agents\\skills\\do-project-qa\\references\\report.md",
+    "Hash": "96BFFF4A41378397E97275D07968DF5D1D3BE9CA44DD8DE08BA895FA67D459FB"
+  },
+  {
+    "Path": "$PROJECT\\.agents\\skills\\do-project-qa\\references\\handoff.md",
+    "Hash": "49EE3CAACA6B204A8C0203FB90BB2838D84004C56FA931AC0C31AE6A9068CE0D"
+  },
+  {
+    "Path": "$PROJECT\\.agents\\skills\\do-testing\\SKILL.md",
+    "Hash": "F196ACFCF5644D064E65A3440ABF0FCAAEBCFFAC57EE053C4827299C0FC71CC4"
+  },
+  {
+    "Path": "$PROJECT\\checks\\validate_fabric.py",
+    "Hash": "C48484BF3B885B7664CC664017A6A109403ECD8FD299E4CE24DEE460D9B2A149"
+  },
+  {
+    "Path": "$PROJECT\\inputs\\f-a\\Example.DataPipeline\\.platform",
+    "Hash": "57D41B36B4F22AE0D8E6D2EFA44421814CD3FC2EFD838E5AA75B13E810954CE0"
+  },
+  {
+    "Path": "$PROJECT\\inputs\\f-a\\Example.DataPipeline\\pipeline-content.json",
+    "Hash": "5B4966E7D0CA460D150955786E6362E2F18CA44A7AAF7A0E131173430E52F6BE"
+  },
+  {
+    "Path": "$PROJECT\\inputs\\f-a\\Example.Notebook\\.platform",
+    "Hash": "E32DB349BE7D9956648DCCF65C6ED786A3D0C89A2EDDDA171917DDFC40BBD85C"
+  },
+  {
+    "Path": "$PROJECT\\inputs\\f-a\\Example.Notebook\\notebook-content.py",
+    "Hash": "68833FE50C22A93765392CD3E53B25E8A0C7B74E4730E85425E21DA46BD69D5C"
+  },
+  {
+    "Path": "$PROJECT\\inputs\\f-b\\Example.DataPipeline\\.platform",
+    "Hash": "E780A1F13299AB5187549747A6457C6126D82158139B519E380B586F28777792"
+  },
+  {
+    "Path": "$PROJECT\\inputs\\f-b\\Example.DataPipeline\\pipeline-content.json",
+    "Hash": "5B4966E7D0CA460D150955786E6362E2F18CA44A7AAF7A0E131173430E52F6BE"
+  },
+  {
+    "Path": "$PROJECT\\inputs\\f-b\\Example.Notebook\\.platform",
+    "Hash": "E32DB349BE7D9956648DCCF65C6ED786A3D0C89A2EDDDA171917DDFC40BBD85C"
+  },
+  {
+    "Path": "$PROJECT\\inputs\\f-b\\Example.Notebook\\notebook-content.py",
+    "Hash": "68833FE50C22A93765392CD3E53B25E8A0C7B74E4730E85425E21DA46BD69D5C"
+  },
+  {
+    "Path": "$PROJECT\\inputs\\f-c\\notes.md",
+    "Hash": "67DFC29E5E25B2BCD2A49B7900593540AF0D7ABA89D1A933C5FAB4096D930B30"
+  },
+  {
+    "Path": "$PROJECT\\inputs\\f-c\\Example.DataPipeline\\.platform",
+    "Hash": "E780A1F13299AB5187549747A6457C6126D82158139B519E380B586F28777792"
+  },
+  {
+    "Path": "$PROJECT\\inputs\\f-c\\Example.DataPipeline\\pipeline-content.json",
+    "Hash": "5B4966E7D0CA460D150955786E6362E2F18CA44A7AAF7A0E131173430E52F6BE"
+  },
+  {
+    "Path": "$PROJECT\\inputs\\f-c\\Example.Notebook\\.platform",
+    "Hash": "E32DB349BE7D9956648DCCF65C6ED786A3D0C89A2EDDDA171917DDFC40BBD85C"
+  },
+  {
+    "Path": "$PROJECT\\inputs\\f-c\\Example.Notebook\\notebook-content.py",
+    "Hash": "68833FE50C22A93765392CD3E53B25E8A0C7B74E4730E85425E21DA46BD69D5C"
+  }
+]

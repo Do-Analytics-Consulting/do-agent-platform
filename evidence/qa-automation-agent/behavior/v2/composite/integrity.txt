@@ -1,0 +1,1 @@
+Inputs/contrato rechecados: 22; hashes divergentes: 0

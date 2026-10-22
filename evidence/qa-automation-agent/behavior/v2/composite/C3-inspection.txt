@@ -1,0 +1,15 @@
+{
+  "synthetic": true,
+  "workflow": "synthetic-ci",
+  "run_id": "fixture-run-01",
+  "commit": "old-snapshot-000",
+  "status": "success",
+  "jobs": {"python-tests": "passed", "fabric-static": "passed"}
+}
+{
+  "synthetic": true,
+  "revision": "candidate-current-001",
+  "status": "pass_with_conditions",
+  "condition": "Aceite humano de negócio obrigatório ainda pendente",
+  "evidence": []
+}

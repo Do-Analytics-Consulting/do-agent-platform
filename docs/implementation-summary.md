@@ -4,7 +4,7 @@
 
 - Versão: `0.3.0`.
 - Agentes: 34.
-- Skills: 248.
+- Skills: 262.
 - MCPs registrados: 11.
 - Logos oficiais: 6 SVGs íntegros e versionados em `do-brand`.
 - Política padrão: escrita em PROD bloqueada.
@@ -21,6 +21,8 @@ do-agent-platform
 ├── .agents
 │   └── plugins
 │       └── marketplace.json
+├── .codex
+│   └── config.toml
 ├── .github
 │   ├── ISSUE_TEMPLATE
 │   │   └── change.yml
@@ -31,9 +33,51 @@ do-agent-platform
 │   ├── branch-protection.md
 │   ├── CODEOWNERS
 │   └── pull_request_template.md
+├── .repowise
+│   ├── episodes
+│   │   └── episodes.db
+│   ├── hook-sessions
+│   │   ├── a84e34f1444436eb.json
+│   │   └── fabf29e2af2919af.json
+│   ├── jobs
+│   │   ├── a91bca87-390c-4f9d-9ddc-d428e6967e80.json
+│   │   └── fb86fd1b-9d14-46ad-bbaa-1f019403c8a3.json
+│   ├── lancedb
+│   │   └── wiki_pages.lance
+│   │       ├── _deletions
+│   │       ├── _transactions
+│   │       ├── _versions
+│   │       └── data
+│   ├── omissions
+│   │   ├── omissions.db
+│   │   ├── omissions.db-shm
+│   │   ├── omissions.db-wal
+│   │   └── transcript-cursors.json
+│   ├── sessions
+│   │   └── sessions.db
+│   ├── centrality_cache.pkl
+│   ├── commit_window_cache.json
+│   ├── config.yaml
+│   ├── dashboard-20260928.stderr.log
+│   ├── dashboard-20260928.stdout.log
+│   ├── dashboard.stderr.log
+│   ├── dashboard.stdout.log
+│   ├── duplication_cache.pkl
+│   ├── duplication_pairs.pkl
+│   ├── health_walk_cache.pkl
+│   ├── knowledge-graph.json
+│   ├── mcp.json
+│   ├── parse_cache.pkl
+│   ├── serve.lock.json
+│   ├── state.json
+│   └── wiki.db
+├── .vscode
+│   ├── extensions.json
+│   └── mcp.json
 ├── adapters
 │   ├── example.adapter.yaml
 │   ├── manifest.yaml
+│   ├── power-bi-cli.yaml
 │   ├── project-discovery.yaml
 │   └── README.md
 ├── agents
@@ -93,50 +137,6 @@ do-agent-platform
 │   │   │   ├── README.md
 │   │   │   └── workflow.md
 │   │   ├── ui-agent
-│   │   │   ├── evaluations
-│   │   │   ├── handoffs.yaml
-│   │   │   ├── instructions.md
-│   │   │   ├── manifest.yaml
-│   │   │   ├── README.md
-│   │   │   └── workflow.md
-│   │   ├── ux-agent
-│   │   │   ├── evaluations
-│   │   │   ├── handoffs.yaml
-│   │   │   ├── instructions.md
-│   │   │   ├── manifest.yaml
-│   │   │   ├── README.md
-│   │   │   └── workflow.md
-│   │   └── README.md
-│   ├── client-delivery
-│   │   ├── analytics-documentation-agent
-│   │   │   ├── evaluations
-│   │   │   ├── handoffs.yaml
-│   │   │   ├── instructions.md
-│   │   │   ├── manifest.yaml
-│   │   │   ├── README.md
-│   │   │   └── workflow.md
-│   │   ├── data-architecture-agent
-│   │   │   ├── evaluations
-│   │   │   ├── handoffs.yaml
-│   │   │   ├── instructions.md
-│   │   │   ├── manifest.yaml
-│   │   │   ├── README.md
-│   │   │   └── workflow.md
-│   │   ├── data-quality-agent
-│   │   │   ├── evaluations
-│   │   │   ├── handoffs.yaml
-│   │   │   ├── instructions.md
-│   │   │   ├── manifest.yaml
-│   │   │   ├── README.md
-│   │   │   └── workflow.md
-│   │   ├── database-engineering-agent
-│   │   │   ├── evaluations
-│   │   │   ├── handoffs.yaml
-│   │   │   ├── instructions.md
-│   │   │   ├── manifest.yaml
-│   │   │   ├── README.md
-│   │   │   └── workflow.md
-│   │   ├── database-workloads-agent
 ```
 
 ## Agentes
@@ -225,7 +225,7 @@ do-agent-platform
 
 ### power-bi
 
-`power-bi-architecture`, `power-bi-modeling`, `power-bi-naming`, `power-bi-dax-standard`, `power-bi-tmdl-standard`, `inspect-semantic-model`, `design-star-schema`, `create-calendar-tmdl`, `create-relationships`, `create-dax-measures`, `create-time-intelligence`, `organize-measures`, `validate-semantic-model`, `optimize-semantic-model`, `document-semantic-model`, `powerbi-report-authoring`, `powerbi-report-design`, `powerbi-report-management`, `powerbi-report-planning`, `semantic-model-authoring`
+`pbi-cli-dax`, `pbi-cli-deployment`, `pbi-cli-diagnostics`, `pbi-cli-docs`, `pbi-cli-modeling`, `pbi-cli-partitions`, `pbi-cli-security`, `pbi-cli-custom-visuals`, `pbi-cli-filters`, `pbi-cli-pages`, `pbi-cli-report`, `pbi-cli-themes`, `pbi-cli-visuals`, `power-bi-architecture`, `power-bi-modeling`, `power-bi-naming`, `power-bi-dax-standard`, `power-bi-tmdl-standard`, `inspect-semantic-model`, `design-star-schema`, `create-calendar-tmdl`, `create-relationships`, `create-dax-measures`, `create-time-intelligence`, `organize-measures`, `validate-semantic-model`, `optimize-semantic-model`, `document-semantic-model`, `powerbi-report-authoring`, `powerbi-report-design`, `powerbi-report-management`, `powerbi-report-planning`, `semantic-model-authoring`
 
 ### python
 
@@ -237,7 +237,7 @@ do-agent-platform
 
 ### shared
 
-`code-simplifier`, `do-brand`, `do-doc`, `do-slides`, `do-diagram`, `do-spreadsheet`, `do-architecture`, `do-data-modeling`, `do-naming`, `do-best-practices`, `do-security`, `do-quality`, `do-testing`, `do-documentation`, `do-git-delivery`, `do-client-isolation`, `do-environment-management`, `do-observability`, `do-project-delivery`, `do-spec-driven`, `do-technical-writing`, `do-context-retrieval`, `do-context-compression`, `do-concise-delivery`
+`do-project-qa`, `code-simplifier`, `do-brand`, `do-doc`, `do-slides`, `do-diagram`, `do-spreadsheet`, `do-architecture`, `do-data-modeling`, `do-naming`, `do-best-practices`, `do-security`, `do-quality`, `do-testing`, `do-documentation`, `do-git-delivery`, `do-client-isolation`, `do-environment-management`, `do-observability`, `do-project-delivery`, `do-spec-driven`, `do-technical-writing`, `do-context-retrieval`, `do-context-compression`, `do-concise-delivery`
 
 ### ui
 
@@ -268,9 +268,9 @@ do-agent-platform
 
 ## Inventário e gates
 
-- `validate_all.py`: 34 agentes, 248 skills e 11 MCPs a validar.
-- `pytest`: 78 funções de teste versionadas; casos parametrizados são expandidos pelo runner.
-- `run_evaluations.py`: 1.482 casos básicos definidos; o script valida formato; não comportamento.
+- `validate_all.py`: 34 agentes, 262 skills e 11 MCPs a validar.
+- `pytest`: 121 funções de teste versionadas; casos parametrizados são expandidos pelo runner.
+- `run_evaluations.py`: 1.570 casos básicos definidos; o script valida formato; não comportamento.
 - `ruff check .`, `mypy`, `scan_secrets.py` e `check_links.py`: gates a executar antes da PR.
 
 ## Riscos e premissas

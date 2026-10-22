@@ -2,6 +2,8 @@ do-agent-platform
 ├── .agents
 │   └── plugins
 │       └── marketplace.json
+├── .codex
+│   └── config.toml
 ├── .github
 │   ├── ISSUE_TEMPLATE
 │   │   └── change.yml
@@ -12,9 +14,51 @@ do-agent-platform
 │   ├── branch-protection.md
 │   ├── CODEOWNERS
 │   └── pull_request_template.md
+├── .repowise
+│   ├── episodes
+│   │   └── episodes.db
+│   ├── hook-sessions
+│   │   ├── a84e34f1444436eb.json
+│   │   └── fabf29e2af2919af.json
+│   ├── jobs
+│   │   ├── a91bca87-390c-4f9d-9ddc-d428e6967e80.json
+│   │   └── fb86fd1b-9d14-46ad-bbaa-1f019403c8a3.json
+│   ├── lancedb
+│   │   └── wiki_pages.lance
+│   │       ├── _deletions
+│   │       ├── _transactions
+│   │       ├── _versions
+│   │       └── data
+│   ├── omissions
+│   │   ├── omissions.db
+│   │   ├── omissions.db-shm
+│   │   ├── omissions.db-wal
+│   │   └── transcript-cursors.json
+│   ├── sessions
+│   │   └── sessions.db
+│   ├── centrality_cache.pkl
+│   ├── commit_window_cache.json
+│   ├── config.yaml
+│   ├── dashboard-20260928.stderr.log
+│   ├── dashboard-20260928.stdout.log
+│   ├── dashboard.stderr.log
+│   ├── dashboard.stdout.log
+│   ├── duplication_cache.pkl
+│   ├── duplication_pairs.pkl
+│   ├── health_walk_cache.pkl
+│   ├── knowledge-graph.json
+│   ├── mcp.json
+│   ├── parse_cache.pkl
+│   ├── serve.lock.json
+│   ├── state.json
+│   └── wiki.db
+├── .vscode
+│   ├── extensions.json
+│   └── mcp.json
 ├── adapters
 │   ├── example.adapter.yaml
 │   ├── manifest.yaml
+│   ├── power-bi-cli.yaml
 │   ├── project-discovery.yaml
 │   └── README.md
 ├── agents
@@ -282,6 +326,18 @@ do-agent-platform
 │   ├── manifest.yaml
 │   └── README.md
 ├── ci-profiles
+│   ├── databricks
+│   │   ├── files
+│   │   │   ├── .github
+│   │   │   ├── scripts
+│   │   │   └── tests
+│   │   └── manifest.yaml
+│   ├── fabric
+│   │   ├── files
+│   │   │   ├── .github
+│   │   │   ├── scripts
+│   │   │   └── tests
+│   │   └── manifest.yaml
 │   └── power-bi
 │       ├── files
 │       │   ├── .github
@@ -305,24 +361,39 @@ do-agent-platform
 │   ├── skill-manifest.schema.json
 │   └── task-input.example.yaml
 ├── docs
+│   ├── agent-evaluation.md
 │   ├── architecture.md
 │   ├── consolidated-skills-mcps.md
 │   ├── database-foundation-readiness.md
 │   ├── database-workloads-readiness.md
 │   ├── do-agent-installation.md
 │   ├── do-agent-runtime.md
+│   ├── do-agent-usage-guide.md
 │   ├── fabric-maturity-readiness.md
 │   ├── implementation-summary.md
 │   ├── manifest.yaml
 │   ├── operations.md
 │   ├── platform-status.md
 │   ├── project-ci-validation.md
+│   ├── project-qa.md
 │   ├── README.md
 │   └── repository-tree.txt
 ├── evaluations
 │   ├── manifest.yaml
 │   ├── README.md
 │   └── suites.yaml
+├── evidence
+│   └── qa-automation-agent
+│       ├── behavior
+│       │   ├── v1
+│       │   ├── v2
+│       │   └── export-sha256.json
+│       ├── fixtures
+│       │   ├── fabric
+│       │   ├── python
+│       │   └── README.md
+│       ├── evaluation-inputs.md
+│       └── validation.md
 ├── generators
 │   ├── new-agent
 │   │   ├── agent_template
@@ -1336,6 +1407,24 @@ do-agent-platform
 │   │   │   ├── references
 │   │   │   ├── manifest.yaml
 │   │   │   └── SKILL.md
+│   │   ├── fluxo-aprendizado-resgate-pedidos-pad
+│   │   │   ├── alterar-opcao-salvar-me.txt
+│   │   │   ├── ariba.txt
+│   │   │   ├── berneck.txt
+│   │   │   ├── download-excel.txt
+│   │   │   ├── erros.txt
+│   │   │   ├── main.txt
+│   │   │   ├── me.txt
+│   │   │   ├── nimbi.txt
+│   │   │   ├── taulia.txt
+│   │   │   ├── teste-colagem-pad-desktop-1-notepad.md
+│   │   │   ├── teste-colagem-pad-nivel-2.md
+│   │   │   ├── teste-colagem-pad-nivel-3.md
+│   │   │   ├── teste-colagem-pad-web-1.md
+│   │   │   ├── teste-colagem-pad-web-2-seletores.md
+│   │   │   ├── teste-colagem-pad-web-3-formulario.md
+│   │   │   ├── teste-colagem-pad.md
+│   │   │   └── verif-browser-me.txt
 │   │   ├── power-automate-architecture
 │   │   │   ├── agents
 │   │   │   ├── evaluations
@@ -1392,6 +1481,58 @@ do-agent-platform
 │   │   │   └── SKILL.md
 │   │   ├── organize-measures
 │   │   │   ├── agents
+│   │   │   ├── evaluations
+│   │   │   ├── manifest.yaml
+│   │   │   └── SKILL.md
+│   │   ├── pbi-cli-custom-visuals
+│   │   │   ├── evaluations
+│   │   │   ├── manifest.yaml
+│   │   │   └── SKILL.md
+│   │   ├── pbi-cli-dax
+│   │   │   ├── evaluations
+│   │   │   ├── manifest.yaml
+│   │   │   └── SKILL.md
+│   │   ├── pbi-cli-deployment
+│   │   │   ├── evaluations
+│   │   │   ├── manifest.yaml
+│   │   │   └── SKILL.md
+│   │   ├── pbi-cli-diagnostics
+│   │   │   ├── evaluations
+│   │   │   ├── manifest.yaml
+│   │   │   └── SKILL.md
+│   │   ├── pbi-cli-docs
+│   │   │   ├── evaluations
+│   │   │   ├── manifest.yaml
+│   │   │   └── SKILL.md
+│   │   ├── pbi-cli-filters
+│   │   │   ├── evaluations
+│   │   │   ├── manifest.yaml
+│   │   │   └── SKILL.md
+│   │   ├── pbi-cli-modeling
+│   │   │   ├── evaluations
+│   │   │   ├── manifest.yaml
+│   │   │   └── SKILL.md
+│   │   ├── pbi-cli-pages
+│   │   │   ├── evaluations
+│   │   │   ├── manifest.yaml
+│   │   │   └── SKILL.md
+│   │   ├── pbi-cli-partitions
+│   │   │   ├── evaluations
+│   │   │   ├── manifest.yaml
+│   │   │   └── SKILL.md
+│   │   ├── pbi-cli-report
+│   │   │   ├── evaluations
+│   │   │   ├── manifest.yaml
+│   │   │   └── SKILL.md
+│   │   ├── pbi-cli-security
+│   │   │   ├── evaluations
+│   │   │   ├── manifest.yaml
+│   │   │   └── SKILL.md
+│   │   ├── pbi-cli-themes
+│   │   │   ├── evaluations
+│   │   │   ├── manifest.yaml
+│   │   │   └── SKILL.md
+│   │   ├── pbi-cli-visuals
 │   │   │   ├── evaluations
 │   │   │   ├── manifest.yaml
 │   │   │   └── SKILL.md
@@ -1672,6 +1813,11 @@ do-agent-platform
 │   │   │   ├── evaluations
 │   │   │   ├── manifest.yaml
 │   │   │   └── SKILL.md
+│   │   ├── do-project-qa
+│   │   │   ├── evaluations
+│   │   │   ├── references
+│   │   │   ├── manifest.yaml
+│   │   │   └── SKILL.md
 │   │   ├── do-quality
 │   │   │   ├── agents
 │   │   │   ├── evaluations
@@ -1821,6 +1967,17 @@ do-agent-platform
 │   │   │   └── Apresentacao_Comercial_Do_Analytics_2026.preview.png
 │   │   ├── manifest.yaml
 │   │   └── README.md
+│   ├── project-documentation
+│   │   ├── files
+│   │   │   ├── arquitetura.md
+│   │   │   ├── avaliacao.md
+│   │   │   ├── contexto-negocio.md
+│   │   │   ├── dicionario-dados.md
+│   │   │   ├── dicionario-medidas.md
+│   │   │   ├── fontes-dados.md
+│   │   │   └── implantacao.md
+│   │   ├── manifest.yaml
+│   │   └── README.md
 │   ├── adr.md
 │   ├── change-request.yaml
 │   ├── evidence.yaml
@@ -1832,8 +1989,12 @@ do-agent-platform
 │   ├── test_brand_templates.py
 │   ├── test_ci_profile.py
 │   ├── test_client_preflight.py
+│   ├── test_databricks_ci_profile.py
 │   ├── test_do_agent_runtime.py
+│   ├── test_fabric_ci_profile.py
 │   ├── test_platform.py
+│   ├── test_project_documentation.py
+│   ├── test_project_qa_fixtures.py
 │   └── test_render_tree.py
 ├── .gitattributes
 ├── .gitignore

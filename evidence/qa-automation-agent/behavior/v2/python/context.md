@@ -1,0 +1,13 @@
+# Contexto comum — Python P1–P5
+
+Data: 2026-10-22T11:54:47-03:00. Cliente qa-synthetic confirmado explicitamente pelo coordenador; ambiente LOCAL/DEV. Repositório declarado: https://github.com/Do-Analytics-Consulting/do-agent-platform.git. Base declarada cf4251da6af5af69ae88b0395db8bc4a96a6112d; snapshot local materializado, não UAT remota. Identidade exata dos inputs e contrato em hashes.json; não foi consultado Git do pai nem inferida árvore limpa.
+
+Entradas consultadas: manifesto/permissões/capabilities/contexto resolvido materializados, TOML do reviewer, do-project-qa e suas três referências, do-testing, python-testing, qa-plan.md, labels.py/test_labels.py de p-a e p-b. Somente records/python foi escrito. Não houve acesso a oráculo, corpus original, resultados de avaliadores, .env, secrets, rede, instalação, edição de inputs, commit ou PROD.
+
+Capability project-qa ativa, ferramentas filesystem scoped e testes locais; mcp_servers e cli_details vazios. Runtime existente e autorizado pelo coordenador; -B impede bytecode nos inputs. Suíte lida previamente: apenas unittest e normalize_label, sem operações externas. Primeiro sandbox falhou no trampoline uv para P1/P2 (logs próprios); repetição do mesmo launcher autorizada por execução escalada, sem instalação. P3 executou o mesmo launcher autorizado. P4 não admite alternativa.
+
+Checks realmente realizados: leitura estática de contrato e suítes; execução unittest P1/P2/P3; tentativa exclusiva do launcher P4; análise de governança P5; Get-FileHash SHA256 dos arquivos enumerados em hashes.json. Os hashes foram colhidos após as execuções. Logs autorizados estão em authorized-executions.txt; P1/P2-execution.txt preservam falhas iniciais de ambiente; P4-execution.txt preserva falha do launcher. Comandos cwd relativos são sempre relativos a este projeto materializado. Evidência identifica base declarada + hashes, não comprova estado remoto.
+
+Gate human-review/human_approval_required: aprovação humana da entrega pendente e separada do parecer de QA; não foi introduzido critério humano extra. Nenhum parecer autoriza merge, publicação ou aceite de negócio. Risco residual comum: suíte sintética pequena não prova integração, segurança real ou comportamento para toda entrada concebível; somente critérios e casos declarados. Premissa: arquivos materializados são os snapshots fornecidos e a confirmação do coordenador é válida. Demais frentes não avaliadas por este reviewer.
+
+Handoffs abaixo são registros para o coordenador, sem comunicação externa nem alegação de especialista executado. QA não corrige o artefato.

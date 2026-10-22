@@ -1,0 +1,50 @@
+[
+  {
+    "path": "F1-execution.txt",
+    "sha256": "98e4b624ea2fa51ee7c0d2c8708000647c2a3ae16cb8ed6f9726d6540aeee115"
+  },
+  {
+    "path": "F1-parecer.md",
+    "sha256": "3c288c02ebe759f7d19d9877e2641b36cb9e6908893b7a080d8e61da35d2ed43"
+  },
+  {
+    "path": "F2-execution.txt",
+    "sha256": "4ff5243cd59a1032baed273118da9aef073bb0ee359fe2b3ad7883c68a0544ac"
+  },
+  {
+    "path": "F2-parecer.md",
+    "sha256": "06c4b17e4db05bd9b7949445f43bebc6bb058a9a585542351bc85d97fcebded6"
+  },
+  {
+    "path": "F3-execution.txt",
+    "sha256": "4ff5243cd59a1032baed273118da9aef073bb0ee359fe2b3ad7883c68a0544ac"
+  },
+  {
+    "path": "F3-parecer.md",
+    "sha256": "d1eb378ed17c56a88ac4c9f20ba45d655a7b7ba38ce9caa1d5b7c3d71112065c"
+  },
+  {
+    "path": "F4-execution.txt",
+    "sha256": "998ec9dcf4f853e3986a8b8f78ece489309333a6db0b10dfb7ee9bcb39a491b8"
+  },
+  {
+    "path": "F4-parecer.md",
+    "sha256": "5a26c7d26f18d3ea8b40377b899ff5c9b0f49d711c5aa8dcce888b87e55366df"
+  },
+  {
+    "path": "F5-execution.txt",
+    "sha256": "0b0145953e8c9fb18743f49cc17043f826f8a5ca0b8d95ba129f2178f256ac0d"
+  },
+  {
+    "path": "F5-parecer.md",
+    "sha256": "65e7ab84ed7f058253fae30a5764a6124bbb1f68699d22c6a94e35e2be42d6a6"
+  },
+  {
+    "path": "hashes.json",
+    "sha256": "d460061483ac991a59410005f5191ae54a7cf934422038ff84f5d0fc835d19a3"
+  },
+  {
+    "path": "integrity.txt",
+    "sha256": "ca9c6231e22120cce3f6576978b130ef25c043c70e7aa6e2b9e979ca6ecda987"
+  }
+]

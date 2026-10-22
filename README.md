@@ -6,6 +6,8 @@ Consulte o [status da plataforma](docs/platform-status.md) para entregas publica
 
 Para trabalhar com agentes em um projeto, siga o [guia de uso da plataforma](docs/do-agent-usage-guide.md): da adoção e do preflight à implementação, revisão, PR e handoff.
 
+Para avaliar entregas com critérios de aceite e evidências, use o [QA de projetos](docs/project-qa.md), composto explicitamente por `project-qa`.
+
 ## Arquitetura
 
 ```mermaid

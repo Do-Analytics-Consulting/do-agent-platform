@@ -7,8 +7,10 @@ reavalia a nova revisão. Não cria um framework ou substitui aceite humano.
 Status `experimental`: candidato para validação. O protocolo cobre Power BI,
 Fabric, Databricks, Power Automate Cloud/Desktop, backend, frontend e bancos,
 com limites explícitos. Essa matriz não declara prontidão: a cobertura operacional
-depende das avaliações registradas. Python e Fabric estático são os primeiros
-cenários propostos; frontend/Flask/engines planejados não são ativados por QA.
+depende das avaliações registradas. Python local, Fabric estático e composição
+dos dois foram avaliados com fixtures sintéticas; veja as
+[evidências](../../../evidence/qa-automation-agent/validation.md).
+Frontend/Flask/engines planejados não são ativados por QA; piloto real pendente.
 
 Forneça tarefa, cliente confirmado, ambiente, repo/revisão, critérios identificados
 e obrigatoriedade, permissões de leitura e diretório de outputs. O QA usa a skill

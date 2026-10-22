@@ -1,0 +1,9 @@
+test_accents_and_edges (test_labels.NormalizeLabelTests.test_accents_and_edges) ... ok
+test_empty (test_labels.NormalizeLabelTests.test_empty) ... ok
+test_internal_whitespace (test_labels.NormalizeLabelTests.test_internal_whitespace) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.000s
+
+OK
+exit_code=0
