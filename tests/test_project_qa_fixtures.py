@@ -68,3 +68,7 @@ def test_exported_behavior_evidence_matches_recorded_bytes() -> None:
         path = (root / relative).resolve()
         assert path.is_relative_to(root) and path.is_file(), relative_name
         assert hashlib.sha256(path.read_bytes()).hexdigest() == expected, relative_name
+    for version in ("v1", "v2"):
+        candidate = json.loads((root / version / "candidate-sha256.json").read_text(encoding="utf-8"))
+        budget = root / version / "contract/budget-config.yaml"
+        assert candidate[".ai/token-budget.yaml"] == hashlib.sha256(budget.read_bytes()).hexdigest(), version

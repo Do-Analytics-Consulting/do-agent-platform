@@ -328,7 +328,7 @@ def test_production_is_human_gated() -> None:
 def test_report_is_consistent() -> None:
     report = build_report()
     assert report["agents"]["total"] == 34
-    assert report["skills"]["total"] == 261
+    assert report["skills"]["total"] == 262
     assert report["production_access"]["agents_with_direct_access"] == 0
 
 

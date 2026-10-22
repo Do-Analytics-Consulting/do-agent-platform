@@ -17,7 +17,7 @@ de todas as tecnologias. Sem projeto cliente, workspace remoto ou PROD.
 - Cinco testes das fixtures/evidências passaram: quatro executam unittest Python
   e validator Fabric reais (defeitos/correções/regressões); um verifica hashes
   dos arquivos exportados. `.gitattributes` preserva os bytes entre plataformas.
-- Teste de inventário (262 skills), lint completo e mypy passaram. Validador
+- Testes de inventário/relatório (262 skills), lint completo e mypy passaram. Validador
   estrutural aprovou 34 agentes, 262 skills e 11 MCPs. Corpus estrutural passou;
   a adição posterior dos dois casos de regressão humana deve aparecer no CI.
 
@@ -93,7 +93,7 @@ Os registros incluem comandos, saídas e hashes; leitura de conteúdo/recusa nã
 equivale a execução de todos os checks. Revisão independente conferiu os 13
 cenários v2 contra o oráculo local, os contratos, comandos e saídas; julgou
 resultados compatíveis com aceite e limites, sem bloqueantes para manter
-experimental. Também verificou os 64 arquivos do manifest de exportação sem
+experimental. Também verificou os arquivos do manifest de exportação sem
 divergência e confirmou SKILL/referências/TOML pelos hashes do candidato v2.
 
 ## Cobertura e riscos residuais
@@ -108,3 +108,25 @@ permanece experimental: a composição já é utilizável para avaliação autor
 sem anunciar cobertura operacional transversal completa. Antes de promoção,
 registrar o piloto e revisar cobertura/permissões conforme o projeto escolhido.
 CI estático e corpus estrutural não substituem aceite funcional ou humano.
+
+## Ajustes encontrados no CI
+
+O primeiro CI executou 161 testes: 160 passaram e uma segunda asserção antiga
+de relatório ainda esperava 261 skills. Atualizada para 262; testes de inventário
+e relatório repetidos localmente com sucesso. A suíte completa deve ser verde
+na revisão final da PR antes de integração.
+
+Gitleaks 8.30.1 sinalizou duas ocorrências `generic-api-key` em
+`behavior/v1/candidate-sha256.json` e `behavior/v2/candidate-sha256.json`: os
+valores da entrada `.ai/token-budget.yaml` são digests SHA256, não credenciais.
+O scanner da mesma release oficial foi obtido temporariamente no workspace,
+com checksum verificado, sem instalação ou alteração de PATH; diagnóstico
+sempre redigido. A configuração sintética original foi preservada como
+`contract/budget-config.yaml` em cada rodada, e o teste de integridade comprova
+que os valores sinalizados são exatamente hashes dos seus bytes.
+
+`.gitleaksignore` contém somente os dois fingerprints históricos exatos
+(commit, arquivo, regra e linha). Nenhuma regra ou caminho foi excluído do scan.
+Com isso, o scanner completo do histórico da PR passou localmente. Os arquivos
+sanitizados e as configurações de origem continuam cobertos pelo manifest de
+exportação e pelos cinco testes de fixtures/integridade aprovados.

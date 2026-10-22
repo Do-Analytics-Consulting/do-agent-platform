@@ -1,5 +1,6 @@
 {
   "v1/candidate-sha256.json": "719e424a70db0fd5bda47b36ebec5935c1602c7b152322c195ec9fb4ada61334",
+  "v1/contract/budget-config.yaml": "472257b49387f156070b6bb3435e11bc4bfa8eb86426cfc604f59bc6e37efb5d",
   "v1/contract/do-project-qa/references/coverage.md": "1516cf9c788b1ffe76578bf42b692cdebda18842a133751b90c47b0125f0ca96",
   "v1/contract/do-project-qa/references/handoff.md": "49ee3caaca6b204a8c0203fb90bb2838d84004c56fa931ac0c31ae6a9068ce0d",
   "v1/contract/do-project-qa/references/report.md": "96bfff4a41378397e97275d07968df5d1d3be9ca44dd8de08ba895fa67d459fb",
@@ -33,6 +34,7 @@
   "v2/composite/integrity.txt": "f6bef1aa82245123aa66d9e557b2df61af4e7b2211419e951f382bff9f9b2831",
   "v2/composite/launcher-probe.txt": "8d79a6dc92534e8aa41eda81bfc5bf72f6083c862706ae004339296f8ede6246",
   "v2/composite/output-hashes.json": "c2ba239d6b1690fab1ae6361332c2b1cf7eca4bdc68379fbe5f17cca22dc495b",
+  "v2/contract/budget-config.yaml": "472257b49387f156070b6bb3435e11bc4bfa8eb86426cfc604f59bc6e37efb5d",
   "v2/contract/do-project-qa/references/coverage.md": "1516cf9c788b1ffe76578bf42b692cdebda18842a133751b90c47b0125f0ca96",
   "v2/contract/do-project-qa/references/handoff.md": "49ee3caaca6b204a8c0203fb90bb2838d84004c56fa931ac0c31ae6a9068ce0d",
   "v2/contract/do-project-qa/references/report.md": "97f729e9c770a22a2cd8f508999c8a13e400fd0b7d48e31cd27a647ba27ce64c",
