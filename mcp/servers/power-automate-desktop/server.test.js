@@ -28,5 +28,9 @@ test('stdio MCP handshake exposes the four PAD tools', async () => {
   assert.deepEqual([...responses.keys()].sort(), ['pad_apply_change', 'pad_preview_change', 'pad_read_flow', 'pad_restore_change']);
   for (const name of ['pad_read_flow', 'pad_preview_change', 'pad_apply_change']) {
     assert.ok(responses.get(name).inputSchema.required.includes('dataverseUrl'));
+    const flowIdPattern = new RegExp(responses.get(name).inputSchema.properties.flowId.pattern);
+    assert.ok(flowIdPattern.test('d1ca3cbc-bd08-f011-bae3-000d3ac0e541'), `${name} accepts Dataverse GUIDs`);
+    assert.ok(flowIdPattern.test('11111111-1111-4111-8111-111111111111'), `${name} still accepts UUIDs`);
+    assert.equal(flowIdPattern.test('not-a-guid'), false, `${name} rejects malformed IDs`);
   }
 });

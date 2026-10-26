@@ -22,6 +22,8 @@ codex mcp get power-automate-desktop-authoring
 
 Faça `az login` na conta e no tenant autorizados. Abra uma nova tarefa do Codex para carregar as ferramentas. Se o alias já existir, confira o registro com `codex mcp get` antes de substituí-lo. O código é versionado; `node_modules`, Node portátil, logs e evidências locais não são distribuídos.
 
+Para atualizar uma instalação existente, atualize o checkout usado no registro, execute `npm ci` e `npm test` nessa pasta e reinicie o Codex para reiniciar o processo MCP. Confira o caminho com `codex mcp get power-automate-desktop-authoring`; se já aponta para esse checkout, o registro pode ser mantido. A correção de GUIDs usa o Zod já fixado no lockfile, sem nova dependência ou pacote a publicar.
+
 ## Ferramentas
 
 1. `pad_read_flow(dataverseUrl, flowId)` retorna destino, metadados, ETag, hash SHA-256 e Robin.
