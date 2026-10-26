@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Corrigida a validação de IDs do MCP Power Automate Desktop para aceitar GUIDs Dataverse sem versão UUID RFC, mantendo rejeição de IDs malformados e cobertura de leitura, prévia e gravação.
+
 - Preservados dez casos documentais sintéticos de Power Automate Cloud/Desktop, com defeito, reteste e lacunas operacionais explícitas.
 - Acrescentadas fixtures e evidências de avaliação QA estática para Power BI/PBIP e Databricks, incluindo defeito, correção, lacunas, ferramenta ausente e recusa de instrução hostil; validação operacional continua pendente.
 - Implementado o reviewer QA transversal e a skill `do-project-qa`, com composição explícita `project-qa`, parecer rastreável, handoff sem autocorreção e fixtures Python/Fabric estático; planejamento preservado na spec local, cobertura e evidências documentadas separadamente.

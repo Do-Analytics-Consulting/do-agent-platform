@@ -13,7 +13,11 @@ export function createServer(service = createPadService()) {
       return { content: [{ type: 'text', text: error.message }], isError: true };
     }
   };
-  const flowId = z.string().uuid();
+  // Dataverse usa GUIDs no estilo SQL Server (sem bit de versão RFC4122
+  // obrigatório) — z.string().uuid() rejeita GUIDs reais do ambiente
+  // (ex.: terceiro grupo iniciando em 'f'). z.string().guid() valida o
+  // formato hex-com-hífens sem exigir dígito de versão/variante.
+  const flowId = z.string().guid();
   const dataverseUrl = z.string().url();
   const oldText = z.string().min(1);
   const newText = z.string();
