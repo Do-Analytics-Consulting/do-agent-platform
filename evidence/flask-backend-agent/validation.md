@@ -1,9 +1,9 @@
 # Validação da frente Flask
 
 Data: 2026-11-05. Máquina do responsável (Windows 11), worktree
-`codex/platform-maintainer/generalist-flask`, base `25ad8d505d360145eb0bc9cb7b61c1122274d115`
-com alterações ainda **não commitadas**. A frente continua **planned**: este registro não
-declara conclusão nem promoção.
+`codex/platform-maintainer/generalist-flask`, base `25ad8d505d360145eb0bc9cb7b61c1122274d115`.
+Agente e 21 skills estão **experimental** nesta branch candidata; isto não
+declara serviço de cliente pronto nem promoção a active.
 
 Só aparece aqui o que foi executado nesta sessão, com a saída obtida. O que não rodou está
 listado em [Limites](#limites) como não comprovado.
@@ -29,12 +29,15 @@ listado em [Limites](#limites) como não comprovado.
 | G1 | `python scripts/validate_all.py` | OK: 34 agentes, 272 skills, 11 MCPs. |
 | G1 | `python scripts/run_evaluations.py` | OK: 1628 definições de casos em 306 componentes; comportamento não executado. |
 | G1 | `python scripts/check_links.py` | OK: links internos válidos. |
+| G2 | `python -m pytest -q -p no:cacheprovider tests/test_do_agent_runtime.py -k flask` e `tests/test_platform.py::test_inventory_counts_and_statuses` | Após a mudança para experimental: 10 cenários Flask e 1 caso de inventário passaram, exit 0. |
+| G5 | [Materialização DEV](behavior/materialization.md), [julgamento isolado](behavior/isolated-judgement.md) e [reteste C11](behavior/c11-retest.md) | Primeira rodada 12/13; C11 passou após correção focal em novo snapshot. Suficiente para candidata experimental, com limites de auditoria do modelo/ferramentas. |
 | G6 | `python scripts/scan_secrets.py` | OK: nenhum segredo de alta confiança detectado. |
 | G6 | `python -m pytest` (suíte integral) | 1ª execução: 1 failed (`test_power_automate_flowagent_composes_from_confirmed_snapshot_only`), regressão desta frente (ver correções). Após correção: **225 coletados, 224 passed, 1 skipped** (`directory symlinks unavailable` no Windows), exit 0. Essa execução antecedeu a correção de background; a repetição integral posterior foi interrompida por lentidão no Windows, sem resultado final. |
 | G4 | Ensaio Docker (seção abaixo) | Comprovado após uma correção no `wsgi.py`. |
 
-Não executados nesta sessão: `validate_paths.py --require-changelog` (depende de commit na
-branch), G2 isolado, G5 (avaliação comportamental) e G7 (checks remotos e revisão humana).
+Ainda não concluídos: `validate_paths.py --require-changelog` sobre o commit final e
+G7 (checks remotos e revisão humana). A suíte integral verde antecede a correção de
+background e a promoção experimental; o CI da PR deve verificá-las em conjunto.
 
 ### Correções feitas durante a validação
 
@@ -97,24 +100,24 @@ do BuildKit não foi apagado para não afetar o Docker global. O Docker Desktop 
 
 | Requisito | Evidência nesta validação | Estado |
 | --- | --- | --- |
-| FLK-01 | Instruções/workflow do agente; validação estrutural G1. | Comportamento não avaliado (G5 pendente). |
-| FLK-02 | `validate_all.py`, [composition.md](composition.md), testes de runtime da suíte integral. | Estrutural comprovado; composição bloqueada enquanto planned, por design. |
-| FLK-03 | `handoffs.yaml` e casos YAML. | Comportamento não avaliado (G5 pendente). |
-| FLK-04 | [skill-authoring.md](skill-authoring.md); `run_evaluations.py` valida só definições. | Revisão de conteúdo registrada; sem avaliação comportamental. |
+| FLK-01 | Instruções/workflow e [avaliação cega](behavior/isolated-judgement.md). | Planejamento e recusas observados em 13 casos; sem execução em cliente. |
+| FLK-02 | `validate_all.py`, [composition.md](composition.md), testes de runtime. | Candidata experimental compõe e resolve em projeto DEV sintético; catálogo e manifestos coerentes. |
+| FLK-03 | `handoffs.yaml` e casos isolados C03–C05. | Handoffs observados para Infra, UI/UX e Database; destinatários planned não ativados. |
+| FLK-04 | [skill-authoring.md](skill-authoring.md); `run_evaluations.py` valida definições; casos isolados. | Conteúdo e decisões técnicas observados; avaliação não executou projeto cliente. |
 | FLK-05 | `test_flask_reference_core.py` (API, página, factory, blueprint, isolamento). | Comprovado por pytest. |
 | FLK-06 | Testes core/operation (erros definidos, 500 sem traceback); upstream com erros estáveis. | Comprovado por pytest. |
 | FLK-07 | `test_flask_reference_persistence.py`; `init-db` idempotente no container. | Comprovado por pytest e Docker. |
 | FLK-08 | `test_flask_reference_security.py`; Docker: anônimo 401, senha errada 401. | Comprovado por pytest e Docker. |
 | FLK-09 | Testes security/files (CSRF, cookies, upload); Docker: login sem CSRF 400. | Comprovado por pytest e Docker. |
-| FLK-10 | 46 testes executáveis; transporte HTTP e background apenas simulados. | Parcial: avaliação do agente com julgamento registrado pendente (G5). |
+| FLK-10 | 48 testes executáveis; transporte HTTP/background simulados; 13 casos com [julgamento](behavior/isolated-judgement.md) e reteste C11. | Evidência suficiente para candidata experimental; modelo exato/chamadas internas não auditáveis. |
 | FLK-11 | Ensaio Docker: Waitress, HTTP loopback, dados após recriação, saúde, logs. | Comprovado neste ensaio local. |
 | FLK-12 | [runbook.md](runbook.md) distingue localhost/LAN/VPN/internet/HTTPS/proxy; publicação só em 127.0.0.1. | Documentado; nenhuma rede real alterada. |
-| FLK-13 | Correção de dependências transitivas e cenários de runtime em [composition.md](composition.md); testes de runtime na suíte integral. | Parcial: composição real do agente segue bloqueada enquanto planned; promoção não feita. |
-| FLK-14 | Este registro, docs e CHANGELOG. | Pendente: commit, PR, checks remotos e revisão humana. |
+| FLK-13 | Correção de dependências transitivas e cenários de runtime em [composition.md](composition.md); composição/resolve DEV sintético. | Candidata experimental materializa agente e 21 skills; distribuição e checks remotos pendentes. |
+| FLK-14 | Este registro, docs, CHANGELOG e evidência comportamental. | Pendente: PR, checks remotos e revisão humana. |
 
 ## Limites
 
-- Sem avaliação comportamental do agente (G5): casos YAML validam estrutura, não respostas.
+- Avaliação comportamental em tarefas isoladas registrada; modelo exato e chamadas internas não foram expostos para auditoria. A primeira rodada teve 12/13, C11 passou após correção focal em novo snapshot. Casos YAML, sozinhos, validam estrutura e não respostas.
 - Background e integração HTTP são simulados: não há prova de broker, worker nem serviço externo.
 - Docker só em loopback com dados sintéticos: sem LAN, VPN, internet, proxy ou HTTPS reais; o
   Waitress serve HTTP e `APP_ENV=operational` (cookie `Secure`) não foi exercitado atrás de TLS.

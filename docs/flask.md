@@ -2,8 +2,8 @@
 
 A plataforma possui conteúdo técnico para autoria de APIs e aplicações Flask
 com páginas renderizadas no servidor. São 21 skills, um agente specialist e bases
-Python/Database compartilhadas. A frente continua **planned**, em validação.
-Conteúdo, fixture e testes não ativam capacidade automaticamente.
+Python/Database compartilhadas. Agente e skills estão **experimental** nesta
+branch candidata. Conteúdo, fixture e testes não promovem a frente a active.
 
 ## Cobertura e responsabilidades
 
@@ -44,10 +44,11 @@ separadas. Provas desta frente devem usar loopback e dados sintéticos.
 
 ## Composição e projetos existentes
 
-A capacidade é descoberta pelo perfil Flask existente, mas o runtime bloqueia
-composição enquanto agente/dependências estiverem planned. Não editar status
-para contornar esse bloqueio. Ensaios candidatos usam snapshots isolados;
-catálogo, manifestos e instruções devem representar o mesmo estágio.
+A capacidade é descoberta pelo perfil Flask existente. Com agente e dependências
+experimental, o runtime permite composição governada em projeto confirmado;
+componentes planned ou bloqueados continuam indisponíveis. Catálogo e manifestos
+devem representar o mesmo estágio. A promoção foi preparada nesta branch para
+revisão humana; não altera projetos já materializados.
 
 O runtime passou a validar e incluir dependências transitivas na composição,
 rejeitando ausência, maturidade incompatível e ciclos antes de gravar.
@@ -67,6 +68,7 @@ antes de recompor. A instalação automática em clientes não faz parte desta e
 - [Autoria das skills](../evidence/flask-backend-agent/skill-authoring.md).
 - [Composição e correção transitiva](../evidence/flask-backend-agent/composition.md).
 - [Validação: comandos, resultados e matriz por requisito](../evidence/flask-backend-agent/validation.md).
+- [Avaliação comportamental e reteste](../evidence/flask-backend-agent/behavior/isolated-judgement.md).
 - [Runbook de operação local](../evidence/flask-backend-agent/runbook.md).
 
 ### Exemplo integrado
@@ -89,6 +91,8 @@ HEALTHCHECK `healthy`, processo não root e logs sem segredos com correlação. 
 revelou que o entrypoint WSGI não emitia o log de acesso; o `wsgi.py` foi corrigido e
 o ensaio repetido. Sem LAN, VPN, internet, proxy ou HTTPS reais.
 
-Continuam pendentes: avaliação comportamental do agente, commit e repetição dos
-gates sobre ele, PR com checks remotos e revisão humana. Não declarar a frente
-concluída ou active com base nesses resultados.
+A avaliação comportamental isolada cobriu 13 casos. O C11 falhou inicialmente;
+após correção da instrução, passou em reteste cego. Modelo exato e chamadas
+internas não estavam disponíveis para auditoria, como registra o julgamento.
+Continuam pendentes os checks remotos da PR e a revisão humana. O estágio
+experimental não declara serviço de cliente pronto nem acesso a PROD.

@@ -1,7 +1,7 @@
 id: flask-validation
 name: Validação de entrada Flask
 version: 0.2.0
-status: planned
+status: experimental
 category: flask
 owner: do-analytics
 description: Validar parâmetros, JSON, limites e regras de domínio na fronteira Flask

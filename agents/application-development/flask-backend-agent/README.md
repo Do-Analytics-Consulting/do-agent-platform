@@ -1,6 +1,6 @@
 # Flask Backend
 
-Especialista generalista de backend Flask, status **planned**, versão **0.2.0**. As 21 skills constituem orientação técnica e uma candidata a validar; não comprovam serviço operacional nem autorizam composição real enquanto planned.
+Especialista generalista de backend Flask, status **experimental**, versão **0.2.0**. As 21 skills constituem uma candidata sob revisão: composição governada em projeto confirmado é permitida, mas conteúdo e testes não comprovam serviço operacional de cliente.
 
 Atende API JSON, páginas Jinja ou combinação conforme demanda. Não impõe frontend, ORM, provedor de identidade, banco, nuvem ou fila. Reusa bases Python/Database e compartilhadas; Dori e outros projetos clientes não fazem parte desta entrega.
 
@@ -42,4 +42,4 @@ Sem segredos, acesso/escrita direta em PROD, alteração de policies/permissões
 
 ## Dependências em projetos existentes
 
-Compose valida e materializa o fecho transitivo das skills antes de alterar a configuração. Resolve revalida existência, maturidade e ciclos, mas mantém a seleção já configurada e não escreve arquivos. Projetos compostos antes desta correção precisam de nova composição governada para receber dependências transitivas que faltavam; confirmar capacidade/cliente/ambiente e preservar conflitos locais. A distribuição desta correção depende da atualização do plugin/snapshot; este agente real permanece planned e não deve ser ativado silenciosamente para recompor.
+Compose valida e materializa o fecho transitivo das skills antes de alterar a configuração. Resolve revalida existência, maturidade e ciclos, mas mantém a seleção já configurada e não escreve arquivos. Projetos compostos antes desta correção precisam de nova composição governada para receber dependências transitivas que faltavam; confirmar capacidade/cliente/ambiente e preservar conflitos locais. A distribuição desta correção depende da atualização do plugin/snapshot; o status experimental não autoriza PROD nem promoção automática a active.

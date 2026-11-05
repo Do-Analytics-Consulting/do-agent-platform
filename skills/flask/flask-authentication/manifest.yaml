@@ -1,7 +1,7 @@
 id: flask-authentication
 name: Autenticação Flask
 version: 0.2.0
-status: planned
+status: experimental
 category: flask
 owner: do-analytics
 description: Integrar identidade, login e logout em Flask com mecanismo escolhido

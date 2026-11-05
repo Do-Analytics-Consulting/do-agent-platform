@@ -1,7 +1,7 @@
 id: flask-authorization
 name: Autorização Flask
 version: 0.2.0
-status: planned
+status: experimental
 category: flask
 owner: do-analytics
 description: Aplicar permissão por ação e recurso em views Flask antes de ler ou escrever

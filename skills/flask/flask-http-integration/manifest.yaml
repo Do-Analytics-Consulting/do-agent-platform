@@ -1,7 +1,7 @@
 id: flask-http-integration
 name: Consumo HTTP em Flask
 version: 0.1.0
-status: planned
+status: experimental
 category: flask
 owner: do-analytics
 description: Consumir APIs externas a partir de Flask com timeout, validação de resposta

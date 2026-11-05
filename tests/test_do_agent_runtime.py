@@ -1896,21 +1896,13 @@ def flask_candidate(flask_platform):
     flask_skills = [item for item in data["skills"] if item["category"] == "flask"]
     assert len(flask_skills) == 21
     agent = next(item for item in data["agents"] if item["id"] == "flask-backend-agent")
-    assert agent["status"] == "planned"
-    assert all(item["status"] == "planned" for item in flask_skills)
-    # Promote catalogue and manifests coherently only inside this disposable snapshot.
+    assert agent["status"] == "experimental"
+    assert all(item["status"] == "experimental" for item in flask_skills)
+    # Restore mutations made by the test cases inside this disposable snapshot.
     manifest_paths = [flask_platform.path / item["path"] / "manifest.yaml" for item in [agent, *flask_skills]]
     originals = {manifest_path: manifest_path.read_bytes() for manifest_path in manifest_paths}
-    agent["status"] = "experimental"
-    for item in flask_skills:
-        item["status"] = "experimental"
+    assert all(yaml.safe_load(content)["status"] == "experimental" for content in originals.values())
     try:
-        for manifest_path, content in originals.items():
-            manifest = yaml.safe_load(content)
-            assert manifest["status"] == "planned"
-            manifest["status"] = "experimental"
-            manifest_path.write_text(yaml.safe_dump(manifest, sort_keys=False, allow_unicode=True), encoding="utf-8")
-        path.write_text(yaml.safe_dump(data, sort_keys=False, allow_unicode=True), encoding="utf-8")
         yield flask_platform
     finally:
         path.write_bytes(original)

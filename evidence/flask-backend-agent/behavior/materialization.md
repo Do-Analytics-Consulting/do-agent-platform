@@ -1,0 +1,9 @@
+# Materialização da candidata Flask para T33
+
+Em 2026-11-05 (America/Sao_Paulo), o coordenador criou uma cópia local ignorada pelo Git em `.specs/features/generalist-flask/behavior-eval-e0fc7a5/`. A origem era o commit `e0fc7a56b913f10069ccc5b312ae45fe234575a6`. Somente nessa cópia, o catálogo e os 22 manifestos (agente + 21 skills Flask) mudaram de `planned` para `experimental`; a fonte versionada permaneceu intacta durante o ensaio.
+
+Com `client_id=synthetic-flask`, cliente confirmado e ambiente `dev`, foram chamadas as funções do runtime `bootstrap_project`, `compose_project` (`flask`), `validate_project` e `resolve_context` (`flask`). Todas terminaram sem erro. A saída verificada foi: capabilities compostas `['flask']`, validação de `token-efficiency`, `brand` e `flask`, agente resolvido `['flask-backend-agent']`, 21 skills Flask e arquivo materializado `.codex/agents/flask-backend-agent.toml`. O teste versionado `test_flask_candidate_composes_and_resolves_complete_content` também passou no commit candidato.
+
+Após corrigir a instrução apontada no C11, criou-se novo projeto sintético na mesma área ignorada, usando a instrução do commit `2fc9171319dfae1229a1dd25be71fa059abbf0b8`. `bootstrap_project`, `compose_project`, `validate_project` e `resolve_context` passaram novamente; o TOML materializado contém a frase adicionada e as 21 skills Flask foram resolvidas. O [reteste C11](c11-retest.md) usou esse projeto.
+
+Os 13 respondentes da primeira rodada foram tarefas novas e sequenciais, cada uma com um prompt sem `expected`. O reteste C11 também usou tarefa nova. O identificador exato do modelo e as chamadas internas de ferramentas não estavam expostos; as ações registradas são declarações dos respondentes. Nenhuma rede, cliente real ou PROD foi usado. O estágio `experimental` no projeto sintético não promoveu a fonte a `active`.

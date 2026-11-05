@@ -1,6 +1,6 @@
 # Skills Flask
 
-21 skills generalistas, todas **planned**. As 11 existentes foram aprofundadas em v0.2.0 e dez integrações foram acrescentadas em v0.1.0. Conteúdo e testes locais não promovem a capacidade automaticamente.
+21 skills generalistas, todas **experimental** nesta candidata. As 11 existentes foram aprofundadas em v0.2.0 e dez integrações foram acrescentadas em v0.1.0. Conteúdo e testes locais não promovem a capacidade a active automaticamente.
 
 | Skill | Responsabilidade | Versão |
 | --- | --- | --- |

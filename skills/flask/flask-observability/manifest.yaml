@@ -1,7 +1,7 @@
 id: flask-observability
 name: Observabilidade de Flask
 version: 0.1.0
-status: planned
+status: experimental
 category: flask
 owner: do-analytics
 description: Integrar logs Python, correlação e endpoints de saúde em Flask sem expor

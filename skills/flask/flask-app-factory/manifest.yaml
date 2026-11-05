@@ -1,7 +1,7 @@
 id: flask-app-factory
 name: Factory de aplicação Flask
 version: 0.2.0
-status: planned
+status: experimental
 category: flask
 owner: do-analytics
 description: Montar instâncias Flask com configuração injetável, extensões init_app

@@ -1,7 +1,7 @@
 id: flask-architecture
 name: Arquitetura Flask
 version: 0.2.0
-status: planned
+status: experimental
 category: flask
 owner: do-analytics
 description: Escolher API JSON, páginas Jinja ou combinação e distribuir responsabilidades

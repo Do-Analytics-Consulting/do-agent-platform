@@ -1,7 +1,7 @@
 id: flask-templates
 name: Templates Jinja em Flask
 version: 0.1.0
-status: planned
+status: experimental
 category: flask
 owner: do-analytics
 description: Renderizar páginas Jinja com herança, escape, URLs e recursos estáticos

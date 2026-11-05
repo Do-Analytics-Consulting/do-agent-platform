@@ -29,7 +29,8 @@ def main() -> int:
     test_count = sum(path.read_text(encoding="utf-8").count("def test_") for path in (ROOT / "tests").glob("test_*.py"))
     evaluation_count = sum(
         len((yaml.safe_load(path.read_text(encoding="utf-8")) or {}).get("cases", []))
-        for path in ROOT.rglob("evaluations/*/cases.yaml")
+        for base in (ROOT / "agents", ROOT / "skills")
+        for path in base.rglob("evaluations/*/cases.yaml")
         if not any(part == "_template" or part.endswith("_template") for part in path.parts)
     )
     tree_lines = repository_tree(3)

@@ -79,6 +79,8 @@ def test_inventory_counts_and_statuses() -> None:
         "database-workloads-agent",
     }
     statuses = {item["id"]: item["status"] for item in data["agents"]}
+    assert statuses["flask-backend-agent"] == "experimental"
+    assert {item["status"] for item in data["skills"] if item["category"] == "flask"} == {"experimental"}
     assert {agent_id: statuses[agent_id] for agent_id in active_ids} == {
         agent_id: "active" for agent_id in active_ids
     }

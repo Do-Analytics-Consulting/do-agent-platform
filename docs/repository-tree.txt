@@ -2,8 +2,6 @@ do-agent-platform
 ├── .agents
 │   └── plugins
 │       └── marketplace.json
-├── .codex
-│   └── config.toml
 ├── .github
 │   ├── ISSUE_TEMPLATE
 │   │   └── change.yml
@@ -14,47 +12,6 @@ do-agent-platform
 │   ├── branch-protection.md
 │   ├── CODEOWNERS
 │   └── pull_request_template.md
-├── .repowise
-│   ├── episodes
-│   │   └── episodes.db
-│   ├── hook-sessions
-│   │   ├── a84e34f1444436eb.json
-│   │   └── fabf29e2af2919af.json
-│   ├── jobs
-│   │   ├── a91bca87-390c-4f9d-9ddc-d428e6967e80.json
-│   │   └── fb86fd1b-9d14-46ad-bbaa-1f019403c8a3.json
-│   ├── lancedb
-│   │   └── wiki_pages.lance
-│   │       ├── _deletions
-│   │       ├── _transactions
-│   │       ├── _versions
-│   │       └── data
-│   ├── omissions
-│   │   ├── omissions.db
-│   │   ├── omissions.db-shm
-│   │   ├── omissions.db-wal
-│   │   └── transcript-cursors.json
-│   ├── sessions
-│   │   └── sessions.db
-│   ├── centrality_cache.pkl
-│   ├── commit_window_cache.json
-│   ├── config.yaml
-│   ├── dashboard-20260928.stderr.log
-│   ├── dashboard-20260928.stdout.log
-│   ├── dashboard.stderr.log
-│   ├── dashboard.stdout.log
-│   ├── duplication_cache.pkl
-│   ├── duplication_pairs.pkl
-│   ├── health_walk_cache.pkl
-│   ├── knowledge-graph.json
-│   ├── mcp.json
-│   ├── parse_cache.pkl
-│   ├── serve.lock.json
-│   ├── state.json
-│   └── wiki.db
-├── .vscode
-│   ├── extensions.json
-│   └── mcp.json
 ├── adapters
 │   ├── example.adapter.yaml
 │   ├── manifest.yaml
@@ -91,6 +48,7 @@ do-agent-platform
 │   │   │   └── workflow.md
 │   │   ├── flask-backend-agent
 │   │   │   ├── evaluations
+│   │   │   ├── examples
 │   │   │   ├── handoffs.yaml
 │   │   │   ├── instructions.md
 │   │   │   ├── manifest.yaml
@@ -370,6 +328,7 @@ do-agent-platform
 │   ├── do-agent-runtime.md
 │   ├── do-agent-usage-guide.md
 │   ├── fabric-maturity-readiness.md
+│   ├── flask.md
 │   ├── implementation-summary.md
 │   ├── manifest.yaml
 │   ├── operations.md
@@ -383,13 +342,34 @@ do-agent-platform
 │   ├── README.md
 │   └── suites.yaml
 ├── evidence
+│   ├── flask-backend-agent
+│   │   ├── behavior
+│   │   │   ├── c11-retest.md
+│   │   │   ├── isolated-judgement.md
+│   │   │   ├── isolated-responses.md
+│   │   │   ├── judgement.md
+│   │   │   └── responses.md
+│   │   ├── fixtures
+│   │   │   └── web
+│   │   ├── composition.md
+│   │   ├── environment.md
+│   │   ├── runbook.md
+│   │   ├── skill-authoring.md
+│   │   └── validation.md
+│   ├── platform-maintainer
+│   │   └── pad-dataverse-guid.md
 │   └── qa-automation-agent
 │       ├── behavior
 │       │   ├── v1
 │       │   ├── v2
+│       │   ├── v3
 │       │   └── export-sha256.json
 │       ├── fixtures
+│       │   ├── databricks
 │       │   ├── fabric
+│       │   ├── power-automate-cloud
+│       │   ├── power-automate-desktop
+│       │   ├── power-bi
 │       │   ├── python
 │       │   └── README.md
 │       ├── evaluation-inputs.md
@@ -939,7 +919,22 @@ do-agent-platform
 │   │   │   ├── evaluations
 │   │   │   ├── manifest.yaml
 │   │   │   └── SKILL.md
+│   │   ├── flask-background-tasks
+│   │   │   ├── agents
+│   │   │   ├── evaluations
+│   │   │   ├── manifest.yaml
+│   │   │   └── SKILL.md
 │   │   ├── flask-blueprints
+│   │   │   ├── agents
+│   │   │   ├── evaluations
+│   │   │   ├── manifest.yaml
+│   │   │   └── SKILL.md
+│   │   ├── flask-configuration
+│   │   │   ├── agents
+│   │   │   ├── evaluations
+│   │   │   ├── manifest.yaml
+│   │   │   └── SKILL.md
+│   │   ├── flask-deployment
 │   │   │   ├── agents
 │   │   │   ├── evaluations
 │   │   │   ├── manifest.yaml
@@ -954,7 +949,42 @@ do-agent-platform
 │   │   │   ├── evaluations
 │   │   │   ├── manifest.yaml
 │   │   │   └── SKILL.md
+│   │   ├── flask-file-handling
+│   │   │   ├── agents
+│   │   │   ├── evaluations
+│   │   │   ├── manifest.yaml
+│   │   │   └── SKILL.md
+│   │   ├── flask-forms-csrf
+│   │   │   ├── agents
+│   │   │   ├── evaluations
+│   │   │   ├── manifest.yaml
+│   │   │   └── SKILL.md
+│   │   ├── flask-http-integration
+│   │   │   ├── agents
+│   │   │   ├── evaluations
+│   │   │   ├── manifest.yaml
+│   │   │   └── SKILL.md
+│   │   ├── flask-observability
+│   │   │   ├── agents
+│   │   │   ├── evaluations
+│   │   │   ├── manifest.yaml
+│   │   │   └── SKILL.md
+│   │   ├── flask-persistence
+│   │   │   ├── agents
+│   │   │   ├── evaluations
+│   │   │   ├── manifest.yaml
+│   │   │   └── SKILL.md
+│   │   ├── flask-request-lifecycle
+│   │   │   ├── agents
+│   │   │   ├── evaluations
+│   │   │   ├── manifest.yaml
+│   │   │   └── SKILL.md
 │   │   ├── flask-session-security
+│   │   │   ├── agents
+│   │   │   ├── evaluations
+│   │   │   ├── manifest.yaml
+│   │   │   └── SKILL.md
+│   │   ├── flask-templates
 │   │   │   ├── agents
 │   │   │   ├── evaluations
 │   │   │   ├── manifest.yaml
@@ -1407,24 +1437,6 @@ do-agent-platform
 │   │   │   ├── references
 │   │   │   ├── manifest.yaml
 │   │   │   └── SKILL.md
-│   │   ├── fluxo-aprendizado-resgate-pedidos-pad
-│   │   │   ├── alterar-opcao-salvar-me.txt
-│   │   │   ├── ariba.txt
-│   │   │   ├── berneck.txt
-│   │   │   ├── download-excel.txt
-│   │   │   ├── erros.txt
-│   │   │   ├── main.txt
-│   │   │   ├── me.txt
-│   │   │   ├── nimbi.txt
-│   │   │   ├── taulia.txt
-│   │   │   ├── teste-colagem-pad-desktop-1-notepad.md
-│   │   │   ├── teste-colagem-pad-nivel-2.md
-│   │   │   ├── teste-colagem-pad-nivel-3.md
-│   │   │   ├── teste-colagem-pad-web-1.md
-│   │   │   ├── teste-colagem-pad-web-2-seletores.md
-│   │   │   ├── teste-colagem-pad-web-3-formulario.md
-│   │   │   ├── teste-colagem-pad.md
-│   │   │   └── verif-browser-me.txt
 │   │   ├── power-automate-architecture
 │   │   │   ├── agents
 │   │   │   ├── evaluations
@@ -1992,12 +2004,23 @@ do-agent-platform
 │   ├── test_databricks_ci_profile.py
 │   ├── test_do_agent_runtime.py
 │   ├── test_fabric_ci_profile.py
+│   ├── test_flask_reference_background.py
+│   ├── test_flask_reference_core.py
+│   ├── test_flask_reference_files.py
+│   ├── test_flask_reference_http.py
+│   ├── test_flask_reference_operation.py
+│   ├── test_flask_reference_persistence.py
+│   ├── test_flask_reference_security.py
+│   ├── test_flask_reference_support.py
 │   ├── test_platform.py
 │   ├── test_project_documentation.py
+│   ├── test_project_qa_automate_fixtures.py
+│   ├── test_project_qa_bi_fixtures.py
 │   ├── test_project_qa_fixtures.py
 │   └── test_render_tree.py
 ├── .gitattributes
 ├── .gitignore
+├── .gitleaksignore
 ├── AGENTS.md
 ├── catalog.yaml
 ├── CHANGELOG.md

@@ -1,7 +1,7 @@
 id: flask-error-handling
 name: Erros HTTP em Flask
 version: 0.2.0
-status: planned
+status: experimental
 category: flask
 owner: do-analytics
 description: Traduzir erros Flask em respostas HTTP estáveis e registrar falhas sem
