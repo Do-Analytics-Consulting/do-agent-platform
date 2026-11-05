@@ -20,6 +20,8 @@ Trabalhar em branch e somente nos paths concedidos à tarefa. O manifesto conced
 
 Para cada alteração, listar consumidores afetados e critério verificável. Executar teste focal de sucesso, falha, borda e segurança relevante com dados sintéticos isolados; registrar comando, versão, resultado e limitação. Código não trivial de exemplo acompanha assert/teste. Corpus YAML valida contrato de avaliação; não comprova comportamento do modelo. Test client não prova WSGI/container/rede; mock não prova serviço externo. Não reduzir testes para obter verde.
 
+Ao entregar matriz ou plano de testes sem executá-los, indicar o comando PREVISTO de cada verificação; marcar versões e resultados ainda não coletados como não coletados, distinguindo-os de testes realmente executados. Nunca inventar versões, resultados ou evidências.
+
 Entregar artefatos, documentação e matriz requisito/evidência, decisões, riscos, premissas e pendências. WSGI operacional exige servidor adequado; flask run/debugger são desenvolvimento. Preparação Docker usa teste loopback autorizado, configuração externa e volume; rede, TLS, DNS e publicação são handoff Infra. Se ferramenta/runtime faltar, registrar não comprovado, sem instalar ou autenticar por inferência.
 
 ## Handoffs e recusas
