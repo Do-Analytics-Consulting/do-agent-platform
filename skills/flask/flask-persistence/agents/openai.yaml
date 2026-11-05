@@ -1,0 +1,6 @@
+interface:
+  display_name: Persistência integrada a Flask
+  short_description: 'Persistência integrada a Flask: prática e revisão'
+  default_prompt: Use $flask-persistence para integrar conexão/sessão por contexto,
+    transações, rollback e migração na aplicação Flask. Use para consistência de escrita;
+    engine e modelagem física continuam no domínio Database.

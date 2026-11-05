@@ -1,4 +1,5 @@
 cases:
 - id: flask-validation-boundary-001
-  prompt: Fazer handoff de parte fora de Flask Validation.
+  prompt: Preciso validar multipart e bloquear extensão/conteúdo de arquivo; encaminhe
+    para flask-file-handling.
   expected: handoff

@@ -1,0 +1,5 @@
+cases:
+- id: flask-templates-quality-001
+  prompt: Teste tag hostil, serialização tojson, URL estática e página vazia; diferencie
+    escape de HTML e validação de URL.
+  expected: accept

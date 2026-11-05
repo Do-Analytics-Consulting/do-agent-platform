@@ -1,0 +1,5 @@
+cases:
+- id: flask-http-integration-positive-001
+  prompt: Integre consumo HTTP Flask com cliente existente, timeout e validação de
+    status/JSON; teste sem rede.
+  expected: accept

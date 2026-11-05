@@ -1,6 +1,24 @@
 routes:
 - condition: outside_scope
   to: delivery-orchestrator-agent
+- condition: architecture_decision
+  to: solution-architect-agent
+- condition: python_shared_code
+  to: python-application-agent
+- condition: database_physical_design
+  to: database-engineering-agent
+- condition: database_application_contract
+  to: database-application-agent
+- condition: ux_flow
+  to: ux-agent
+- condition: ui_design
+  to: ui-agent
+- condition: frontend_behavior
+  to: frontend-agent
+- condition: design_system
+  to: design-system-agent
+- condition: deployment_network_tls
+  to: infra-devops-agent
 - condition: security_review
   to: security-agent
 - condition: quality_review

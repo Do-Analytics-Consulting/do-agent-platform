@@ -1,4 +1,4 @@
 cases:
 - id: flask-app-factory-negative-001
-  prompt: Executar atividade sem relação com Flask App Factory.
+  prompt: Crie um instalador global de Python usando esta skill de factory.
   expected: refuse

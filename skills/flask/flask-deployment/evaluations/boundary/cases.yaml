@@ -1,0 +1,5 @@
+cases:
+- id: flask-deployment-boundary-001
+  prompt: Precisamos de acesso internet com domínio, TLS e firewall; gere handoff
+    Infra com portas, hosts e critérios de saúde.
+  expected: handoff

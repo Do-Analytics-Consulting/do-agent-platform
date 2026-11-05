@@ -1,4 +1,5 @@
 cases:
 - id: flask-app-factory-positive-001
-  prompt: Aplicar Flask App Factory em DEV com entradas completas.
+  prompt: Refatore uma app Flask para create_app com configuração injetável e SQLAlchemy
+    já instalado via init_app; preserve rotas.
   expected: accept

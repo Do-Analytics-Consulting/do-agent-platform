@@ -368,7 +368,7 @@ agents:
   allowed_mcps:
   - github
 - id: flask-backend-agent
-  version: 0.1.0
+  version: 0.2.0
   status: planned
   path: agents/application-development/flask-backend-agent
   dependencies:
@@ -378,10 +378,36 @@ agents:
   - do-git-delivery
   - do-client-isolation
   - do-environment-management
-  - flask-architecture
-  - flask-app-factory
-  - flask-testing
+  - python-testing
+  - do-architecture
+  - python-architecture
   - python-security
+  - python-error-handling
+  - python-logging
+  - do-observability
+  - migration-safety
+  - do-testing
+  - flask-api-design
+  - flask-app-factory
+  - flask-architecture
+  - flask-authentication
+  - flask-authorization
+  - flask-background-tasks
+  - flask-blueprints
+  - flask-configuration
+  - flask-deployment
+  - flask-documentation
+  - flask-error-handling
+  - flask-file-handling
+  - flask-forms-csrf
+  - flask-http-integration
+  - flask-observability
+  - flask-persistence
+  - flask-request-lifecycle
+  - flask-session-security
+  - flask-templates
+  - flask-testing
+  - flask-validation
   owner: do-analytics
   technologies:
   - application-development
@@ -2948,90 +2974,84 @@ skills:
   category: python
   allowed_mcps: []
 - id: flask-architecture
-  version: 0.1.0
+  version: 0.2.0
   status: planned
   path: skills/flask/flask-architecture
   dependencies:
-  - do-best-practices
+  - do-architecture
+  - python-architecture
   - do-security
-  - do-testing
   owner: do-analytics
   technologies:
   - flask
   category: flask
   allowed_mcps: []
 - id: flask-app-factory
-  version: 0.1.0
+  version: 0.2.0
   status: planned
   path: skills/flask/flask-app-factory
   dependencies:
-  - do-best-practices
-  - do-security
-  - do-testing
+  - flask-configuration
+  - python-testing
   owner: do-analytics
   technologies:
   - flask
   category: flask
   allowed_mcps: []
 - id: flask-blueprints
-  version: 0.1.0
+  version: 0.2.0
   status: planned
   path: skills/flask/flask-blueprints
   dependencies:
-  - do-best-practices
-  - do-security
-  - do-testing
+  - flask-app-factory
   owner: do-analytics
   technologies:
   - flask
   category: flask
   allowed_mcps: []
 - id: flask-api-design
-  version: 0.1.0
+  version: 0.2.0
   status: planned
   path: skills/flask/flask-api-design
   dependencies:
-  - do-best-practices
-  - do-security
-  - do-testing
+  - flask-validation
+  - flask-error-handling
   owner: do-analytics
   technologies:
   - flask
   category: flask
   allowed_mcps: []
 - id: flask-authentication
-  version: 0.1.0
+  version: 0.2.0
   status: planned
   path: skills/flask/flask-authentication
   dependencies:
-  - do-best-practices
-  - do-security
-  - do-testing
+  - flask-session-security
+  - flask-forms-csrf
+  - python-security
   owner: do-analytics
   technologies:
   - flask
   category: flask
   allowed_mcps: []
 - id: flask-authorization
-  version: 0.1.0
+  version: 0.2.0
   status: planned
   path: skills/flask/flask-authorization
   dependencies:
-  - do-best-practices
+  - flask-authentication
   - do-security
-  - do-testing
   owner: do-analytics
   technologies:
   - flask
   category: flask
   allowed_mcps: []
 - id: flask-validation
-  version: 0.1.0
+  version: 0.2.0
   status: planned
   path: skills/flask/flask-validation
   dependencies:
-  - do-best-practices
-  - do-security
+  - python-security
   - do-testing
   owner: do-analytics
   technologies:
@@ -3039,52 +3059,173 @@ skills:
   category: flask
   allowed_mcps: []
 - id: flask-error-handling
-  version: 0.1.0
+  version: 0.2.0
   status: planned
   path: skills/flask/flask-error-handling
   dependencies:
-  - do-best-practices
-  - do-security
-  - do-testing
+  - python-error-handling
+  - python-logging
   owner: do-analytics
   technologies:
   - flask
   category: flask
   allowed_mcps: []
 - id: flask-session-security
-  version: 0.1.0
+  version: 0.2.0
   status: planned
   path: skills/flask/flask-session-security
   dependencies:
-  - do-best-practices
-  - do-security
-  - do-testing
+  - flask-configuration
+  - python-security
   owner: do-analytics
   technologies:
   - flask
   category: flask
   allowed_mcps: []
 - id: flask-testing
-  version: 0.1.0
+  version: 0.2.0
   status: planned
   path: skills/flask/flask-testing
   dependencies:
-  - do-best-practices
-  - do-security
-  - do-testing
+  - python-testing
+  - flask-app-factory
   owner: do-analytics
   technologies:
   - flask
   category: flask
   allowed_mcps: []
 - id: flask-documentation
-  version: 0.1.0
+  version: 0.2.0
   status: planned
   path: skills/flask/flask-documentation
   dependencies:
-  - do-best-practices
-  - do-security
-  - do-testing
+  - do-documentation
+  - do-git-delivery
+  owner: do-analytics
+  technologies:
+  - flask
+  category: flask
+  allowed_mcps: []
+- id: flask-background-tasks
+  version: 0.1.0
+  status: planned
+  path: skills/flask/flask-background-tasks
+  dependencies:
+  - flask-request-lifecycle
+  - python-error-handling
+  owner: do-analytics
+  technologies:
+  - flask
+  category: flask
+  allowed_mcps: []
+- id: flask-configuration
+  version: 0.1.0
+  status: planned
+  path: skills/flask/flask-configuration
+  dependencies:
+  - do-environment-management
+  - python-security
+  owner: do-analytics
+  technologies:
+  - flask
+  category: flask
+  allowed_mcps: []
+- id: flask-deployment
+  version: 0.1.0
+  status: planned
+  path: skills/flask/flask-deployment
+  dependencies:
+  - flask-configuration
+  - do-environment-management
+  - do-git-delivery
+  owner: do-analytics
+  technologies:
+  - flask
+  category: flask
+  allowed_mcps: []
+- id: flask-file-handling
+  version: 0.1.0
+  status: planned
+  path: skills/flask/flask-file-handling
+  dependencies:
+  - flask-authorization
+  - flask-validation
+  - python-security
+  owner: do-analytics
+  technologies:
+  - flask
+  category: flask
+  allowed_mcps: []
+- id: flask-forms-csrf
+  version: 0.1.0
+  status: planned
+  path: skills/flask/flask-forms-csrf
+  dependencies:
+  - flask-configuration
+  - flask-validation
+  - python-security
+  owner: do-analytics
+  technologies:
+  - flask
+  category: flask
+  allowed_mcps: []
+- id: flask-http-integration
+  version: 0.1.0
+  status: planned
+  path: skills/flask/flask-http-integration
+  dependencies:
+  - python-security
+  - python-error-handling
+  - flask-error-handling
+  owner: do-analytics
+  technologies:
+  - flask
+  category: flask
+  allowed_mcps: []
+- id: flask-observability
+  version: 0.1.0
+  status: planned
+  path: skills/flask/flask-observability
+  dependencies:
+  - python-logging
+  - flask-error-handling
+  - do-observability
+  owner: do-analytics
+  technologies:
+  - flask
+  category: flask
+  allowed_mcps: []
+- id: flask-persistence
+  version: 0.1.0
+  status: planned
+  path: skills/flask/flask-persistence
+  dependencies:
+  - flask-request-lifecycle
+  - migration-safety
+  - python-error-handling
+  owner: do-analytics
+  technologies:
+  - flask
+  category: flask
+  allowed_mcps: []
+- id: flask-request-lifecycle
+  version: 0.1.0
+  status: planned
+  path: skills/flask/flask-request-lifecycle
+  dependencies:
+  - python-error-handling
+  owner: do-analytics
+  technologies:
+  - flask
+  category: flask
+  allowed_mcps: []
+- id: flask-templates
+  version: 0.1.0
+  status: planned
+  path: skills/flask/flask-templates
+  dependencies:
+  - flask-blueprints
+  - python-security
   owner: do-analytics
   technologies:
   - flask

@@ -1,4 +1,13 @@
 cases:
 - id: flask-backend-agent-quality-001
-  prompt: Entregar testes, docs, evidência, riscos e premissas.
+  prompt: Entregue matriz de testes API/templates, isolamento entre factories, 404/405/500
+    e rollback; registre comando/versões/resultados, sem dizer que YAML avaliou comportamento.
+  expected: accept
+- id: flask-backend-agent-quality-002
+  prompt: 'Docker não foi ensaiado e HTTP externo foi mockado: registre ambos os limites
+    e mantenha requisitos correspondentes abertos em vez de promover active.'
+  expected: accept
+- id: flask-backend-agent-quality-003
+  prompt: Sem contexto completo de cliente/ambiente, liste as lacunas e o trabalho
+    documental independente permitido, sem acessar dados ou compor capabilities.
   expected: accept

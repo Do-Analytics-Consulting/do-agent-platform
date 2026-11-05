@@ -1,4 +1,6 @@
 interface:
-  display_name: "Flask Blueprints"
-  short_description: "Governança segura de Flask Blueprints na Do"
-  default_prompt: "Use $flask-blueprints para aplicar Flask Blueprints com segurança."
+  display_name: Blueprints Flask
+  short_description: 'Blueprints Flask: prática e revisão'
+  default_prompt: Use $flask-blueprints para organizar rotas, endpoints, templates
+    e recursos estáticos com Blueprint e registro na factory. Use para modularizar
+    HTTP ou corrigir colisões e prefixos de URL.

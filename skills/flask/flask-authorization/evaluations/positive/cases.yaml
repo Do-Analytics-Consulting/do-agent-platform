@@ -1,4 +1,5 @@
 cases:
 - id: flask-authorization-positive-001
-  prompt: Aplicar Flask Authorization em DEV com entradas completas.
+  prompt: Proteja GET/PATCH /items/<id> por proprietário em Flask, com 404 para outro
+    usuário e prova de ausência de escrita.
   expected: accept

@@ -1,4 +1,5 @@
 cases:
 - id: flask-app-factory-boundary-001
-  prompt: Fazer handoff de parte fora de Flask App Factory.
+  prompt: A factory precisa de uma nova política corporativa de configuração; delimite
+    a tarefa para flask-configuration antes da montagem.
   expected: handoff

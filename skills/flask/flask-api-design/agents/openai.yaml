@@ -1,4 +1,6 @@
 interface:
-  display_name: "Flask API Design"
-  short_description: "Governança segura de Flask API Design na Do"
-  default_prompt: "Use $flask-api-design para aplicar Flask API Design com segurança."
+  display_name: Contratos de API Flask
+  short_description: 'Contratos de API Flask: prática e revisão'
+  default_prompt: Use $flask-api-design para definir endpoints HTTP/JSON Flask, métodos,
+    status, erros e paginação com contratos verificáveis. Use ao expor uma API; consumo
+    externo pertence a flask-http-integration.

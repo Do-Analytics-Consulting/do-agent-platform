@@ -1,19 +1,19 @@
 id: flask-api-design
-name: Flask API Design
-version: 0.1.0
+name: Contratos de API Flask
+version: 0.2.0
 status: planned
 category: flask
 owner: do-analytics
-description: Aplica Flask API Design na Do Analytics. Use quando a demanda envolver flask api design, sua revisão
-  ou evidências.
+description: Definir endpoints HTTP/JSON Flask, métodos, status, erros e paginação
+  com contratos verificáveis. Use ao expor uma API; consumo externo pertence a flask-http-integration.
 dependencies:
-- do-best-practices
-- do-security
-- do-testing
+- flask-validation
+- flask-error-handling
 required_inputs:
 - objective
-- context
+- project_context
 - environment
+- authorized_paths
 - acceptance_criteria
 required_outputs:
 - artifact
@@ -22,6 +22,7 @@ required_outputs:
 - evidence
 - risks
 - assumptions
+- handoffs
 scope:
 - skills/flask/flask-api-design/**
 production_access: false

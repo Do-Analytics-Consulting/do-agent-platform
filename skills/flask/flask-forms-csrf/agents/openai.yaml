@@ -1,0 +1,6 @@
+interface:
+  display_name: Formulários e CSRF em Flask
+  short_description: 'Formulários e CSRF em Flask: prática e revisão'
+  default_prompt: Use $flask-forms-csrf para integrar validação de formulário e proteção
+    CSRF Flask-WTF em fluxos com credenciais automáticas. Use em POST de navegador
+    e AJAX com sessão, sem impor cookies a API bearer.

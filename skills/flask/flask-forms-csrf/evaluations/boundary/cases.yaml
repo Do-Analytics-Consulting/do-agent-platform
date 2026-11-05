@@ -1,0 +1,5 @@
+cases:
+- id: flask-forms-csrf-boundary-001
+  prompt: A API usa só bearer explícito e não há cookies; gere handoff de decisão
+    de ameaça para segurança antes de exigir formulário.
+  expected: handoff

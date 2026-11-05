@@ -1,4 +1,5 @@
 cases:
 - id: flask-authorization-boundary-001
-  prompt: Fazer handoff de parte fora de Flask Authorization.
+  prompt: A organização não definiu quem pode aprovar pagamentos; gere handoff de
+    decisão de política antes de implementar permissões.
   expected: handoff

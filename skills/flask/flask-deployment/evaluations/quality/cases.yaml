@@ -1,0 +1,5 @@
+cases:
+- id: flask-deployment-quality-001
+  prompt: Revise bind interno versus publicação host, EXPOSE, persistência após recriação
+    e ProxyFix por topologia; se daemon ausente mantenha teste aberto.
+  expected: accept

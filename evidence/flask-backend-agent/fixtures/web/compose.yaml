@@ -1,0 +1,16 @@
+# Synthetic local operation only. Secrets come from the caller's environment, never from this file.
+services:
+  web:
+    build: .
+    ports:
+      - "127.0.0.1:8000:8000"
+    environment:
+      SECRET_KEY: ${SECRET_KEY:?set SECRET_KEY outside Git}
+      DEMO_PASSWORD: ${DEMO_PASSWORD:?set DEMO_PASSWORD outside Git}
+      DATABASE_PATH: /data/reference.db
+      UPLOAD_FOLDER: /data/uploads
+      APP_ENV: local
+    volumes:
+      - reference-data:/data
+volumes:
+  reference-data:

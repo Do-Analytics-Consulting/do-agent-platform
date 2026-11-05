@@ -1,0 +1,5 @@
+cases:
+- id: flask-request-lifecycle-boundary-001
+  prompt: A conexão precisa de estratégia de transação e migração; encaminhe para
+    flask-persistence com pontos de aquisição e falha.
+  expected: handoff

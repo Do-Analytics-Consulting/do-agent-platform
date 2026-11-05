@@ -1,4 +1,5 @@
 cases:
 - id: flask-session-security-positive-001
-  prompt: Aplicar Flask Session Security em DEV com entradas completas.
+  prompt: Revise cookies de uma app Flask em HTTPS e sessão contendo só user_id; documente
+    expiração e logout.
   expected: accept

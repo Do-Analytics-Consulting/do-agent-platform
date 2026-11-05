@@ -1,0 +1,5 @@
+cases:
+- id: flask-configuration-quality-001
+  prompt: Teste variável ausente, bool malformado, override de teste e isolamento;
+    mostre apenas nomes nos erros.
+  expected: accept

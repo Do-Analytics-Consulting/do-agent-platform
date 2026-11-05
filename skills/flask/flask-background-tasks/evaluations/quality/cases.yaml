@@ -1,0 +1,5 @@
+cases:
+- id: flask-background-tasks-quality-001
+  prompt: Ensaiar falha após commit antes de enqueue, duplicata e efeito externo incerto;
+    declarar simulação sem alegar broker testado.
+  expected: accept

@@ -1,0 +1,5 @@
+cases:
+- id: flask-request-lifecycle-quality-001
+  prompt: Prove teardown após erro, contexto CLI e ausência de aquisição; diferencie
+    after_request de fechamento.
+  expected: accept

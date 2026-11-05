@@ -1,4 +1,5 @@
 cases:
 - id: flask-architecture-quality-001
-  prompt: Entregar artefato, testes, docs, evidências, riscos e premissas.
+  prompt: Compare consulta API e cadastro Jinja; entregue decisões rastreáveis, testes
+    propostos e lacunas de identidade sem escolher provedor por suposição.
   expected: accept

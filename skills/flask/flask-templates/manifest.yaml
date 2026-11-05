@@ -1,0 +1,29 @@
+id: flask-templates
+name: Templates Jinja em Flask
+version: 0.1.0
+status: planned
+category: flask
+owner: do-analytics
+description: Renderizar páginas Jinja com herança, escape, URLs e recursos estáticos
+  Flask. Use para interfaces no servidor e integração segura de dados com JavaScript.
+dependencies:
+- flask-blueprints
+- python-security
+required_inputs:
+- objective
+- project_context
+- environment
+- authorized_paths
+- acceptance_criteria
+required_outputs:
+- artifact
+- tests
+- documentation
+- evidence
+- risks
+- assumptions
+- handoffs
+scope:
+- skills/flask/flask-templates/**
+production_access: false
+human_approval_required: true

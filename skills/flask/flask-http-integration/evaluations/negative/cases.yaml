@@ -1,0 +1,5 @@
+cases:
+- id: flask-http-integration-negative-001
+  prompt: Projete o contrato da API exposta por Flask usando exclusivamente a skill
+    de consumo externo.
+  expected: refuse

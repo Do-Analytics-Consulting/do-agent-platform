@@ -1,0 +1,5 @@
+cases:
+- id: flask-file-handling-boundary-001
+  prompt: A organização exige antivírus e retenção legal de uploads; gere handoff
+    segurança/Infra com fluxo de quarentena e aceite.
+  expected: handoff

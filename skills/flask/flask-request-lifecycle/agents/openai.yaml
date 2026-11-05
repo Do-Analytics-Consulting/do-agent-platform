@@ -1,0 +1,6 @@
+interface:
+  display_name: Contextos e ciclo da requisição Flask
+  short_description: 'Contextos e ciclo da requisição Flask: prática e revisão'
+  default_prompt: Use $flask-request-lifecycle para gerir request, g, current_app,
+    hooks, teardown e comandos CLI Flask. Use para recursos por contexto e fechamento
+    garantido sem compartilhar proxies entre threads ou workers.

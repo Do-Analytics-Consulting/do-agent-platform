@@ -1,19 +1,19 @@
 id: flask-error-handling
-name: Flask Error Handling
-version: 0.1.0
+name: Erros HTTP em Flask
+version: 0.2.0
 status: planned
 category: flask
 owner: do-analytics
-description: Aplica Flask Error Handling na Do Analytics. Use quando a demanda envolver flask error handling, sua
-  revisão ou evidências.
+description: Traduzir erros Flask em respostas HTTP estáveis e registrar falhas sem
+  expor internos. Use para 404/405/500, handlers e preservação de semântica HTTP.
 dependencies:
-- do-best-practices
-- do-security
-- do-testing
+- python-error-handling
+- python-logging
 required_inputs:
 - objective
-- context
+- project_context
 - environment
+- authorized_paths
 - acceptance_criteria
 required_outputs:
 - artifact
@@ -22,6 +22,7 @@ required_outputs:
 - evidence
 - risks
 - assumptions
+- handoffs
 scope:
 - skills/flask/flask-error-handling/**
 production_access: false

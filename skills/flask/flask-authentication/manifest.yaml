@@ -1,19 +1,21 @@
 id: flask-authentication
-name: Flask Authentication
-version: 0.1.0
+name: Autenticação Flask
+version: 0.2.0
 status: planned
 category: flask
 owner: do-analytics
-description: Aplica Flask Authentication na Do Analytics. Use quando a demanda envolver flask authentication, sua
-  revisão ou evidências.
+description: Integrar identidade, login e logout em Flask com mecanismo escolhido
+  pelo projeto. Use para sessões ou provedor existente; autorização por recurso é
+  uma etapa separada.
 dependencies:
-- do-best-practices
-- do-security
-- do-testing
+- flask-session-security
+- flask-forms-csrf
+- python-security
 required_inputs:
 - objective
-- context
+- project_context
 - environment
+- authorized_paths
 - acceptance_criteria
 required_outputs:
 - artifact
@@ -22,6 +24,7 @@ required_outputs:
 - evidence
 - risks
 - assumptions
+- handoffs
 scope:
 - skills/flask/flask-authentication/**
 production_access: false

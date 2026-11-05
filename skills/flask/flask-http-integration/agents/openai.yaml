@@ -1,0 +1,6 @@
+interface:
+  display_name: Consumo HTTP em Flask
+  short_description: 'Consumo HTTP em Flask: prática e revisão'
+  default_prompt: Use $flask-http-integration para consumir APIs externas a partir
+    de Flask com timeout, validação de resposta e destino autorizado. Use para integração
+    de saída com repetição limitada conforme idempotência.

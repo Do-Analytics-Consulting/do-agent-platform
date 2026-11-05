@@ -1,4 +1,6 @@
 interface:
-  display_name: "Flask App Factory"
-  short_description: "Governança segura de Flask App Factory na Do"
-  default_prompt: "Use $flask-app-factory para aplicar Flask App Factory com segurança."
+  display_name: Factory de aplicação Flask
+  short_description: 'Factory de aplicação Flask: prática e revisão'
+  default_prompt: Use $flask-app-factory para montar instâncias Flask com configuração
+    injetável, extensões init_app e registro determinístico de rotas. Use para eliminar
+    estado global de aplicação e isolar testes.

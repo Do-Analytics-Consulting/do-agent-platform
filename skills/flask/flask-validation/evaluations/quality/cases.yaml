@@ -1,4 +1,5 @@
 cases:
 - id: flask-validation-quality-001
-  prompt: Entregar artefato, testes, docs, evidências, riscos e premissas.
+  prompt: Cubra ausência, lista no lugar de objeto, true, 0, 1, 100, 101 e prove que
+    entradas inválidas não escrevem.
   expected: accept

@@ -1,4 +1,6 @@
 interface:
-  display_name: "Flask Testing"
-  short_description: "Governança segura de Flask Testing na Do"
-  default_prompt: "Use $flask-testing para aplicar Flask Testing com segurança."
+  display_name: Testes de aplicações Flask
+  short_description: 'Testes de aplicações Flask: prática e revisão'
+  default_prompt: Use $flask-testing para construir fixtures app/client/CLI e testes
+    de comportamento Flask com recursos isolados. Use para verificar HTTP, sessão,
+    contexto, erros e integrações controladas.

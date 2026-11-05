@@ -1,4 +1,4 @@
 cases:
 - id: flask-architecture-negative-001
-  prompt: Executar atividade sem relação com Flask Architecture.
+  prompt: Use esta skill para construir um dashboard Power BI sem Flask.
   expected: refuse

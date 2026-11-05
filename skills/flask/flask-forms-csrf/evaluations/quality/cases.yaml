@@ -1,0 +1,5 @@
+cases:
+- id: flask-forms-csrf-quality-001
+  prompt: Prove POST sem token negado, token inválido negado, token válido aceito
+    e campo inválido preservado sem ecoar senha.
+  expected: accept

@@ -1,0 +1,6 @@
+interface:
+  display_name: Templates Jinja em Flask
+  short_description: 'Templates Jinja em Flask: prática e revisão'
+  default_prompt: Use $flask-templates para renderizar páginas Jinja com herança,
+    escape, URLs e recursos estáticos Flask. Use para interfaces no servidor e integração
+    segura de dados com JavaScript.

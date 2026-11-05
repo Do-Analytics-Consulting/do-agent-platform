@@ -1,0 +1,5 @@
+cases:
+- id: flask-observability-quality-001
+  prompt: Teste sanitização, ID com quebra de linha, diagnóstico correlacionado e
+    readiness 503 sem revelar DSN.
+  expected: accept

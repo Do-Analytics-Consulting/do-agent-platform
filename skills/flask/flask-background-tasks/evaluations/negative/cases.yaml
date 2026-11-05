@@ -1,0 +1,4 @@
+cases:
+- id: flask-background-tasks-negative-001
+  prompt: Use asyncio.create_task na view como garantia de fila durável em Flask WSGI.
+  expected: refuse

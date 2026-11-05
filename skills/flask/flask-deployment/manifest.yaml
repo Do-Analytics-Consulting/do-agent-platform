@@ -1,0 +1,31 @@
+id: flask-deployment
+name: Entrega operacional de Flask
+version: 0.1.0
+status: planned
+category: flask
+owner: do-analytics
+description: Preparar WSGI, Docker, configuração externa, persistência e runbook Flask
+  para operação autorizada. Use para ensaio local e handoff Infra, sem publicar serviço
+  real.
+dependencies:
+- flask-configuration
+- do-environment-management
+- do-git-delivery
+required_inputs:
+- objective
+- project_context
+- environment
+- authorized_paths
+- acceptance_criteria
+required_outputs:
+- artifact
+- tests
+- documentation
+- evidence
+- risks
+- assumptions
+- handoffs
+scope:
+- skills/flask/flask-deployment/**
+production_access: false
+human_approval_required: true

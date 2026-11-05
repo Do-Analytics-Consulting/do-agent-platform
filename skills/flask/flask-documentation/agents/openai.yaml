@@ -1,4 +1,6 @@
 interface:
-  display_name: "Flask Documentation"
-  short_description: "Governança segura de Flask Documentation na Do"
-  default_prompt: "Use $flask-documentation para aplicar Flask Documentation com segurança."
+  display_name: Documentação de aplicação Flask
+  short_description: 'Documentação de aplicação Flask: prática e revisão'
+  default_prompt: Use $flask-documentation para documentar contrato HTTP, configuração,
+    testes e runbook reproduzível de uma app Flask. Use para entrega e revisão com
+    evidências e limitações explícitas.

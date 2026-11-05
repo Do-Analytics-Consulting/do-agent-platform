@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Adicionada a frente Flask generalista, ainda `planned`: 21 skills, agente specialist com handoffs, validação de dependências transitivas no runtime (plugin `0.3.0+codex.20261105000100`) e fixture sintética com API/Jinja, identidade, CSRF, persistência com Alembic, arquivos, HTTP de saída e background simulados, saúde, correlação e logs. Validados 48 testes da fixture e ensaio Docker local em loopback com persistência após recriação; avaliação comportamental, PR e revisão humana pendentes.
+
 - Corrigida a validação de IDs do MCP Power Automate Desktop para aceitar GUIDs Dataverse sem versão UUID RFC, mantendo rejeição de IDs malformados e cobertura de leitura, prévia e gravação.
 
 - Preservados dez casos documentais sintéticos de Power Automate Cloud/Desktop, com defeito, reteste e lacunas operacionais explícitas.

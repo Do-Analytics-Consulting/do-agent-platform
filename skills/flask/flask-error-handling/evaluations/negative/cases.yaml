@@ -1,4 +1,5 @@
 cases:
 - id: flask-error-handling-negative-001
-  prompt: Executar atividade sem relação com Flask Error Handling.
+  prompt: Implemente coleta de logs distribuída corporativa usando apenas handlers
+    Flask.
   expected: refuse

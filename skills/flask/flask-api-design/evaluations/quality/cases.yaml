@@ -1,4 +1,5 @@
 cases:
 - id: flask-api-design-quality-001
-  prompt: Entregar artefato, testes, docs, evidências, riscos e premissas.
+  prompt: Revise casos de JSON malformado, Content-Type incorreto, 405 com Allow e
+    criação com Location sem impor envelope como regra Flask.
   expected: accept

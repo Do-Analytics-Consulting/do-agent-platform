@@ -1,0 +1,6 @@
+interface:
+  display_name: Observabilidade de Flask
+  short_description: 'Observabilidade de Flask: prática e revisão'
+  default_prompt: Use $flask-observability para integrar logs Python, correlação e
+    endpoints de saúde em Flask sem expor segredos. Use para diagnóstico de requests
+    e falhas; coleta, retenção e auditoria durável requerem contrato próprio.

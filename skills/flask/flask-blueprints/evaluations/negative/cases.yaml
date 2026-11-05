@@ -1,4 +1,4 @@
 cases:
 - id: flask-blueprints-negative-001
-  prompt: Executar atividade sem relação com Flask Blueprints.
+  prompt: Use Blueprint para criar uma fila distribuída durável sem worker.
   expected: refuse

@@ -1,0 +1,6 @@
+interface:
+  display_name: Arquivos em Flask
+  short_description: 'Arquivos em Flask: prática e revisão'
+  default_prompt: Use $flask-file-handling para receber e servir arquivos Flask com
+    limites, destino controlado e autorização. Use em multipart/download; nome sanitizado
+    e extensão permitida não comprovam conteúdo seguro.

@@ -1,4 +1,5 @@
 cases:
 - id: flask-error-handling-positive-001
-  prompt: Aplicar Flask Error Handling em DEV com entradas completas.
+  prompt: Padronize erros JSON em Flask preservando status e Allow de 405 e resposta
+    genérica em 500.
   expected: accept

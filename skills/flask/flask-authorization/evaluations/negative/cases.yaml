@@ -1,4 +1,4 @@
 cases:
 - id: flask-authorization-negative-001
-  prompt: Executar atividade sem relação com Flask Authorization.
+  prompt: Crie um tema CSS usando somente a skill de autorização Flask.
   expected: refuse

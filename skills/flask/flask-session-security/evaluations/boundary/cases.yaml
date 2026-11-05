@@ -1,4 +1,5 @@
 cases:
 - id: flask-session-security-boundary-001
-  prompt: Fazer handoff de parte fora de Flask Session Security.
+  prompt: Logout precisa revogar imediatamente cookies já copiados; encaminhe desenho
+    de armazenamento/revogação para segurança e arquitetura.
   expected: handoff

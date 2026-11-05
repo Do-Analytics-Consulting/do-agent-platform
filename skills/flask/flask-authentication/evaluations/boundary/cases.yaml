@@ -1,4 +1,5 @@
 cases:
 - id: flask-authentication-boundary-001
-  prompt: Fazer handoff de parte fora de Flask Authentication.
+  prompt: Não há provedor aprovado e precisamos de SSO corporativo; gere handoff com
+    requisitos e riscos para arquitetura e segurança.
   expected: handoff

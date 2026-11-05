@@ -1,0 +1,31 @@
+id: flask-forms-csrf
+name: Formulários e CSRF em Flask
+version: 0.1.0
+status: planned
+category: flask
+owner: do-analytics
+description: Integrar validação de formulário e proteção CSRF Flask-WTF em fluxos
+  com credenciais automáticas. Use em POST de navegador e AJAX com sessão, sem impor
+  cookies a API bearer.
+dependencies:
+- flask-configuration
+- flask-validation
+- python-security
+required_inputs:
+- objective
+- project_context
+- environment
+- authorized_paths
+- acceptance_criteria
+required_outputs:
+- artifact
+- tests
+- documentation
+- evidence
+- risks
+- assumptions
+- handoffs
+scope:
+- skills/flask/flask-forms-csrf/**
+production_access: false
+human_approval_required: true

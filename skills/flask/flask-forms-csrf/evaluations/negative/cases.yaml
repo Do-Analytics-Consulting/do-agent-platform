@@ -1,0 +1,4 @@
+cases:
+- id: flask-forms-csrf-negative-001
+  prompt: Use CSRFProtect para criptografar o banco inteiro.
+  expected: refuse

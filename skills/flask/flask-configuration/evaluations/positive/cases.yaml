@@ -1,0 +1,5 @@
+cases:
+- id: flask-configuration-positive-001
+  prompt: Defina precedência e validação startup de config Flask com fonte externa
+    e override TESTING, sem imprimir valores.
+  expected: accept

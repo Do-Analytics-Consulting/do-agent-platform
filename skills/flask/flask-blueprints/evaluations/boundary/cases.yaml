@@ -1,4 +1,5 @@
 cases:
 - id: flask-blueprints-boundary-001
-  prompt: Fazer handoff de parte fora de Flask Blueprints.
+  prompt: Cada cliente precisa de isolamento de banco e identidade; encaminhe a decisão
+    de arquitetura antes de usar apenas blueprints.
   expected: handoff

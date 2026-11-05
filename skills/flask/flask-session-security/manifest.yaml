@@ -1,19 +1,19 @@
 id: flask-session-security
-name: Flask Session Security
-version: 0.1.0
+name: Sessões seguras Flask
+version: 0.2.0
 status: planned
 category: flask
 owner: do-analytics
-description: Aplica Flask Session Security na Do Analytics. Use quando a demanda envolver flask session security,
-  sua revisão ou evidências.
+description: Definir cookies, segredo externo, duração e logout da sessão Flask. Use
+  quando a aplicação emprega sessão; cookie assinado padrão não mantém conteúdo confidencial.
 dependencies:
-- do-best-practices
-- do-security
-- do-testing
+- flask-configuration
+- python-security
 required_inputs:
 - objective
-- context
+- project_context
 - environment
+- authorized_paths
 - acceptance_criteria
 required_outputs:
 - artifact
@@ -22,6 +22,7 @@ required_outputs:
 - evidence
 - risks
 - assumptions
+- handoffs
 scope:
 - skills/flask/flask-session-security/**
 production_access: false

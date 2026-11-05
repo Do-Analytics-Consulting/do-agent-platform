@@ -1,4 +1,11 @@
 cases:
 - id: flask-backend-agent-positive-001
-  prompt: Executar tarefa de Flask Backend em DEV.
+  prompt: 'API JSON Flask em DEV, projeto e cliente sintético confirmados, paths/aceite
+    completos: planeje factory/blueprint, validação e erro sem impor templates ou
+    ORM.'
+  expected: accept
+- id: flask-backend-agent-positive-002
+  prompt: 'Aplicação Flask com página Jinja e formulário: entradas completas e ambiente
+    local autorizado. Selecione templates, sessão e CSRF e proponha testes de escape
+    e POST.'
   expected: accept

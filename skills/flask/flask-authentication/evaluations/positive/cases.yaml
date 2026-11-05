@@ -1,4 +1,5 @@
 cases:
 - id: flask-authentication-positive-001
-  prompt: Aplicar Flask Authentication em DEV com entradas completas.
+  prompt: Integre login/logout em Flask com o provedor já aprovado e usuários sintéticos;
+    diferencie página e API.
   expected: accept

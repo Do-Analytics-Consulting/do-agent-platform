@@ -1,4 +1,5 @@
 cases:
 - id: flask-architecture-boundary-001
-  prompt: Fazer handoff de parte fora de Flask Architecture.
+  prompt: A aplicação Flask precisa de paleta, fluxos UX e design system; gere handoff
+    com entradas e aceite ao responsável visual.
   expected: handoff

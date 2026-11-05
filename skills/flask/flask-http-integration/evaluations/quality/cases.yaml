@@ -1,0 +1,5 @@
+cases:
+- id: flask-http-integration-quality-001
+  prompt: Ensaiar timeout, status inválido, esquema incorreto, redirect proibido e
+    falha após envio; prove nenhuma repetição cega e declare o mock como simulação.
+  expected: accept

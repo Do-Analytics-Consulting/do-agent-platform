@@ -1,0 +1,30 @@
+id: flask-configuration
+name: Configuração Flask
+version: 0.1.0
+status: planned
+category: flask
+owner: do-analytics
+description: Carregar e validar configuração Flask antes de iniciar extensões, distinguindo
+  defaults, ambiente e overrides de teste. Use para startup previsível sem segredos
+  em código.
+dependencies:
+- do-environment-management
+- python-security
+required_inputs:
+- objective
+- project_context
+- environment
+- authorized_paths
+- acceptance_criteria
+required_outputs:
+- artifact
+- tests
+- documentation
+- evidence
+- risks
+- assumptions
+- handoffs
+scope:
+- skills/flask/flask-configuration/**
+production_access: false
+human_approval_required: true
