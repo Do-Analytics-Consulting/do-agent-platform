@@ -1896,12 +1896,12 @@ def flask_candidate(flask_platform):
     flask_skills = [item for item in data["skills"] if item["category"] == "flask"]
     assert len(flask_skills) == 21
     agent = next(item for item in data["agents"] if item["id"] == "flask-backend-agent")
-    assert agent["status"] == "experimental"
-    assert all(item["status"] == "experimental" for item in flask_skills)
+    assert agent["status"] == "active"
+    assert all(item["status"] == "active" for item in flask_skills)
     # Restore mutations made by the test cases inside this disposable snapshot.
     manifest_paths = [flask_platform.path / item["path"] / "manifest.yaml" for item in [agent, *flask_skills]]
     originals = {manifest_path: manifest_path.read_bytes() for manifest_path in manifest_paths}
-    assert all(yaml.safe_load(content)["status"] == "experimental" for content in originals.values())
+    assert all(yaml.safe_load(content)["status"] == "active" for content in originals.values())
     try:
         yield flask_platform
     finally:

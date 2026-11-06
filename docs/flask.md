@@ -2,8 +2,8 @@
 
 A plataforma possui conteúdo técnico para autoria de APIs e aplicações Flask
 com páginas renderizadas no servidor. São 21 skills, um agente specialist e bases
-Python/Database compartilhadas. Agente e skills estão **experimental** nesta
-branch candidata. Conteúdo, fixture e testes não promovem a frente a active.
+Python/Database compartilhadas. Agente e skills estão **active** nesta branch, conforme promoção autorizada pelo responsável.
+A aceitação e o merge da PR #62 publicam essa mudança.
 
 ## Cobertura e responsabilidades
 
@@ -45,7 +45,7 @@ separadas. Provas desta frente devem usar loopback e dados sintéticos.
 ## Composição e projetos existentes
 
 A capacidade é descoberta pelo perfil Flask existente. Com agente e dependências
-experimental, o runtime permite composição governada em projeto confirmado;
+active, o runtime permite composição governada em projeto confirmado;
 componentes planned ou bloqueados continuam indisponíveis. Catálogo e manifestos
 devem representar o mesmo estágio. A promoção foi preparada nesta branch para
 revisão humana; não altera projetos já materializados.
@@ -94,5 +94,5 @@ o ensaio repetido. Sem LAN, VPN, internet, proxy ou HTTPS reais.
 A avaliação comportamental isolada cobriu 13 casos. O C11 falhou inicialmente;
 após correção da instrução, passou em reteste cego. Modelo exato e chamadas
 internas não estavam disponíveis para auditoria, como registra o julgamento.
-Continuam pendentes os checks remotos da PR e a revisão humana. O estágio
-experimental não declara serviço de cliente pronto nem acesso a PROD.
+Continuam pendentes os checks remotos da PR e a revisão humana. O status
+active não declara serviço de cliente pronto nem acesso a PROD.

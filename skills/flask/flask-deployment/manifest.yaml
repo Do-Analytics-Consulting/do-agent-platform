@@ -1,7 +1,7 @@
 id: flask-deployment
 name: Entrega operacional de Flask
 version: 0.1.0
-status: experimental
+status: active
 category: flask
 owner: do-analytics
 description: Preparar WSGI, Docker, configuração externa, persistência e runbook Flask

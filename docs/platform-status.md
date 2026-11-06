@@ -1,6 +1,6 @@
 # Status da plataforma
 
-Atualizado em 2026-11-05. O histórico abaixo inclui entregas até a
+Atualizado em 2026-11-06. O histórico abaixo inclui entregas até a
 [PR #61](https://github.com/Do-Analytics-Consulting/do-agent-platform/pull/61).
 Este registro distingue publicação, configuração local e validação operacional.
 
@@ -25,7 +25,7 @@ autenticação e execução continuam sendo verificadas no host e no projeto.
 | Database Foundation e Workloads | Capabilities e agentes ativos para orientação e composição. | A ativação não provisiona engine, conexão ou MCP de banco. |
 | Python | Capability e agente ativos. | CI de software aguarda escolha de uma stack piloto. |
 | Power Automate | Capability, agente, oito skills, FlowAgent e MCP Desktop ativos. | Robin, seletores, conexões, abertura no PAD e execução exigem evidência por cenário. |
-| Flask | Agente e 21 skills `experimental` nesta branch candidata. | Composição exige projeto/cliente/ambiente confirmados; fixture local não comprova serviço de cliente nem libera PROD. |
+| Flask | Agente e 21 skills `active` propostos na PR #62; aceitação e merge pendentes. | Composição exige projeto/cliente/ambiente confirmados; fixture local não comprova serviço de cliente nem libera PROD. |
 | Frontend, Infrastructure, UX e Design System | Agentes de descoberta ainda `planned`. | Detectar intenção não autoriza ativação nem comprova implementação operacional. |
 
 ## Entregas recentes

@@ -1,7 +1,7 @@
 id: flask-configuration
 name: Configuração Flask
 version: 0.1.0
-status: experimental
+status: active
 category: flask
 owner: do-analytics
 description: Carregar e validar configuração Flask antes de iniciar extensões, distinguindo

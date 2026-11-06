@@ -1,7 +1,7 @@
 id: flask-persistence
 name: Persistência integrada a Flask
 version: 0.1.0
-status: experimental
+status: active
 category: flask
 owner: do-analytics
 description: Integrar conexão/sessão por contexto, transações, rollback e migração

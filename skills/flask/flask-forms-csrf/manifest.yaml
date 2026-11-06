@@ -1,7 +1,7 @@
 id: flask-forms-csrf
 name: Formulários e CSRF em Flask
 version: 0.1.0
-status: experimental
+status: active
 category: flask
 owner: do-analytics
 description: Integrar validação de formulário e proteção CSRF Flask-WTF em fluxos

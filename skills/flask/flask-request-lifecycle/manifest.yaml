@@ -1,7 +1,7 @@
 id: flask-request-lifecycle
 name: Contextos e ciclo da requisição Flask
 version: 0.1.0
-status: experimental
+status: active
 category: flask
 owner: do-analytics
 description: Gerir request, g, current_app, hooks, teardown e comandos CLI Flask.

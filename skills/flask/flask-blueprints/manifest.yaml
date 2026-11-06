@@ -1,7 +1,7 @@
 id: flask-blueprints
 name: Blueprints Flask
 version: 0.2.0
-status: experimental
+status: active
 category: flask
 owner: do-analytics
 description: Organizar rotas, endpoints, templates e recursos estáticos com Blueprint

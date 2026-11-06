@@ -2,8 +2,8 @@
 
 Data: 2026-11-05. Máquina do responsável (Windows 11), worktree
 `codex/platform-maintainer/generalist-flask`, base `25ad8d505d360145eb0bc9cb7b61c1122274d115`.
-Agente e 21 skills estão **experimental** nesta branch candidata; isto não
-declara serviço de cliente pronto nem promoção a active.
+Agente e 21 skills estão **active** propostos na PR #62, por autorização do responsável em 2026-11-06.
+O status da plataforma não declara serviço de cliente pronto.
 
 Só aparece aqui o que foi executado nesta sessão, com a saída obtida. O que não rodou está
 listado em [Limites](#limites) como não comprovado.
@@ -125,3 +125,9 @@ do BuildKit não foi apagado para não afetar o Docker global. O Docker Desktop 
 - A suíte integral verde antecede os dois testes novos de background. Após a correção, os 48 testes
   Flask passaram; a repetição integral local foi interrompida por lentidão. Conferir o gate remoto
   sobre o commit antes da revisão humana.
+
+## Promoção para active — 2026-11-06
+
+Validação focal após a mudança: 11 testes passaram (`tests/test_do_agent_runtime.py tests/test_platform.py -k 'flask or inventory_counts_and_statuses'`), incluindo compose/resolve e inventário; `validate_all.py` aprovou 34 agentes, 272 skills e 11 MCPs; Ruff dos testes afetados passou. A execução reutilizou o ambiente existente, sem reinstalar os pacotes Flask removidos na limpeza.
+
+O responsável informou que revisou a PR #62 e autorizou preparar a promoção na mesma PR, deixando sua aceitação para o diff final. Catálogo, manifesto do agente e 21 manifestos de skills foram alinhados para active. Os registros experimentais acima e os julgamentos comportamentais permanecem históricos, com suas limitações. A promoção mantém production_access=false, permissões e handoffs; não exige nova aplicação de cliente nem autoriza deploy em PROD. Os checks remotos do commit anterior de0127c passaram; os checks do novo commit devem passar antes da aceitação.

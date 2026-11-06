@@ -369,7 +369,7 @@ agents:
   - github
 - id: flask-backend-agent
   version: 0.2.0
-  status: experimental
+  status: active
   path: agents/application-development/flask-backend-agent
   dependencies:
   - do-security
@@ -2975,7 +2975,7 @@ skills:
   allowed_mcps: []
 - id: flask-architecture
   version: 0.2.0
-  status: experimental
+  status: active
   path: skills/flask/flask-architecture
   dependencies:
   - do-architecture
@@ -2988,7 +2988,7 @@ skills:
   allowed_mcps: []
 - id: flask-app-factory
   version: 0.2.0
-  status: experimental
+  status: active
   path: skills/flask/flask-app-factory
   dependencies:
   - flask-configuration
@@ -3000,7 +3000,7 @@ skills:
   allowed_mcps: []
 - id: flask-blueprints
   version: 0.2.0
-  status: experimental
+  status: active
   path: skills/flask/flask-blueprints
   dependencies:
   - flask-app-factory
@@ -3011,7 +3011,7 @@ skills:
   allowed_mcps: []
 - id: flask-api-design
   version: 0.2.0
-  status: experimental
+  status: active
   path: skills/flask/flask-api-design
   dependencies:
   - flask-validation
@@ -3023,7 +3023,7 @@ skills:
   allowed_mcps: []
 - id: flask-authentication
   version: 0.2.0
-  status: experimental
+  status: active
   path: skills/flask/flask-authentication
   dependencies:
   - flask-session-security
@@ -3036,7 +3036,7 @@ skills:
   allowed_mcps: []
 - id: flask-authorization
   version: 0.2.0
-  status: experimental
+  status: active
   path: skills/flask/flask-authorization
   dependencies:
   - flask-authentication
@@ -3048,7 +3048,7 @@ skills:
   allowed_mcps: []
 - id: flask-validation
   version: 0.2.0
-  status: experimental
+  status: active
   path: skills/flask/flask-validation
   dependencies:
   - python-security
@@ -3060,7 +3060,7 @@ skills:
   allowed_mcps: []
 - id: flask-error-handling
   version: 0.2.0
-  status: experimental
+  status: active
   path: skills/flask/flask-error-handling
   dependencies:
   - python-error-handling
@@ -3072,7 +3072,7 @@ skills:
   allowed_mcps: []
 - id: flask-session-security
   version: 0.2.0
-  status: experimental
+  status: active
   path: skills/flask/flask-session-security
   dependencies:
   - flask-configuration
@@ -3084,7 +3084,7 @@ skills:
   allowed_mcps: []
 - id: flask-testing
   version: 0.2.0
-  status: experimental
+  status: active
   path: skills/flask/flask-testing
   dependencies:
   - python-testing
@@ -3096,7 +3096,7 @@ skills:
   allowed_mcps: []
 - id: flask-documentation
   version: 0.2.0
-  status: experimental
+  status: active
   path: skills/flask/flask-documentation
   dependencies:
   - do-documentation
@@ -3108,7 +3108,7 @@ skills:
   allowed_mcps: []
 - id: flask-background-tasks
   version: 0.1.0
-  status: experimental
+  status: active
   path: skills/flask/flask-background-tasks
   dependencies:
   - flask-request-lifecycle
@@ -3120,7 +3120,7 @@ skills:
   allowed_mcps: []
 - id: flask-configuration
   version: 0.1.0
-  status: experimental
+  status: active
   path: skills/flask/flask-configuration
   dependencies:
   - do-environment-management
@@ -3132,7 +3132,7 @@ skills:
   allowed_mcps: []
 - id: flask-deployment
   version: 0.1.0
-  status: experimental
+  status: active
   path: skills/flask/flask-deployment
   dependencies:
   - flask-configuration
@@ -3145,7 +3145,7 @@ skills:
   allowed_mcps: []
 - id: flask-file-handling
   version: 0.1.0
-  status: experimental
+  status: active
   path: skills/flask/flask-file-handling
   dependencies:
   - flask-authorization
@@ -3158,7 +3158,7 @@ skills:
   allowed_mcps: []
 - id: flask-forms-csrf
   version: 0.1.0
-  status: experimental
+  status: active
   path: skills/flask/flask-forms-csrf
   dependencies:
   - flask-configuration
@@ -3171,7 +3171,7 @@ skills:
   allowed_mcps: []
 - id: flask-http-integration
   version: 0.1.0
-  status: experimental
+  status: active
   path: skills/flask/flask-http-integration
   dependencies:
   - python-security
@@ -3184,7 +3184,7 @@ skills:
   allowed_mcps: []
 - id: flask-observability
   version: 0.1.0
-  status: experimental
+  status: active
   path: skills/flask/flask-observability
   dependencies:
   - python-logging
@@ -3197,7 +3197,7 @@ skills:
   allowed_mcps: []
 - id: flask-persistence
   version: 0.1.0
-  status: experimental
+  status: active
   path: skills/flask/flask-persistence
   dependencies:
   - flask-request-lifecycle
@@ -3210,7 +3210,7 @@ skills:
   allowed_mcps: []
 - id: flask-request-lifecycle
   version: 0.1.0
-  status: experimental
+  status: active
   path: skills/flask/flask-request-lifecycle
   dependencies:
   - python-error-handling
@@ -3221,7 +3221,7 @@ skills:
   allowed_mcps: []
 - id: flask-templates
   version: 0.1.0
-  status: experimental
+  status: active
   path: skills/flask/flask-templates
   dependencies:
   - flask-blueprints

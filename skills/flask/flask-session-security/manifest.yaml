@@ -1,7 +1,7 @@
 id: flask-session-security
 name: Sessões seguras Flask
 version: 0.2.0
-status: experimental
+status: active
 category: flask
 owner: do-analytics
 description: Definir cookies, segredo externo, duração e logout da sessão Flask. Use

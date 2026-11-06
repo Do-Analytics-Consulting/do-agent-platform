@@ -1,7 +1,7 @@
 id: flask-file-handling
 name: Arquivos em Flask
 version: 0.1.0
-status: experimental
+status: active
 category: flask
 owner: do-analytics
 description: Receber e servir arquivos Flask com limites, destino controlado e autorização.

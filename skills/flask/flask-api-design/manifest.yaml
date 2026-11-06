@@ -1,7 +1,7 @@
 id: flask-api-design
 name: Contratos de API Flask
 version: 0.2.0
-status: experimental
+status: active
 category: flask
 owner: do-analytics
 description: Definir endpoints HTTP/JSON Flask, métodos, status, erros e paginação

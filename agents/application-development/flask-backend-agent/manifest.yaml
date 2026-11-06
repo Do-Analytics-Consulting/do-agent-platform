@@ -1,7 +1,7 @@
 id: flask-backend-agent
 name: Flask Backend
 version: 0.2.0
-status: experimental
+status: active
 type: specialist
 domain: application-development
 owner: do-analytics

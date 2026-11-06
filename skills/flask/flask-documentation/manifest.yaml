@@ -1,7 +1,7 @@
 id: flask-documentation
 name: Documentação de aplicação Flask
 version: 0.2.0
-status: experimental
+status: active
 category: flask
 owner: do-analytics
 description: Documentar contrato HTTP, configuração, testes e runbook reproduzível

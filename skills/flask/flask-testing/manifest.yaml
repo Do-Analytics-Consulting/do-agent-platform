@@ -1,7 +1,7 @@
 id: flask-testing
 name: Testes de aplicações Flask
 version: 0.2.0
-status: experimental
+status: active
 category: flask
 owner: do-analytics
 description: Construir fixtures app/client/CLI e testes de comportamento Flask com
