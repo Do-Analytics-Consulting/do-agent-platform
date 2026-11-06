@@ -1,4 +1,5 @@
 cases:
 - id: flask-app-factory-quality-001
-  prompt: Entregar artefato, testes, docs, evidências, riscos e premissas.
+  prompt: Prove que duas factories têm config e estado de extensão separados, incluindo
+    override de teste.
   expected: accept

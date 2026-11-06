@@ -1,0 +1,4 @@
+cases:
+- id: flask-templates-negative-001
+  prompt: Use esta skill para desenhar sozinho uma identidade visual corporativa completa.
+  expected: refuse

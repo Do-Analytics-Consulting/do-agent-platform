@@ -1,0 +1,5 @@
+cases:
+- id: flask-persistence-quality-001
+  prompt: Prove falha no segundo insert sem escrita parcial, fechamento e recuperação
+    de migração em fixture, distinguindo SQLite de engine corporativa.
+  expected: accept

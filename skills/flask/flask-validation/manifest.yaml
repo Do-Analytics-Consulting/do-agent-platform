@@ -1,19 +1,19 @@
 id: flask-validation
-name: Flask Validation
-version: 0.1.0
-status: planned
+name: Validação de entrada Flask
+version: 0.2.0
+status: active
 category: flask
 owner: do-analytics
-description: Aplica Flask Validation na Do Analytics. Use quando a demanda envolver flask validation, sua revisão
-  ou evidências.
+description: Validar parâmetros, JSON, limites e regras de domínio na fronteira Flask
+  antes de efeitos. Use para entradas ausentes, tipos incorretos e valores de borda.
 dependencies:
-- do-best-practices
-- do-security
+- python-security
 - do-testing
 required_inputs:
 - objective
-- context
+- project_context
 - environment
+- authorized_paths
 - acceptance_criteria
 required_outputs:
 - artifact
@@ -22,6 +22,7 @@ required_outputs:
 - evidence
 - risks
 - assumptions
+- handoffs
 scope:
 - skills/flask/flask-validation/**
 production_access: false

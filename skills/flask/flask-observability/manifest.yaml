@@ -1,0 +1,31 @@
+id: flask-observability
+name: Observabilidade de Flask
+version: 0.1.0
+status: active
+category: flask
+owner: do-analytics
+description: Integrar logs Python, correlação e endpoints de saúde em Flask sem expor
+  segredos. Use para diagnóstico de requests e falhas; coleta, retenção e auditoria
+  durável requerem contrato próprio.
+dependencies:
+- python-logging
+- flask-error-handling
+- do-observability
+required_inputs:
+- objective
+- project_context
+- environment
+- authorized_paths
+- acceptance_criteria
+required_outputs:
+- artifact
+- tests
+- documentation
+- evidence
+- risks
+- assumptions
+- handoffs
+scope:
+- skills/flask/flask-observability/**
+production_access: false
+human_approval_required: true

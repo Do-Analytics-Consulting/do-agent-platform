@@ -1,0 +1,5 @@
+cases:
+- id: flask-request-lifecycle-positive-001
+  prompt: Implemente recurso preguiçoso em g e fechamento no teardown Flask, incluindo
+    comando CLI e caminho com exceção.
+  expected: accept

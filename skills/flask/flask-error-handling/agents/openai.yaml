@@ -1,4 +1,6 @@
 interface:
-  display_name: "Flask Error Handling"
-  short_description: "Governança segura de Flask Error Handling na D"
-  default_prompt: "Use $flask-error-handling para aplicar Flask Error Handling com segurança."
+  display_name: Erros HTTP em Flask
+  short_description: 'Erros HTTP em Flask: prática e revisão'
+  default_prompt: Use $flask-error-handling para traduzir erros Flask em respostas
+    HTTP estáveis e registrar falhas sem expor internos. Use para 404/405/500, handlers
+    e preservação de semântica HTTP.

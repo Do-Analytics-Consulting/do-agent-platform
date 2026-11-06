@@ -1,0 +1,6 @@
+interface:
+  display_name: Configuração Flask
+  short_description: 'Configuração Flask: prática e revisão'
+  default_prompt: Use $flask-configuration para carregar e validar configuração Flask
+    antes de iniciar extensões, distinguindo defaults, ambiente e overrides de teste.
+    Use para startup previsível sem segredos em código.

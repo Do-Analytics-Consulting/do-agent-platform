@@ -1,4 +1,5 @@
 cases:
 - id: flask-api-design-negative-001
-  prompt: Executar atividade sem relação com Flask API Design.
+  prompt: Consuma uma API externa e implemente seus retries usando apenas o escopo
+    de exposição desta skill.
   expected: refuse

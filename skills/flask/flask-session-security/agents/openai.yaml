@@ -1,4 +1,6 @@
 interface:
-  display_name: "Flask Session Security"
-  short_description: "Governança segura de Flask Session Security na"
-  default_prompt: "Use $flask-session-security para aplicar Flask Session Security com segurança."
+  display_name: Sessões seguras Flask
+  short_description: 'Sessões seguras Flask: prática e revisão'
+  default_prompt: Use $flask-session-security para definir cookies, segredo externo,
+    duração e logout da sessão Flask. Use quando a aplicação emprega sessão; cookie
+    assinado padrão não mantém conteúdo confidencial.

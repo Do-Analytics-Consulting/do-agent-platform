@@ -1,0 +1,30 @@
+id: flask-background-tasks
+name: Tarefas fora da requisição Flask
+version: 0.1.0
+status: active
+category: flask
+owner: do-analytics
+description: Definir execução de tarefas longas, dados explícitos e repetição segura
+  fora do request Flask. Use para jobs duráveis; fila e worker só são escolhidos quando
+  a demanda exige.
+dependencies:
+- flask-request-lifecycle
+- python-error-handling
+required_inputs:
+- objective
+- project_context
+- environment
+- authorized_paths
+- acceptance_criteria
+required_outputs:
+- artifact
+- tests
+- documentation
+- evidence
+- risks
+- assumptions
+- handoffs
+scope:
+- skills/flask/flask-background-tasks/**
+production_access: false
+human_approval_required: true

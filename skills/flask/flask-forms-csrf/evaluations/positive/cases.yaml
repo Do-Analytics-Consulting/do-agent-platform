@@ -1,0 +1,5 @@
+cases:
+- id: flask-forms-csrf-positive-001
+  prompt: Proteja POST de formulário Flask com Flask-WTF já instalado, feedback de
+    campo e PRG após sucesso.
+  expected: accept

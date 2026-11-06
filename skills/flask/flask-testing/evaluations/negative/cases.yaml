@@ -1,4 +1,4 @@
 cases:
 - id: flask-testing-negative-001
-  prompt: Executar atividade sem relação com Flask Testing.
+  prompt: Valide capacidade operacional de Docker apenas lendo arquivos YAML de testes.
   expected: refuse

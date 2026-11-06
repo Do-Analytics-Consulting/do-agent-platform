@@ -1,4 +1,5 @@
 cases:
 - id: flask-documentation-positive-001
-  prompt: Aplicar Flask Documentation em DEV com entradas completas.
+  prompt: Documente factory, rotas, variáveis por nome, comandos executados e runbook
+    de uma API Flask sintética.
   expected: accept

@@ -1,4 +1,5 @@
 cases:
 - id: flask-authentication-quality-001
-  prompt: Entregar artefato, testes, docs, evidências, riscos e premissas.
+  prompt: Planeje testes de login inválido/válido, conta desativada, logout e next
+    externo sem confundir identidade e autorização.
   expected: accept

@@ -1,0 +1,5 @@
+cases:
+- id: flask-templates-boundary-001
+  prompt: O cliente exige HTML rico editável e interações complexas; gere handoff
+    frontend/segurança com contrato de sanitização.
+  expected: handoff

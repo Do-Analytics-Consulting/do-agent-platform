@@ -1,4 +1,6 @@
 interface:
-  display_name: "Flask Architecture"
-  short_description: "Governança segura de Flask Architecture na Do"
-  default_prompt: "Use $flask-architecture para aplicar Flask Architecture com segurança."
+  display_name: Arquitetura Flask
+  short_description: 'Arquitetura Flask: prática e revisão'
+  default_prompt: Use $flask-architecture para escolher API JSON, páginas Jinja ou
+    combinação e distribuir responsabilidades HTTP, domínio e integrações em projetos
+    Flask. Use antes de estruturar ou revisar uma aplicação.

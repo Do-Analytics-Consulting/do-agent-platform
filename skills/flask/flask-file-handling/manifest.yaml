@@ -1,0 +1,31 @@
+id: flask-file-handling
+name: Arquivos em Flask
+version: 0.1.0
+status: active
+category: flask
+owner: do-analytics
+description: Receber e servir arquivos Flask com limites, destino controlado e autorização.
+  Use em multipart/download; nome sanitizado e extensão permitida não comprovam conteúdo
+  seguro.
+dependencies:
+- flask-authorization
+- flask-validation
+- python-security
+required_inputs:
+- objective
+- project_context
+- environment
+- authorized_paths
+- acceptance_criteria
+required_outputs:
+- artifact
+- tests
+- documentation
+- evidence
+- risks
+- assumptions
+- handoffs
+scope:
+- skills/flask/flask-file-handling/**
+production_access: false
+human_approval_required: true

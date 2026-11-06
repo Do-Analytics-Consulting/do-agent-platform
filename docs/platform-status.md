@@ -1,19 +1,18 @@
 # Status da plataforma
 
-Atualizado em 2026-10-22. O histórico abaixo inclui entregas até a
-[PR #55](https://github.com/Do-Analytics-Consulting/do-agent-platform/pull/55).
+Atualizado em 2026-11-06. O histórico abaixo inclui entregas até a
+[PR #61](https://github.com/Do-Analytics-Consulting/do-agent-platform/pull/61).
 Este registro distingue publicação, configuração local e validação operacional.
 
-Em implementação/revisão na [PR #60](https://github.com/Do-Analytics-Consulting/do-agent-platform/pull/60):
+Entregue na [PR #60](https://github.com/Do-Analytics-Consulting/do-agent-platform/pull/60):
 reviewer transversal `project-qa`, skill `do-project-qa` e composição explícita,
 com testes de integração e fixtures locais Python/Fabric estático. O
 [guia de QA](project-qa.md) e as [evidências](../evidence/qa-automation-agent/validation.md)
-distinguem o candidato da cobertura comprovada. Essa entrega não está publicada
-em `main` até o merge da PR.
+distinguem a cobertura comprovada dos limites operacionais.
 
 ## Inventário e maturidade
 
-O [catálogo](../catalog.yaml) nesta branch registra 34 agentes, 262 skills e 11 MCPs.
+O [catálogo](../catalog.yaml) nesta branch registra 34 agentes, 272 skills e 11 MCPs.
 O [registro MCP](../mcp/registry.yaml) contém sete servidores `active` e quatro
 `planned`. Esses estados indicam disponibilidade na plataforma; instalação,
 autenticação e execução continuam sendo verificadas no host e no projeto.
@@ -26,7 +25,8 @@ autenticação e execução continuam sendo verificadas no host e no projeto.
 | Database Foundation e Workloads | Capabilities e agentes ativos para orientação e composição. | A ativação não provisiona engine, conexão ou MCP de banco. |
 | Python | Capability e agente ativos. | CI de software aguarda escolha de uma stack piloto. |
 | Power Automate | Capability, agente, oito skills, FlowAgent e MCP Desktop ativos. | Robin, seletores, conexões, abertura no PAD e execução exigem evidência por cenário. |
-| Flask, Frontend, Infrastructure, UX e Design System | Agentes de descoberta ainda `planned`. | Detectar intenção não autoriza ativação nem comprova implementação operacional. |
+| Flask | Agente e 21 skills `active` propostos na PR #62; aceitação e merge pendentes. | Composição exige projeto/cliente/ambiente confirmados; fixture local não comprova serviço de cliente nem libera PROD. |
+| Frontend, Infrastructure, UX e Design System | Agentes de descoberta ainda `planned`. | Detectar intenção não autoriza ativação nem comprova implementação operacional. |
 
 ## Entregas recentes
 

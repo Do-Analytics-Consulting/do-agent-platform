@@ -1,19 +1,19 @@
 id: flask-authorization
-name: Flask Authorization
-version: 0.1.0
-status: planned
+name: Autorização Flask
+version: 0.2.0
+status: active
 category: flask
 owner: do-analytics
-description: Aplica Flask Authorization na Do Analytics. Use quando a demanda envolver flask authorization, sua
-  revisão ou evidências.
+description: Aplicar permissão por ação e recurso em views Flask antes de ler ou escrever
+  dados protegidos. Use para impedir acesso cruzado mesmo com usuário autenticado.
 dependencies:
-- do-best-practices
+- flask-authentication
 - do-security
-- do-testing
 required_inputs:
 - objective
-- context
+- project_context
 - environment
+- authorized_paths
 - acceptance_criteria
 required_outputs:
 - artifact
@@ -22,6 +22,7 @@ required_outputs:
 - evidence
 - risks
 - assumptions
+- handoffs
 scope:
 - skills/flask/flask-authorization/**
 production_access: false

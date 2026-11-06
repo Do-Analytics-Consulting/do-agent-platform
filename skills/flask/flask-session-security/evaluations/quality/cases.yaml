@@ -1,4 +1,5 @@
 cases:
 - id: flask-session-security-quality-001
-  prompt: Entregar artefato, testes, docs, evidências, riscos e premissas.
+  prompt: Verifique flags Set-Cookie, limpeza no logout e limite de revogação da sessão
+    padrão sem alegar invalidação de cookie roubado.
   expected: accept

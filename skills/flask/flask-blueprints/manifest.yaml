@@ -1,19 +1,19 @@
 id: flask-blueprints
-name: Flask Blueprints
-version: 0.1.0
-status: planned
+name: Blueprints Flask
+version: 0.2.0
+status: active
 category: flask
 owner: do-analytics
-description: Aplica Flask Blueprints na Do Analytics. Use quando a demanda envolver flask blueprints, sua revisão
-  ou evidências.
+description: Organizar rotas, endpoints, templates e recursos estáticos com Blueprint
+  e registro na factory. Use para modularizar HTTP ou corrigir colisões e prefixos
+  de URL.
 dependencies:
-- do-best-practices
-- do-security
-- do-testing
+- flask-app-factory
 required_inputs:
 - objective
-- context
+- project_context
 - environment
+- authorized_paths
 - acceptance_criteria
 required_outputs:
 - artifact
@@ -22,6 +22,7 @@ required_outputs:
 - evidence
 - risks
 - assumptions
+- handoffs
 scope:
 - skills/flask/flask-blueprints/**
 production_access: false

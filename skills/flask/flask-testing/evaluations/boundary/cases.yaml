@@ -1,4 +1,5 @@
 cases:
 - id: flask-testing-boundary-001
-  prompt: Fazer handoff de parte fora de Flask Testing.
+  prompt: Precisamos testar carga real em múltiplos hosts; gere handoff QA/Infra com
+    perfil e critério mensurável.
   expected: handoff

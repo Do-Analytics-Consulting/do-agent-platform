@@ -63,7 +63,7 @@ def test_plugin_release_metadata_is_coherent() -> None:
 def test_inventory_counts_and_statuses() -> None:
     data = catalog()
     assert len(data["agents"]) == 34
-    assert len(data["skills"]) == 262
+    assert len(data["skills"]) == 272
     assert {item["status"] for item in data["agents"]} <= {
         "active",
         "experimental",
@@ -79,6 +79,8 @@ def test_inventory_counts_and_statuses() -> None:
         "database-workloads-agent",
     }
     statuses = {item["id"]: item["status"] for item in data["agents"]}
+    assert statuses["flask-backend-agent"] == "active"
+    assert {item["status"] for item in data["skills"] if item["category"] == "flask"} == {"active"}
     assert {agent_id: statuses[agent_id] for agent_id in active_ids} == {
         agent_id: "active" for agent_id in active_ids
     }
@@ -328,7 +330,7 @@ def test_production_is_human_gated() -> None:
 def test_report_is_consistent() -> None:
     report = build_report()
     assert report["agents"]["total"] == 34
-    assert report["skills"]["total"] == 262
+    assert report["skills"]["total"] == 272
     assert report["production_access"]["agents_with_direct_access"] == 0
 
 

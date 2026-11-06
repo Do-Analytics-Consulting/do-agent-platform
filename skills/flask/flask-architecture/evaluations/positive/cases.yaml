@@ -1,4 +1,5 @@
 cases:
 - id: flask-architecture-positive-001
-  prompt: Aplicar Flask Architecture em DEV com entradas completas.
+  prompt: Planeje uma API Flask somente JSON para integração interna em DEV; forneci
+    consumidores, aceite e paths. Justifique camadas e extensões.
   expected: accept

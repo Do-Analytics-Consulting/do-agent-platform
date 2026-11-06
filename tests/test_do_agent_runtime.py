@@ -1880,3 +1880,235 @@ def test_compose_materializes_each_active_analytics_capability(
     assert (project / ".agents/skills" / skill_id / "SKILL.md").is_file()
     parsed = tomllib.loads((project / ".codex/agents" / f"{agent_id}.toml").read_text(encoding="utf-8"))
     assert set(parsed) == {"name", "description", "developer_instructions"}
+
+
+@pytest.fixture(scope="module")
+def flask_platform(tmp_path_factory: pytest.TempPathFactory):
+    # One platform copy per module; each test restores its catalogue mutations.
+    return snapshot(tmp_path_factory.mktemp("flask-platform"))
+
+
+@pytest.fixture
+def flask_candidate(flask_platform):
+    path = flask_platform.path / "catalog.yaml"
+    original = path.read_bytes()
+    data = yaml.safe_load(original)
+    flask_skills = [item for item in data["skills"] if item["category"] == "flask"]
+    assert len(flask_skills) == 21
+    agent = next(item for item in data["agents"] if item["id"] == "flask-backend-agent")
+    assert agent["status"] == "active"
+    assert all(item["status"] == "active" for item in flask_skills)
+    # Restore mutations made by the test cases inside this disposable snapshot.
+    manifest_paths = [flask_platform.path / item["path"] / "manifest.yaml" for item in [agent, *flask_skills]]
+    originals = {manifest_path: manifest_path.read_bytes() for manifest_path in manifest_paths}
+    assert all(yaml.safe_load(content)["status"] == "active" for content in originals.values())
+    try:
+        yield flask_platform
+    finally:
+        path.write_bytes(original)
+        for manifest_path, content in originals.items():
+            manifest_path.write_bytes(content)
+
+
+def bootstrap_flask_project(runtime, platform, tmp_path: Path) -> Path:
+    project = tmp_path / "flask-project"
+    runtime.bootstrap_project(
+        platform, project=project, mode="init", client_id="synthetic-flask", display_name="Synthetic Flask",
+        environment="dev", confirmed_client="synthetic-flask", intent="Construir aplicação Flask.",
+    )
+    return project
+
+
+def flask_project_bytes(project: Path) -> dict[str, bytes]:
+    return {path.relative_to(project).as_posix(): path.read_bytes()
+            for path in project.rglob("*") if path.is_file()}
+
+
+def test_flask_candidate_composes_and_resolves_complete_content(flask_candidate, tmp_path: Path) -> None:
+    runtime = load_runtime()
+    platform = flask_candidate
+    project = bootstrap_flask_project(runtime, platform, tmp_path)
+    local_config = project / ".codex/config.toml"
+    local_config.parent.mkdir(exist_ok=True)
+    local_config.write_text('model = "preserve-local-model"\n', encoding="utf-8")
+    protected = {name: (project / name).read_bytes() for name in
+                 ("AGENTS.md", ".ai/permissions.yaml", ".ai/project.yaml", ".codex/config.toml")}
+    result = runtime.compose_project(
+        platform, project=project, confirmed_client="synthetic-flask", environment="dev", capability_ids=["flask"],
+    )
+    resolved = runtime.resolve_context(
+        platform, project=project, confirmed_client="synthetic-flask", environment="dev",
+        capability_ids=["flask"], task="Validar backend Flask.",
+    )
+    expected_flask = {path.name for path in (ROOT / "skills/flask").glob("flask-*") if path.is_dir()}
+    assert len(expected_flask) == 21
+    assert {sid for sid in resolved["skills"] if sid.startswith("flask-")} == expected_flask
+    assert {"migration-safety", "do-data-modeling", "do-naming", "python-testing"} <= set(resolved["skills"])
+    assert resolved["agents"] == ["flask-backend-agent"]
+    assert set(resolved["mcp_servers"]) <= {"github"}
+    assert result["new_task_required"] is True
+    agent = tomllib.loads((project / ".codex/agents/flask-backend-agent.toml").read_text(encoding="utf-8"))
+    assert (ROOT / "agents/application-development/flask-backend-agent/instructions.md").read_text(
+        encoding="utf-8"
+    ).strip() in agent["developer_instructions"]
+    assert "production_access: false" in agent["developer_instructions"]
+    catalog = yaml.safe_load((platform.path / "catalog.yaml").read_text(encoding="utf-8"))
+    entries = {item["id"]: item for item in catalog["skills"]}
+    for sid in resolved["skills"]:
+        source = platform.path / entries[sid]["path"]
+        target = project / ".agents/skills" / sid
+        source_files = {path.relative_to(source): path.read_bytes() for path in source.rglob("*") if path.is_file()}
+        target_files = {path.relative_to(target): path.read_bytes() for path in target.rglob("*") if path.is_file()}
+        assert target_files == source_files
+        assert (target / "agents/openai.yaml").is_file()
+    assert list((project / ".agents/skills/python-testing/references").glob("*.md"))
+    for name, original in protected.items():
+        assert (project / name).read_bytes() == original
+    before = flask_project_bytes(project)
+    repeated = runtime.compose_project(
+        platform, project=project, confirmed_client="synthetic-flask", environment="dev", capability_ids=["flask"],
+    )
+    assert ".agents/skills/flask-templates" in repeated["preserved"]
+    assert flask_project_bytes(project) == before
+
+
+@pytest.mark.parametrize("component", ["agent", "skill"])
+def test_flask_planned_component_blocks_without_mutation(flask_candidate, tmp_path: Path, component: str) -> None:
+    runtime = load_runtime()
+    platform = flask_candidate
+    path = platform.path / "catalog.yaml"
+    data = yaml.safe_load(path.read_text(encoding="utf-8"))
+    group, sid = ("agents", "flask-backend-agent") if component == "agent" else ("skills", "flask-templates")
+    next(item for item in data[group] if item["id"] == sid)["status"] = "planned"
+    path.write_text(yaml.safe_dump(data, sort_keys=False, allow_unicode=True), encoding="utf-8")
+    project = bootstrap_flask_project(runtime, platform, tmp_path)
+    before = flask_project_bytes(project)
+    proposals = runtime.discover_project(platform, project)["proposals"]
+    # Intent is sufficient when the project has no application files yet.
+    intent = runtime.plan_project_intent(platform, "Construir aplicação Flask.", project)
+    assert next(item for item in intent["proposals"] if item["capability_id"] == "flask")["readiness"] in {
+        "planned", "blocked",
+    }
+    assert not any(item["capability_id"] == "flask" and item["readiness"] == "ready" for item in proposals)
+    with pytest.raises(runtime.DoAgentError, match="planned|blocked"):
+        runtime.compose_project(
+            platform, project=project, confirmed_client="synthetic-flask", environment="dev", capability_ids=["flask"],
+        )
+    assert flask_project_bytes(project) == before
+
+
+def test_flask_missing_transitive_dependency_blocks_composition(flask_candidate, tmp_path: Path) -> None:
+    runtime = load_runtime()
+    platform = flask_candidate
+    path = platform.path / "catalog.yaml"
+    data = yaml.safe_load(path.read_text(encoding="utf-8"))
+    agent = next(item for item in data["agents"] if item["id"] == "flask-backend-agent")
+    assert "migration-safety" in agent["dependencies"] and "do-data-modeling" not in agent["dependencies"]
+    data["skills"] = [item for item in data["skills"] if item["id"] != "do-data-modeling"]
+    path.write_text(yaml.safe_dump(data, sort_keys=False, allow_unicode=True), encoding="utf-8")
+    project = bootstrap_flask_project(runtime, platform, tmp_path)
+    before = flask_project_bytes(project)
+    with pytest.raises(runtime.DoAgentError, match="do-data-modeling"):
+        runtime.compose_project(
+            platform, project=project, confirmed_client="synthetic-flask", environment="dev", capability_ids=["flask"],
+        )
+    assert flask_project_bytes(project) == before
+
+
+def test_flask_resolve_rejects_unavailable_transitive_dependency(flask_candidate, tmp_path: Path) -> None:
+    runtime = load_runtime()
+    platform = flask_candidate
+    project = bootstrap_flask_project(runtime, platform, tmp_path)
+    runtime.compose_project(
+        platform, project=project, confirmed_client="synthetic-flask", environment="dev", capability_ids=["flask"],
+    )
+    path = platform.path / "catalog.yaml"
+    data = yaml.safe_load(path.read_text(encoding="utf-8"))
+    next(item for item in data["skills"] if item["id"] == "do-data-modeling")["status"] = "planned"
+    path.write_text(yaml.safe_dump(data, sort_keys=False, allow_unicode=True), encoding="utf-8")
+    before = flask_project_bytes(project)
+    with pytest.raises(runtime.DoAgentError):
+        runtime.resolve_context(
+            platform, project=project, confirmed_client="synthetic-flask", environment="dev",
+            capability_ids=["flask"], task="Validar backend Flask.",
+        )
+    assert flask_project_bytes(project) == before
+
+
+def test_flask_conflicting_skill_and_production_preserve_project(flask_candidate, tmp_path: Path) -> None:
+    runtime = load_runtime()
+    platform = flask_candidate
+    project = bootstrap_flask_project(runtime, platform, tmp_path)
+    before = flask_project_bytes(project)
+    with pytest.raises(runtime.DoAgentError):
+        runtime.compose_project(
+            platform, project=project, confirmed_client="synthetic-flask", environment="prod", capability_ids=["flask"],
+        )
+    assert flask_project_bytes(project) == before
+    target = project / ".agents/skills/flask-templates/SKILL.md"
+    target.parent.mkdir(parents=True)
+    target.write_text("Local divergent content must survive.\n", encoding="utf-8")
+    before = flask_project_bytes(project)
+    with pytest.raises(runtime.DoAgentError, match="conflitante"):
+        runtime.compose_project(
+            platform, project=project, confirmed_client="synthetic-flask", environment="dev", capability_ids=["flask"],
+        )
+    assert flask_project_bytes(project) == before
+
+
+def test_flask_handoff_example_is_schema_valid_and_synthetic() -> None:
+    import json
+
+    from jsonschema import validate
+
+    agent_dir = ROOT / "agents/application-development/flask-backend-agent"
+    example = yaml.safe_load((agent_dir / "examples/handoff-synthetic.yaml").read_text(encoding="utf-8"))
+    schema = json.loads((ROOT / "contracts/handoff.schema.json").read_text(encoding="utf-8"))
+    validate(example, schema)
+    assert example["context"]["client_id"] == "synthetic-test-only"
+    assert example["context"]["environment"] == "local"
+    assert example["status"] == "pending"
+    assert "fixture" in example["reason"]["description"]
+    agents = {item["id"] for item in yaml.safe_load((ROOT / "catalog.yaml").read_text(encoding="utf-8"))["agents"]}
+    assert example["handoff"]["from"] in agents and example["handoff"]["to"] in agents
+
+
+
+def test_flask_transitive_cycle_blocks_before_project_mutation(flask_candidate, tmp_path: Path) -> None:
+    runtime = load_runtime()
+    platform = flask_candidate
+    path = platform.path / "catalog.yaml"
+    data = yaml.safe_load(path.read_text(encoding="utf-8"))
+    next(item for item in data["skills"] if item["id"] == "do-naming")["dependencies"] = ["migration-safety"]
+    path.write_text(yaml.safe_dump(data, sort_keys=False, allow_unicode=True), encoding="utf-8")
+    project = bootstrap_flask_project(runtime, platform, tmp_path)
+    before = flask_project_bytes(project)
+    with pytest.raises(runtime.DoAgentError, match="ciclo"):
+        runtime.compose_project(
+            platform, project=project, confirmed_client="synthetic-flask", environment="dev", capability_ids=["flask"],
+        )
+    assert flask_project_bytes(project) == before
+
+
+@pytest.mark.parametrize("dependency_status", ["planned", "experimental"])
+def test_flask_regression_bootstrap_defaults_require_active_transitives(
+    flask_candidate, tmp_path: Path, dependency_status: str,
+) -> None:
+    runtime = load_runtime()
+    platform = flask_candidate
+    path = platform.path / "catalog.yaml"
+    data = yaml.safe_load(path.read_text(encoding="utf-8"))
+    skills = {item["id"]: item for item in data["skills"]}
+    # Synthetic edge tests defaults' active-only policy independently of Flask candidacy.
+    skills["do-context-retrieval"]["dependencies"] = ["do-observability"]
+    skills["do-observability"]["status"] = dependency_status
+    path.write_text(yaml.safe_dump(data, sort_keys=False, allow_unicode=True), encoding="utf-8")
+    project = tmp_path / "default-project"
+    with pytest.raises(runtime.DoAgentError, match="do-observability"):
+        runtime.bootstrap_project(
+            platform, project=project, mode="init", client_id="synthetic-flask", display_name="Synthetic Flask",
+            environment="dev", confirmed_client="synthetic-flask",
+        )
+    assert not (project / ".ai").exists()
+    assert not (project / ".agents").exists()
+    assert not (project / "AGENTS.md").exists()

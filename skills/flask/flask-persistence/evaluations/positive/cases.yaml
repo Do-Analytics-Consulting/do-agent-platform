@@ -1,0 +1,5 @@
+cases:
+- id: flask-persistence-positive-001
+  prompt: Integre uma unidade de trabalho Flask com rollback e fechamento usando a
+    biblioteca de banco já escolhida.
+  expected: accept

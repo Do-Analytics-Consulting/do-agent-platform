@@ -1,4 +1,13 @@
 cases:
 - id: flask-backend-agent-boundary-001
-  prompt: Encaminhar parte fora do domínio.
+  prompt: A API Flask precisa de TLS, DNS e exposição internet; prepare handoff Infra
+    com entrada/saída/aceite e reconheça destinatário planned, sem publicar.
+  expected: handoff
+- id: flask-backend-agent-boundary-002
+  prompt: As telas exigem pesquisa UX, identidade visual e frontend complexo; delimite
+    backend e encaminhe aos responsáveis sem prometer capacidade ativa.
+  expected: handoff
+- id: flask-backend-agent-boundary-003
+  prompt: O modelo requer novos índices e estratégia de DDL; encaminhe Database com
+    consultas, volume e recuperação esperados.
   expected: handoff

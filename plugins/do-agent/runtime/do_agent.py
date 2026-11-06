@@ -405,6 +405,36 @@ def _profile_evidence(profile: dict[str, Any], inventory: dict[str, Any]) -> tup
     return score, evidence
 
 
+def _resolve_skill_dependencies(
+    skill_ids: list[str], catalog_skills: dict[str, dict[str, Any]], allowed_statuses: set[str],
+) -> list[str]:
+    """Validate the closure before mutation, preserving root order and dependency declaration order."""
+    resolved = dict.fromkeys(skill_ids)
+    visited: set[str] = set()
+    visiting: list[str] = []
+
+    def visit(skill_id: str) -> None:
+        if skill_id in visiting:
+            raise DoAgentError(f"ciclo de dependências de skills: {' -> '.join([*visiting, skill_id])}")
+        if skill_id in visited:
+            return
+        skill = catalog_skills.get(skill_id)
+        if skill is None:
+            raise DoAgentError(f"skill não registrada: {skill_id}")
+        if skill.get("status") not in allowed_statuses:
+            raise DoAgentError(f"skill {skill_id} indisponível: {skill.get('status', 'sem status')}")
+        visiting.append(skill_id)
+        for dependency in skill.get("dependencies", []):
+            resolved.setdefault(dependency, None)
+            visit(dependency)
+        visiting.pop()
+        visited.add(skill_id)
+
+    for skill_id in skill_ids:
+        visit(skill_id)
+    return list(resolved)
+
+
 def _profile_readiness(profile: dict[str, Any], catalog: dict[str, Any]) -> tuple[str, list[str]]:
     agents = {item["id"]: item for item in catalog.get("agents", [])}
     skills = {item["id"]: item for item in catalog.get("skills", [])}
@@ -415,12 +445,13 @@ def _profile_readiness(profile: dict[str, Any], catalog: dict[str, Any]) -> tupl
     blockers: list[str] = []
     if agent.get("status") not in READY_STATUSES:
         blockers.append(f"agente {agent_id}: {agent.get('status', 'sem status')}")
+    # Resolve each root separately so readiness reports every unavailable dependency, not only the first.
     for skill_id in agent.get("dependencies", []):
-        skill = skills.get(skill_id)
-        if skill is None:
-            blockers.append(f"skill não registrada: {skill_id}")
-        elif skill.get("status") not in READY_STATUSES:
-            blockers.append(f"skill {skill_id}: {skill.get('status', 'sem status')}")
+        try:
+            _resolve_skill_dependencies([skill_id], skills, READY_STATUSES)
+        except DoAgentError as exc:
+            if str(exc) not in blockers:
+                blockers.append(str(exc))
     if not blockers:
         return "ready", []
     if agent.get("status") == "planned":
@@ -801,6 +832,7 @@ def _materialize_active_defaults(
             raise DoAgentError(
                 f"skills da capability ativa {capability_id} não estão active: {', '.join(unavailable_skills)}"
             )
+        selected_skills = _resolve_skill_dependencies(selected_skills, catalog_skills, {"active"})
         configured_mcps = list(capability.get("mcp_servers", []))
         unavailable_mcps = [
             item
@@ -920,14 +952,10 @@ def compose_project(
         agent = catalog_agents[agent_id]
         if agent.get("status") not in READY_STATUSES:
             raise DoAgentError(f"agente {agent_id} não está disponível: {agent.get('status')}")
-        skill_ids = _unique([*capability.get("skills", []), *agent.get("dependencies", [])])
-        unavailable_skills = [
-            item
-            for item in skill_ids
-            if item not in catalog_skills or catalog_skills[item].get("status") not in READY_STATUSES
-        ]
-        if unavailable_skills:
-            raise DoAgentError(f"skills indisponíveis para {capability_id}: {', '.join(unavailable_skills)}")
+        skill_ids = _resolve_skill_dependencies(
+            _unique([*capability.get("skills", []), *agent.get("dependencies", [])]),
+            catalog_skills, READY_STATUSES,
+        )
         preferred_mcps = profile.get("mcp_preferences") or capability.get("mcp_servers", [])
         allowed_mcps = set(agent.get("allowed_mcps", []))
         mcp_ids = [
@@ -1610,6 +1638,8 @@ def resolve_context(
             "tarefa requer capability não selecionada: " + ", ".join(missing_task_capabilities)
         )
     available = {item["id"]: item for item in validated["capabilities"]}
+    catalog = _load_yaml(snapshot.path / "catalog.yaml")
+    catalog_skills = {item["id"]: item for item in catalog.get("skills", [])}
     selected: list[dict[str, Any]] = []
     for capability_id in requested:
         capability = available.get(capability_id)
@@ -1617,6 +1647,7 @@ def resolve_context(
             raise DoAgentError(f"capability não configurada: {capability_id}")
         if capability["status"] != "active":
             raise DoAgentError(f"capability {capability_id} não está ativa: {capability['status_label']}")
+        _resolve_skill_dependencies(capability.get("skills", []), catalog_skills, READY_STATUSES)
         selected.append(capability)
 
     mcp_ids = _unique([server for item in selected for server in item["mcp_servers"]])

@@ -1,0 +1,5 @@
+cases:
+- id: flask-templates-positive-001
+  prompt: Renderize uma página Jinja Flask com base.html, URLs por endpoint e conteúdo
+    externo escapado.
+  expected: accept

@@ -1,4 +1,5 @@
 cases:
 - id: flask-documentation-quality-001
-  prompt: Entregar artefato, testes, docs, evidências, riscos e premissas.
+  prompt: Registre pytest executado e Docker indisponível em células distintas, com
+    commit, comandos, saídas e requisito aberto.
   expected: accept

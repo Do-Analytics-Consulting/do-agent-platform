@@ -1,0 +1,6 @@
+interface:
+  display_name: Tarefas fora da requisição Flask
+  short_description: 'Tarefas fora da requisição Flask: prática e revisão'
+  default_prompt: Use $flask-background-tasks para definir execução de tarefas longas,
+    dados explícitos e repetição segura fora do request Flask. Use para jobs duráveis;
+    fila e worker só são escolhidos quando a demanda exige.

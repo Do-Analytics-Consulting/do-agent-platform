@@ -1,4 +1,5 @@
 cases:
 - id: flask-blueprints-positive-001
-  prompt: Aplicar Flask Blueprints em DEV com entradas completas.
+  prompt: Separe rotas /api/items em blueprint inventory, mantendo o prefixo público
+    e gerando URLs com url_for.
   expected: accept

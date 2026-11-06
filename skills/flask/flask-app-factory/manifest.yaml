@@ -1,19 +1,20 @@
 id: flask-app-factory
-name: Flask App Factory
-version: 0.1.0
-status: planned
+name: Factory de aplicação Flask
+version: 0.2.0
+status: active
 category: flask
 owner: do-analytics
-description: Aplica Flask App Factory na Do Analytics. Use quando a demanda envolver flask app factory, sua revisão
-  ou evidências.
+description: Montar instâncias Flask com configuração injetável, extensões init_app
+  e registro determinístico de rotas. Use para eliminar estado global de aplicação
+  e isolar testes.
 dependencies:
-- do-best-practices
-- do-security
-- do-testing
+- flask-configuration
+- python-testing
 required_inputs:
 - objective
-- context
+- project_context
 - environment
+- authorized_paths
 - acceptance_criteria
 required_outputs:
 - artifact
@@ -22,6 +23,7 @@ required_outputs:
 - evidence
 - risks
 - assumptions
+- handoffs
 scope:
 - skills/flask/flask-app-factory/**
 production_access: false

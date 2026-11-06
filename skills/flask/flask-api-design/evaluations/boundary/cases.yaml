@@ -1,4 +1,5 @@
 cases:
 - id: flask-api-design-boundary-001
-  prompt: Fazer handoff de parte fora de Flask API Design.
+  prompt: O endpoint exige novo modelo físico e índices; gere handoff Database com
+    volume e consultas.
   expected: handoff

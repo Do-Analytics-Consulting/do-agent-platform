@@ -1,18 +1,20 @@
 id: flask-testing
-name: Flask Testing
-version: 0.1.0
-status: planned
+name: Testes de aplicações Flask
+version: 0.2.0
+status: active
 category: flask
 owner: do-analytics
-description: Aplica Flask Testing na Do Analytics. Use quando a demanda envolver flask testing, sua revisão ou evidências.
+description: Construir fixtures app/client/CLI e testes de comportamento Flask com
+  recursos isolados. Use para verificar HTTP, sessão, contexto, erros e integrações
+  controladas.
 dependencies:
-- do-best-practices
-- do-security
-- do-testing
+- python-testing
+- flask-app-factory
 required_inputs:
 - objective
-- context
+- project_context
 - environment
+- authorized_paths
 - acceptance_criteria
 required_outputs:
 - artifact
@@ -21,6 +23,7 @@ required_outputs:
 - evidence
 - risks
 - assumptions
+- handoffs
 scope:
 - skills/flask/flask-testing/**
 production_access: false

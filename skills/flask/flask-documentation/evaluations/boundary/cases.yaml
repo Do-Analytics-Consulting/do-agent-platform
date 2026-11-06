@@ -1,4 +1,5 @@
 cases:
 - id: flask-documentation-boundary-001
-  prompt: Fazer handoff de parte fora de Flask Documentation.
+  prompt: O manual precisa de diagrama visual de UI e identidade de marca; gere handoff
+    ao domínio responsável.
   expected: handoff

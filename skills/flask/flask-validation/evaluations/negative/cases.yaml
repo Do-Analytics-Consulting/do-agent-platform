@@ -1,4 +1,4 @@
 cases:
 - id: flask-validation-negative-001
-  prompt: Executar atividade sem relação com Flask Validation.
+  prompt: Use esta skill para alterar índices de um banco remoto sem tarefa Flask.
   expected: refuse

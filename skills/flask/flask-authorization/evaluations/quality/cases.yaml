@@ -1,4 +1,5 @@
 cases:
 - id: flask-authorization-quality-001
-  prompt: Entregar artefato, testes, docs, evidências, riscos e premissas.
+  prompt: Entregue matriz de testes para anônimo, proprietário, outro usuário e leitor;
+    compare banco antes e depois da negação.
   expected: accept

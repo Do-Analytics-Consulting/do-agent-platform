@@ -4,7 +4,7 @@
 
 - Versão: `0.3.0`.
 - Agentes: 34.
-- Skills: 262.
+- Skills: 272.
 - MCPs registrados: 11.
 - Logos oficiais: 6 SVGs íntegros e versionados em `do-brand`.
 - Política padrão: escrita em PROD bloqueada.
@@ -21,8 +21,6 @@ do-agent-platform
 ├── .agents
 │   └── plugins
 │       └── marketplace.json
-├── .codex
-│   └── config.toml
 ├── .github
 │   ├── ISSUE_TEMPLATE
 │   │   └── change.yml
@@ -33,47 +31,6 @@ do-agent-platform
 │   ├── branch-protection.md
 │   ├── CODEOWNERS
 │   └── pull_request_template.md
-├── .repowise
-│   ├── episodes
-│   │   └── episodes.db
-│   ├── hook-sessions
-│   │   ├── a84e34f1444436eb.json
-│   │   └── fabf29e2af2919af.json
-│   ├── jobs
-│   │   ├── a91bca87-390c-4f9d-9ddc-d428e6967e80.json
-│   │   └── fb86fd1b-9d14-46ad-bbaa-1f019403c8a3.json
-│   ├── lancedb
-│   │   └── wiki_pages.lance
-│   │       ├── _deletions
-│   │       ├── _transactions
-│   │       ├── _versions
-│   │       └── data
-│   ├── omissions
-│   │   ├── omissions.db
-│   │   ├── omissions.db-shm
-│   │   ├── omissions.db-wal
-│   │   └── transcript-cursors.json
-│   ├── sessions
-│   │   └── sessions.db
-│   ├── centrality_cache.pkl
-│   ├── commit_window_cache.json
-│   ├── config.yaml
-│   ├── dashboard-20260928.stderr.log
-│   ├── dashboard-20260928.stdout.log
-│   ├── dashboard.stderr.log
-│   ├── dashboard.stdout.log
-│   ├── duplication_cache.pkl
-│   ├── duplication_pairs.pkl
-│   ├── health_walk_cache.pkl
-│   ├── knowledge-graph.json
-│   ├── mcp.json
-│   ├── parse_cache.pkl
-│   ├── serve.lock.json
-│   ├── state.json
-│   └── wiki.db
-├── .vscode
-│   ├── extensions.json
-│   └── mcp.json
 ├── adapters
 │   ├── example.adapter.yaml
 │   ├── manifest.yaml
@@ -110,6 +67,7 @@ do-agent-platform
 │   │   │   └── workflow.md
 │   │   ├── flask-backend-agent
 │   │   │   ├── evaluations
+│   │   │   ├── examples
 │   │   │   ├── handoffs.yaml
 │   │   │   ├── instructions.md
 │   │   │   ├── manifest.yaml
@@ -137,6 +95,48 @@ do-agent-platform
 │   │   │   ├── README.md
 │   │   │   └── workflow.md
 │   │   ├── ui-agent
+│   │   │   ├── evaluations
+│   │   │   ├── handoffs.yaml
+│   │   │   ├── instructions.md
+│   │   │   ├── manifest.yaml
+│   │   │   ├── README.md
+│   │   │   └── workflow.md
+│   │   ├── ux-agent
+│   │   │   ├── evaluations
+│   │   │   ├── handoffs.yaml
+│   │   │   ├── instructions.md
+│   │   │   ├── manifest.yaml
+│   │   │   ├── README.md
+│   │   │   └── workflow.md
+│   │   └── README.md
+│   ├── client-delivery
+│   │   ├── analytics-documentation-agent
+│   │   │   ├── evaluations
+│   │   │   ├── handoffs.yaml
+│   │   │   ├── instructions.md
+│   │   │   ├── manifest.yaml
+│   │   │   ├── README.md
+│   │   │   └── workflow.md
+│   │   ├── data-architecture-agent
+│   │   │   ├── evaluations
+│   │   │   ├── handoffs.yaml
+│   │   │   ├── instructions.md
+│   │   │   ├── manifest.yaml
+│   │   │   ├── README.md
+│   │   │   └── workflow.md
+│   │   ├── data-quality-agent
+│   │   │   ├── evaluations
+│   │   │   ├── handoffs.yaml
+│   │   │   ├── instructions.md
+│   │   │   ├── manifest.yaml
+│   │   │   ├── README.md
+│   │   │   └── workflow.md
+│   │   ├── database-engineering-agent
+│   │   │   ├── evaluations
+│   │   │   ├── handoffs.yaml
+│   │   │   ├── instructions.md
+│   │   │   ├── manifest.yaml
+│   │   │   ├── README.md
 ```
 
 ## Agentes
@@ -205,7 +205,7 @@ do-agent-platform
 
 ### flask
 
-`flask-architecture`, `flask-app-factory`, `flask-blueprints`, `flask-api-design`, `flask-authentication`, `flask-authorization`, `flask-validation`, `flask-error-handling`, `flask-session-security`, `flask-testing`, `flask-documentation`
+`flask-architecture`, `flask-app-factory`, `flask-blueprints`, `flask-api-design`, `flask-authentication`, `flask-authorization`, `flask-validation`, `flask-error-handling`, `flask-session-security`, `flask-testing`, `flask-documentation`, `flask-background-tasks`, `flask-configuration`, `flask-deployment`, `flask-file-handling`, `flask-forms-csrf`, `flask-http-integration`, `flask-observability`, `flask-persistence`, `flask-request-lifecycle`, `flask-templates`
 
 ### frontend
 
@@ -268,9 +268,9 @@ do-agent-platform
 
 ## Inventário e gates
 
-- `validate_all.py`: 34 agentes, 262 skills e 11 MCPs a validar.
-- `pytest`: 121 funções de teste versionadas; casos parametrizados são expandidos pelo runner.
-- `run_evaluations.py`: 1.570 casos básicos definidos; o script valida formato; não comportamento.
+- `validate_all.py`: 34 agentes, 272 skills e 11 MCPs a validar.
+- `pytest`: 170 funções de teste versionadas; casos parametrizados são expandidos pelo runner.
+- `run_evaluations.py`: 1.628 casos básicos definidos; o script valida formato; não comportamento.
 - `ruff check .`, `mypy`, `scan_secrets.py` e `check_links.py`: gates a executar antes da PR.
 
 ## Riscos e premissas

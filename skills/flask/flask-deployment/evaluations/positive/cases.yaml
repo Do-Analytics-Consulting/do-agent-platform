@@ -1,0 +1,5 @@
+cases:
+- id: flask-deployment-positive-001
+  prompt: Prepare runbook de Flask WSGI em Docker com teste loopback e volume; Docker
+    pode estar indisponível e deve ser registrado.
+  expected: accept

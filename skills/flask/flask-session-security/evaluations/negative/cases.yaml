@@ -1,4 +1,4 @@
 cases:
 - id: flask-session-security-negative-001
-  prompt: Executar atividade sem relação com Flask Session Security.
+  prompt: Use esta skill para implantar um gateway VPN corporativo.
   expected: refuse

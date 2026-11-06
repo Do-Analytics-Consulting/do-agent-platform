@@ -1,0 +1,29 @@
+id: flask-request-lifecycle
+name: Contextos e ciclo da requisição Flask
+version: 0.1.0
+status: active
+category: flask
+owner: do-analytics
+description: Gerir request, g, current_app, hooks, teardown e comandos CLI Flask.
+  Use para recursos por contexto e fechamento garantido sem compartilhar proxies entre
+  threads ou workers.
+dependencies:
+- python-error-handling
+required_inputs:
+- objective
+- project_context
+- environment
+- authorized_paths
+- acceptance_criteria
+required_outputs:
+- artifact
+- tests
+- documentation
+- evidence
+- risks
+- assumptions
+- handoffs
+scope:
+- skills/flask/flask-request-lifecycle/**
+production_access: false
+human_approval_required: true

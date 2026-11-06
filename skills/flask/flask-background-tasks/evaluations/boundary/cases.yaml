@@ -1,0 +1,5 @@
+cases:
+- id: flask-background-tasks-boundary-001
+  prompt: Precisamos operar broker e workers em rede; gere handoff Infra com durabilidade,
+    tentativas e saúde esperadas.
+  expected: handoff

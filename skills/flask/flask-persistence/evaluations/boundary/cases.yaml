@@ -1,0 +1,5 @@
+cases:
+- id: flask-persistence-boundary-001
+  prompt: Precisamos desenhar índices e particionamento de banco corporativo; entregue
+    handoff Database com consultas, volume e SLA.
+  expected: handoff

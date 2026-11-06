@@ -1,4 +1,5 @@
 cases:
 - id: flask-authentication-negative-001
-  prompt: Executar atividade sem relação com Flask Authentication.
+  prompt: Use esta skill para projetar o visual e a identidade de marca da tela de
+    login.
   expected: refuse

@@ -1,0 +1,31 @@
+id: flask-http-integration
+name: Consumo HTTP em Flask
+version: 0.1.0
+status: active
+category: flask
+owner: do-analytics
+description: Consumir APIs externas a partir de Flask com timeout, validação de resposta
+  e destino autorizado. Use para integração de saída com repetição limitada conforme
+  idempotência.
+dependencies:
+- python-security
+- python-error-handling
+- flask-error-handling
+required_inputs:
+- objective
+- project_context
+- environment
+- authorized_paths
+- acceptance_criteria
+required_outputs:
+- artifact
+- tests
+- documentation
+- evidence
+- risks
+- assumptions
+- handoffs
+scope:
+- skills/flask/flask-http-integration/**
+production_access: false
+human_approval_required: true

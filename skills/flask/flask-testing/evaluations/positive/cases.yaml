@@ -1,4 +1,5 @@
 cases:
 - id: flask-testing-positive-001
-  prompt: Aplicar Flask Testing em DEV com entradas completas.
+  prompt: Crie fixtures isoladas para factory Flask, client e CLI e teste HTTP de
+    sucesso, erro e teardown.
   expected: accept

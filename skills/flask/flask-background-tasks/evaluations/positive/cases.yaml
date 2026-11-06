@@ -1,0 +1,5 @@
+cases:
+- id: flask-background-tasks-positive-001
+  prompt: Desenhe contrato de job longo Flask com payload explícito, status autorizado
+    e falha/repetição sem instalar fila por padrão.
+  expected: accept

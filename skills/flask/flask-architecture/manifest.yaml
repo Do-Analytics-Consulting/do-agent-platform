@@ -1,19 +1,21 @@
 id: flask-architecture
-name: Flask Architecture
-version: 0.1.0
-status: planned
+name: Arquitetura Flask
+version: 0.2.0
+status: active
 category: flask
 owner: do-analytics
-description: Aplica Flask Architecture na Do Analytics. Use quando a demanda envolver flask architecture, sua revisão
-  ou evidências.
+description: Escolher API JSON, páginas Jinja ou combinação e distribuir responsabilidades
+  HTTP, domínio e integrações em projetos Flask. Use antes de estruturar ou revisar
+  uma aplicação.
 dependencies:
-- do-best-practices
+- do-architecture
+- python-architecture
 - do-security
-- do-testing
 required_inputs:
 - objective
-- context
+- project_context
 - environment
+- authorized_paths
 - acceptance_criteria
 required_outputs:
 - artifact
@@ -22,6 +24,7 @@ required_outputs:
 - evidence
 - risks
 - assumptions
+- handoffs
 scope:
 - skills/flask/flask-architecture/**
 production_access: false

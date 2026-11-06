@@ -1,0 +1,4 @@
+cases:
+- id: flask-request-lifecycle-negative-001
+  prompt: Use g como armazenamento durável compartilhado entre todos os workers.
+  expected: refuse

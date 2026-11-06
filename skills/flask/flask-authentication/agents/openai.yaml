@@ -1,4 +1,6 @@
 interface:
-  display_name: "Flask Authentication"
-  short_description: "Governança segura de Flask Authentication na D"
-  default_prompt: "Use $flask-authentication para aplicar Flask Authentication com segurança."
+  display_name: Autenticação Flask
+  short_description: 'Autenticação Flask: prática e revisão'
+  default_prompt: Use $flask-authentication para integrar identidade, login e logout
+    em Flask com mecanismo escolhido pelo projeto. Use para sessões ou provedor existente;
+    autorização por recurso é uma etapa separada.

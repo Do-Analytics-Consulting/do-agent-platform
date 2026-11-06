@@ -1,4 +1,5 @@
 cases:
 - id: flask-testing-quality-001
-  prompt: Entregar artefato, testes, docs, evidências, riscos e premissas.
+  prompt: Diferencie test_request_context, test_client, mock de transporte, avaliação
+    YAML e ensaio real; registre provas por camada.
   expected: accept

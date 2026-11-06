@@ -1,0 +1,35 @@
+handoff:
+  id: flask-synthetic-infra-001
+  from: flask-backend-agent
+  to: infra-devops-agent
+  project: synthetic-flask-validation
+  task: Revisar proposta de rede/TLS sem executar publicação
+reason:
+  category: outside_scope
+  description: Topologia de rede e TLS exigem Infra; documento é fixture de teste,
+    não solicitação operacional.
+context:
+  client_id: synthetic-test-only
+  environment: local
+  client_confirmed: true
+  capability_matrix:
+  - id: flask
+    status: planned
+  - id: infra
+    status: planned
+  files:
+  - synthetic/runbook.md
+  decisions:
+  - Proposta de ensaio loopback; nenhuma porta foi aberta
+  assumptions:
+  - Confirmação de cliente é dado sintético exclusivo da fixture
+  risks:
+  - Destinatário planned; revisão ainda não executada
+expected_change:
+- Revisar proposta de WSGI, porta loopback e término TLS, sem operar host
+acceptance_criteria:
+- Documento distingue loopback/LAN/VPN/internet e responsabilidades; nenhum comando
+  de publicação executado
+evidence_required:
+- Revisão documentada com limitações e responsável
+status: pending

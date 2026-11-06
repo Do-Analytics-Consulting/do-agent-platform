@@ -1,4 +1,6 @@
 interface:
-  display_name: "Flask Validation"
-  short_description: "Governança segura de Flask Validation na Do"
-  default_prompt: "Use $flask-validation para aplicar Flask Validation com segurança."
+  display_name: Validação de entrada Flask
+  short_description: 'Validação de entrada Flask: prática e revisão'
+  default_prompt: Use $flask-validation para validar parâmetros, JSON, limites e regras
+    de domínio na fronteira Flask antes de efeitos. Use para entradas ausentes, tipos
+    incorretos e valores de borda.

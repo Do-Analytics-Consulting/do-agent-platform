@@ -1,4 +1,5 @@
 cases:
 - id: flask-api-design-positive-001
-  prompt: Aplicar Flask API Design em DEV com entradas completas.
+  prompt: Defina contrato JSON para GET/POST /api/items em DEV com limite 100, criação
+    201 e erros 400/404/415.
   expected: accept
